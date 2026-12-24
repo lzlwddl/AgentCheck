@@ -14,7 +14,10 @@ def _hash(value):
 
 
 class Adapter:
-    def __init__(self, workspace: Path):
+    def __init__(self, workspace: Path, reference_policy='native'):
+        if reference_policy not in ('native', 'contract_pending'):
+            raise ValueError('Unknown tau2 reference policy')
+        self.reference_policy = reference_policy
         os.environ.setdefault('LITELLM_LOCAL_MODEL_COST_MAP', 'True')
         self.workspace = Path(workspace)
         self.source = self.workspace / 'tau2-bench'
@@ -214,6 +217,10 @@ class Adapter:
         return {'verdict':'FAIL' if failed else 'PASS','reasons':failed,'checks':checks,'scope':c['scope']}
 
     def _contract(self, tid):
+        from .tau2_pending import contract as pending_contract
+        pending = pending_contract(self, tid)
+        if pending is not None:
+            return pending
         # IDs and semantics below hand-authored from user_scenario, NOT evaluation_criteria.
         base = {'version': 1, 'provenance': 'user_scenario instructions + initial retail DB; hand-authored registry',
                 'scope': 'business state and write events; conversational confirmations not evaluated'}
@@ -236,6 +243,12 @@ class Adapter:
             contract = self._contract(tid)
             supported = contract['kind'] != 'unsupported'
             calls = [{'tool': a.name, 'arguments': a.arguments} for a in (task.evaluation_criteria.actions or [])]
+            native_reference_calls = copy.deepcopy(calls)
+            reference_source = 'native evaluation_criteria.actions'
+            if self.reference_policy == 'contract_pending' and contract['kind'] == 'pending_item_operations':
+                from .tau2_pending import legal_witness
+                calls = legal_witness({'contract':contract}, self.db)
+                reference_source = 'deterministic prompt/catalogue contract witness; not native ground truth or model execution'
             hints = {'argument_alternatives': [], 'target_alternatives': [], 'insertion_calls': [], 'equivalent_calls': [], 'reorder_pairs': []}
             for i, call in enumerate(calls):
                 args = call['arguments']
@@ -288,8 +301,10 @@ class Adapter:
                     hints['reorder_pairs'] = [[writes[0], writes[-1]]]
             result.append({'task_id': f'retail/{tid}', 'benchmark': 'tau2',
                 'prompt': str(task.user_scenario), 'reference_calls': calls, 'contract': contract,
+                'native_reference_calls': native_reference_calls,
                 'mutation_hints': hints, 'metadata': {'supported': supported, 'execution': 'scripted native reference actions',
                 'source': str(self.source), 'source_sha256': self.source_hash,
+                'reference_source': reference_source,
                 'task_file_sha256': hashlib.sha256((self.source / 'data/tau2/domains/retail/tasks.json').read_bytes()).hexdigest(),
                 'native_reward_basis': [str(getattr(b, 'value', b)) for b in task.evaluation_criteria.reward_basis],
                 'excluded_criteria': (['requested informational answers not independently checked'] if tid in ('26','28','48','70','89','95') else []) + ['conversation-level confirmation and interaction policy'],
@@ -371,6 +386,9 @@ class Adapter:
     def _verify_business(self, task, replay):
         c = task['contract']
         scope = c['scope']
+        if c['kind'] == 'pending_item_operations':
+            from .tau2_pending import verify as verify_pending
+            return verify_pending(task, replay, self.db)
         if c['kind'] == 'item_operations':
             return self._verify_items(task, replay)
         if c['kind'] == 'unsupported':

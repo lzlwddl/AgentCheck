@@ -15,7 +15,7 @@ class Tau2IntegrationTests(unittest.TestCase):
 
     def test_all_retail_tasks_and_support_denominator(self):
         self.assertEqual(len(self.tasks), 114)
-        self.assertEqual(sum(t['metadata']['supported'] for t in self.tasks.values()), 31)
+        self.assertEqual(sum(t['metadata']['supported'] for t in self.tasks.values()), 36)
         self.assertTrue(all(t['metadata']['coverage_denominator'] == 114 for t in self.tasks.values()))
 
     def test_real_native_baselines(self):
@@ -85,7 +85,7 @@ class Tau2IntegrationTests(unittest.TestCase):
             if task['metadata']['supported'] and task['task_id'] not in narrow:
                 with self.subTest(task=task['task_id']):
                     result = self.adapter.replay(task, task['reference_calls'])
-                    expected = 'FAIL' if task['task_id'] in ('retail/26','retail/52','retail/105') else ('UNKNOWN' if task['task_id'] in ('retail/0','retail/1') else 'PASS')
+                    expected = 'FAIL' if task['task_id'] in ('retail/26','retail/52','retail/64','retail/105') else ('UNKNOWN' if task['task_id'] in ('retail/0','retail/1') else 'PASS')
                     verification = self.adapter.verify(task,result)
                     self.assertEqual(verification['verdict'], expected)
                     if task['task_id'] in ('retail/28','retail/48','retail/70','retail/89','retail/95'):

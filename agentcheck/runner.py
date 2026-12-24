@@ -13,10 +13,10 @@ from .metrics import analysis
 from .mutations import KINDS, generate
 
 
-def load_adapter(name, workspace):
+def load_adapter(name, workspace, options=None):
     if name not in ("agentdojo", "tau2"):
         raise ValueError(f"Unsupported benchmark: {name}")
-    return importlib.import_module("agentcheck.adapters." + name).Adapter(Path(workspace))
+    return importlib.import_module("agentcheck.adapters." + name).Adapter(Path(workspace), **(options or {}))
 
 
 def validate_task(task):
@@ -108,7 +108,8 @@ def run(config, out, adapter_overrides=None):
     tasks_frozen = {}
     for name in config.get("benchmarks", ["agentdojo"]):
         try:
-            adapter = (adapter_overrides or {}).get(name) or load_adapter(name, config["workspace"])
+            adapter = (adapter_overrides or {}).get(name) or load_adapter(name, config["workspace"],
+                config.get("adapter_options", {}).get(name))
             tasks = adapter.tasks()
             for task in tasks:
                 validate_task(task)
@@ -135,6 +136,11 @@ def run(config, out, adapter_overrides=None):
         write_json(root / "inventory.json", inventory)
         write_json(root / "tasks.json", tasks_frozen)
         for task in chosen:
+            if ("native_reference_calls" in task and task["native_reference_calls"] != task["reference_calls"]):
+                diagnostic = execute(adapter, task, task["native_reference_calls"], variant="native_reference_diagnostic")
+                diagnostic["interpretation"] = "Preserved native reference, separate from the explicitly selected contract witness and primary rate denominators."
+                with (root / "native_reference_diagnostics.jsonl").open("a") as stream:
+                    stream.write(canonical(diagnostic) + "\n")
             baseline = execute(adapter, task, task["reference_calls"])
             records.append(baseline)
             with (root / "records.jsonl").open("a") as stream:

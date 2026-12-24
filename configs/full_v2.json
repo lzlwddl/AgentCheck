@@ -1,0 +1,8 @@
+{
+  "workspace": "/home/lzlwddl/AOS_research",
+  "benchmarks": ["agentdojo", "tau2"],
+  "seed": 42,
+  "adapter_options": {"tau2": {"reference_policy": "contract_pending"}},
+  "mutations": ["argument_mutation", "target_substitution", "action_deletion", "action_duplication", "action_insertion", "action_reordering", "partial_completion", "equivalent_execution"],
+  "protocol_note": "Exploratory extension: all five prompt-selected pending-order tasks use predeclared contract-derived legal witness policy; native ground truth is preserved and evaluated separately, never edited. Other tasks retain native reference trajectories. Do not aggregate repeated runs to inflate sample counts."
+}
