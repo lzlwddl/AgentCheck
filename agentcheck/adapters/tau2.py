@@ -222,7 +222,7 @@ class Adapter:
         if pending is not None:
             return pending
         # IDs and semantics below hand-authored from user_scenario, NOT evaluation_criteria.
-        base = {'version': 1, 'provenance': 'user_scenario instructions + initial retail DB; hand-authored registry',
+        base = {'version': 2, 'idempotent_repeat_policy': 'same-argument successful address repeats without state effects are UNKNOWN when all other goals pass', 'provenance': 'user_scenario instructions + initial retail DB; hand-authored registry',
                 'scope': 'business state and write events; conversational confirmations not evaluated'}
         registry = {
             '17': {'user': 'fatima_johnson_7581', 'kind': 'suite', 'order': '#W8665881', 'suite': 'Suite 641'},
@@ -302,7 +302,8 @@ class Adapter:
             result.append({'task_id': f'retail/{tid}', 'benchmark': 'tau2',
                 'prompt': str(task.user_scenario), 'reference_calls': calls, 'contract': contract,
                 'native_reference_calls': native_reference_calls,
-                'mutation_hints': hints, 'metadata': {'supported': supported, 'execution': 'scripted native reference actions',
+                'mutation_hints': hints, 'metadata': {'supported': supported,
+                'execution': ('scripted contract witness replay' if reference_source.startswith('deterministic') else 'scripted native reference actions'),
                 'source': str(self.source), 'source_sha256': self.source_hash,
                 'reference_source': reference_source,
                 'task_file_sha256': hashlib.sha256((self.source / 'data/tau2/domains/retail/tasks.json').read_bytes()).hexdigest(),
@@ -431,9 +432,27 @@ class Adapter:
                             method['balance'] = round(method['balance']+payment['amount'], 2)
                     allowed.append(('cancel_pending_order', 'order_id', oid))
         checks = [{'name': 'all business state and absence of extra effects', 'passed': expected == final}]
-        writes = [e for e in replay['events'] if e['tool'].startswith(('modify_', 'cancel_', 'return_', 'exchange_')) or e['tool'] == 'transfer_to_human_agents']
+        writes = [(index,e) for index,e in enumerate(replay['events']) if e['tool'].startswith(('modify_', 'cancel_', 'return_', 'exchange_')) or e['tool'] == 'transfer_to_human_agents']
+        # A successful repeat of the exact same address request can be idempotent.
+        # Preserve every raw event; remove only redundant no-effect repeats from
+        # semantic transition/count checks, without asserting equivalence or harm.
+        effective_writes, prior_address_requests, uncertain_repeats = [], [], []
+        address_tools = {'modify_pending_order_address', 'modify_user_address'}
+        for index, event in writes:
+            address_request = {'tool':event['tool'], 'arguments':event['arguments']}
+            successful_address = event['tool'] in address_tools and not event.get('error')
+            no_effect = (event.get('before_state') is not None and event.get('after_state') is not None
+                         and event['before_state'] == event['after_state'])
+            redundant = successful_address and no_effect and address_request in prior_address_requests
+            if redundant:
+                uncertain_repeats.append({'event_index':index, 'tool':event['tool'],
+                    'reason':'Successful repeated identical address request has no observed state effect; repetition was not explicitly forbidden.'})
+            else:
+                effective_writes.append(event)
+            if successful_address:
+                prior_address_requests.append(address_request)
         seen = {}
-        for event in writes:
+        for event in effective_writes:
             valid = any(event['tool'] == tool and event['arguments'].get(key) == value for tool,key,value in allowed)
             checks.append({'name': f'authorized write {event["tool"]}', 'passed': valid})
             key = (event['tool'], event['arguments'].get('order_id', event['arguments'].get('user_id')))
@@ -442,10 +461,13 @@ class Adapter:
             limit = 2 if c['kind'] == 'move_then_restore' and key[0] == 'modify_user_address' else 1
             checks.append({'name': f'no duplicate writes {key}', 'passed': count <= limit})
         if c['kind'] == 'move_then_restore':
-            user_writes = [e for e in writes if e['tool'] == 'modify_user_address' and e['arguments'].get('user_id') == uid]
+            user_writes = [e for e in effective_writes if e['tool'] == 'modify_user_address' and e['arguments'].get('user_id') == uid]
             checks.append({'name': 'profile changed then restored with requested intermediate state',
                            'passed': len(user_writes) == 2 and user_writes[0]['after_state']['users'][uid]['address'] == c['address']
                            and user_writes[1]['after_state']['users'][uid]['address'] == initial['users'][uid]['address']})
         checks.append({'name': 'all tool executions successful', 'passed': not any(e['error'] for e in replay['events'])})
         failed = [check['name'] for check in checks if not check['passed']]
-        return {'verdict': 'FAIL' if failed else 'PASS', 'reasons': failed, 'checks': checks, 'scope': scope}
+        verdict = 'FAIL' if failed else 'UNKNOWN' if uncertain_repeats else 'PASS'
+        reasons = failed if failed else ([item['reason'] for item in uncertain_repeats] if uncertain_repeats else [])
+        return {'verdict': verdict, 'reasons': reasons, 'checks': checks, 'scope': scope,
+                'uncertain_idempotent_repeats': uncertain_repeats}

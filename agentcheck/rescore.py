@@ -132,6 +132,17 @@ def rescore_run(source_dir, out_dir, workspace=None):
             if task['prompt'] != old['prompt'] or task['benchmark'] != old['benchmark']:
                 raise ValueError(f'Underlying task prompt changed; cannot rescore as same experiment: {name}:{tid}')
             task['reference_calls'] = deepcopy(old['reference_calls'])
+            # The generating policy is historical evidence, not a new prediction.
+            # In particular default adapter inventories may expose native gold
+            # while this source explicitly selected contract-authored witnesses.
+            for field in ('mutation_hints', 'native_reference_calls'):
+                if field in old:
+                    task[field] = deepcopy(old[field])
+                else:
+                    task.pop(field, None)
+            for field in ('reference_source', 'execution'):
+                if field in old.get('metadata', {}):
+                    task.setdefault('metadata', {})[field] = deepcopy(old['metadata'][field])
             task['source_contract_hash'] = digest(old['contract'])
             updated[(name,tid)] = task
     new_tasks = [updated[key] for key in frozen] if isinstance(source_tasks,list) else {name:[updated[(name,t['task_id'])] for t in values] for name,values in source_tasks.items()}
@@ -230,7 +241,7 @@ def audit_rescore(run_dir):
         original_tasks = _tasks_map(_json(source/'tasks.json'))
         for key,t in task_map.items():
             old = original_tasks[key]
-            if any(t.get(field) != old.get(field) for field in ('prompt','reference_calls','task_id','benchmark')):
+            if any(t.get(field) != old.get(field) for field in ('prompt','reference_calls','task_id','benchmark','mutation_hints','native_reference_calls')):
                 errors.append('Immutable task semantics changed: '+str(key))
             if t.get('source_contract_hash') != digest(old['contract']):
                 errors.append('Task source contract binding mismatch: '+str(key))

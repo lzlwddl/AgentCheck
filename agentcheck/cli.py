@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from .io import canonical, write_json
+from .io import canonical, check_seal, read_jsonl, write_json
 from .runner import audit, load_adapter, replay_case, run
 
 
@@ -33,6 +33,11 @@ def main(argv=None):
     rescore.add_argument("--source", type=Path, required=True)
     rescore.add_argument("--out", type=Path, required=True)
     rescore.add_argument("--workspace", type=Path)
+    evidence = commands.add_parser("adjudicate", help="Validate explicit reviewer evidence; never infer intent from score mismatch alone")
+    evidence.add_argument("run_dir", type=Path)
+    evidence.add_argument("--case", required=True)
+    evidence.add_argument("--evidence", type=Path)
+    evidence.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
     if args.command == "inventory":
         rows = load_adapter(args.benchmark, args.workspace).tasks()
@@ -58,6 +63,9 @@ def main(argv=None):
             result = audit_behavior(args.run_dir)
         else:
             result = audit(args.run_dir)
+            from .reference_audit import audit_native_references
+            result["native_reference_audit"] = audit_native_references(args.run_dir)
+            result["passed"] = result["passed"] and result["native_reference_audit"]["passed"]
         print(canonical(result))
         if not result["passed"]:
             raise SystemExit(1)
@@ -76,3 +84,21 @@ def main(argv=None):
         from .rescore import rescore_run
         result = rescore_run(args.source, args.out, args.workspace)
         print(canonical({"out": str(args.out.resolve()), "rescore": result["rescore"], "overall": result["overall"]}))
+    elif args.command == "adjudicate":
+        from .evidence import adjudicate
+        integrity = check_seal(args.run_dir)
+        if integrity:
+            parser.error("Run integrity failed: " + str(integrity))
+        rows = read_jsonl(args.run_dir / "behavior.jsonl")
+        matches = [r for r in rows if r["id"] == args.case]
+        if len(matches) != 1:
+            parser.error("Case must identify exactly one real model attempt")
+        annotation = json.loads(args.evidence.read_text()) if args.evidence else None
+        logs = read_jsonl(args.run_dir / "http.jsonl")
+        result = adjudicate(matches[0], annotation, logs)
+        if args.out:
+            if args.out.resolve().is_relative_to(args.run_dir.resolve()):
+                parser.error("Write evidence review outside the immutable experiment directory")
+            with args.out.open("x") as stream:
+                stream.write(canonical(result) + "\n")
+        print(canonical(result))

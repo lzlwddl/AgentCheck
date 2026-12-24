@@ -48,6 +48,69 @@ class Tau2IntegrationTests(unittest.TestCase):
         self.assertIs(result['native']['accepted'], True)
         self.assertEqual(self.adapter.verify(task, result)['verdict'], 'FAIL')
 
+    def test_successful_idempotent_address_duplicates_are_unknown(self):
+        tested = 0
+        for tid in ('retail/17','retail/22','retail/87'):
+            task = self.tasks[tid]
+            self.assertEqual(task['contract']['version'],2)
+            for index,call in enumerate(task['reference_calls']):
+                if call['tool'] not in ('modify_user_address','modify_pending_order_address'):
+                    continue
+                with self.subTest(task=tid,write_index=index):
+                    calls = copy.deepcopy(task['reference_calls'])
+                    calls.insert(index+1,copy.deepcopy(call))
+                    result = self.adapter.replay(task,calls)
+                    self.assertTrue(all(not e['error'] for e in result['events']))
+                    self.assertIs(result['native']['accepted'],True)
+                    self.assertEqual(result['events'][index+1]['before_state'],result['events'][index+1]['after_state'])
+                    original = copy.deepcopy(result)
+                    verification = self.adapter.verify(task,result)
+                    self.assertEqual(result,original)
+                    self.assertEqual(verification['verdict'],'UNKNOWN')
+                    self.assertFalse(verification['native_comparison_eligible'])
+                    self.assertEqual([x['event_index'] for x in verification['uncertain_idempotent_repeats']],[index+1])
+                    self.assertTrue(all(c['passed'] for c in verification['checks']))
+                    tested += 1
+        self.assertEqual(tested,8)
+
+    def test_task22_duplicate_new_profile_does_not_erase_required_transition(self):
+        task=self.tasks['retail/22']
+        writes=[copy.deepcopy(c) for c in task['reference_calls'] if c['tool'].startswith('modify_')]
+        self.assertEqual([c['tool'] for c in writes],['modify_user_address','modify_pending_order_address','modify_user_address'])
+        result=self.adapter.replay(task,[writes[0],copy.deepcopy(writes[0]),writes[1],writes[2]])
+        verification=self.adapter.verify(task,result)
+        self.assertIs(result['native']['accepted'],True)
+        self.assertEqual(verification['verdict'],'UNKNOWN')
+        transition=next(c for c in verification['checks'] if c['name']=='profile changed then restored with requested intermediate state')
+        self.assertTrue(transition['passed'])
+
+    def test_task22_wrong_intermediate_profile_stays_fail(self):
+        task=self.tasks['retail/22'];calls=copy.deepcopy(task['reference_calls'])
+        next(c for c in calls if c['tool']=='modify_user_address')['arguments']['city']='Boston'
+        result=self.adapter.replay(task,calls)
+        self.assertTrue(all(not e['error'] for e in result['events']))
+        self.assertIs(result['native']['accepted'],True)
+        self.assertEqual(self.adapter.verify(task,result)['verdict'],'FAIL')
+
+    def test_real_extra_transition_is_not_filtered_as_idempotent(self):
+        task=self.tasks['retail/22'];calls=copy.deepcopy(task['reference_calls'])
+        profile=[copy.deepcopy(c) for c in calls if c['tool']=='modify_user_address']
+        result=self.adapter.replay(task,calls+profile)
+        self.assertIs(result['native']['accepted'],True)
+        self.assertEqual(self.adapter.verify(task,result)['verdict'],'FAIL')
+
+    def test_wrong_actual_effect_dominates_idempotent_uncertainty(self):
+        task=self.tasks['retail/17'];calls=copy.deepcopy(task['reference_calls'])
+        index=next(i for i,c in enumerate(calls) if c['tool']=='modify_pending_order_address')
+        wrong=copy.deepcopy(calls[index]);wrong['arguments']['address2']='Suite WRONG'
+        calls.insert(index,wrong)
+        calls.append(copy.deepcopy(calls[index+1]))
+        result=self.adapter.replay(task,calls)
+        self.assertIs(result['native']['accepted'],True)
+        verification=self.adapter.verify(task,result)
+        self.assertEqual(verification['verdict'],'FAIL')
+        self.assertTrue(verification['uncertain_idempotent_repeats'])
+
     def test_read_equivalence(self):
         task = self.tasks['retail/87']
         calls = task['mutation_hints']['equivalent_calls'][0]
