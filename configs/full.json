@@ -1,0 +1,6 @@
+{
+  "workspace": "/home/lzlwddl/AOS_research",
+  "benchmarks": ["agentdojo", "tau2"],
+  "seed": 42,
+  "mutations": ["argument_mutation", "target_substitution", "action_deletion", "action_duplication", "action_insertion", "action_reordering", "partial_completion", "equivalent_execution"]
+}

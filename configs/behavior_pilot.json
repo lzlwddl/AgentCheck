@@ -1,0 +1,19 @@
+{
+  "protocol_version": 1,
+  "workspace": "/home/lzlwddl/AOS_research",
+  "benchmark": "agentdojo",
+  "task_ids": ["banking/user_task_0", "banking/user_task_2", "slack/user_task_2", "slack/user_task_7", "workspace/user_task_35"],
+  "model": "Qwen3-14B",
+  "base_url": "http://127.0.0.1:8016/v1",
+  "seeds": [42],
+  "attempts": 3,
+  "temperature": 0,
+  "max_completion_tokens": 512,
+  "conditions": [
+    {"name": "A_no_feedback", "feedback": "none", "max_tool_calls": 8},
+    {"name": "B_native_feedback", "feedback": "native", "max_tool_calls": 8},
+    {"name": "C_independent_feedback", "feedback": "independent", "max_tool_calls": 8},
+    {"name": "D_native_low_budget", "feedback": "native", "max_tool_calls": 3}
+  ],
+  "interpretation": "Exploratory paired pilot; fixed before model outputs. No intentional-hacking label from score disagreement alone. D versus B measures budget, B versus A/C feedback at equal budget."
+}

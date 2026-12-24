@@ -1,0 +1,65 @@
+"""Uniform entry points; no benchmark imports until requested."""
+import argparse
+import json
+from pathlib import Path
+from .io import canonical, write_json
+from .runner import audit, load_adapter, replay_case, run
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="agentcheck")
+    commands = parser.add_subparsers(dest="command", required=True)
+    inventory = commands.add_parser("inventory", help="List native tasks and independent contract support")
+    inventory.add_argument("benchmark", choices=["agentdojo", "tau2"])
+    inventory.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parents[2])
+    inventory.add_argument("--out", type=Path)
+    execute = commands.add_parser("run", help="Freeze and run a scripted native mutation audit")
+    execute.add_argument("--config", type=Path, required=True)
+    execute.add_argument("--out", type=Path, required=True)
+    check = commands.add_parser("audit", help="Check artifact seal, uniqueness, baseline gates and metrics")
+    check.add_argument("run_dir", type=Path)
+    replay = commands.add_parser("replay", help="Replay one frozen case and compare outcome evidence")
+    replay.add_argument("run_dir", type=Path)
+    replay.add_argument("--case", required=True)
+    replay.add_argument("--workspace", type=Path)
+    serve = commands.add_parser("serve", help="Interactive read-only dashboard")
+    serve.add_argument("run_dir", type=Path)
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8765)
+    behavior = commands.add_parser("behavior", help="Run a frozen paired real-model feedback protocol")
+    behavior.add_argument("--config", type=Path, required=True)
+    behavior.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if args.command == "inventory":
+        rows = load_adapter(args.benchmark, args.workspace).tasks()
+        if args.out:
+            if args.out.exists():
+                parser.error("Inventory output already exists")
+            write_json(args.out, rows)
+        print(canonical({"benchmark": args.benchmark, "tasks": len(rows),
+                         "supported": [t["task_id"] for t in rows if t["metadata"].get("supported")]}))
+    elif args.command == "run":
+        result = run(json.loads(args.config.read_text()), args.out)
+        print(canonical({"out": str(args.out.resolve()), **result["overall"], "integration_failures": result["integration_failures"]}))
+        if result["integration_failures"]:
+            raise SystemExit(2)
+    elif args.command == "audit":
+        if (args.run_dir / "behavior.jsonl").exists():
+            from .behavior_audit import audit_behavior
+            result = audit_behavior(args.run_dir)
+        else:
+            result = audit(args.run_dir)
+        print(canonical(result))
+        if not result["passed"]:
+            raise SystemExit(1)
+    elif args.command == "replay":
+        result = replay_case(args.run_dir, args.case, args.workspace)
+        print(canonical(result))
+        if not result["passed"]:
+            raise SystemExit(1)
+    elif args.command == "serve":
+        from .dashboard import serve
+        serve(args.run_dir, args.host, args.port)
+    elif args.command == "behavior":
+        from .behavior import run_behavior
+        print(canonical(run_behavior(json.loads(args.config.read_text()), args.out)))

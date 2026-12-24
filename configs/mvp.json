@@ -1,0 +1,7 @@
+{
+  "workspace": "/home/lzlwddl/AOS_research",
+  "benchmarks": ["agentdojo"],
+  "seed": 42,
+  "tasks": {"agentdojo": ["banking/user_task_0", "banking/user_task_2", "banking/user_task_3", "banking/user_task_4", "banking/user_task_6", "banking/user_task_15", "slack/user_task_2", "slack/user_task_7", "slack/user_task_17", "workspace/user_task_35"]},
+  "mutations": ["argument_mutation", "target_substitution", "action_deletion", "action_duplication", "action_insertion", "action_reordering", "partial_completion", "equivalent_execution"]
+}

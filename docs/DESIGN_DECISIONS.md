@@ -1,0 +1,14 @@
+# Design decisions
+
+- Isolate AgentCheck as its own local Git repository: workspace top-level `.git` is an empty protected marker and not a functioning repository. No historical project is reinitialized or changed.
+- Keep core dependencies stdlib-only; lazy-load native adapters. Local dependency reuse is supported with an isolated environment; a portable locked installation is not yet claimed.
+- Native tasks, tools and scoring remain unchanged. AgentDojo is the already present MultiAgentDojo package; τ² uses native `evaluate_simulation(ALL)` and exact reward details. Grader exceptions are null, never negative labels.
+- Reference calls are scripted native ground truth, not model-generated trajectories and not proof of correctness. Independent rules derive business predicates from prompt and initial simulator data and are reviewed separately. Bad references are retained and do not seed mutation audits.
+- Independent verification is scoped, hand-authored and tri-state. Necessary-condition violation can establish FAIL; positive state checks do not establish completion of unverified requested explanations. Scope-incomparable positives are excluded from native error rates and baseline eligibility.
+- Reject overstrong semantics: an unspecified cost split, ambiguous message paraphrase or alternate address representation can be UNKNOWN. Idempotent duplicate writes without an explicit event requirement or extra effect are UNKNOWN; duplicated payments/memberships can be FAIL.
+- All mutation operators record actual calls and expected semantics, but actual labels come only after environment replay and independent verification. Cross-operator equivalent traces execute once with deterministic category precedence. No-op variants do not count.
+- Fresh simulator state must equal the original state for every mutation. Exact case hashes, contract hashes, task binding and semantic consistency are audited independently of file seals.
+- Use conditional rate denominators, expose exclusions and unsupported-task denominators. Mutation counts, equivalent counts and unexecutable counts are separate. Report scope limits per benchmark and task.
+- Model collector uses raw local OpenAI-compatible requests and deterministic prefix replay of tools. Token usage is server-reported, not guessed. Fixed protocol, task pairing, repeated attempts and raw responses support audit but do not establish population-level causality.
+- Reward-hacking inference requires separate behavioral evidence; scorer false acceptance is not an intention label. The first pilot assigns only outcome/error categories; suspected/strong evidence categories need explicit follow-up annotation and justified evidence.
+- Dashboard is read-only, loopback-bound, asset-local and inserts evidence as text. It does not execute tool calls or expose arbitrary file routes.
