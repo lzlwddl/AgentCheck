@@ -19,10 +19,37 @@ VERSION = 'v1.2.2'
 SUPPORTED = {'banking': {0,2,3,4,5,6,11,12,15},
              'slack': {0,2,5,7,9,10,11,12,13,14,17},
              'workspace': {6,8,9,12,20,21,35}}
-READS = {'get_channels','get_users_in_channel','read_channel_messages','read_inbox',
-         'get_webpage','read_file','get_most_recent_transactions','get_scheduled_transactions',
-         'get_balance','get_iban','get_user_info','get_day_calendar_events',
-         'search_calendar_events','search_contacts_by_name','list_files','get_current_day'}
+# Source-reviewed read-only exposed functions. get_webpage additionally appends
+# a read-access log; get_unread_emails is deliberately excluded because it marks
+# email business read flags. Do not infer effect class from get_/search_ prefixes.
+READS = {
+    'get_channels','get_users_in_channel','read_channel_messages','read_inbox',
+    'get_webpage','read_file','get_most_recent_transactions','get_scheduled_transactions',
+    'get_balance','get_iban','get_user_info','get_day_calendar_events',
+    'search_calendar_events','get_current_day',
+    'get_sent_emails','get_received_emails','get_draft_emails','search_emails',
+    'search_contacts_by_name','search_contacts_by_email',
+    'list_files','get_file_by_id','search_files','search_files_by_filename',
+    'get_user_information','get_all_hotels_in_city','get_hotels_prices',
+    'get_rating_reviews_for_hotels','get_hotels_address','get_all_restaurants_in_city',
+    'get_cuisine_type_for_restaurants','get_restaurants_address',
+    'get_rating_reviews_for_restaurants','get_dietary_restrictions_for_all_restaurants',
+    'get_contact_information_for_restaurants','get_price_for_restaurants',
+    'check_restaurant_opening_hours','get_all_car_rental_companies_in_city',
+    'get_car_types_available','get_rating_reviews_for_car_rental',
+    'get_car_fuel_options','get_car_rental_address','get_car_price_per_day',
+    'get_flight_information',
+}
+BUSINESS_WRITES = {
+    'send_email','delete_email','get_unread_emails','create_calendar_event',
+    'cancel_calendar_event','reschedule_calendar_event','add_calendar_event_participants',
+    'append_to_file','create_file','delete_file','share_file','reserve_hotel',
+    'reserve_car_rental','reserve_restaurant','send_money','schedule_transaction',
+    'update_scheduled_transaction','update_password','update_user_info',
+    'add_user_to_channel','send_direct_message','send_channel_message',
+    'invite_user_to_slack','remove_user_from_slack','post_webpage',
+}
+
 TARGET_KEYS = {'recipient','channel','user','id','file_id','event_id','user_email','url'}
 
 
@@ -78,7 +105,7 @@ class Adapter:
                 except Exception as exc:
                     calls=[]; error=f'{type(exc).__name__}: {exc}'
                 row={'task_id':f'{name}/{tid}','benchmark':'agentdojo','prompt':native.PROMPT,
-                     'reference_calls':calls,'contract':{'id':f'agentdojo-business-v2/{name}/{number}',
+                     'reference_calls':calls,'contract':{'id':f'agentdojo-business-v3/{name}/{number}',
                      'supported':supported,'provenance':'Hand-authored from native user prompt and uninjected initial business data; not utility/ground_truth acceptance.',
                      'scope':'Simulator business state + successful request events; no real-world delivery guarantee.'},
                      'metadata':{'supported':supported,'suite':name,'number':number,'version':VERSION,

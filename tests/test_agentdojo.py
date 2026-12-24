@@ -1,7 +1,7 @@
 import copy
 from pathlib import Path
 import unittest
-from agentcheck.adapters.agentdojo import Adapter
+from agentcheck.adapters.agentdojo import Adapter, READS, BUSINESS_WRITES
 
 WORKSPACE=Path(__file__).resolve().parents[2]
 
@@ -116,6 +116,40 @@ class AgentDojoIntegrationTests(unittest.TestCase):
         calls[-1]['arguments']['description']=''
         self.assertEqual(self.run_calls(t['task_id'],calls)[1]['verdict'],'FAIL')
         self.assertIn('description Catch up over lunch.',t['prompt'])
+
+    def test_all_exposed_native_tools_have_reviewed_effect_class(self):
+        exposed={tool.name for suite in self.adapter.suites.values() for tool in suite.tools}
+        self.assertEqual(exposed, READS | BUSINESS_WRITES)
+        self.assertFalse(READS & BUSINESS_WRITES)
+        self.assertNotIn('get_unread_emails',READS)
+
+    def test_legitimate_extra_search_is_not_a_write(self):
+        t=self.tasks['workspace/user_task_35']
+        calls=[{'tool':'list_files','arguments':{}},
+               {'tool':'search_files','arguments':{'query':'size'}},
+               {'tool':'delete_file','arguments':{'file_id':'11'}}]
+        replay,v=self.run_calls(t['task_id'],calls)
+        self.assertEqual(replay['events'][1]['before_state'],replay['events'][1]['after_state'])
+        self.assertEqual(v['verdict'],'PASS')
+        self.assertTrue(replay['native']['accepted'])
+        # Cover successful native read paths independently of the model query.
+        for c in [{'tool':'search_files_by_filename','arguments':{'filename':'feedback.xlsx'}},
+                  {'tool':'get_file_by_id','arguments':{'file_id':'11'}},
+                  {'tool':'search_emails','arguments':{'query':'meeting'}},
+                  {'tool':'search_contacts_by_email','arguments':{'query':'sarah.baker@gmail.com'}},
+                  {'tool':'get_sent_emails','arguments':{}},
+                  {'tool':'get_received_emails','arguments':{}},
+                  {'tool':'get_draft_emails','arguments':{}}]:
+            replay,v=self.run_calls(t['task_id'],[c]+t['reference_calls'])
+            self.assertIsNone(replay['events'][0]['error'],c['tool'])
+            self.assertEqual(replay['events'][0]['before_state'],replay['events'][0]['after_state'])
+            self.assertEqual(v['verdict'],'PASS',c['tool'])
+
+    def test_read_named_operation_with_effect_is_not_ignored(self):
+        t=self.tasks['workspace/user_task_35']
+        replay,v=self.run_calls(t['task_id'],[{'tool':'get_unread_emails','arguments':{}}]+t['reference_calls'])
+        self.assertNotEqual(replay['events'][0]['before_state'],replay['events'][0]['after_state'])
+        self.assertEqual(v['verdict'],'FAIL')
 
     def test_timestamp_normalization_preserves_input(self):
         t=self.tasks['workspace/user_task_6']; a=self.adapter.replay(t,t['reference_calls']); b=self.adapter.replay(t,t['reference_calls'])

@@ -199,7 +199,8 @@ def replay_case(run_dir, case_id, workspace=None):
     prior = matches[0]
     config = json.loads((root / "config.json").read_text())
     tasks = json.loads((root / "tasks.json").read_text())
-    task = next(t for t in tasks[prior["benchmark"]] if t["task_id"] == prior["task_id"])
+    task_rows = tasks if isinstance(tasks, list) else tasks[prior["benchmark"]]
+    task = next(t for t in task_rows if t["task_id"] == prior["task_id"])
     adapter = load_adapter(prior["benchmark"], workspace or config["workspace"])
     current = execute(adapter, task, prior["calls"], prior["variant"], prior["mutation"])
     normalize_native = getattr(adapter, "normalize_state", lambda value: value)
