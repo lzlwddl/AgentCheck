@@ -1,0 +1,2 @@
+# Preserve sealed plotting exports byte for byte, including generated SVG path spacing.
+figures/**/*.svg -whitespace

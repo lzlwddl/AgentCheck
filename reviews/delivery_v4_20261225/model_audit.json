@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "completion_errors": [],
+  "counts": {
+    "baselines": 5,
+    "equal_budget_first_input_groups": 10,
+    "expected_attempts": 60,
+    "missing_attempts": 0,
+    "physical_requests": 165,
+    "recorded_attempts": 60,
+    "transport_failed_attempts": 0,
+    "unique_model_attempts": 60
+  },
+  "errors": [],
+  "passed": true,
+  "scope": "Offline collection-integrity and paired-protocol audit; not model reproducibility, business-verifier correctness or evidence of intention."
+}

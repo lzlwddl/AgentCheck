@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "Real loopback HTTP and lazy artifact endpoints; no full browser rendering test.",
+  "assets": {
+    "/": 200,
+    "/app.js": 200,
+    "/style.css": 200
+  },
+  "indexed_records": 1052,
+  "initial_payload_bytes": 920590,
+  "lazy_case_id": "08ca8933eb06da5ce48ee953",
+  "content_security_policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"
+}

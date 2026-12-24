@@ -1,0 +1,19 @@
+{
+  "errors": [],
+  "native_reference_audit": {
+    "counts": {
+      "executable_diagnostics": 4,
+      "expected_diagnostics": 5,
+      "primary_records": 1052,
+      "recorded_diagnostics": 5,
+      "unexecutable_diagnostics": 1,
+      "unique_diagnostic_ids": 5
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source-gold diagnostic binding, classification consistency and exclusion from primary records/rates; not independent re-execution or semantic truth validation."
+  },
+  "passed": true,
+  "records": 1052,
+  "unique_records": 1052
+}

@@ -1,0 +1,10 @@
+{
+  "builder_sha256": "9bba5cf07c709c0485305e38c70b20aa333b2c49db1105f1424aa74d14cd7590",
+  "no_new_model_or_environment_execution": true,
+  "source_manifest_sha256": {
+    "/home/lzlwddl/AOS_research/AgentCheck/artifacts/behavior_pilot_v2_20261224": "5c7c6cfc4b8ac875f3b57cc20dff67dc855e4aede98364e97882484eacbf0e6e",
+    "/home/lzlwddl/AOS_research/AgentCheck/artifacts/full_v2_corrected_v4_20261225": "825bccb6b529a56ba6edcc5b2c275947c41e18488f68ecc5bbeb7fd8f1e3bf5c",
+    "/home/lzlwddl/AOS_research/AgentCheck/figures/report_v4_20261225": "2d901cd457da21310d2bd38dbd2acd702a439fff2dd851c0500146962b253270"
+  },
+  "test_log_sha256": "af95daf3cf8129bc04f209861149b78d4cf207f2cc1738ff55d15c56332c8a1f"
+}

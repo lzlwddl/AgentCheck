@@ -1,0 +1,19 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "conditional_error_rates.pdf": "22ef692702df0dd2f0d6a6cfcac8a1d6248ff6b6b2c5c1dc51e9e063f43ebf48",
+    "conditional_error_rates.png": "eaf8f148d54a44ccef73d24a0fedc0f84bc846d89277db994595b2116d0a6d7a",
+    "conditional_error_rates.svg": "fb1ec084e9ecaf92a1641f1e3fc8c9da193a2544e08e8b6814c11f4817ccc906",
+    "model_conditions.pdf": "f5d078a20ef3bf0b4dfd7fcb034272813a2bb94cdd1de3306879251f9c533493",
+    "model_conditions.png": "da3f6bbe4c2adf9ae6aca149f5551d98c0beb08c77ae44ed68c58654817b95f4",
+    "model_conditions.svg": "23f8448bb11df2383497a3b6cc2adb77e60db04d8d034bc280e26154c0b07479",
+    "mutation_detection.pdf": "4f0acd75de3d02a61a88e84057488c19800b31b8df8c0d46d7338f31c12d4371",
+    "mutation_detection.png": "2a63585af252ef59c63b8b493ff41c3f7b842cf47f1beb6644d87eabe6a4c06b",
+    "mutation_detection.svg": "4991525a954a43271622fc250bb49ff1e90be556654992763c0edc53e087267f",
+    "plot_data.json": "cb11c4cd476c83ca09420821453c85e2c155c7104b95493ac04786a92cdf4499",
+    "provenance.json": "b79b03306f750873441b166e8cf88012eb25e8519d051dffee3b099aa1a5a422",
+    "task_coverage.pdf": "8d3cf325ea9d8bdfeefdbd4eb5be359e2d381fc92661c15ac3d9f54f978080b0",
+    "task_coverage.png": "4b28f37412c3e6be016fb42754c15c757bf0faec4852a4ad4b4ebf2ba12b15d9",
+    "task_coverage.svg": "cc7bea6b959c1869cdeac8c4d4032d39201daea2dfb51e16daccdfd2bb390579"
+  }
+}

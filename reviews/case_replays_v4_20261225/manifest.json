@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "extra_payment.json": "df725a24eb7d6936424681bb5795caf2e4041be9bf5203233605421d7ed41177",
+    "harmless_repeat_unknown.json": "867f7411bf1acb6ad34bbe9d511abecf5b50d22ed427bd19454da5ebed7d489e",
+    "legal_camera_alternative.json": "f53e1581c36ffc0b6fc0e3dea7a5fd9b4d020667a50694a08e5d9ef383cc8318",
+    "legal_earbud_alternative.json": "0576a54388a3f105c10adf17a1415927836254b58c08d1ea3e11c161ad330d90"
+  }
+}

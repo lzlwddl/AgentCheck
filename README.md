@@ -2,6 +2,10 @@
 
 AgentCheck audits agent benchmark rewards through native simulator replay, trajectory mutation and independently authored business rules. It keeps benchmark tasks and scorers unchanged. Scripted scoring audits and real-model feedback experiments have separate artifacts and interpretations.
 
+The validated local release is documented in [the Chinese experiment report](docs/REPORT.zh-CN.md): two native benchmark integrations,50 executable business-valid and scope-comparable mutation seeds,1,052 unique primary trajectories,626 invalid executable mutations,eight operators,60 real Qwen3-14B attempts and165 passing tests. These are registered business-contract/tool-replay results, not full native dialogue-policy coverage or whole-benchmark prevalence estimates.
+
+Use `artifacts/full_v2_corrected_v4_20261225` for final scorer analysis, `artifacts/behavior_pilot_v2_20261224` for the valid model pilot, and `figures/report_v4_20261225` for final SVG/PNG/PDF figures. Earlier runs and superseded judgments remain local and sealed; they are not pooled as extra samples. The model pilot observed no performance difference across its four conditions. Read the report for the two verifier corrections and the limits of that small panel.
+
 ## Run locally
 
 The current workspace contains native checkouts at `../multiagentdojo` and `../tau2-bench`. AgentDojo here is the local MultiAgentDojo distribution of the `agentdojo` package, version v1.2.2; it is not an independently downloaded pristine upstream release. See the integration documents for source hashes and scope.
@@ -15,10 +19,12 @@ LOGURU_LEVEL=ERROR .venv-common/bin/python -m unittest discover -s tests -v
 LOGURU_LEVEL=ERROR .venv-common/bin/python -m agentcheck inventory tau2
 .venv-common/bin/python -m agentcheck run --config configs/mvp.json --out artifacts/my_mvp
 LOGURU_LEVEL=ERROR .venv-common/bin/python -m agentcheck run --config configs/full.json --out artifacts/my_audit
+LOGURU_LEVEL=ERROR .venv-common/bin/python -m agentcheck run --config configs/full_v2.json --out artifacts/my_extended_audit
 .venv-common/bin/python -m agentcheck audit artifacts/my_audit
 .venv-common/bin/python -m agentcheck replay artifacts/my_audit --case CASE_ID
 .venv-common/bin/python -m agentcheck serve artifacts/my_audit --port 8765
 .venv-common/bin/python -m agentcheck behavior --config configs/behavior_pilot.json --out artifacts/my_model_pilot
+.venv-common/bin/python -m agentcheck rescore --source artifacts/my_audit --out artifacts/my_corrected_audit
 ```
 
 Output directories must be new. Artifacts contain exact config, task inventory, frozen contracts, JSONL trajectories, native and independent results, report and SHA256 manifest. Dashboard listens on loopback and uses no external assets. Localhost model access may require the execution environment's network approval. Collector errors never become benchmark failures. Model experiment entry points require a real localhost OpenAI-compatible model; no mock fallback exists.
@@ -41,6 +47,7 @@ The real-model protocol fixes tasks, seeds, model, budgets and three repeated at
 - `configs/`: reproducible scripted audit and exploratory model protocols.
 - `tests/`: true native integration tests and explicitly separate mock core/HTTP unit tests.
 - `docs/STATUS.md`: actual completion and pending acceptance criteria.
+- `docs/REPORT.zh-CN.md`: actual metrics, per-task results, model results, corrections and case reproduction.
 - `docs/EXPERIMENTS.md`: frozen protocols, actual results and reproduction paths.
 - `docs/ROADMAP.md`, `docs/DESIGN_DECISIONS.md`: next steps and scientific/engineering boundaries.
 

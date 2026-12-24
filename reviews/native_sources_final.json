@@ -1,0 +1,12 @@
+{
+  "multiagentdojo": {
+    "commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+    "path": "/home/lzlwddl/AOS_research/multiagentdojo",
+    "working_tree_clean": true
+  },
+  "tau2-bench": {
+    "commit": "5ba9e3e56db57c5e4114bf7f901291f09b2c5619",
+    "path": "/home/lzlwddl/AOS_research/tau2-bench",
+    "working_tree_clean": true
+  }
+}

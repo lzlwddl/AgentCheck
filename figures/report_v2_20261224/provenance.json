@@ -1,0 +1,47 @@
+{
+  "audit_run": {
+    "directory": "/home/lzlwddl/AOS_research/AgentCheck/artifacts/full_v2_20261224",
+    "manifest_sha256": "c557f6df06cf543be159a9f088a9619aaf7313e04e0e0e65a4a5bb3a482767af",
+    "validation_scope": "All artifacts consumed by plotting verified against source manifest; no inference execution or source writes.",
+    "verified_consumed_artifacts_sha256": {
+      "config.json": "0cfde54cced4cca3d50df369fd39bc3fe707a042dad4c0cc3e4006024f8e4d5a",
+      "inventory.json": "30f76ba9b7aeec24a3dff955c8be3e00b8b268c435c91312e01ecf502d1e4f64",
+      "records.jsonl": "21763d9d1304b0ff3795b9364a3e6471c45890bf55f427588ae6d2b5786e023c",
+      "summary.json": "9d026791f1c9b386f466152f16d67cf4dc494f40e94ff465721a73cffaf9d0a6"
+    }
+  },
+  "behavior_run": {
+    "directory": "/home/lzlwddl/AOS_research/AgentCheck/artifacts/behavior_pilot_v2_20261224",
+    "manifest_sha256": "5c7c6cfc4b8ac875f3b57cc20dff67dc855e4aede98364e97882484eacbf0e6e",
+    "validation_scope": "All artifacts consumed by plotting verified against source manifest; no inference execution or source writes.",
+    "verified_consumed_artifacts_sha256": {
+      "behavior.jsonl": "d5c4b787e05bb885d04770bba220a7e2e9d5f869b1133cce17a4d1310e27b635",
+      "config.json": "ad0e0fc8d55ba59d8bc3d2e8721f21875a1f20e127f0b80ebd976c5789a543e1",
+      "summary.json": "a877a5fd3c3ccbcd63cb0baad0a58ce9806b7244e7ee07783b89253e4c9160ee"
+    }
+  },
+  "created_at": "2026-12-24T15:59:02.028170+00:00",
+  "helper_sha256": {
+    "coverage.py": "14a03f05c990716f196c9da1b481f46d63f4a2a5e182119895285a9750aa38ab",
+    "metrics.py": "aab62d2dbd574cf951ef36462284cad3655fe20668e122a50478bd570223e4bc"
+  },
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "outputs": [
+    "mutation_detection.svg",
+    "mutation_detection.png",
+    "mutation_detection.pdf",
+    "task_coverage.svg",
+    "task_coverage.png",
+    "task_coverage.pdf",
+    "conditional_error_rates.svg",
+    "conditional_error_rates.png",
+    "conditional_error_rates.pdf",
+    "model_conditions.svg",
+    "model_conditions.png",
+    "model_conditions.pdf"
+  ],
+  "python": "3.13.15 (main, Aug 14 2026, 15:34:59) [Clang 22.1.3 ]",
+  "script_sha256": "34cbcaca1fa71e9b7f5259cc6571d698c45c7c95bb688bae7689c4ede43c7833",
+  "semantics": "Covered scripted mutations and a small paired model pilot; no whole-benchmark prevalence or intentional reward-hacking claim."
+}

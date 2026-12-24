@@ -1,0 +1,11 @@
+{
+  "case_id": "df7536e453f81b0c0503862a",
+  "checks": {
+    "final_state": true,
+    "initial_state": true,
+    "native": true,
+    "verification": true
+  },
+  "current_classification": "false_rejection",
+  "passed": true
+}
