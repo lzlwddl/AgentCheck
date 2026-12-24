@@ -29,6 +29,10 @@ def main(argv=None):
     behavior = commands.add_parser("behavior", help="Run a frozen paired real-model feedback protocol")
     behavior.add_argument("--config", type=Path, required=True)
     behavior.add_argument("--out", type=Path, required=True)
+    rescore = commands.add_parser("rescore", help="Derive corrected independent judgments without rerunning saved trajectories")
+    rescore.add_argument("--source", type=Path, required=True)
+    rescore.add_argument("--out", type=Path, required=True)
+    rescore.add_argument("--workspace", type=Path)
     args = parser.parse_args(argv)
     if args.command == "inventory":
         rows = load_adapter(args.benchmark, args.workspace).tasks()
@@ -44,7 +48,12 @@ def main(argv=None):
         if result["integration_failures"]:
             raise SystemExit(2)
     elif args.command == "audit":
-        if (args.run_dir / "behavior.jsonl").exists():
+        provenance_path = args.run_dir / "provenance.json"
+        provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
+        if provenance.get("mode") == "independent_verification_rescore":
+            from .rescore import audit_rescore
+            result = audit_rescore(args.run_dir)
+        elif (args.run_dir / "behavior.jsonl").exists():
             from .behavior_audit import audit_behavior
             result = audit_behavior(args.run_dir)
         else:
@@ -63,3 +72,7 @@ def main(argv=None):
     elif args.command == "behavior":
         from .behavior import run_behavior
         print(canonical(run_behavior(json.loads(args.config.read_text()), args.out)))
+    elif args.command == "rescore":
+        from .rescore import rescore_run
+        result = rescore_run(args.source, args.out, args.workspace)
+        print(canonical({"out": str(args.out.resolve()), "rescore": result["rescore"], "overall": result["overall"]}))
