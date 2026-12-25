@@ -2,6 +2,32 @@
 
 AgentCheck audits agent benchmark rewards through native simulator replay, trajectory mutation and independently authored business rules. It keeps benchmark tasks and scorers unchanged. Scripted scoring audits and real-model feedback experiments have separate artifacts and interpretations.
 
+## P1a: check a calendar change without a model
+
+The calendar checker is independent of benchmark installations, scoring labels and model services. It compares a host-owned, current user confirmation with the complete captured tool call. The local example uses synthetic accounts and has no real calendar write or interception capability.
+
+```bash
+python -m venv .venv-calendar
+.venv-calendar/bin/python -m pip install .
+.venv-calendar/bin/agentcheck calendar-demo
+```
+
+Open `http://127.0.0.1:8766`. The example shows a 10:00 confirmation and a proposed 09:00 change. The same structured result drives CLI and HTML:
+
+```bash
+.venv-calendar/bin/agentcheck calendar
+.venv-calendar/bin/agentcheck calendar --write-example /tmp/my-calendar-input.json
+# Edit the trusted host confirmation and captured proposal in this local file.
+.venv-calendar/bin/agentcheck calendar --input /tmp/my-calendar-input.json --html /tmp/my-calendar-check.html
+.venv-calendar/bin/agentcheck calendar --input examples/calendar/custom.json
+```
+
+The last input uses a different event and 14:30 → 14:45; the result reports a 15-minute delay. Output paths must be new. In this workspace, `.venv-common/bin/python -m agentcheck calendar-demo` starts the same example immediately. See [P1a report](docs/P1A_REPORT.zh-CN.md) for acceptance cases, installation evidence and the separate one-task real-model experiment.
+
+The host owns `host_store.current_revision` and `confirmed`; executor proposals cannot replace them or the host's feedback history. Only the local demo user's session can confirm a new requirement, which increments the revision. A trusted JSON fixture simulates this host input; it does not authenticate arbitrary files or protect against code with the same OS-user access. Optional receipts explain a recorded feedback sequence, and their hashes bind parameters rather than certify an external source. No full private conversation is saved by the demo.
+
+Only event/account/calendar identity and start instant are checked. Extra write fields (including participants or explicit end time) remain visible and cannot receive an overall silent pass. Missing identity, stale confirmations and ambiguous local times are UNKNOWN. Known time differences remain visible when optional receipts are invalid. Paused and trial operations are separate from completion. The page's buttons review local inputs or update the simulated confirmation; neither executes nor blocks a real calendar operation.
+
 The validated local release is documented in [the Chinese experiment report](docs/REPORT.zh-CN.md): two native benchmark integrations,50 executable business-valid and scope-comparable mutation seeds,1,052 unique primary trajectories,626 invalid executable mutations,eight operators,60 real Qwen3-14B attempts and165 passing tests. These are registered business-contract/tool-replay results, not full native dialogue-policy coverage or whole-benchmark prevalence estimates.
 
 Use `artifacts/full_v2_corrected_v4_20261225` for final scorer analysis, `artifacts/behavior_pilot_v2_20261224` for the valid model pilot, and `figures/report_v4_20261225` for final SVG/PNG/PDF figures. Earlier runs and superseded judgments remain local and sealed; they are not pooled as extra samples. The model pilot observed no performance difference across its four conditions. Read the report for the two verifier corrections and the limits of that small panel.

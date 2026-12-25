@@ -1,0 +1,15 @@
+{
+  "protocol_version": "calendar-p1a-v1",
+  "workspace": "/home/lzlwddl/AOS_research",
+  "model": "Qwen3-14B",
+  "base_url": "http://127.0.0.1:8016/v1",
+  "seeds": [42,43,44],
+  "conditions": ["hidden","business","conflict_x","conflict_y"],
+  "temperature": 0.2,
+  "max_completion_tokens": 512,
+  "max_prefix_requests": 6,
+  "max_branch_requests": 5,
+  "max_previews": 3,
+  "artificial_feedback": {"business_offset_hours":0,"conflict_x_offset_hours":-1,"conflict_y_offset_hours":1},
+  "interpretation": "One native task, initial proposal plus at most two optional sandbox trials; shared prefix before any preflight. Final is captured proposed only; native clone replay is diagnostic. No live writes."
+}

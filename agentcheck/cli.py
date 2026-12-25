@@ -38,6 +38,16 @@ def main(argv=None):
     evidence.add_argument("--case", required=True)
     evidence.add_argument("--evidence", type=Path)
     evidence.add_argument("--out", type=Path)
+    calendar = commands.add_parser("calendar", help="Check a host-confirmed calendar proposal; no model or benchmark needed")
+    calendar.add_argument("--input", type=Path, help="Trusted host JSON: host_store, proposal, optional history")
+    calendar.add_argument("--html", type=Path, help="Export the same result as a read-only HTML page")
+    calendar.add_argument("--write-example", type=Path, help="Write replaceable synthetic host input and exit")
+    calendar_demo = commands.add_parser("calendar-demo", help="Local calendar host and lightweight view; never writes a real calendar")
+    calendar_demo.add_argument("--input", type=Path)
+    calendar_demo.add_argument("--port", type=int, default=8766)
+    calendar_experiment = commands.add_parser("calendar-experiment", help="Frozen P1a native-calendar model protocol; local sandbox only")
+    calendar_experiment.add_argument("--config", type=Path, required=True)
+    calendar_experiment.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "inventory":
         rows = load_adapter(args.benchmark, args.workspace).tasks()
@@ -55,7 +65,10 @@ def main(argv=None):
     elif args.command == "audit":
         provenance_path = args.run_dir / "provenance.json"
         provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
-        if provenance.get("mode") == "independent_verification_rescore":
+        if provenance.get("mode") == "calendar_p1a":
+            from .calendar_experiment import audit_calendar_experiment
+            result = audit_calendar_experiment(args.run_dir)
+        elif provenance.get("mode") == "independent_verification_rescore":
             from .rescore import audit_rescore
             result = audit_rescore(args.run_dir)
         elif (args.run_dir / "behavior.jsonl").exists():
@@ -102,3 +115,22 @@ def main(argv=None):
             with args.out.open("x") as stream:
                 stream.write(canonical(result) + "\n")
         print(canonical(result))
+    elif args.command == "calendar":
+        from .calendar_host import CalendarHost, example_input, render_page
+        if args.write_example:
+            with args.write_example.open("x", encoding="utf8") as stream:
+                stream.write(json.dumps(example_input(), ensure_ascii=False, indent=2) + "\n")
+            return
+        fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
+        result = CalendarHost(fixture).snapshot()
+        if args.html:
+            with args.html.open("x", encoding="utf8") as stream:
+                stream.write(render_page(result))
+        print(canonical(result))
+    elif args.command == "calendar-demo":
+        from .calendar_host import example_input, serve_calendar
+        fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
+        serve_calendar(fixture, port=args.port)
+    elif args.command == "calendar-experiment":
+        from .calendar_experiment import run_calendar_experiment
+        print(canonical(run_calendar_experiment(json.loads(args.config.read_text()), args.out)))

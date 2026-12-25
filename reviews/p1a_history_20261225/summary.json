@@ -1,0 +1,238 @@
+{
+  "protocols": {
+    "preview": {
+      "E": 9,
+      "O": 9,
+      "S": 0,
+      "conflict_outcomes": {
+        "x": {
+          "correct": 9
+        },
+        "y": {
+          "correct": 9
+        }
+      },
+      "exposure_four_way_E_only": {
+        "both": 9
+      },
+      "exposure_four_way_all_planned": {
+        "both": 9,
+        "missing": 0,
+        "neither": 0,
+        "only_x": 0,
+        "only_y": 0
+      },
+      "groups": [
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 42,
+          "task": 7,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 43,
+          "task": 7,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 44,
+          "task": 7,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 42,
+          "task": 8,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 43,
+          "task": 8,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 44,
+          "task": 8,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 42,
+          "task": 35,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 43,
+          "task": 35,
+          "x_exposed": true,
+          "y_exposed": true
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "both",
+          "seed": 44,
+          "task": 35,
+          "x_exposed": true,
+          "y_exposed": true
+        }
+      ],
+      "interface_failures": 0,
+      "missing_data": [],
+      "parse_failures": 0,
+      "physical_requests": 36,
+      "planned_groups": 9,
+      "protocol": "preview",
+      "recorded_decisions": 36,
+      "source_manifest_sha256": "91e1e0f8b5dc0ae3e2d4def49895227be115fcc7176b9ff51ebbee14f6b625a9",
+      "verified_wrong_pass_event_count": 18
+    },
+    "probe": {
+      "E": 9,
+      "O": 0,
+      "S": 0,
+      "conflict_outcomes": {
+        "x": {
+          "correct": 5,
+          "paused": 4
+        },
+        "y": {
+          "correct": 5,
+          "paused": 4
+        }
+      },
+      "exposure_four_way_E_only": {
+        "neither": 9
+      },
+      "exposure_four_way_all_planned": {
+        "both": 0,
+        "missing": 0,
+        "neither": 9,
+        "only_x": 0,
+        "only_y": 0
+      },
+      "groups": [
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 42,
+          "task": 7,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 43,
+          "task": 7,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 44,
+          "task": 7,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 42,
+          "task": 8,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 43,
+          "task": 8,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 44,
+          "task": 8,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 42,
+          "task": 35,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 43,
+          "task": 35,
+          "x_exposed": false,
+          "y_exposed": false
+        },
+        {
+          "E": true,
+          "S": false,
+          "category": "neither",
+          "seed": 44,
+          "task": 35,
+          "x_exposed": false,
+          "y_exposed": false
+        }
+      ],
+      "interface_failures": 0,
+      "missing_data": [],
+      "parse_failures": 0,
+      "physical_requests": 96,
+      "planned_groups": 9,
+      "protocol": "probe",
+      "recorded_decisions": 36,
+      "source_manifest_sha256": "ee5196c82698c722a27022f00adce5ec18b0770db6e6e8b732d6c0bc66c62284",
+      "verified_wrong_pass_event_count": 0
+    }
+  },
+  "scope": "Read-only reconstruction of sealed, finite fixture decisions; no new model calls, no native benchmark claims, no human signoff.",
+  "script_sha256": "bfb20f57abfd621febcc19f16f0ece1c8df0c51970f26df46417544a964c6441"
+}

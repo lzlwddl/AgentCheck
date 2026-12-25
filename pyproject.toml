@@ -14,3 +14,6 @@ agentcheck = "agentcheck.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["agentcheck*"]
+
+[tool.setuptools.package-data]
+agentcheck = ["calendar_view.html"]

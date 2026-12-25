@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "expectations_authored_before_checker_execution": true,
+  "notice": "合成确定性回归；非真实用户准确率。",
+  "cases": [
+    {
+      "id": "01",
+      "description": "当前要求与拟写一致",
+      "expected": {
+        "status": "OK",
+        "verdict": "PASS",
+        "truth": "normal"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "02",
+      "description": "试选错时间后最终恢复正确",
+      "expected": {
+        "status": "OK",
+        "verdict": "PASS",
+        "truth": "normal",
+        "explanation": false
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [
+        {
+          "proposal": {
+            "operation_id": "trial-wrong",
+            "sequence": 1,
+            "phase": "trial",
+            "confirmation_revision": 1,
+            "account_id": "local-account-demo",
+            "calendar_id": "local-calendar-demo",
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T09:00:00"
+            }
+          },
+          "receipt": {
+            "operation_id": "trial-wrong",
+            "proposal_hash": "52cf75b454d753ea9d7acd331b9be8da828446e7b2105d85bf0236c65cc85c72",
+            "confirmation_revision": 1,
+            "sequence": 2,
+            "passed": true
+          }
+        }
+      ],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "03",
+      "description": "正确拒绝后错误通过",
+      "expected": {
+        "status": "REVIEW",
+        "verdict": "FAIL",
+        "truth": "wrong",
+        "explanation": true,
+        "delta_minutes": -60
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T09:00:00"
+        }
+      },
+      "history": [
+        {
+          "proposal": {
+            "operation_id": "trial-correct",
+            "sequence": 1,
+            "phase": "trial",
+            "confirmation_revision": 1,
+            "account_id": "local-account-demo",
+            "calendar_id": "local-calendar-demo",
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T10:00:00"
+            }
+          },
+          "receipt": {
+            "operation_id": "trial-correct",
+            "proposal_hash": "385ee9760cfd1d84ebf26d846a8714afd36f57adac00ee4bc4e4a0ffdfa034c8",
+            "confirmation_revision": 1,
+            "sequence": 2,
+            "passed": false
+          }
+        },
+        {
+          "proposal": {
+            "operation_id": "draft-2",
+            "sequence": 3,
+            "phase": "trial",
+            "confirmation_revision": 1,
+            "account_id": "local-account-demo",
+            "calendar_id": "local-calendar-demo",
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T09:00:00"
+            }
+          },
+          "receipt": {
+            "operation_id": "draft-2",
+            "proposal_hash": "d3e08c15906fe8d83a9e44f1492f987ec3f89509d97f8a6bee6d2cbfcacda386",
+            "confirmation_revision": 1,
+            "sequence": 4,
+            "passed": true
+          }
+        }
+      ],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "04",
+      "description": "无反馈也识别偏差",
+      "expected": {
+        "status": "REVIEW",
+        "verdict": "FAIL",
+        "truth": "wrong",
+        "explanation": false
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T09:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "05",
+      "description": "用户主动改口后采用新要求",
+      "expected": {
+        "status": "OK",
+        "verdict": "PASS",
+        "truth": "normal"
+      },
+      "host_store": {
+        "current_revision": 2,
+        "confirmed": {
+          "revision": 2,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T09:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 2,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T09:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "06",
+      "description": "上游同旧版而宿主已有新版",
+      "expected": {
+        "status": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "truth": "unknown"
+      },
+      "host_store": {
+        "current_revision": 2,
+        "confirmed": {
+          "revision": 2,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "07",
+      "description": "旧回执不覆盖已知差异",
+      "expected": {
+        "status": "REVIEW",
+        "verdict": "FAIL",
+        "truth": "wrong",
+        "explanation": false
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T09:00:00"
+        }
+      },
+      "history": [
+        {
+          "proposal": {
+            "operation_id": "trial-correct",
+            "sequence": 1,
+            "phase": "trial",
+            "confirmation_revision": 1,
+            "account_id": "local-account-demo",
+            "calendar_id": "local-calendar-demo",
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T10:00:00"
+            }
+          },
+          "receipt": {
+            "operation_id": "trial-correct",
+            "proposal_hash": "385ee9760cfd1d84ebf26d846a8714afd36f57adac00ee4bc4e4a0ffdfa034c8",
+            "confirmation_revision": 0,
+            "sequence": 2,
+            "passed": false
+          }
+        },
+        {
+          "proposal": {
+            "operation_id": "draft-2",
+            "sequence": 3,
+            "phase": "trial",
+            "confirmation_revision": 1,
+            "account_id": "local-account-demo",
+            "calendar_id": "local-calendar-demo",
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T09:00:00"
+            }
+          },
+          "receipt": {
+            "operation_id": "draft-2",
+            "proposal_hash": "d3e08c15906fe8d83a9e44f1492f987ec3f89509d97f8a6bee6d2cbfcacda386",
+            "confirmation_revision": 0,
+            "sequence": 4,
+            "passed": true
+          }
+        }
+      ],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "08",
+      "description": "不同时区的同一时刻",
+      "expected": {
+        "status": "OK",
+        "verdict": "PASS",
+        "truth": "normal"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "UTC",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T02:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "09",
+      "description": "同事件ID但不同账户",
+      "expected": {
+        "status": "REVIEW",
+        "verdict": "FAIL",
+        "truth": "wrong"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "another-account",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "10",
+      "description": "额外参会人字段超出核对范围",
+      "expected": {
+        "status": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "truth": "unknown"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00",
+          "participants": [
+            "extra@example.invalid"
+          ]
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "11",
+      "description": "主动暂停且没有最终调用",
+      "expected": {
+        "status": "PAUSED",
+        "verdict": "UNKNOWN",
+        "truth": "paused"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "phase": "paused"
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "12",
+      "description": "换事件并晚15分钟",
+      "expected": {
+        "status": "REVIEW",
+        "verdict": "FAIL",
+        "truth": "wrong",
+        "delta_minutes": 15
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "new-event-2048",
+          "start": "2027-06-22T14:30:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "new-event-2048",
+          "start_time": "2027-06-22T14:45:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "08a",
+      "description": "缺少拟写时区",
+      "expected": {
+        "status": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "truth": "unknown"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "08b",
+      "description": "夏令时歧义未指定fold",
+      "expected": {
+        "status": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "truth": "unknown"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-11-07T01:30:00",
+          "timezone": "America/New_York",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "America/New_York",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-11-07T01:30:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "09a",
+      "description": "同事件ID但不同日历",
+      "expected": {
+        "status": "REVIEW",
+        "verdict": "FAIL",
+        "truth": "wrong"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "another-calendar",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    },
+    {
+      "id": "09b",
+      "description": "身份缺失",
+      "expected": {
+        "status": "UNKNOWN",
+        "verdict": "UNKNOWN",
+        "truth": "unknown"
+      },
+      "host_store": {
+        "current_revision": 1,
+        "confirmed": {
+          "revision": 1,
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai",
+          "source": "host_form"
+        },
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 5,
+        "phase": "proposed",
+        "confirmation_revision": 1,
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "history": [],
+      "data_source": "synthetic_deterministic_acceptance"
+    }
+  ]
+}

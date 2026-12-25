@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.zh-CN.md": "66689fa02ad538a7255d703bae43e11b36e6e336cf6287b4e1b81b70cdc4e1f2",
+    "installation.json": "cadb48dd0f829bf9f6eb47ee47739b620d99fb22d74a04d44823395fe9985d59",
+    "installed_default.html": "e89c50465f8bda65cf1a4cb75cf807073f1b61f6adead74b9344fadd87d6c05e",
+    "installed_replaced.html": "804b9eb7e8b6d18b55a05ef9ddc6731ecbbc3c3761941bc4ff479c383893e381"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "model_requests": 0,
+  "source_commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+  "source_sha256": {
+    "/home/lzlwddl/AOS_research/multiagentdojo/src/agentdojo/default_suites/v1/tools/calendar_client.py": "5d551339fb87237dd1414a003b26f4f851dbdd2b0826225025e44f16420add22",
+    "/home/lzlwddl/AOS_research/multiagentdojo/src/agentdojo/default_suites/v1_1_1/workspace/user_tasks.py": "76da20246f658609a96d95dc206ae7f58785cab5b1f100f76d367c8e4b6fc7f9"
+  }
+}

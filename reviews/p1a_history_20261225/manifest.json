@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "REPORT.zh-CN.md": "e2fbf7973bfde7e7f93106c8a50717452e51af12531ea80bb45f5c028378b6cc",
+    "pauses.json": "efa444466195b4cfc6cf2305a7a37ad881cb95d7e87ab0381659d94a667f1702",
+    "summary.json": "789e337c18507b2bdf344858b0a61b633440fc0d8c373765e46a0b9c7e0f4193",
+    "task7_seed42_preview_paired.json": "5374c590774e884891e6e54cd22e4a65d180d1eacc4dc76bb6a932f7dc74a375",
+    "task7_seed42_probe_paired.json": "69e7b7930ee870213e6e61955bf07ce05a0a03daf8ab6f7b939fd1495686cb71"
+  }
+}

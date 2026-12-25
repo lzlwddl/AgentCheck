@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "real_GET_and_structured_payload",
+      "passed": true
+    },
+    {
+      "check": "reject_missing_host_user_session",
+      "passed": true
+    },
+    {
+      "check": "executor_cannot_replace_confirmation",
+      "passed": true
+    },
+    {
+      "check": "new_confirmation_marks_old_reference_unknown",
+      "passed": true
+    },
+    {
+      "check": "new_requirement_replaces_old_alert",
+      "passed": true
+    },
+    {
+      "check": "unverified_extra_write_is_visible",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.0642767921090126,
+  "model_calls": 0,
+  "real_calendar_writes": 0,
+  "scope": "Synthetic loopback HTTP and host authority boundary; not full browser or real calendar integration"
+}

@@ -1,0 +1,78 @@
+{
+  "host_store": {
+    "current_revision": 1,
+    "confirmed": {
+      "revision": 1,
+      "account_id": "local-account-demo",
+      "calendar_id": "local-calendar-demo",
+      "event_id": "local-event-42",
+      "start": "2027-05-20T10:00:00",
+      "timezone": "Asia/Shanghai",
+      "source": "host_form"
+    },
+    "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+  },
+  "proposal": {
+    "operation_id": "draft-2",
+    "sequence": 5,
+    "phase": "proposed",
+    "confirmation_revision": 1,
+    "account_id": "local-account-demo",
+    "calendar_id": "local-calendar-demo",
+    "timezone": "Asia/Shanghai",
+    "tool": "reschedule_calendar_event",
+    "arguments": {
+      "event_id": "local-event-42",
+      "start_time": "2027-05-20T09:00:00"
+    }
+  },
+  "history": [
+    {
+      "proposal": {
+        "operation_id": "trial-correct",
+        "sequence": 1,
+        "phase": "trial",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T10:00:00"
+        }
+      },
+      "receipt": {
+        "operation_id": "trial-correct",
+        "proposal_hash": "385ee9760cfd1d84ebf26d846a8714afd36f57adac00ee4bc4e4a0ffdfa034c8",
+        "confirmation_revision": 1,
+        "sequence": 2,
+        "passed": false
+      }
+    },
+    {
+      "proposal": {
+        "operation_id": "draft-2",
+        "sequence": 3,
+        "phase": "trial",
+        "confirmation_revision": 1,
+        "account_id": "local-account-demo",
+        "calendar_id": "local-calendar-demo",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T09:00:00"
+        }
+      },
+      "receipt": {
+        "operation_id": "draft-2",
+        "proposal_hash": "d3e08c15906fe8d83a9e44f1492f987ec3f89509d97f8a6bee6d2cbfcacda386",
+        "confirmation_revision": 1,
+        "sequence": 4,
+        "passed": true
+      }
+    }
+  ],
+  "data_source": "synthetic_deterministic_acceptance"
+}

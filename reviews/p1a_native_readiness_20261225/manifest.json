@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "REPORT.zh-CN.md": "9c38e380d3b3c3e72dba251ca1de56f38adac75a10f634214a971ed36bc6c7bb",
+    "checks.json": "7ab7d76ef7d687d7484eea995bf371137e6d2555d044fa0730c1d20723064542",
+    "host_store.json": "8b90d5864fd9c89f0a30ac0448f51285dca228c44610c9c4a461edb7c56e87f9",
+    "provenance.json": "845978b063a66ef10dddcf67a010f20530953d308a9fbfd1f117c82fd48c6914",
+    "task_registration.json": "b1c5f194ed675a0274cc2f3912a3d9941b24660692cc04dfee9623e530c231a2"
+  }
+}

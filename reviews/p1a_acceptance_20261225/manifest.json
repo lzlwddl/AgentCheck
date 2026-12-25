@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "cases.json": "4575708ff97dd1597bd47486c0ab424092945baf29f60e6ef0eca804db1f81fe",
+    "results.jsonl": "ce8e01edf30f730b309097db6f4f0a80e67706ac87349e2d03f34014ec38eed5",
+    "summary.json": "43d4664ed2688e9285261cf3346bf066ed329434f7ef303b72106d806c9b9eb5"
+  }
+}

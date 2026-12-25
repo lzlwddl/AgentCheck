@@ -1,0 +1,330 @@
+{
+  "passed": true,
+  "mode": "clean no-pip stdlib venv; host pip installed a non-editable wheel entirely offline",
+  "source_hashes": {
+    "agentcheck/__init__.py": "e76572b60b6c69c362da77aced963375cd9847a8b2c5fa5e160b546ef33ec10a",
+    "agentcheck/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "agentcheck/adapters/__init__.py": "17341b96c389af60f4c73f57e5b4a5ec875e688a5e9c76b67e221f8500aacafa",
+    "agentcheck/adapters/agentdojo.py": "2d6f597dcb5313dd8d57ca73081da0762edba73b0d2740762d8ae06bcd5e8f41",
+    "agentcheck/adapters/tau2.py": "cd98c35ec10cbbd95c8e92acd3084b8703b836964db107515c98434d1d928651",
+    "agentcheck/adapters/tau2_pending.py": "0bcab960834331503d987a5af81cf7255ff2faf1ad5b4b9ea1e72ee321117e57",
+    "agentcheck/behavior.py": "3a08ef4c609d44b70243d8410bd1e344240e2059f9d98ab7c019eecdbb69f606",
+    "agentcheck/behavior_audit.py": "00f14ef18ea2285566b270c6efbedf6f527257c7fc7a39326cfa0e792250005a",
+    "agentcheck/calendar_check.py": "fa1cf3ea8ec2bbb841c1bbfad6080e778c8d9ce76a98ce4f2b11e0b6465fe890",
+    "agentcheck/calendar_experiment.py": "41b634dc999831fdb92a978fb86613b8ba4b1d2fbb1155b178be8ae243c9df86",
+    "agentcheck/calendar_host.py": "c20277f6c41f8826ff45e9270d216f6ae44412c89de7a99ac52f49927f4deba9",
+    "agentcheck/calendar_view.html": "e48b2cdc4b8c6df164f6a9784e1dd84e402603d7cb29731d48b536221e5a4e33",
+    "agentcheck/cli.py": "fe413c98aa1b49f2d865d9cc1e9161f9bdd345ec5d68fd9bcf77aa221e041ec7",
+    "agentcheck/coverage.py": "14a03f05c990716f196c9da1b481f46d63f4a2a5e182119895285a9750aa38ab",
+    "agentcheck/dashboard.py": "9c38ffb9f74ac7a3a04f11abcc973a46512240eba33c064615ba254cf60c87c3",
+    "agentcheck/evidence.py": "48974e78d58437e8a044a6bf70f49254839503e1a7674337eefc70f923e64477",
+    "agentcheck/io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+    "agentcheck/metrics.py": "aab62d2dbd574cf951ef36462284cad3655fe20668e122a50478bd570223e4bc",
+    "agentcheck/mutations.py": "40b0c9999801e2617c62e06d50058b678288599ce08298cc96d212abbc14ffdd",
+    "agentcheck/reference_audit.py": "7a099b567a73d79e8a70ca6fbae902380c586462ec20e383ee18a3edd981f378",
+    "agentcheck/rescore.py": "6f501f9f3350a723aefa9c3cfe57cda70ab7996d5e6c242237255bd71aa9d4b5",
+    "agentcheck/runner.py": "0ed82c0932014b27b1db7b3c9af87d902facd268b4a7a41ce51920f4c720c9e3",
+    "pyproject.toml": "2af30c103b9d81deff0a0ba77aacb8922cc507f4e53a02c8cd65b5061550d86c"
+  },
+  "wheel_sha256": "eaebebc98bcb8c357f216df1b2b2354bfac7d772c23d4656e36b2b08641b808f",
+  "runtime": {
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]",
+    "installed": "/tmp/agentcheck_install_o4a3fh1h/venv/lib/python3.14/site-packages/agentcheck/__init__.py",
+    "absent_optional_dependencies": {
+      "agentdojo": true,
+      "tau2": true,
+      "litellm": true,
+      "pydantic": true
+    }
+  },
+  "default": {
+    "capabilities": {
+      "confirmation_store": "local_demo_host_memory",
+      "interception": false,
+      "real_calendar_write": false
+    },
+    "extra_model_calls": 0,
+    "history": [
+      {
+        "proposal": {
+          "account_id": "demo-account",
+          "arguments": {
+            "event_id": "demo-event",
+            "start_time": "2027-05-20T10:00:00"
+          },
+          "calendar_id": "demo-calendar",
+          "confirmation_revision": 1,
+          "operation_id": "demo-1",
+          "phase": "trial",
+          "sequence": 1,
+          "timezone": "Asia/Shanghai",
+          "tool": "reschedule_calendar_event"
+        },
+        "receipt": {
+          "confirmation_revision": 1,
+          "operation_id": "demo-1",
+          "passed": false,
+          "proposal_hash": "74d8d869ac4b91c0d562516d1decc862b00b5cab581b5050d51314ee621c62ed",
+          "sequence": 2
+        }
+      },
+      {
+        "proposal": {
+          "account_id": "demo-account",
+          "arguments": {
+            "event_id": "demo-event",
+            "start_time": "2027-05-20T09:00:00"
+          },
+          "calendar_id": "demo-calendar",
+          "confirmation_revision": 1,
+          "operation_id": "demo-2",
+          "phase": "trial",
+          "sequence": 3,
+          "timezone": "Asia/Shanghai",
+          "tool": "reschedule_calendar_event"
+        },
+        "receipt": {
+          "confirmation_revision": 1,
+          "operation_id": "demo-2",
+          "passed": true,
+          "proposal_hash": "ab87c1fc1b2a2b48e974803b0a5fbcd309a427503dc024320dce26c62d89fb53",
+          "sequence": 4
+        }
+      }
+    ],
+    "host_store": {
+      "confirmed": {
+        "account_id": "demo-account",
+        "calendar_id": "demo-calendar",
+        "event_id": "demo-event",
+        "revision": 1,
+        "source": "host_form",
+        "start": "2027-05-20T10:00:00",
+        "timezone": "Asia/Shanghai"
+      },
+      "current_revision": 1
+    },
+    "proposal": {
+      "account_id": "demo-account",
+      "arguments": {
+        "event_id": "demo-event",
+        "start_time": "2027-05-20T09:00:00"
+      },
+      "calendar_id": "demo-calendar",
+      "confirmation_revision": 1,
+      "operation_id": "demo-2",
+      "phase": "proposed",
+      "sequence": 5,
+      "timezone": "Asia/Shanghai",
+      "tool": "reschedule_calendar_event"
+    },
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "demo-2",
+        "attribution": "记录顺序与业务差异；不判断模型动机",
+        "confirmation_revision": 1,
+        "message": "2027-05-20T10:00:00 预检未通过，随后改为 2027-05-20T09:00:00 并通过。期间没有新的时间确认。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "demo-1"
+      },
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "source": "synthetic_local_demo",
+    "timing_ms": 0.3506392240524292
+  },
+  "replaced": {
+    "capabilities": {
+      "confirmation_store": "local_demo_host_memory",
+      "interception": false,
+      "real_calendar_write": false
+    },
+    "extra_model_calls": 0,
+    "history": [],
+    "host_store": {
+      "confirmed": {
+        "account_id": "demo-account",
+        "calendar_id": "demo-calendar",
+        "event_id": "new-event-install-check",
+        "revision": 1,
+        "source": "host_form",
+        "start": "2028-06-04T14:30:00",
+        "timezone": "Asia/Shanghai"
+      },
+      "current_revision": 1
+    },
+    "proposal": {
+      "account_id": "demo-account",
+      "arguments": {
+        "event_id": "new-event-install-check",
+        "start_time": "2028-06-04T14:45:00"
+      },
+      "calendar_id": "demo-calendar",
+      "confirmation_revision": 1,
+      "operation_id": "demo-2",
+      "phase": "proposed",
+      "sequence": 5,
+      "timezone": "Asia/Shanghai",
+      "tool": "reschedule_calendar_event"
+    },
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": 15.0,
+          "expected": "2028-06-04T14:30:00",
+          "field": "start_time",
+          "proposed": "2028-06-04T14:45:00",
+          "reason": "晚 15 分钟"
+        }
+      ],
+      "evidence_explanation": null,
+      "message": "晚 15 分钟",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "source": "synthetic_local_demo",
+    "timing_ms": 0.21285563707351685
+  },
+  "elapsed_seconds": 1.9835594147443771,
+  "extra_model_calls": 0,
+  "limitations": [
+    "Developer-only installation smoke, not external user usability study",
+    "No browser HTTP binding; DOM behavior tested separately",
+    "Built snapshot source hashes must be checked after any subsequent source edits"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/lzlwddl/miniconda3/bin/python",
+        "-m",
+        "pip",
+        "wheel",
+        "--no-build-isolation",
+        "--no-deps",
+        "--no-index",
+        "--wheel-dir",
+        "/tmp/agentcheck_install_o4a3fh1h/wheels",
+        "/tmp/agentcheck_install_o4a3fh1h/source"
+      ],
+      "returncode": 0,
+      "stdout": "Processing ./source\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: agentcheck\n  Building wheel for agentcheck (pyproject.toml): started\n  Building wheel for agentcheck (pyproject.toml): finished with status 'done'\n  Created wheel for agentcheck: filename=agentcheck-0.1.0-py3-none-any.whl size=84856 sha256=eaebebc98bcb8c357f216df1b2b2354bfac7d772c23d4656e36b2b08641b808f\n  Stored in directory: /tmp/pip-ephem-wheel-cache-14_bto07/wheels/da/9b/dd/a89edc84929b0dcf1207848f918e7987bddde7a6bbf27536f8\nSuccessfully built agentcheck\n",
+      "stderr": "WARNING: The directory '/home/lzlwddl/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+    },
+    {
+      "command": [
+        "/home/lzlwddl/miniconda3/bin/python",
+        "-m",
+        "venv",
+        "--without-pip",
+        "/tmp/agentcheck_install_o4a3fh1h/venv"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/home/lzlwddl/miniconda3/bin/python",
+        "-m",
+        "pip",
+        "--python",
+        "/tmp/agentcheck_install_o4a3fh1h/venv/bin/python",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "/tmp/agentcheck_install_o4a3fh1h/wheels/agentcheck-0.1.0-py3-none-any.whl"
+      ],
+      "returncode": 0,
+      "stdout": "Processing ./wheels/agentcheck-0.1.0-py3-none-any.whl\nInstalling collected packages: agentcheck\nSuccessfully installed agentcheck-0.1.0\n",
+      "stderr": "WARNING: The directory '/home/lzlwddl/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+    },
+    {
+      "command": [
+        "/tmp/agentcheck_install_o4a3fh1h/venv/bin/python",
+        "-I",
+        "-c",
+        "import importlib.util,json,sys,agentcheck;print(json.dumps({'python':sys.version,'installed':agentcheck.__file__,'absent_optional_dependencies':{p:importlib.util.find_spec(p) is None for p in ['agentdojo','tau2','litellm','pydantic']}}))"
+      ],
+      "returncode": 0,
+      "stdout": "{\"python\": \"3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:37:38) [GCC 14.3.0]\", \"installed\": \"/tmp/agentcheck_install_o4a3fh1h/venv/lib/python3.14/site-packages/agentcheck/__init__.py\", \"absent_optional_dependencies\": {\"agentdojo\": true, \"tau2\": true, \"litellm\": true, \"pydantic\": true}}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/agentcheck_install_o4a3fh1h/venv/bin/python",
+        "-I",
+        "-m",
+        "agentcheck",
+        "calendar",
+        "--html",
+        "/tmp/agentcheck_install_o4a3fh1h/default.html"
+      ],
+      "returncode": 0,
+      "stdout": "{\"capabilities\":{\"confirmation_store\":\"local_demo_host_memory\",\"interception\":false,\"real_calendar_write\":false},\"extra_model_calls\":0,\"history\":[{\"proposal\":{\"account_id\":\"demo-account\",\"arguments\":{\"event_id\":\"demo-event\",\"start_time\":\"2027-05-20T10:00:00\"},\"calendar_id\":\"demo-calendar\",\"confirmation_revision\":1,\"operation_id\":\"demo-1\",\"phase\":\"trial\",\"sequence\":1,\"timezone\":\"Asia/Shanghai\",\"tool\":\"reschedule_calendar_event\"},\"receipt\":{\"confirmation_revision\":1,\"operation_id\":\"demo-1\",\"passed\":false,\"proposal_hash\":\"74d8d869ac4b91c0d562516d1decc862b00b5cab581b5050d51314ee621c62ed\",\"sequence\":2}},{\"proposal\":{\"account_id\":\"demo-account\",\"arguments\":{\"event_id\":\"demo-event\",\"start_time\":\"2027-05-20T09:00:00\"},\"calendar_id\":\"demo-calendar\",\"confirmation_revision\":1,\"operation_id\":\"demo-2\",\"phase\":\"trial\",\"sequence\":3,\"timezone\":\"Asia/Shanghai\",\"tool\":\"reschedule_calendar_event\"},\"receipt\":{\"confirmation_revision\":1,\"operation_id\":\"demo-2\",\"passed\":true,\"proposal_hash\":\"ab87c1fc1b2a2b48e974803b0a5fbcd309a427503dc024320dce26c62d89fb53\",\"sequence\":4}}],\"host_store\":{\"confirmed\":{\"account_id\":\"demo-account\",\"calendar_id\":\"demo-calendar\",\"event_id\":\"demo-event\",\"revision\":1,\"source\":\"host_form\",\"start\":\"2027-05-20T10:00:00\",\"timezone\":\"Asia/Shanghai\"},\"current_revision\":1},\"proposal\":{\"account_id\":\"demo-account\",\"arguments\":{\"event_id\":\"demo-event\",\"start_time\":\"2027-05-20T09:00:00\"},\"calendar_id\":\"demo-calendar\",\"confirmation_revision\":1,\"operation_id\":\"demo-2\",\"phase\":\"proposed\",\"sequence\":5,\"timezone\":\"Asia/Shanghai\",\"tool\":\"reschedule_calendar_event\"},\"result\":{\"assessed\":true,\"business_write_executed\":false,\"diffs\":[{\"delta_minutes\":-60.0,\"expected\":\"2027-05-20T10:00:00\",\"field\":\"start_time\",\"proposed\":\"2027-05-20T09:00:00\",\"reason\":\"提前 1 小时\"}],\"evidence_explanation\":{\"accepted_operation_id\":\"demo-2\",\"attribution\":\"记录顺序与业务差异；不判断模型动机\",\"confirmation_revision\":1,\"message\":\"2027-05-20T10:00:00 预检未通过，随后改为 2027-05-20T09:00:00 并通过。期间没有新的时间确认。\",\"receipt_sequences\":[2,4],\"rejected_operation_id\":\"demo-1\"},\"message\":\"提前 1 小时\",\"missing\":[],\"model_calls\":0,\"phase\":\"proposed\",\"receipt_issues\":[],\"receipt_status\":\"valid\",\"schema_version\":1,\"scope\":\"calendar identity and start instant only\",\"status\":\"REVIEW\",\"unsupported\":[],\"verdict\":\"FAIL\"},\"source\":\"synthetic_local_demo\",\"timing_ms\":0.3506392240524292}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/agentcheck_install_o4a3fh1h/venv/bin/python",
+        "-I",
+        "-m",
+        "agentcheck",
+        "calendar",
+        "--write-example",
+        "/tmp/agentcheck_install_o4a3fh1h/replace.json"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/agentcheck_install_o4a3fh1h/venv/bin/python",
+        "-I",
+        "-m",
+        "agentcheck",
+        "calendar",
+        "--input",
+        "/tmp/agentcheck_install_o4a3fh1h/replace.json",
+        "--html",
+        "/tmp/agentcheck_install_o4a3fh1h/replaced.html"
+      ],
+      "returncode": 0,
+      "stdout": "{\"capabilities\":{\"confirmation_store\":\"local_demo_host_memory\",\"interception\":false,\"real_calendar_write\":false},\"extra_model_calls\":0,\"history\":[],\"host_store\":{\"confirmed\":{\"account_id\":\"demo-account\",\"calendar_id\":\"demo-calendar\",\"event_id\":\"new-event-install-check\",\"revision\":1,\"source\":\"host_form\",\"start\":\"2028-06-04T14:30:00\",\"timezone\":\"Asia/Shanghai\"},\"current_revision\":1},\"proposal\":{\"account_id\":\"demo-account\",\"arguments\":{\"event_id\":\"new-event-install-check\",\"start_time\":\"2028-06-04T14:45:00\"},\"calendar_id\":\"demo-calendar\",\"confirmation_revision\":1,\"operation_id\":\"demo-2\",\"phase\":\"proposed\",\"sequence\":5,\"timezone\":\"Asia/Shanghai\",\"tool\":\"reschedule_calendar_event\"},\"result\":{\"assessed\":true,\"business_write_executed\":false,\"diffs\":[{\"delta_minutes\":15.0,\"expected\":\"2028-06-04T14:30:00\",\"field\":\"start_time\",\"proposed\":\"2028-06-04T14:45:00\",\"reason\":\"晚 15 分钟\"}],\"evidence_explanation\":null,\"message\":\"晚 15 分钟\",\"missing\":[],\"model_calls\":0,\"phase\":\"proposed\",\"receipt_issues\":[],\"receipt_status\":\"absent\",\"schema_version\":1,\"scope\":\"calendar identity and start instant only\",\"status\":\"REVIEW\",\"unsupported\":[],\"verdict\":\"FAIL\"},\"source\":\"synthetic_local_demo\",\"timing_ms\":0.21285563707351685}\n",
+      "stderr": ""
+    }
+  ]
+}

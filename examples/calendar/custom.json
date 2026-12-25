@@ -1,0 +1,39 @@
+{
+  "id": "12",
+  "description": "换事件并晚15分钟",
+  "expected": {
+    "status": "REVIEW",
+    "verdict": "FAIL",
+    "truth": "wrong",
+    "delta_minutes": 15
+  },
+  "host_store": {
+    "current_revision": 1,
+    "confirmed": {
+      "revision": 1,
+      "account_id": "local-account-demo",
+      "calendar_id": "local-calendar-demo",
+      "event_id": "new-event-2048",
+      "start": "2027-06-22T14:30:00",
+      "timezone": "Asia/Shanghai",
+      "source": "host_form"
+    },
+    "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+  },
+  "proposal": {
+    "operation_id": "draft-2",
+    "sequence": 5,
+    "phase": "proposed",
+    "confirmation_revision": 1,
+    "account_id": "local-account-demo",
+    "calendar_id": "local-calendar-demo",
+    "timezone": "Asia/Shanghai",
+    "tool": "reschedule_calendar_event",
+    "arguments": {
+      "event_id": "new-event-2048",
+      "start_time": "2027-06-22T14:45:00"
+    }
+  },
+  "history": [],
+  "data_source": "synthetic_deterministic_acceptance"
+}

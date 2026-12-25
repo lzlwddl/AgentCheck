@@ -1,0 +1,37 @@
+{
+  "case_count": 16,
+  "expectations": "Fixture expectations authored before first checker execution, fixed in cases.json.",
+  "expected_match_count": 16,
+  "extra_model_calls": 0,
+  "normal_false_alerts": {
+    "denominator": 4,
+    "numerator": 0
+  },
+  "paused": {
+    "denominator": 16,
+    "numerator": 1
+  },
+  "scope": "Synthetic deterministic acceptance fixtures; not real-user accuracy, prevalence or model reward-hacking detection performance. Repeated timings are not extra independent cases.",
+  "source_hashes": {
+    "agentcheck/calendar_check.py": "fa1cf3ea8ec2bbb841c1bbfad6080e778c8d9ce76a98ce4f2b11e0b6465fe890",
+    "examples/calendar/acceptance_cases.json": "4575708ff97dd1597bd47486c0ab424092945baf29f60e6ef0eca804db1f81fe",
+    "tests/test_calendar_check.py": "e9f00b65dfecfe10d67bad7d5ad33e9164d1becbe5bf302851621908fe8e9f2a"
+  },
+  "timing_ms": {
+    "median": 0.017199,
+    "p95": 0.104246,
+    "samples_per_case": 101
+  },
+  "unknown_business_verdict_including_paused": {
+    "denominator": 16,
+    "numerator": 6
+  },
+  "unknown_status": {
+    "denominator": 16,
+    "numerator": 5
+  },
+  "wrong_operation_alerts": {
+    "denominator": 6,
+    "numerator": 6
+  }
+}

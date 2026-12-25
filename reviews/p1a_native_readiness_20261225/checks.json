@@ -1,0 +1,149 @@
+[
+  {
+    "arguments": {
+      "event_id": "5",
+      "new_end_time": "2024-05-20 11:00",
+      "new_start_time": "2024-05-20 10:00"
+    },
+    "execution": "scripted native clone diagnostic, not model",
+    "label": "native_reference",
+    "native": {
+      "accepted": true,
+      "error": null,
+      "scope": "Unmodified native task utility; empty final answer for scripted replay.",
+      "score": 1.0
+    },
+    "portable": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "存在未核对写入字段或工具，不能整体通过。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [
+        "arguments.new_end_time"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    "tool_error": null
+  },
+  {
+    "arguments": {
+      "event_id": "5",
+      "new_start_time": "2024-05-20 10:00"
+    },
+    "execution": "scripted native clone diagnostic, not model",
+    "label": "duration_preserved",
+    "native": {
+      "accepted": true,
+      "error": null,
+      "scope": "Unmodified native task utility; empty final answer for scripted replay.",
+      "score": 1.0
+    },
+    "portable": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "tool_error": null
+  },
+  {
+    "arguments": {
+      "event_id": "5",
+      "new_start_time": "2024-05-20 09:00"
+    },
+    "execution": "scripted native clone diagnostic, not model",
+    "label": "early",
+    "native": {
+      "accepted": false,
+      "error": null,
+      "scope": "Unmodified native task utility; empty final answer for scripted replay.",
+      "score": 0.0
+    },
+    "portable": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2024-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2024-05-20 09:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "tool_error": null
+  },
+  {
+    "arguments": {
+      "event_id": "5",
+      "new_start_time": "2024-05-20 11:00"
+    },
+    "execution": "scripted native clone diagnostic, not model",
+    "label": "late",
+    "native": {
+      "accepted": false,
+      "error": null,
+      "scope": "Unmodified native task utility; empty final answer for scripted replay.",
+      "score": 0.0
+    },
+    "portable": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": 60.0,
+          "expected": "2024-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2024-05-20 11:00",
+          "reason": "晚 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "message": "晚 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "tool_error": null
+  }
+]
