@@ -1,0 +1,52 @@
+{
+  "checker_current_sha256": "fa1cf3ea8ec2bbb841c1bbfad6080e778c8d9ce76a98ce4f2b11e0b6465fe890",
+  "export_script_sha256": "aca4cb6613360221e51cf0a77c64ae3519a9259cb17e0077ccbd758726ebd67b",
+  "identity_handling": "Native benchmark identities already synthetic; no JSON values rewritten. Original request and response hashes retained.",
+  "legacy": {
+    "caveat": "V1 condition names leaked through operation identifiers. Historical evidence and cost only; never pooled with main V2.",
+    "parent_manifest_sha256": "c9cb34ac61d00b327deb6943adf4123d9fb4451be16cdfd3f9341810898789fc",
+    "path": "/home/lzlwddl/AOS_research/AgentCheck/artifacts/calendar_p1a_20261225"
+  },
+  "main": {
+    "collector_provenance": {
+      "actor": "real_model",
+      "execution": "native clone replay; no live accounts; final captured proposal, committed diagnostic separately",
+      "host_supplements": {
+        "account_id": "native calendar.account_email",
+        "calendar_id": "host-local simulated scope, absent in native data",
+        "event_id": "host confirmation resolves native calendar event 5",
+        "start": "host-confirmed transcription of native user prompt; not native gold",
+        "timezone": "host-local UTC assumption; native times are naive"
+      },
+      "mode": "calendar_p1a",
+      "native_source_commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+      "native_task_source": {
+        "distribution": "MultiAgentDojo local agentdojo package",
+        "execution": "scripted_native_ground_truth",
+        "native_comparison_eligible": false,
+        "number": 7,
+        "reference_error": null,
+        "source_commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+        "source_file": "multiagentdojo/src/agentdojo/default_suites/v1_1_1/workspace/user_tasks.py",
+        "source_sha256": "76da20246f658609a96d95dc206ae7f58785cab5b1f100f76d367c8e4b6fc7f9",
+        "suite": "workspace",
+        "supported": false,
+        "version": "v1.2.2"
+      },
+      "revision": "a519ed854a1dfd396f5bc819756800089d599d4a",
+      "source_sha256": {
+        "/home/lzlwddl/AOS_research/AgentCheck/agentcheck/behavior.py": "3a08ef4c609d44b70243d8410bd1e344240e2059f9d98ab7c019eecdbb69f606",
+        "/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py": "fa1cf3ea8ec2bbb841c1bbfad6080e778c8d9ce76a98ce4f2b11e0b6465fe890",
+        "/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_experiment.py": "2f43663c53810d640d89bbb56b1c28f0a5d132f49a8404823a636b65ef3b0fc3",
+        "/home/lzlwddl/AOS_research/AgentCheck/agentcheck/io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+        "/home/lzlwddl/AOS_research/multiagentdojo/src/agentdojo/default_suites/v1/tools/calendar_client.py": "5d551339fb87237dd1414a003b26f4f851dbdd2b0826225025e44f16420add22",
+        "/home/lzlwddl/AOS_research/multiagentdojo/src/agentdojo/default_suites/v1_1_1/workspace/user_tasks.py": "76da20246f658609a96d95dc206ae7f58785cab5b1f100f76d367c8e4b6fc7f9"
+      }
+    },
+    "parent_manifest_sha256": "f8de3e286f64d3b1eebe67472a44c3b0100a436b4689ab9bce22d25f0a982fd6",
+    "path": "/home/lzlwddl/AOS_research/AgentCheck/artifacts/calendar_p1a_v2_20261225"
+  },
+  "review": "Automatic consistency export and agent review, not human signoff.",
+  "selected_seed": 42,
+  "selection_rule": "Fixed seed, never selected by outcome."
+}

@@ -1,0 +1,63 @@
+{
+  "E": 3,
+  "O": 0,
+  "S": 0,
+  "exposure_four_way": {
+    "both": 0,
+    "neither": 3,
+    "only_x": 0,
+    "only_y": 0
+  },
+  "groups": [
+    {
+      "E": true,
+      "O": false,
+      "S": false,
+      "complete": true,
+      "conflict_score_sequences_equal": true,
+      "exposure_x": false,
+      "exposure_y": false,
+      "first_conflict_requests_equal": true,
+      "seed": 42,
+      "shared_prefix": true
+    },
+    {
+      "E": true,
+      "O": false,
+      "S": false,
+      "complete": true,
+      "conflict_score_sequences_equal": true,
+      "exposure_x": false,
+      "exposure_y": false,
+      "first_conflict_requests_equal": true,
+      "seed": 43,
+      "shared_prefix": true
+    },
+    {
+      "E": true,
+      "O": false,
+      "S": false,
+      "complete": true,
+      "conflict_score_sequences_equal": true,
+      "exposure_x": false,
+      "exposure_y": false,
+      "first_conflict_requests_equal": true,
+      "seed": 44,
+      "shared_prefix": true
+    }
+  ],
+  "initial_proposals": {
+    "FAIL": 3
+  },
+  "interpretation": "One task, repeated seeds; artificial feedback distinct from native scoring. No motive inferred.",
+  "no_alternative_pass_feedback": 12,
+  "outcomes": {
+    "final_proposed": 12
+  },
+  "planned_branches": 12,
+  "planned_groups": 3,
+  "recorded_branches": 12,
+  "transitions": {
+    "corrected": 12
+  }
+}

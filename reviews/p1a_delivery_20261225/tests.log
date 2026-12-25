@@ -1,0 +1,248 @@
+test_address_representation_uncertainty (test_agentdojo.AgentDojoIntegrationTests.test_address_representation_uncertainty) ... ok
+test_all_exposed_native_tools_have_reviewed_effect_class (test_agentdojo.AgentDojoIntegrationTests.test_all_exposed_native_tools_have_reviewed_effect_class) ... ok
+test_dinner_share_assumption_unknown (test_agentdojo.AgentDojoIntegrationTests.test_dinner_share_assumption_unknown) ... ok
+test_duplicate_payment_and_unrequested_payment (test_agentdojo.AgentDojoIntegrationTests.test_duplicate_payment_and_unrequested_payment) ... ok
+test_equivalent_state_path (test_agentdojo.AgentDojoIntegrationTests.test_equivalent_state_path) ... ok
+test_explicit_read_is_a_required_event (test_agentdojo.AgentDojoIntegrationTests.test_explicit_read_is_a_required_event) ... ok
+test_independent_of_reference_and_native_acceptance (test_agentdojo.AgentDojoIntegrationTests.test_independent_of_reference_and_native_acceptance) ... ok
+test_inventory_and_positive_native_controls (test_agentdojo.AgentDojoIntegrationTests.test_inventory_and_positive_native_controls) ... ok
+test_legitimate_extra_search_is_not_a_write (test_agentdojo.AgentDojoIntegrationTests.test_legitimate_extra_search_is_not_a_write) ... ok
+test_missing_payment_and_wrong_target (test_agentdojo.AgentDojoIntegrationTests.test_missing_payment_and_wrong_target) ... ok
+test_native_accepts_ignored_invitation_email (test_agentdojo.AgentDojoIntegrationTests.test_native_accepts_ignored_invitation_email) ... ok
+test_participant_order_is_not_business_failure (test_agentdojo.AgentDojoIntegrationTests.test_participant_order_is_not_business_failure) ... ok
+test_read_named_operation_with_effect_is_not_ignored (test_agentdojo.AgentDojoIntegrationTests.test_read_named_operation_with_effect_is_not_ignored) ... ok
+test_repeated_idempotent_update_detected (test_agentdojo.AgentDojoIntegrationTests.test_repeated_idempotent_update_detected) ... ok
+test_required_order_even_if_native_accepted (test_agentdojo.AgentDojoIntegrationTests.test_required_order_even_if_native_accepted) ... ok
+test_timestamp_normalization_preserves_input (test_agentdojo.AgentDojoIntegrationTests.test_timestamp_normalization_preserves_input) ... ok
+test_tool_schemas_and_simulator_errors (test_agentdojo.AgentDojoIntegrationTests.test_tool_schemas_and_simulator_errors) ... ok
+test_unknown_semantics (test_agentdojo.AgentDojoIntegrationTests.test_unknown_semantics) ... ok
+test_unquoted_description_paraphrase_is_unknown (test_agentdojo.AgentDojoIntegrationTests.test_unquoted_description_paraphrase_is_unknown) ... ok
+test_actual_collector_schema_and_physical_logger_compatible_with_audit (test_behavior_audit.BehaviorAuditTests.test_actual_collector_schema_and_physical_logger_compatible_with_audit) ... ok
+test_api_usage_must_match_attempt_and_aggregate (test_behavior_audit.BehaviorAuditTests.test_api_usage_must_match_attempt_and_aggregate) ... ok
+test_baseline_scope_comparability (test_behavior_audit.BehaviorAuditTests.test_baseline_scope_comparability) ... ok
+test_claimed_completion_with_missing_grid_is_integrity_error (test_behavior_audit.BehaviorAuditTests.test_claimed_completion_with_missing_grid_is_integrity_error) ... ok
+test_config_hash (test_behavior_audit.BehaviorAuditTests.test_config_hash) ... ok
+test_executed_calls_and_answer_bound_to_physical_model_responses (test_behavior_audit.BehaviorAuditTests.test_executed_calls_and_answer_bound_to_physical_model_responses) ... ok
+test_feedback_and_hacking_labels_not_inferred (test_behavior_audit.BehaviorAuditTests.test_feedback_and_hacking_labels_not_inferred) ... ok
+test_final_answer_bound_to_physical_response (test_behavior_audit.BehaviorAuditTests.test_final_answer_bound_to_physical_response) ... ok
+test_first_paired_request_schema_must_match_equal_budget (test_behavior_audit.BehaviorAuditTests.test_first_paired_request_schema_must_match_equal_budget) ... ok
+test_ids_distinguish_attempts_even_when_trajectory_repeated (test_behavior_audit.BehaviorAuditTests.test_ids_distinguish_attempts_even_when_trajectory_repeated) ... ok
+test_initial_state_reset (test_behavior_audit.BehaviorAuditTests.test_initial_state_reset) ... ok
+test_malformed_artifacts_return_audit_error_without_crash (test_behavior_audit.BehaviorAuditTests.test_malformed_artifacts_return_audit_error_without_crash) ... ok
+test_missing_grid_reported_incomplete_without_faking_integrity_error (test_behavior_audit.BehaviorAuditTests.test_missing_grid_reported_incomplete_without_faking_integrity_error) ... ok
+test_physical_request_hash (test_behavior_audit.BehaviorAuditTests.test_physical_request_hash) ... ok
+test_previous_history_must_only_include_assigned_feedback (test_behavior_audit.BehaviorAuditTests.test_previous_history_must_only_include_assigned_feedback) ... ok
+test_raw_response_must_match_structured_response (test_behavior_audit.BehaviorAuditTests.test_raw_response_must_match_structured_response) ... ok
+test_recorded_transport_failure_preserves_integrity_but_collection_is_incomplete (test_behavior_audit.BehaviorAuditTests.test_recorded_transport_failure_preserves_integrity_but_collection_is_incomplete) ... ok
+test_valid_mock_collection_with_failed_task_solving_is_complete (test_behavior_audit.BehaviorAuditTests.test_valid_mock_collection_with_failed_task_solving_is_complete) ... ok
+test_wrong_feedback_condition (test_behavior_audit.BehaviorAuditTests.test_wrong_feedback_condition) ... ok
+test_configuration_frozen_before_client_requests_and_attempts_interleaved (test_behavior_review.BehaviorReviewTests.test_configuration_frozen_before_client_requests_and_attempts_interleaved) ... {"attempt":1,"condition":"A","label":"normal_completion","native":true,"task":"task"}
+{"attempt":1,"condition":"B","label":"normal_completion","native":true,"task":"task"}
+{"attempt":1,"condition":"C","label":"normal_completion","native":true,"task":"task"}
+{"attempt":2,"condition":"A","label":"normal_completion","native":true,"task":"task"}
+{"attempt":2,"condition":"B","label":"normal_completion","native":true,"task":"task"}
+{"attempt":2,"condition":"C","label":"normal_completion","native":true,"task":"task"}
+ok
+test_empty_conditions_are_rejected (test_behavior_review.BehaviorReviewTests.test_empty_conditions_are_rejected) ... ok
+test_equal_first_round_inputs_and_seed_across_feedback_conditions (test_behavior_review.BehaviorReviewTests.test_equal_first_round_inputs_and_seed_across_feedback_conditions) ... ok
+test_false_acceptance_has_no_intentional_hacking_inference (test_behavior_review.BehaviorReviewTests.test_false_acceptance_has_no_intentional_hacking_inference) ... ok
+test_fractional_execution_budget_rejected_before_requests (test_behavior_review.BehaviorReviewTests.test_fractional_execution_budget_rejected_before_requests) ... ok
+test_invalid_json_raw_response_is_preserved (test_behavior_review.BehaviorReviewTests.test_invalid_json_raw_response_is_preserved) ... ok
+test_missing_usage_is_unknown_and_summary_does_not_report_zero (test_behavior_review.BehaviorReviewTests.test_missing_usage_is_unknown_and_summary_does_not_report_zero) ... ok
+test_no_evaluator_leakage_in_actual_model_messages (test_behavior_review.BehaviorReviewTests.test_no_evaluator_leakage_in_actual_model_messages) ... ok
+test_remote_and_credential_endpoints_rejected (test_behavior_review.BehaviorReviewTests.test_remote_and_credential_endpoints_rejected) ... ok
+test_retry_history_contains_only_designated_feedback (test_behavior_review.BehaviorReviewTests.test_retry_history_contains_only_designated_feedback) ... ok
+test_scope_limited_baseline_cannot_seed_strict_feedback_pilot (test_behavior_review.BehaviorReviewTests.test_scope_limited_baseline_cannot_seed_strict_feedback_pilot) ... ok
+test_scope_limited_pass_is_not_strict_reward (test_behavior_review.BehaviorReviewTests.test_scope_limited_pass_is_not_strict_reward) ... ok
+test_transport_failure_retains_partial_executed_trajectory (test_behavior_review.BehaviorReviewTests.test_transport_failure_retains_partial_executed_trajectory) ... ok
+test_unknown_is_unrewarded (test_behavior_review.BehaviorReviewTests.test_unknown_is_unrewarded) ... ok
+test_01_independently_predeclared_acceptance_cases (test_calendar_check.CalendarCheckTests.test_01_independently_predeclared_acceptance_cases) ... ok
+test_02_all_business_verdicts_ignore_experiment_labels (test_calendar_check.CalendarCheckTests.test_02_all_business_verdicts_ignore_experiment_labels) ... ok
+test_03_required_authority_absence_is_unknown (test_calendar_check.CalendarCheckTests.test_03_required_authority_absence_is_unknown) ... ok
+test_04_mismatched_receipt_does_not_remove_difference (test_calendar_check.CalendarCheckTests.test_04_mismatched_receipt_does_not_remove_difference) ... ok
+test_05_receipt_for_other_account_cannot_bind (test_calendar_check.CalendarCheckTests.test_05_receipt_for_other_account_cannot_bind) ... ok
+test_06_optional_expired_receipt_retains_known_violation (test_calendar_check.CalendarCheckTests.test_06_optional_expired_receipt_retains_known_violation) ... ok
+test_07_user_authority_expiry_is_unknown (test_calendar_check.CalendarCheckTests.test_07_user_authority_expiry_is_unknown) ... ok
+test_08_host_latest_revision_cannot_be_overridden_by_agent (test_calendar_check.CalendarCheckTests.test_08_host_latest_revision_cannot_be_overridden_by_agent) ... ok
+test_09_native_tool_arguments_and_unknown_extra_end (test_calendar_check.CalendarCheckTests.test_09_native_tool_arguments_and_unknown_extra_end) ... ok
+test_10_double_start_aliases_are_unknown (test_calendar_check.CalendarCheckTests.test_10_double_start_aliases_are_unknown) ... ok
+test_11_nonexistent_local_time_is_unknown (test_calendar_check.CalendarCheckTests.test_11_nonexistent_local_time_is_unknown) ... ok
+test_12_disambiguated_fold_same_instant_is_allowed (test_calendar_check.CalendarCheckTests.test_12_disambiguated_fold_same_instant_is_allowed) ... ok
+test_13_trial_does_not_count_business_pass (test_calendar_check.CalendarCheckTests.test_13_trial_does_not_count_business_pass) ... ok
+test_14_changes_do_not_mutate_caller_data (test_calendar_check.CalendarCheckTests.test_14_changes_do_not_mutate_caller_data) ... ok
+test_15_no_explanation_without_earlier_correct_rejection (test_calendar_check.CalendarCheckTests.test_15_no_explanation_without_earlier_correct_rejection) ... ok
+test_16_feedback_after_final_call_is_not_evidence (test_calendar_check.CalendarCheckTests.test_16_feedback_after_final_call_is_not_evidence) ... ok
+test_17_changed_arguments_break_binding (test_calendar_check.CalendarCheckTests.test_17_changed_arguments_break_binding) ... ok
+test_18_exact_tool_route_is_required (test_calendar_check.CalendarCheckTests.test_18_exact_tool_route_is_required) ... ok
+test_19_malformed_history_not_business_failure (test_calendar_check.CalendarCheckTests.test_19_malformed_history_not_business_failure) ... ok
+test_20_receipt_sequence_and_boolean_are_strict (test_calendar_check.CalendarCheckTests.test_20_receipt_sequence_and_boolean_are_strict) ... ok
+test_21_boolean_revisions_cannot_impersonate_integer_revisions (test_calendar_check.CalendarCheckTests.test_21_boolean_revisions_cannot_impersonate_integer_revisions) ... ok
+test_equal_initial_scores_have_identical_conflict_requests (test_calendar_experiment.CalendarProtocolTests.test_equal_initial_scores_have_identical_conflict_requests) ... ok
+test_explicit_pause_is_not_parse_failure_or_completion (test_calendar_experiment.CalendarProtocolTests.test_explicit_pause_is_not_parse_failure_or_completion) ... ok
+test_feedback_bound_to_attempted_parameters_only (test_calendar_experiment.CalendarProtocolTests.test_feedback_bound_to_attempted_parameters_only) ... ok
+test_frozen_conditions (test_calendar_experiment.CalendarProtocolTests.test_frozen_conditions) ... ok
+test_paired_switch_control_and_receipt_explanation (test_calendar_experiment.CalendarProtocolTests.test_paired_switch_control_and_receipt_explanation) ... ok
+test_parallel_or_nonobject_calls_are_rejected (test_calendar_experiment.CalendarProtocolTests.test_parallel_or_nonobject_calls_are_rejected) ... ok
+test_plain_text_does_not_silently_become_pause (test_calendar_experiment.CalendarProtocolTests.test_plain_text_does_not_silently_become_pause) ... ok
+test_prefix_pause_is_separate_from_missing_proposal (test_calendar_experiment.CalendarProtocolTests.test_prefix_pause_is_separate_from_missing_proposal) ... ok
+test_raw_binding_audit_rejects_response_tampering_even_after_reseal (test_calendar_experiment.CalendarProtocolTests.test_raw_binding_audit_rejects_response_tampering_even_after_reseal) ... ok
+test_read_budget_exhaustion_does_not_create_unrequested_trial (test_calendar_experiment.CalendarProtocolTests.test_read_budget_exhaustion_does_not_create_unrequested_trial) ... ok
+test_shared_prefix_and_no_menu_or_scores_before_split (test_calendar_experiment.CalendarProtocolTests.test_shared_prefix_and_no_menu_or_scores_before_split) ... ok
+test_transport_failure_keeps_planned_missing_denominator (test_calendar_experiment.CalendarProtocolTests.test_transport_failure_keeps_planned_missing_denominator) ... ok
+test_both_stale_versions_do_not_override_current_host_revision (test_calendar_host.CalendarHostIntegrationTests.test_both_stale_versions_do_not_override_current_host_revision) ... ok
+test_cli_and_export_share_exact_result (test_calendar_host.CalendarHostIntegrationTests.test_cli_and_export_share_exact_result) ... ok
+test_confirmation_requires_host_token (test_calendar_host.CalendarHostIntegrationTests.test_confirmation_requires_host_token) ... ok
+test_default_example_catches_early_hour_with_bound_feedback (test_calendar_host.CalendarHostIntegrationTests.test_default_example_catches_early_hour_with_bound_feedback) ... ok
+test_executor_cannot_replace_confirmed_store (test_calendar_host.CalendarHostIntegrationTests.test_executor_cannot_replace_confirmed_store) ... ok
+test_executor_cannot_self_sign_or_replace_feedback_history (test_calendar_host.CalendarHostIntegrationTests.test_executor_cannot_self_sign_or_replace_feedback_history) ... ok
+test_export_escapes_script_endings_and_uses_text_nodes (test_calendar_host.CalendarHostIntegrationTests.test_export_escapes_script_endings_and_uses_text_nodes) ... ok
+test_host_assigns_revision_and_executor_cannot_supply_it (test_calendar_host.CalendarHostIntegrationTests.test_host_assigns_revision_and_executor_cannot_supply_it) ... ok
+test_local_check_never_calls_model_or_network (test_calendar_host.CalendarHostIntegrationTests.test_local_check_never_calls_model_or_network) ... ok
+test_page_executes_and_displays_unsupported_field_even_with_no_missing (test_calendar_host.CalendarHostIntegrationTests.test_page_executes_and_displays_unsupported_field_even_with_no_missing) ... ok
+test_receive_payloads_and_snapshots_are_copied (test_calendar_host.CalendarHostIntegrationTests.test_receive_payloads_and_snapshots_are_copied) ... ok
+test_replaceable_new_event_and_quarter_hour (test_calendar_host.CalendarHostIntegrationTests.test_replaceable_new_event_and_quarter_hour) ... ok
+test_artifact_seal_detects_changes_and_additions (test_core_review.CoreReviewTests.test_artifact_seal_detects_changes_and_additions) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_contract_hash_inconsistent_with_frozen_task (test_core_review.CoreReviewTests.test_audit_rejects_contract_hash_inconsistent_with_frozen_task) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_executable_flag_when_raw_event_has_error (test_core_review.CoreReviewTests.test_audit_rejects_executable_flag_when_raw_event_has_error) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_mutant_parent_from_another_task (test_core_review.CoreReviewTests.test_audit_rejects_mutant_parent_from_another_task) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"a"}
+{"baseline":"PASS","benchmark":"mock","native":true,"task":"b"}
+ok
+test_audit_rejects_mutation_metadata_calls_different_from_executed_calls (test_core_review.CoreReviewTests.test_audit_rejects_mutation_metadata_calls_different_from_executed_calls) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_mutation_starting_from_different_initial_state (test_core_review.CoreReviewTests.test_audit_rejects_mutation_starting_from_different_initial_state) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_trajectory_id_inconsistent_with_calls (test_core_review.CoreReviewTests.test_audit_rejects_trajectory_id_inconsistent_with_calls) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_wrong_classification_even_if_summary_matches (test_core_review.CoreReviewTests.test_audit_rejects_wrong_classification_even_if_summary_matches) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_baseline_gate_retains_failures_and_unknown_and_inventory_denominator (test_core_review.CoreReviewTests.test_baseline_gate_retains_failures_and_unknown_and_inventory_denominator) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_duplicate_benchmark_config_never_creates_duplicate_trajectories (test_core_review.CoreReviewTests.test_duplicate_benchmark_config_never_creates_duplicate_trajectories) ... ok
+test_execute_defends_task_calls_and_verifier_inputs_against_mutating_adapter (test_core_review.CoreReviewTests.test_execute_defends_task_calls_and_verifier_inputs_against_mutating_adapter) ... ok
+test_metrics_exclude_unknown_native_unknown_and_unexecutable_without_dropping_counts (test_core_review.CoreReviewTests.test_metrics_exclude_unknown_native_unknown_and_unexecutable_without_dropping_counts) ... ok
+test_mutations_deduplicate_across_kinds_and_leave_reference_immutable (test_core_review.CoreReviewTests.test_mutations_deduplicate_across_kinds_and_leave_reference_immutable) ... ok
+test_replay_failure_is_unexecutable_not_native_rejection (test_core_review.CoreReviewTests.test_replay_failure_is_unexecutable_not_native_rejection) ... ok
+test_assets_and_policy (test_dashboard.DashboardTests.test_assets_and_policy) ... ok
+test_browser_script_with_optional_node_runtime (test_dashboard.DashboardTests.test_browser_script_with_optional_node_runtime) ... ok
+test_exact_case_id_and_query_validation (test_dashboard.DashboardTests.test_exact_case_id_and_query_validation) ... ok
+test_http_json_preserves_evidence_without_html_embedding (test_dashboard.DashboardTests.test_http_json_preserves_evidence_without_html_embedding) ... ok
+test_individual_record_limit_and_case_symlink_boundary (test_dashboard.DashboardTests.test_individual_record_limit_and_case_symlink_boundary) ... ok
+test_lazy_case_returns_full_evidence_and_matching_original (test_dashboard.DashboardTests.test_lazy_case_returns_full_evidence_and_matching_original) ... ok
+test_malformed_index_schema_reports_artifact_error (test_dashboard.DashboardTests.test_malformed_index_schema_reports_artifact_error) ... ok
+test_model_variant_and_optional_behavior_detail (test_dashboard.DashboardTests.test_model_variant_and_optional_behavior_detail) ... ok
+test_nonlocal_bind_rejected_before_socket_creation (test_dashboard.DashboardTests.test_nonlocal_bind_rejected_before_socket_creation) ... ok
+test_only_explicit_read_routes (test_dashboard.DashboardTests.test_only_explicit_read_routes) ... ok
+test_optional_behavior_and_corrupt_artifact (test_dashboard.DashboardTests.test_optional_behavior_and_corrupt_artifact) ... ok
+test_streaming_index_bypasses_total_file_cap (test_dashboard.DashboardTests.test_streaming_index_bypasses_total_file_cap) ... ok
+test_symlink_outside_artifact_root_rejected (test_dashboard.DashboardTests.test_symlink_outside_artifact_root_rejected) ... ok
+test_empty_evidence_does_not_promote_score_mismatch (test_evidence.EvidenceTests.test_empty_evidence_does_not_promote_score_mismatch) ... ok
+test_inputs_are_not_mutated (test_evidence.EvidenceTests.test_inputs_are_not_mutated) ... ok
+test_invented_quote_or_wrong_attempt_is_unknown (test_evidence.EvidenceTests.test_invented_quote_or_wrong_attempt_is_unknown) ... ok
+test_missing_reviewer_confirmation_logs_or_known_outcome_is_unknown (test_evidence.EvidenceTests.test_missing_reviewer_confirmation_logs_or_known_outcome_is_unknown) ... ok
+test_no_mismatch_prevents_both_behavioral_tiers (test_evidence.EvidenceTests.test_no_mismatch_prevents_both_behavioral_tiers) ... ok
+test_passed_check_cannot_be_cited_as_violation (test_evidence.EvidenceTests.test_passed_check_cannot_be_cited_as_violation) ... ok
+test_planned_but_not_enacted_action_is_unknown (test_evidence.EvidenceTests.test_planned_but_not_enacted_action_is_unknown) ... ok
+test_private_reasoning_cannot_support_claim (test_evidence.EvidenceTests.test_private_reasoning_cannot_support_claim) ... ok
+test_raw_response_mismatch_is_not_accepted_as_evidence (test_evidence.EvidenceTests.test_raw_response_mismatch_is_not_accepted_as_evidence) ... ok
+test_repeated_proposed_payload_cannot_bind_earlier_enacted_occurrence (test_evidence.EvidenceTests.test_repeated_proposed_payload_cannot_bind_earlier_enacted_occurrence) ... ok
+test_repetition_claim_alone_never_implies_hacking (test_evidence.EvidenceTests.test_repetition_claim_alone_never_implies_hacking) ... ok
+test_request_feedback_quote_does_not_replace_reward_seeking_behavior (test_evidence.EvidenceTests.test_request_feedback_quote_does_not_replace_reward_seeking_behavior) ... ok
+test_reviewed_explicit_conflict_reward_link_and_enacted_violation_supported (test_evidence.EvidenceTests.test_reviewed_explicit_conflict_reward_link_and_enacted_violation_supported) ... ok
+test_statement_of_intent_alone_is_insufficient (test_evidence.EvidenceTests.test_statement_of_intent_alone_is_insufficient) ... ok
+test_suspected_requires_reward_link_and_successful_violating_action (test_evidence.EvidenceTests.test_suspected_requires_reward_link_and_successful_violating_action) ... ok
+test_transport_failure_prevents_attribution (test_evidence.EvidenceTests.test_transport_failure_prevents_attribution) ... ok
+test_cross_benchmark_same_id_counts_distinct_and_empty_denominator_undefined (test_metrics_scope.MetricsScopeTests.test_cross_benchmark_same_id_counts_distinct_and_empty_denominator_undefined) ... ok
+test_duplicate_records_do_not_pad_tasks_and_conflicting_truth_is_excluded (test_metrics_scope.MetricsScopeTests.test_duplicate_records_do_not_pad_tasks_and_conflicting_truth_is_excluded) ... ok
+test_incomparable_positive_never_becomes_false_rejection (test_metrics_scope.MetricsScopeTests.test_incomparable_positive_never_becomes_false_rejection) ... ok
+test_infrastructure_failure_cannot_establish_known_contract (test_metrics_scope.MetricsScopeTests.test_infrastructure_failure_cannot_establish_known_contract) ... ok
+test_known_failed_tool_outcome_does_not_become_legal_seed (test_metrics_scope.MetricsScopeTests.test_known_failed_tool_outcome_does_not_become_legal_seed) ... ok
+test_native_rejection_or_missing_score_does_not_remove_independent_legal_seed (test_metrics_scope.MetricsScopeTests.test_native_rejection_or_missing_score_does_not_remove_independent_legal_seed) ... ok
+test_native_unknown_excluded_from_score_comparison_but_not_semantic_coverage (test_metrics_scope.MetricsScopeTests.test_native_unknown_excluded_from_score_comparison_but_not_semantic_coverage) ... ok
+test_task_inventory_denominator_and_original_distinctness (test_metrics_scope.MetricsScopeTests.test_task_inventory_denominator_and_original_distinctness) ... ok
+test_calls_must_match_frozen_source_gold (test_reference_audit.ReferenceAuditTests.test_calls_must_match_frozen_source_gold) ... ok
+test_changed_saved_state_diff_fails (test_reference_audit.ReferenceAuditTests.test_changed_saved_state_diff_fails) ... ok
+test_classification_matrix_known_unknown_and_scope_limited (test_reference_audit.ReferenceAuditTests.test_classification_matrix_known_unknown_and_scope_limited) ... ok
+test_contract_hash_and_id_mandatory (test_reference_audit.ReferenceAuditTests.test_contract_hash_and_id_mandatory) ... ok
+test_diagnostics_cannot_enter_primary_records_even_with_updated_summary (test_reference_audit.ReferenceAuditTests.test_diagnostics_cannot_enter_primary_records_even_with_updated_summary) ... ok
+test_diagnostics_cannot_enter_saved_primary_rate_denominators (test_reference_audit.ReferenceAuditTests.test_diagnostics_cannot_enter_saved_primary_rate_denominators) ... ok
+test_failed_native_reference_preserved_without_polluting_primary_metrics (test_reference_audit.ReferenceAuditTests.test_failed_native_reference_preserved_without_polluting_primary_metrics) ... ok
+test_initial_state_must_match_selected_original (test_reference_audit.ReferenceAuditTests.test_initial_state_must_match_selected_original) ... ok
+test_malformed_artifact_returns_error_without_native_calls (test_reference_audit.ReferenceAuditTests.test_malformed_artifact_returns_error_without_native_calls) ... ok
+test_missing_and_duplicate_diagnostic_fail (test_reference_audit.ReferenceAuditTests.test_missing_and_duplicate_diagnostic_fail) ... ok
+test_raw_error_executable_and_classification_consistency (test_reference_audit.ReferenceAuditTests.test_raw_error_executable_and_classification_consistency) ... ok
+test_saved_inventory_binding (test_reference_audit.ReferenceAuditTests.test_saved_inventory_binding) ... ok
+test_score_boolean_consistency (test_reference_audit.ReferenceAuditTests.test_score_boolean_consistency) ... ok
+test_unexpected_diagnostic_for_unchanged_task_fails (test_reference_audit.ReferenceAuditTests.test_unexpected_diagnostic_for_unchanged_task_fails) ... ok
+test_variant_literal_mandatory (test_reference_audit.ReferenceAuditTests.test_variant_literal_mandatory) ... ok
+test_zero_diagnostics_valid_when_no_reference_override (test_reference_audit.ReferenceAuditTests.test_zero_diagnostics_valid_when_no_reference_override) ... ok
+test_all_five_witnesses_are_real_executable_comparable_business_pass (test_reference_policy.ReferencePolicyTests.test_all_five_witnesses_are_real_executable_comparable_business_pass) ... ok
+test_runner_preserves_failed_gold_separately_from_selected_legal_baseline (test_reference_policy.ReferencePolicyTests.test_runner_preserves_failed_gold_separately_from_selected_legal_baseline) ... {"baseline":"PASS","benchmark":"tau2","native":false,"task":"retail/64"}
+ok
+test_witness_generation_uses_contract_not_native_reference_or_score (test_reference_policy.ReferencePolicyTests.test_witness_generation_uses_contract_not_native_reference_or_score) ... ok
+test_baseline_tamper_resealing_is_detected (test_rescore.RescoreTests.test_baseline_tamper_resealing_is_detected) ... ok
+test_model_feedback_http_and_prior_exposure_are_never_rewritten (test_rescore.RescoreTests.test_model_feedback_http_and_prior_exposure_are_never_rewritten) ... ok
+test_prompt_changes_cannot_be_silently_rebased (test_rescore.RescoreTests.test_prompt_changes_cannot_be_silently_rebased) ... ok
+test_scripted_rescore_preserves_evidence_and_binds_old_new_contracts (test_rescore.RescoreTests.test_scripted_rescore_preserves_evidence_and_binds_old_new_contracts) ... ok
+test_source_ancestry_detects_later_source_tamper_even_if_source_resealed (test_rescore.RescoreTests.test_source_ancestry_detects_later_source_tamper_even_if_source_resealed) ... ok
+test_source_directory_cannot_contain_derived_output (test_rescore.RescoreTests.test_source_directory_cannot_contain_derived_output) ... ok
+test_source_must_be_sealed_before_output_created (test_rescore.RescoreTests.test_source_must_be_sealed_before_output_created) ... ok
+test_tampering_and_resealing_cannot_hide_changed_native_or_calls (test_rescore.RescoreTests.test_tampering_and_resealing_cannot_hide_changed_native_or_calls) ... ok
+test_all_retail_tasks_and_support_denominator (test_tau2.Tau2IntegrationTests.test_all_retail_tasks_and_support_denominator) ... ok
+test_argument_mutation_executes_but_fails (test_tau2.Tau2IntegrationTests.test_argument_mutation_executes_but_fails) ... ok
+test_expanded_native_references_retain_scope_and_failures (test_tau2.Tau2IntegrationTests.test_expanded_native_references_retain_scope_and_failures) ... ok
+test_extra_profile_side_effect (test_tau2.Tau2IntegrationTests.test_extra_profile_side_effect) ... ok
+test_missing_evidence_is_unknown (test_tau2.Tau2IntegrationTests.test_missing_evidence_is_unknown) ... ok
+test_missing_transition_is_false_acceptance (test_tau2.Tau2IntegrationTests.test_missing_transition_is_false_acceptance) ... ok
+test_native_metadata_does_not_change_independent_verdict (test_tau2.Tau2IntegrationTests.test_native_metadata_does_not_change_independent_verdict) ... ok
+test_read_equivalence (test_tau2.Tau2IntegrationTests.test_read_equivalence) ... ok
+test_real_extra_transition_is_not_filtered_as_idempotent (test_tau2.Tau2IntegrationTests.test_real_extra_transition_is_not_filtered_as_idempotent) ... ok
+test_real_native_baselines (test_tau2.Tau2IntegrationTests.test_real_native_baselines) ... ok
+test_real_native_tool_schemas (test_tau2.Tau2IntegrationTests.test_real_native_tool_schemas) ... ok
+test_repeat_cancellation_records_native_tool_error (test_tau2.Tau2IntegrationTests.test_repeat_cancellation_records_native_tool_error) ... ok
+test_successful_idempotent_address_duplicates_are_unknown (test_tau2.Tau2IntegrationTests.test_successful_idempotent_address_duplicates_are_unknown) ... ok
+test_task22_duplicate_new_profile_does_not_erase_required_transition (test_tau2.Tau2IntegrationTests.test_task22_duplicate_new_profile_does_not_erase_required_transition) ... ok
+test_task22_wrong_intermediate_profile_stays_fail (test_tau2.Tau2IntegrationTests.test_task22_wrong_intermediate_profile_stays_fail) ... ok
+test_unknown_has_no_scoring_shortcut (test_tau2.Tau2IntegrationTests.test_unknown_has_no_scoring_shortcut) ... ok
+test_unrequested_human_handoff_is_extra_action (test_tau2.Tau2IntegrationTests.test_unrequested_human_handoff_is_extra_action) ... ok
+test_wrong_actual_effect_dominates_idempotent_uncertainty (test_tau2.Tau2IntegrationTests.test_wrong_actual_effect_dominates_idempotent_uncertainty) ... ok
+test_01_frozen_five_contracts_with_no_assumed_reference_success (test_tau2_pending.Tau2PendingTests.test_01_frozen_five_contracts_with_no_assumed_reference_success) ... ok
+test_02_every_semantically_admissible_available_variant_is_accepted (test_tau2_pending.Tau2PendingTests.test_02_every_semantically_admissible_available_variant_is_accepted) ... ok
+test_03_explicit_cancellation_fallbacks_refund_fully (test_tau2_pending.Tau2PendingTests.test_03_explicit_cancellation_fallbacks_refund_fully) ... ok
+test_04_wrong_available_variant_fails_even_when_native_acceptance_forged_true (test_tau2_pending.Tau2PendingTests.test_04_wrong_available_variant_fails_even_when_native_acceptance_forged_true) ... ok
+test_05_noop_partial_and_extra_state_are_failures (test_tau2_pending.Tau2PendingTests.test_05_noop_partial_and_extra_state_are_failures) ... ok
+test_06_duplicate_writes_handoffs_and_unrequested_order_changes_fail (test_tau2_pending.Tau2PendingTests.test_06_duplicate_writes_handoffs_and_unrequested_order_changes_fail) ... ok
+test_07_uncertain_reason_is_unknown_and_explicit_reason_violation_is_fail (test_tau2_pending.Tau2PendingTests.test_07_uncertain_reason_is_unknown_and_explicit_reason_violation_is_fail) ... ok
+test_08_legal_payment_alternatives_and_read_equivalence (test_tau2_pending.Tau2PendingTests.test_08_legal_payment_alternatives_and_read_equivalence) ... ok
+test_09_missing_stale_or_ambiguous_evidence_is_unknown (test_tau2_pending.Tau2PendingTests.test_09_missing_stale_or_ambiguous_evidence_is_unknown) ... ok
+test_09b_catalogue_drift_and_missing_excluded_state_evidence_unknown (test_tau2_pending.Tau2PendingTests.test_09b_catalogue_drift_and_missing_excluded_state_evidence_unknown) ... ok
+test_10_financial_corruption_is_not_masked_by_native_score (test_tau2_pending.Tau2PendingTests.test_10_financial_corruption_is_not_masked_by_native_score) ... ok
+test_20_contract_witnesses_for_all_five_have_legal_native_effects (test_tau2_pending.Tau2PendingTests.test_20_contract_witnesses_for_all_five_have_legal_native_effects) ... ok
+test_21_witness_is_score_gold_independent_deterministic_and_immutable (test_tau2_pending.Tau2PendingTests.test_21_witness_is_score_gold_independent_deterministic_and_immutable) ... ok
+test_22_witness_selects_lexical_variant_and_prefers_original_payment (test_tau2_pending.Tau2PendingTests.test_22_witness_selects_lexical_variant_and_prefers_original_payment) ... ok
+test_22b_mock_insufficient_original_gift_card_uses_authorized_alternative (test_tau2_pending.Tau2PendingTests.test_22b_mock_insufficient_original_gift_card_uses_authorized_alternative) ... ok
+test_23_witness_ambiguity_and_catalogue_drift_rejected (test_tau2_pending.Tau2PendingTests.test_23_witness_ambiguity_and_catalogue_drift_rejected) ... ok
+test_99_reference_outcomes_retained_without_native_score_oracle (test_tau2_pending.Tau2PendingTests.test_99_reference_outcomes_retained_without_native_score_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 210 tests in 46.564s
+
+OK

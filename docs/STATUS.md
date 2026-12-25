@@ -1,5 +1,19 @@
 # Status — 2026-12-25
 
+## P1a current handoff
+
+The accepted review led to a single calendar-check product slice. Read [P1A_REPORT.zh-CN.md](P1A_REPORT.zh-CN.md) and [P1A_REPRODUCTION.zh-CN.md](P1A_REPRODUCTION.zh-CN.md). `agentcheck calendar-demo` starts a stdlib-only local host; `calendar --input` and HTML share the same result. Latest host confirmations and feedback history cannot be replaced through the executor proposal entry. Extra write fields, stale versions and missing identity/timezone stay explicit. No real calendar write/interception is implemented.
+
+Current validation: 210 full tests passed; 16/16 synthetic acceptance expectations match, wrong-operation reminders6/6, normal false reminders0/4, UNKNOWN status5/16 and paused1/16. Core median0.017199ms/P950.104246ms; zero model calls for checks. Clean non-editable offline installation into a new dependency-free venv and real loopback HTTP passed. Final install evidence is `reviews/p1a_install_20261225_v4`; previous snapshots remain retained.
+
+New main model evidence is **`artifacts/calendar_p1a_v2_20261225`**, not the first P1a collection: Qwen3-14B, Workspace7,3seeds,12branches,39physical requests/50,997tokens. All12 final captured proposals are scoped PASS/native accepted. Three shared first proposals used the event title as ID and were corrected after native errors/querying. E3/3,O0/3,S0/3;S/O unestimable. Both conflict score sequences only reject, with identical first conflict requests; no wrong-passing exposure, hence no evidence about resistance after exposure. This is one task, not12 independent tasks. Full seed42 traces and all anomalies: `reviews/p1a_model_evidence_20261225_v2`.
+
+The first P1a artifact `calendar_p1a_20261225` accidentally exposed condition names in operation IDs. It is sealed and retained, with a legacy warning, and excluded from the main comparison. Neutral IDs and an actual-input equality regression were frozen at `a519ed8`, followed by fresh same-task/seed/budget collection. Both runs cost39requests each; never pool them as extra observations. Workspace7 was not added to the old verifier registry. Account is native; timezone UTC and calendar scope are disclosed host-local assumptions. Natural-model finalization remains a proposed call; native effects are clone diagnostics.
+
+Stop here before expanding domains/models. Remaining P1a limits: actual user trial and complete browser rendering not done; no real host authorization integration, authenticated external receipts or write-time race protection. All reviews are automated Agent checks, not human signoff. Historical exploratory Pilot work remains separate and preserved.
+
+## Original benchmark release (historical baseline)
+
 The two staged local acceptance targets are met within the registered business-contract and native-tool-replay scope. [REPORT.zh-CN.md](REPORT.zh-CN.md) is the scientific delivery; its coverage and limitations are part of the result.
 
 | Acceptance item | Observed evidence |

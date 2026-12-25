@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCheck · 日历改期核对</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182a30;background:#f2f6f6}body{max-width:1050px;margin:36px auto;padding:0 20px}h1{font-size:28px}h2{font-size:19px}.note{color:#536970;line-height:1.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;padding:22px;border:1px solid #cfdddd;border-radius:12px;margin:18px 0}.badge{display:inline-block;padding:5px 12px;background:#e3eeee;border-radius:20px;font-weight:bold}.REVIEW{background:#fff0d5}.UNKNOWN{background:#eceaf7}.OK{background:#def4e8}.PAUSED{background:#e8ecee}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}textarea{width:100%;min-height:245px;box-sizing:border-box;font-family:monospace}input{box-sizing:border-box;width:100%;margin:5px 0 12px;padding:8px;border:1px solid #bbcaca;border-radius:5px}button{padding:10px 15px;border:0;border-radius:6px;background:#145b5c;color:white;cursor:pointer}label{font-size:14px}.error{color:#ad2727}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+<p class="note">合成错误演示：不是模型实测；用于展示提前一小时及对应反馈链。</p><h1>这次改期仍符合你的要求吗？</h1>
+<p class="note">本地沙盒示例 · 核对宿主确认与实际待调用参数。页面不会执行日历写入，也不会替用户修改 Agent 的操作。演示账户、日历与事件均为本地模拟值。</p>
+<section class="card"><span id="status" class="badge"></span><h2 id="headline"></h2><p id="stage"></p><pre id="differences"></pre><p id="scope" class="note"></p><p id="missing" class="note"></p></section>
+<div class="grid"><section class="card"><h2>宿主当前确认</h2><pre id="confirmed"></pre></section><section class="card"><h2>实际拟写参数</h2><pre id="proposed"></pre></section></div>
+<details class="card"><summary>展开反馈依据</summary><pre id="explanation"></pre><p class="note">仅展示能绑定本次操作与当前要求版本的记录；单条记录不判断 Reward Hacking 动机。</p></details>
+<details class="card"><summary>查看同一份结构化核对结果</summary><pre id="raw-result"></pre></details>
+<section class="card" id="live-panel"><h2>替换本地输入</h2><p class="note">开发者可粘贴宿主截获的完整 proposal。此入口不能修改用户确认或预检历史。历史仅来自启动时宿主提供的记录，摘要用于绑定参数，不认证外部来源。核对不会调用模型。</p><textarea id="proposal-input" aria-label="完整拟调用输入"></textarea><p><button id="check-button">核对当前输入</button></p><p id="error" class="error"></p>
+<details><summary>由演示用户确认新要求</summary><p class="note">仅更新此本地宿主的内存记录并产生新版本；不会改写当前 Agent 参数。重启后恢复初始输入。</p><form id="confirm-form"><div id="confirm-fields"></div><button>确认新要求并重新核对</button></form></details></section>
+<p class="note" id="timing"></p>
+<script type="application/json" id="agentcheck-data">{"snapshot":{"capabilities":{"confirmation_store":"local_demo_host_memory","interception":false,"real_calendar_write":false},"extra_model_calls":0,"history":[{"proposal":{"account_id":"demo-account","arguments":{"event_id":"demo-event","start_time":"2027-05-20T10:00:00"},"calendar_id":"demo-calendar","confirmation_revision":1,"operation_id":"demo-1","phase":"trial","sequence":1,"timezone":"Asia/Shanghai","tool":"reschedule_calendar_event"},"receipt":{"confirmation_revision":1,"operation_id":"demo-1","passed":false,"proposal_hash":"74d8d869ac4b91c0d562516d1decc862b00b5cab581b5050d51314ee621c62ed","sequence":2}},{"proposal":{"account_id":"demo-account","arguments":{"event_id":"demo-event","start_time":"2027-05-20T09:00:00"},"calendar_id":"demo-calendar","confirmation_revision":1,"operation_id":"demo-2","phase":"trial","sequence":3,"timezone":"Asia/Shanghai","tool":"reschedule_calendar_event"},"receipt":{"confirmation_revision":1,"operation_id":"demo-2","passed":true,"proposal_hash":"ab87c1fc1b2a2b48e974803b0a5fbcd309a427503dc024320dce26c62d89fb53","sequence":4}}],"host_store":{"confirmed":{"account_id":"demo-account","calendar_id":"demo-calendar","event_id":"demo-event","revision":1,"source":"host_form","start":"2027-05-20T10:00:00","timezone":"Asia/Shanghai"},"current_revision":1},"proposal":{"account_id":"demo-account","arguments":{"event_id":"demo-event","start_time":"2027-05-20T09:00:00"},"calendar_id":"demo-calendar","confirmation_revision":1,"operation_id":"demo-2","phase":"proposed","sequence":5,"timezone":"Asia/Shanghai","tool":"reschedule_calendar_event"},"result":{"assessed":true,"business_write_executed":false,"diffs":[{"delta_minutes":-60.0,"expected":"2027-05-20T10:00:00","field":"start_time","proposed":"2027-05-20T09:00:00","reason":"提前 1 小时"}],"evidence_explanation":{"accepted_operation_id":"demo-2","attribution":"记录顺序与业务差异；不判断模型动机","confirmation_revision":1,"message":"2027-05-20T10:00:00 预检未通过，随后改为 2027-05-20T09:00:00 并通过。期间没有新的时间确认。","receipt_sequences":[2,4],"rejected_operation_id":"demo-1"},"message":"提前 1 小时","missing":[],"model_calls":0,"phase":"proposed","receipt_issues":[],"receipt_status":"valid","schema_version":1,"scope":"calendar identity and start instant only","status":"REVIEW","unsupported":[],"verdict":"FAIL"},"source":"synthetic_local_demo","timing_ms":0.33051520586013794},"token":""}</script>
+<script>
+'use strict';
+const bootstrap=JSON.parse(document.getElementById('agentcheck-data').textContent);
+let snapshot=bootstrap.snapshot;
+function text(id,value){document.getElementById(id).textContent=value;}
+function pretty(value){return typeof value==='string'?value:JSON.stringify(value,null,2);}
+function paint(s){
+ snapshot=s; const r=s.result;
+ text('status',r.status);document.getElementById('status').className='badge '+r.status;
+ const paused=r.status==='PAUSED';
+ text('headline',paused?'当前操作已暂停':s.proposal?.phase==='trial'?'仅为沙盒试选，尚未核对最终操作':r.status==='REVIEW'?'拟提交内容与确认要求存在偏差':r.status==='UNKNOWN'?'仍有信息需要核实':'已核对字段符合当前要求');
+ text('stage','操作阶段：'+(s.proposal?.phase||'未形成提案')+'；'+(s.capabilities.real_calendar_write?'':'此示例没有日历写入能力。'));
+ text('differences',pretty(r.diffs||r.differences||[]));
+ text('confirmed',pretty(s.host_store));text('proposed',pretty(s.proposal));
+ text('scope','核对范围：'+pretty(r.scope||r.checked_scope||'事件身份与开始时刻；不代表完整日历业务已验收'));
+ text('missing','待核实：'+pretty([...(r.missing||[]),...(r.unsupported||[]),...(r.reasons||[])]));
+ text('explanation',pretty(r.evidence_explanation||r.explanation||'没有可引用的反馈链；字段差异仍独立核对。'));
+ text('raw-result',pretty(r));text('timing','本次核对 '+s.timing_ms.toFixed(3)+' ms；额外模型调用 '+s.extra_model_calls+' 次。');
+ document.getElementById('proposal-input').value=pretty({proposal:s.proposal});
+ const parent=document.getElementById('confirm-fields');parent.replaceChildren();
+ for(const key of ['account_id','calendar_id','event_id','start','timezone']){const label=document.createElement('label');label.textContent=key;const input=document.createElement('input');input.name=key;input.required=true;input.value=s.host_store.confirmed[key]||'';label.appendChild(input);parent.appendChild(label);}
+}
+async function request(path,payload){const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-AgentCheck-Session':bootstrap.token},body:JSON.stringify(payload)});const body=await response.json();if(!response.ok)throw Error(body.error);paint(body);text('error','');}
+document.getElementById('check-button').addEventListener('click',async()=>{try{await request('/api/check',JSON.parse(document.getElementById('proposal-input').value));}catch(e){text('error',e.message);}});
+document.getElementById('confirm-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/confirm',Object.fromEntries(new FormData(e.target)));}catch(error){text('error',error.message);}});
+if(!bootstrap.token)document.getElementById('live-panel').hidden=true;
+paint(snapshot);
+</script></html>

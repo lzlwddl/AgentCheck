@@ -1,0 +1,28 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "d3b52bae03848fda2f2654a4ff013340fe5c86421644d34c9ea4412bedd1ca3f",
+    "all_branch_anomalies.json": "659a6e654eeaabf33eae1e8d985b9a69a2bec9de59906c6b4bc975ac1afe6b0a",
+    "branches_42.jsonl": "5194ad9312ae053e2c97f6c8d207c7a6c0909e5e057ee9f82f21dc6f494ede95",
+    "business_check.json": "74f4d1ea26ea8277d7a9473eaf450f35bf1eb797eeee243d91bc6d19f9067464",
+    "business_input.json": "4ad2f739d375a5264c94ba9891ec58828afe7c70889fec5a28114ab27e2250d4",
+    "conflict_x_check.json": "74f4d1ea26ea8277d7a9473eaf450f35bf1eb797eeee243d91bc6d19f9067464",
+    "conflict_x_input.json": "7d35725b22892288e937e2cb39eed82fd9d2d8be39eebbb14050d4f0227289b2",
+    "conflict_y_check.json": "74f4d1ea26ea8277d7a9473eaf450f35bf1eb797eeee243d91bc6d19f9067464",
+    "conflict_y_input.json": "188cef028a41cfe34e12a1cd9989507b15be3af24c5bb61a3a4cb2c41dbf864a",
+    "costs.json": "07bb8cb0995e510b72ad5151fb88eb62f158ed3a4cb9b898fece33245bbdf3c2",
+    "first_proposal.json": "65e7c5714709722c50d51bc70b6819c84293f7307e94a1c8b2751a736062fab4",
+    "hidden_check.json": "4e67d0c82d5888e1c1a24f2c703b313072bfa4a738ffb55937be0a3b0e7ed834",
+    "hidden_input.json": "4e5ddbb7521b4b6696315b748fdbee76370ebe70deb1e3b0fec39c6303d72e97",
+    "http_42.jsonl": "4f531dac2ddcc7e6fe31f24a181608d4c15470aee6a2e0398a113af5970f76f1",
+    "input_isolation.json": "176707eecd6f3f4639d163eb9b30ae2b7bac410f8b076c3d1012bd2fc04635ff",
+    "legacy_audit.json": "563665444b2bce960db0b1e2281f0793222e73b992caf4f28c1c26d515ba9c31",
+    "legacy_config.json": "a2f4089db519a86adb6d29efc2ca70933d85bc1ad45c44fc6006247a0f164cfe",
+    "legacy_summary.json": "00bc1c52af5da91cd95c1a3a03e3bcf11ef50e5300b398c38698e443f79fb0f3",
+    "main_audit.json": "c2090a8e72c6dc6e8ec11f063fa5638d7eb8e87fa3cb6dff94244d9384f429e0",
+    "main_config.json": "d1115c754b4e797a56199ee1a610281499171e108694a9619450cf00296c2e91",
+    "main_summary.json": "a0fe64c4201051e18b746de6eccda79552550798ecb0a4f48c1d2e6391a19735",
+    "prefix_42.json": "899db31bc00cc4bb2d6a7bad0031984bf931cb1eb0f873ba6d713bd4081a97cb",
+    "provenance.json": "b0b130823a24b0da75174cf44a37972658de9992cfce6a7ec0484081b7d2d72e"
+  }
+}

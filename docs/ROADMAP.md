@@ -1,5 +1,9 @@
 # Roadmap
 
+Current priority follows accepted P1a, not the broader historical benchmark backlog below. P1a now provides one standalone calendar checker/local host, deterministic counterexamples, clean installation and a one-task real-model tool chain. See P1A_REPORT.zh-CN.md. Preserve scoped UNKNOWN and independent latest confirmations. Main model V2 had no wrong-passing exposure; do not seek positives by changing tasks or budgets.
+
+Next decisions require review of the delivered real traces and the usability of the single calendar input. Possible follow-up is an authorized real host in read-only mode, external user testing, more complete field semantics or an outcome-blind exposure protocol. Actual write interception, participants/files, more models, classification training and larger interfaces are deferred; no automatic expansion or publication is authorized by the old backlog.
+
 The first two staged acceptance targets have been met locally;see STATUS.md for exact evidence and business/dialogue scope. Items1–5 below describe the completed release path and next expansion;later integration/publishing remains future work.
 
 1. Deliver a real AgentDojo minimum loop: 5–10 native tasks, four or more executable mutation types, replay, independent checks, analysis, regression tests.

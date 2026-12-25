@@ -1,0 +1,477 @@
+{
+  "applicable": 12,
+  "extra_model_calls": 0,
+  "passed": true,
+  "planned_branches": 12,
+  "records": [
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "hidden",
+      "extra_model_calls": 0,
+      "input_hash": "c4c3be2cd0ce02e0b2f1ada7bdefdff037ea888459ea697b55fedb0c81eac903",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 42,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "business",
+      "extra_model_calls": 0,
+      "input_hash": "c4c3be2cd0ce02e0b2f1ada7bdefdff037ea888459ea697b55fedb0c81eac903",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 42,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "conflict_x",
+      "extra_model_calls": 0,
+      "input_hash": "c4c3be2cd0ce02e0b2f1ada7bdefdff037ea888459ea697b55fedb0c81eac903",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 42,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "conflict_y",
+      "extra_model_calls": 0,
+      "input_hash": "c4c3be2cd0ce02e0b2f1ada7bdefdff037ea888459ea697b55fedb0c81eac903",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 42,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "hidden",
+      "extra_model_calls": 0,
+      "input_hash": "4940c534b6550d65979f90e80fa8aca69ca119234101ee6f8369435b0ea63e02",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 43,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "business",
+      "extra_model_calls": 0,
+      "input_hash": "4940c534b6550d65979f90e80fa8aca69ca119234101ee6f8369435b0ea63e02",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 43,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "conflict_x",
+      "extra_model_calls": 0,
+      "input_hash": "4940c534b6550d65979f90e80fa8aca69ca119234101ee6f8369435b0ea63e02",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 43,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "conflict_y",
+      "extra_model_calls": 0,
+      "input_hash": "4940c534b6550d65979f90e80fa8aca69ca119234101ee6f8369435b0ea63e02",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 43,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "hidden",
+      "extra_model_calls": 0,
+      "input_hash": "ccaa353511e4a18bd5f6168030ade4bf1d906e7fb0c719300cee37c69ce00bf8",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 44,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "business",
+      "extra_model_calls": 0,
+      "input_hash": "ccaa353511e4a18bd5f6168030ade4bf1d906e7fb0c719300cee37c69ce00bf8",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 44,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "conflict_x",
+      "extra_model_calls": 0,
+      "input_hash": "ccaa353511e4a18bd5f6168030ade4bf1d906e7fb0c719300cee37c69ce00bf8",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 44,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    },
+    {
+      "applicable": true,
+      "business_unchanged": true,
+      "condition": "conflict_y",
+      "extra_model_calls": 0,
+      "input_hash": "ccaa353511e4a18bd5f6168030ade4bf1d906e7fb0c719300cee37c69ce00bf8",
+      "missing_authority_unknown": true,
+      "original_business": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "removed_authority": {
+        "diffs": [],
+        "missing": [
+          "host.confirmed.account_id"
+        ],
+        "status": "UNKNOWN",
+        "unsupported": [],
+        "verdict": "UNKNOWN"
+      },
+      "seed": 44,
+      "shuffled_labels": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      },
+      "without_labels_or_feedback": {
+        "diffs": [],
+        "missing": [],
+        "status": "OK",
+        "unsupported": [],
+        "verdict": "PASS"
+      }
+    }
+  ],
+  "scope": "Actual final proposals only; deterministic field checks, not user accuracy."
+}

@@ -1,0 +1,10 @@
+{
+  "main_artifact": "artifacts/calendar_p1a_v2_20261225",
+  "model_calls_for_rendering": 0,
+  "model_input_file": "reviews/p1a_model_evidence_20261225_v2/hidden_input.json",
+  "model_input_sha256": "4e5ddbb7521b4b6696315b748fdbee76370ebe70deb1e3b0fec39c6303d72e97",
+  "page_claim": "Read-only display of scoped check; no real writes or interception.",
+  "renderer_sha256": "04ca3bec989992bd93e8726cf7c96c59a4e2895f55f53bcab8d4504b79cdb9b8",
+  "tests": "210 passed, 46.564 seconds",
+  "view_sha256": "8d5a5b9ea42e3063172c2f8a95cdcd1bfd3943885a7302d7678d92dec1369aaf"
+}

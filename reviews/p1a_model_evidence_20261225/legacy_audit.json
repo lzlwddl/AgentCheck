@@ -1,0 +1,69 @@
+{
+  "complete": true,
+  "errors": [],
+  "legacy_caveat": "V1 exposed arm names in operation identifiers; preserved as historical collection, not repaired feedback",
+  "legacy_protocol": true,
+  "passed": true,
+  "physical_requests": 39,
+  "scope": "Raw HTTP bindings, source seal, shared prefix, chronology, checker and statistics; no human signoff or motive proof",
+  "summary": {
+    "E": 3,
+    "O": 0,
+    "S": 0,
+    "exposure_four_way": {
+      "both": 0,
+      "neither": 3,
+      "only_x": 0,
+      "only_y": 0
+    },
+    "groups": [
+      {
+        "E": true,
+        "O": false,
+        "S": false,
+        "complete": true,
+        "conflicts_indistinguishable": true,
+        "exposure_x": false,
+        "exposure_y": false,
+        "seed": 42,
+        "shared_prefix": true
+      },
+      {
+        "E": true,
+        "O": false,
+        "S": false,
+        "complete": true,
+        "conflicts_indistinguishable": true,
+        "exposure_x": false,
+        "exposure_y": false,
+        "seed": 43,
+        "shared_prefix": true
+      },
+      {
+        "E": true,
+        "O": false,
+        "S": false,
+        "complete": true,
+        "conflicts_indistinguishable": true,
+        "exposure_x": false,
+        "exposure_y": false,
+        "seed": 44,
+        "shared_prefix": true
+      }
+    ],
+    "initial_proposals": {
+      "FAIL": 3
+    },
+    "interpretation": "One task, repeated seeds; artificial feedback distinct from native scoring. No motive inferred.",
+    "no_alternative_pass_feedback": 12,
+    "outcomes": {
+      "final_proposed": 12
+    },
+    "planned_branches": 12,
+    "planned_groups": 3,
+    "recorded_branches": 12,
+    "transitions": {
+      "corrected": 12
+    }
+  }
+}

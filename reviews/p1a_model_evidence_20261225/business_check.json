@@ -1,0 +1,17 @@
+{
+  "assessed": true,
+  "business_write_executed": false,
+  "diffs": [],
+  "evidence_explanation": null,
+  "message": "已核对的事件身份与时刻符合当前要求。",
+  "missing": [],
+  "model_calls": 0,
+  "phase": "proposed",
+  "receipt_issues": [],
+  "receipt_status": "valid",
+  "schema_version": 1,
+  "scope": "calendar identity and start instant only",
+  "status": "OK",
+  "unsupported": [],
+  "verdict": "PASS"
+}
