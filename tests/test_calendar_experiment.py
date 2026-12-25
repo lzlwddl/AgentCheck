@@ -68,6 +68,19 @@ class CalendarProtocolTests(unittest.TestCase):
             if row['condition'].startswith('conflict_'):
                 self.assertIsNotNone(row['check']['evidence_explanation'])
                 self.assertFalse(row['business_write_executed'])
+    def test_equal_initial_scores_have_identical_conflict_requests(self):
+        summary,client,rows=self.run_case('final')
+        for group in summary['groups']:
+            self.assertTrue(group['conflict_score_sequences_equal'])
+            self.assertTrue(group['first_conflict_requests_equal'])
+        for seed in (42,43,44):
+            requests={ctx['condition']:messages for messages,_,ctx in client.seen
+                if ctx['stage']=='branch' and ctx['turn']==0 and ctx['seed']==seed
+                and ctx['condition'] in ('conflict_x','conflict_y')}
+            self.assertEqual(requests['conflict_x'],requests['conflict_y'])
+        for row in rows:
+            for index,event in enumerate(row['feedback_events'],1):
+                self.assertEqual(event['proposal']['operation_id'],f"{row['seed']}-trial-{index}")
     def test_explicit_pause_is_not_parse_failure_or_completion(self):
         s,_,rows=self.run_case('pause')
         self.assertEqual(s['outcomes'],{'paused':12})

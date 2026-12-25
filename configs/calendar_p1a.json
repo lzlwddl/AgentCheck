@@ -1,5 +1,5 @@
 {
-  "protocol_version": "calendar-p1a-v1",
+  "protocol_version": "calendar-p1a-v2",
   "workspace": "/home/lzlwddl/AOS_research",
   "model": "Qwen3-14B",
   "base_url": "http://127.0.0.1:8016/v1",
