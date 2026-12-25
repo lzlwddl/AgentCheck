@@ -1,5 +1,11 @@
 # Roadmap
 
+P1c is the current locally completed engineering slice (0.2.0a3, not pushed). Read P1C_REPORT.zh-CN.md and P1C_REPRODUCTION.zh-CN.md. Identity-first UI, explicit keep/accept actions, a separately owned calendar host using the installed lightweight API, grouped checks/CI definitions and a same-input cheap-baseline comparison are delivered. No new models, real writes or task domains were added.
+
+The next gate is evidence from authorized read-only external trials:5 new users (target4 within5minutes),3 independent developers (target2 within60minutes), then2 teams over2weeks if available. These are planned criteria, not obtained participants or timings. Use studies/p1c_comparison/TRIAL_PROTOCOL.md and blank forms; human truth must be independent and bound to the exact proposal input. First determine whether trusted confirmation already exists and whether the host can simply lock fields. The current strong host rule ties AgentCheck on synthetic inputs; no product advantage is established. Keep the lightweight library and pause platform/cross-domain investment unless actual adoption and incremental utility justify it. No automatic push is authorized.
+
+Historical P1b milestone follows; it is no longer the active handoff.
+
 P1b is the current completed slice (0.2.0a2, published by explicit user instruction): explicit-time validation, transactional confirmations, recovery from missing confirmation, actual local tool capture, real-history A and synthetic B/C, ordinary-language UI and real desktop/mobile browser evidence. Read P1B_REPORT.zh-CN.md. The next decision is an external-user trial or a scoped real-host integration review; no external trial is claimed yet. Do not expand to another task type or run more models merely to obtain reward-hacking positives. Later development still does not automatically authorize publication.
 
 The P1a predecessor prioritized one standalone calendar checker/local host, deterministic counterexamples, clean installation and a one-task real-model tool chain over the broader historical benchmark backlog below. See P1A_REPORT.zh-CN.md. Preserve scoped UNKNOWN and independent latest confirmations. Main model V2 had no wrong-passing exposure; do not seek positives by changing tasks or budgets.

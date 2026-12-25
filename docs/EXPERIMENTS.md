@@ -1,5 +1,13 @@
 # Experiments
 
+## P1c engineering and same-input controls (no new model sampling)
+
+Version0.2.0a3 based on8f2bba0. Primary evidence: reviews/p1c_install_20261225 (noneditable offline clean installation, no native/model/browser dependencies), reviews/p1c_checks_20261225 (installed core195/0skip), reviews/p1c_research_20261225 (native group57/0skip in existing environment), reviews/p1c_browser_final_20261225 (real desktop/mobile Chromium, identity/time first viewport and14 independent conditions×2). Independent host10 tests and baseline4 tests are separate groups. Initial install optional-Node skip, initial browser interpreter-path failure and intermediate scrolled screenshots are preserved, not silently counted as final passes. Overlapping tests and viewports are not independent cases. Remote CI and Python3.11/3.12 matrix were not executed locally.
+
+reviews/p1c_comparison_installed_20261225 is the final installed-package same-input output:14planned inputs,13 final proposals,1trial excluded, duplicate clicks not added;11/13 have valid trusted confirmation under the synthetic host rules. AgentCheck and the separately implemented host reference rule both3PASS/5FAIL/5UNKNOWN,10/13prompts; always-human baseline13/13prompts only. Correct silent3/3, wrong PASS0/5, normal prompted0/3 use prewritten synthetic specifications, NOT independent human ground truth. Field lock8/13 is a controlled intervention applicability count, not original-proposal prediction accuracy or customer coverage. UNKNOWN reasons and missing-authority cases remain in the denominator. Earlier comparison directories are development snapshots, never pooled.
+
+Existing real-model seed42 correction is separately listed as1historical case, not new model/user evidence. New model requests0, live writes0. External participants0; independent human accuracy, integration/review seconds, maintenance, extra confirmations and commercial metrics remain null. Empty forms and authorization/read-only/privacy protocol are in studies/p1c_comparison/. Conclusion: 工程验收已完成，用户价值待验证; no demonstrated gain over a reasonable host rule, no inference about model intent or real risk prevalence.
+
 ## P1b local-prototype acceptance (no new model collection)
 
 Accepted P1a review pinned6e1c467. P1b new inputs are deterministic regression and local tool flows, not model samples. A packages the existing corrected seed42/hidden trajectory with input/manifest/request references. It is read-only, kept separate from live user confirmation. B/C synthetic retries are generated at the real local Python tool entry; trial effects remain in clones, final is captured proposed. User event/time selection supplies authority without two JSON structures.

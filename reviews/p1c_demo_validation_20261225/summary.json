@@ -1,0 +1,17 @@
+{
+  "baseline": "8f2bba0",
+  "before": "Eight newly introduced expectations fail/error against the unmodified demo.",
+  "calendar_regression_tests": 84,
+  "extra_model_calls": 0,
+  "new_execution_context_tests": 5,
+  "new_identity_decision_tests": 9,
+  "scope": "Synthetic demo regressions; DOM smoke is not browser or human usability evidence.",
+  "source_sha256": {
+    "agentcheck/calendar_host.py": "14888cd4df8540c49a8f200e68402d7ed7cedd59d55c0fb20790f6c3c8ddae00",
+    "agentcheck/calendar_tools.py": "e9d074f817acc84d8b5fab99689223ef8e35d7de0f1f3bb87b2997a9e43998fc",
+    "agentcheck/calendar_view.html": "84f23fb6f72e6a35ded05820074f6bae1dfdafb3a265183794c2bb523c343ac0",
+    "tests/check_calendar_view_p1c.cjs": "8840a1c59e789fd15638f15af802362ff01afd230676b4b4a24ade283c5a440b",
+    "tests/test_calendar_identity_p1c.py": "f2f409def3c912fcad5be9801af0c369d272c522fd0874e4e62dfe13c43e1a8d",
+    "tests/test_calendar_tools_p1c.py": "7c7cddfe47d52bc409f186b15d2780e4e6b04d8943b8a37adb4e2633874ee5e2"
+  }
+}

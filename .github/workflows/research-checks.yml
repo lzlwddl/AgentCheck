@@ -1,0 +1,16 @@
+name: Optional native research checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: [self-hosted, agentcheck-research]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run only on a preprovisioned native-benchmark runner
+        env:
+          LOGURU_LEVEL: ERROR
+          LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+        run: |
+          python scripts/run_checks.py --group research --report artifacts/ci-research.json

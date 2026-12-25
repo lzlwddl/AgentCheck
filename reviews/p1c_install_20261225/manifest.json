@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "9daa82b15bec7641df2c19ff9eda5bdf33f7f4783da40d131c22c89d689669d1",
+    "installation.json": "eee307ae71bcb5c37d31ae53d762fc4c070242b0ce6e7f5b1010b105cddcfc6b",
+    "installed_core.json": "6b88889107474df71baa1c47301ecd3b1965e1f7b5d747fd227b5b0386bf184c",
+    "installed_core.log": "715c7764c42dd3a43103f648b5c7a18fc818c50e552478a4a33fab232f0aa736"
+  }
+}

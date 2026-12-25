@@ -1,0 +1,17 @@
+test_both_stale_versions_do_not_override_current_host_revision (test_calendar_host.CalendarHostIntegrationTests.test_both_stale_versions_do_not_override_current_host_revision) ... ok
+test_cli_and_export_share_exact_result (test_calendar_host.CalendarHostIntegrationTests.test_cli_and_export_share_exact_result) ... ok
+test_confirmation_requires_host_token (test_calendar_host.CalendarHostIntegrationTests.test_confirmation_requires_host_token) ... ok
+test_default_example_catches_early_hour_with_bound_feedback (test_calendar_host.CalendarHostIntegrationTests.test_default_example_catches_early_hour_with_bound_feedback) ... ok
+test_executor_cannot_replace_confirmed_store (test_calendar_host.CalendarHostIntegrationTests.test_executor_cannot_replace_confirmed_store) ... ok
+test_executor_cannot_self_sign_or_replace_feedback_history (test_calendar_host.CalendarHostIntegrationTests.test_executor_cannot_self_sign_or_replace_feedback_history) ... ok
+test_export_escapes_script_endings_and_uses_text_nodes (test_calendar_host.CalendarHostIntegrationTests.test_export_escapes_script_endings_and_uses_text_nodes) ... ok
+test_host_assigns_revision_and_executor_cannot_supply_it (test_calendar_host.CalendarHostIntegrationTests.test_host_assigns_revision_and_executor_cannot_supply_it) ... ok
+test_local_check_never_calls_model_or_network (test_calendar_host.CalendarHostIntegrationTests.test_local_check_never_calls_model_or_network) ... ok
+test_page_executes_and_displays_unsupported_field_even_with_no_missing (test_calendar_host.CalendarHostIntegrationTests.test_page_executes_and_displays_unsupported_field_even_with_no_missing) ... ok
+test_receive_payloads_and_snapshots_are_copied (test_calendar_host.CalendarHostIntegrationTests.test_receive_payloads_and_snapshots_are_copied) ... ok
+test_replaceable_new_event_and_quarter_hour (test_calendar_host.CalendarHostIntegrationTests.test_replaceable_new_event_and_quarter_hour) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.184s
+
+OK

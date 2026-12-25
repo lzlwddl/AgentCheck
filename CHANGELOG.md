@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0a3 — P1c local alpha — 2026-12-25
+
+Local engineering delivery only; not pushed. **工程验收已完成，用户价值待验证。**
+
+- Show independently resolved expected/actual event identities and time/scope differences; add explicit keep/accept actions, stale-proposal recheck and unchanged-confirmation handling.
+- Add an independent appointment host with its own data/forms/tools/connection using the installed unchanged calendar checker; retain unknown fields and separate trial/presentation/business status.
+- Add same-input cheap controls, direct-lock applicability, honest missing human metrics, read-only trial protocol and empty external-validation forms. A reasonable host rule ties AgentCheck on13 synthetic final proposals; no superiority claim.
+- Deliver grouped installed core195, independent host10, native research57 and baseline4 passing checks, real desktop/mobile Chromium evidence, clean installation and CI definitions (remote CI not run).
+- Preserve historical sources/scorers/results, no new model sampling or real writes. External trials remain unperformed; retain a light library and defer platform expansion.
+
 ## v0.2.0a2 — P1b alpha — 2026-12-25
 
 Pushed to GitHub after explicit user authorization. The historical v0.2.0a1 tag

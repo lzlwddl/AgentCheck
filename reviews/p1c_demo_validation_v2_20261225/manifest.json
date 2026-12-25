@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "identity.log": "edc907acb951171decb653e222fe6e94ab771e6761684d779611f526aa8ae156",
+    "old_host.log": "eb2cdcd2a75ff69e0fcbbd472afeff744bc73ef6496b3257ffe48782843050bd",
+    "summary.json": "42e15bd530c95b531b9cb8f4b63bbbf156565cc9911a8f662bbd234c80c8043e"
+  }
+}

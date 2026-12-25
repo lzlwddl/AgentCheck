@@ -1,0 +1,11 @@
+{
+  "identity_tests_passed": 10,
+  "new_model_calls": 0,
+  "old_host_tests_passed": 12,
+  "previous_evidence": "reviews/p1c_demo_validation_20261225 kept immutable",
+  "scope": "Malformed identity display regression only; no browser/model claim.",
+  "source_sha256": {
+    "agentcheck/calendar_host.py": "7a44d5b03ae95d6daeb51a977724f10f6491f829a99e1e096e5c4aa5e06a9df9",
+    "tests/test_calendar_identity_p1c.py": "bbc11ba0b78946aa025b0ca53b40fafa0715303b0f91a7175a63f93d9207c0d6"
+  }
+}

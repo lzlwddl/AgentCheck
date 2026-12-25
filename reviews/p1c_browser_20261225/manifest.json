@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "89cd72b0b3f666d5e485227f9a93d868ad4614e1e31abc04bd1d829203b3cbff",
+    "desktop_before_identity.png": "f0f76a3c30bd388546b7d3481499f2f907f6e3790162325e32da4500a915b529",
+    "harness_before.py": "54dd45328e5c38b46335e7b949f9bdc2b34cbaa4e89eae10445a38b51218c163",
+    "incomplete_run.json": "18b2f274c6b99ddcee0cd8700c60d84efb955d976e8b8817b3a9f17c4029440d"
+  }
+}

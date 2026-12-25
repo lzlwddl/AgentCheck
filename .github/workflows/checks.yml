@@ -1,0 +1,33 @@
+name: Standalone checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python scripts/run_checks.py --group core --installed --report artifacts/ci-core.json
+  independent-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Run a separate copy against the installed package
+        run: |
+          cp -R examples/appointment_assistant "$RUNNER_TEMP/appointment-assistant"
+          cd "$RUNNER_TEMP/appointment-assistant"
+          python -m unittest discover -s tests -v

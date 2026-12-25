@@ -1,0 +1,2 @@
+{"passed":true,"status":"REVIEW","confirmed":"牙科检查","proposed":"牙科检查","difference":"","scope":"DOM smoke only"}
+{"passed":true,"status":"REVIEW","confirmed":"项目讨论（模拟）","proposed":"牙科检查","difference":"你确认的是项目讨论（模拟），助手准备改的是牙科检查。","scope":"DOM smoke only"}

@@ -1,0 +1,6 @@
+{
+  "status": "incomplete",
+  "reason": "Harness dereferenced the venv Python symlink, invoking base Python instead of installed environment. Baseline screenshot exists, current-host checks not executed.",
+  "correction": "Use absolute invocation path without resolving interpreter symlink. Application package is unchanged.",
+  "new_model_calls": 0
+}

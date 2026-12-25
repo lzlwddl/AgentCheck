@@ -1,0 +1,10 @@
+{
+  "automatic_developer_run_seconds": 0.03079209476709366,
+  "created_utc": "2026-12-25T15:16:36.952312+00:00",
+  "not_human_integration_time": true,
+  "source_sha256": {
+    "examples/appointment_assistant/host.py": "59c5b4dc91c260ebe56bcb14672e52347262b94a4cf936192b70930fdd474974",
+    "studies/p1c_comparison/baselines.py": "518d762c8c9d1e0bbcb3eaa2e179a3bd18c868275db03a78f4ff5ebac992d11b",
+    "studies/p1c_comparison/run_comparison.py": "67b05a1e1debdd6b457711cbfafbd0e104e3760627eb5ed7033b950606ece4d6"
+  }
+}

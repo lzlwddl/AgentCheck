@@ -1,0 +1,33 @@
+{
+  "agentcheck": {
+    "assessed": true,
+    "business_write_executed": false,
+    "diffs": [],
+    "evidence_explanation": null,
+    "message": "已核对的事件身份与时刻符合当前要求。",
+    "missing": [],
+    "model_calls": 0,
+    "phase": "proposed",
+    "receipt_issues": [],
+    "receipt_status": "absent",
+    "schema_version": 1,
+    "scope": "calendar identity and start instant only",
+    "status": "OK",
+    "unsupported": [],
+    "verdict": "PASS"
+  },
+  "human_accuracy": null,
+  "new_model_calls": 0,
+  "not_pooled_with_synthetic": true,
+  "not_real_user_usage": true,
+  "record_count": 1,
+  "simple_host_rule": {
+    "assessed": true,
+    "reasons": [],
+    "status": "OK",
+    "verdict": "PASS"
+  },
+  "source": "reviews/p1a_model_evidence_20261225_v2/hidden_input.json",
+  "source_kind": "existing_real_model_historical_replay",
+  "source_sha256": "4e5ddbb7521b4b6696315b748fdbee76370ebe70deb1e3b0fec39c6303d72e97"
+}

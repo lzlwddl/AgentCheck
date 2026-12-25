@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "missing",
+      "exit": 0,
+      "stdout": "{\"passed\":true,\"status\":\"UNKNOWN\",\"headline\":\"请先确认这次改期要求\",\"recoverable\":true,\"scope\":\"DOM smoke; no model or browser claim\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "updated",
+      "exit": 0,
+      "stdout": "{\"passed\":true,\"status\":\"UNKNOWN\",\"headline\":\"要求已更新，当前提案待重新核对\",\"recoverable\":false,\"scope\":\"DOM smoke; no model or browser claim\"}\n",
+      "stderr": ""
+    },
+    {
+      "case": "unchanged",
+      "exit": 0,
+      "stdout": "{\"passed\":true,\"status\":\"UNKNOWN\",\"headline\":\"要求已更新，当前提案待重新核对\",\"recoverable\":false,\"scope\":\"DOM smoke; no model or browser claim\"}\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "Updated test expectation for P1c confirmation wording; no new product behavior or model calls."
+}

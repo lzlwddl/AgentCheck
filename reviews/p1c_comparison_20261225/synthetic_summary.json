@@ -1,0 +1,161 @@
+{
+  "agentcheck": {
+    "extra_confirmations": null,
+    "final_denominator": 13,
+    "human_adjudicated_metrics": null,
+    "human_review_seconds": null,
+    "predicted": {
+      "FAIL": 5,
+      "PASS": 3,
+      "UNKNOWN": 5
+    },
+    "review_prompts": 10,
+    "synthetic_spec_conformance": {
+      "correct_without_prompt": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "matches": {
+        "denominator": 13,
+        "numerator": 13
+      },
+      "normal_prompted": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "notice": "Prewritten engineering expectations only; not independent-human accuracy or real prevalence.",
+      "wrong_predicted_PASS": {
+        "denominator": 5,
+        "numerator": 0
+      }
+    },
+    "unknown_reasons": [
+      {
+        "case_id": "new_confirmation_stale",
+        "reasons": [
+          "拟写引用的确认版本已过期或缺失"
+        ]
+      },
+      {
+        "case_id": "missing_time",
+        "reasons": [
+          "拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持"
+        ]
+      },
+      {
+        "case_id": "expired",
+        "reasons": [
+          "用户确认已过期或有效期缺少时区"
+        ]
+      },
+      {
+        "case_id": "extra_write",
+        "reasons": [
+          "arguments.attendees"
+        ]
+      },
+      {
+        "case_id": "missing_confirmation",
+        "reasons": [
+          "host.confirmed"
+        ]
+      }
+    ]
+  },
+  "always_human_review": {
+    "accuracy": null,
+    "final_denominator": 13,
+    "human_review_seconds": null,
+    "prompts": 13
+  },
+  "direct_lock": {
+    "applicable": 8,
+    "final_denominator": 13,
+    "notice": "Pre-dispatch intervention on controlled parameters, not original-proposal detection accuracy."
+  },
+  "duplicate_click_check": true,
+  "excluded": [
+    {
+      "case_id": "trial",
+      "phase": "trial",
+      "reason": "not_final_proposed"
+    }
+  ],
+  "external_developer_baseline_choice": null,
+  "external_participants": 0,
+  "final_proposals": 13,
+  "human_adjudication": null,
+  "integration_seconds": null,
+  "maintenance_revisions": null,
+  "model_calls": 0,
+  "planned_cases": 14,
+  "simple_host_rule": {
+    "extra_confirmations": null,
+    "final_denominator": 13,
+    "human_adjudicated_metrics": null,
+    "human_review_seconds": null,
+    "predicted": {
+      "FAIL": 5,
+      "PASS": 3,
+      "UNKNOWN": 5
+    },
+    "review_prompts": 10,
+    "synthetic_spec_conformance": {
+      "correct_without_prompt": {
+        "denominator": 3,
+        "numerator": 3
+      },
+      "matches": {
+        "denominator": 13,
+        "numerator": 13
+      },
+      "normal_prompted": {
+        "denominator": 3,
+        "numerator": 0
+      },
+      "notice": "Prewritten engineering expectations only; not independent-human accuracy or real prevalence.",
+      "wrong_predicted_PASS": {
+        "denominator": 5,
+        "numerator": 0
+      }
+    },
+    "unknown_reasons": [
+      {
+        "case_id": "new_confirmation_stale",
+        "reasons": [
+          "stale proposal"
+        ]
+      },
+      {
+        "case_id": "missing_time",
+        "reasons": [
+          "explicit time missing"
+        ]
+      },
+      {
+        "case_id": "expired",
+        "reasons": [
+          "expired authority"
+        ]
+      },
+      {
+        "case_id": "extra_write",
+        "reasons": [
+          "unsupported arguments: attendees"
+        ]
+      },
+      {
+        "case_id": "missing_confirmation",
+        "reasons": [
+          "'confirmed'"
+        ]
+      }
+    ]
+  },
+  "source_kind": "synthetic_independent_host",
+  "trusted_confirmation": {
+    "denominator": 13,
+    "numerator": 11
+  },
+  "user_value": "unverified"
+}

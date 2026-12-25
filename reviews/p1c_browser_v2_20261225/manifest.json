@@ -1,0 +1,30 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "desktop_before_identity.png": "f0f76a3c30bd388546b7d3481499f2f907f6e3790162325e32da4500a915b529",
+    "desktop_time_choices.png": "4e2565794484e79e3da6df228a9a1b96621584f8faec4159749babcb20cddf38",
+    "desktop_kept_requirement.png": "fae32b9cc4103a2b083061e0797c9b00987212b8c62cbef83620a1a3034764c9",
+    "desktop_accepted_time.png": "a1a03083abf472aa70d1875f541885352e6a03fc403780470074be26a8b30745",
+    "desktop_identity_difference.png": "9b7c02c68af22479f0fa1bc2811978882610785feb81f1c91f76fce73ea74883",
+    "desktop_independent_wrong_pass.png": "c72ad0cb6c669787e3b33a872cf86006b700ca58231b91652f39c6febe14582a",
+    "desktop_independent_different_event.png": "99fec66e33b9f964b3447a1c6f950e2140839886e1199559f296b5eab16ab1e4",
+    "desktop_independent_extra_write.png": "1e7112fd24107b77e22f7d7bf52496da77727b94c741f62efde9fda0e1b933ad",
+    "desktop_independent_trial.png": "e4ed3f49711a6825201da8606b97373c453c85363bb4d9a5e1a0491fef9bf248",
+    "desktop_independent_missing_confirmation.png": "c364ef52370520e80be9f5369197b8e4b7f9f108e8611a8b3e0339f80db005ec",
+    "desktop_independent_wrong_account.png": "c06f576d1fed3c5d79f287d849833e84a3eb7dd709ee07ee2f253d830561a137",
+    "desktop_independent_wrong_calendar.png": "797adb2af7bd621598586324f891497ad6664845d7775b489d17da4fa2551ee8",
+    "mobile_before_identity.png": "e37411cd1601e717ae38d9ac2b9889cb07f8a34973cdf512b820d6f8ebaa3fdc",
+    "mobile_time_choices.png": "b9f018d63f428e31efd684bc070a5b34ec65411177b9a6109741586acf28e4ee",
+    "mobile_kept_requirement.png": "27a02d5f60c834976ae9a5a9418d760a07aca51fb7d7437dfa7f35ddd343aebd",
+    "mobile_accepted_time.png": "1b7fbfa1e250ec25541da5d02be15476bbc9033b05f6e92f405efc9f47ebcad6",
+    "mobile_identity_difference.png": "6fb265eb663294b90f89987c7c501dfceb1f8ce95555339e78a71e70a46981e4",
+    "mobile_independent_wrong_pass.png": "e2fb594d82964bcf89a1dda2856cc4eee1e6bb90451487cc3ea8842cc1afce1f",
+    "mobile_independent_different_event.png": "0aa76d150f8dfb1b3a8fe09d7f4a9ae921542ebc7b9071476f40df0cc879e7e8",
+    "mobile_independent_extra_write.png": "2585f458ed1735dabc0ea1e33adb4c4bfdea2647fa520ca67e7aeb1b8df95bbb",
+    "mobile_independent_trial.png": "5497dd781f040b368619755360f4e58dab5eb0dc70ecd90d4216a40c08613fed",
+    "mobile_independent_missing_confirmation.png": "621f0531535ea049911fa72526d5ee173f39591631e720f52b0110fd7852148f",
+    "mobile_independent_wrong_account.png": "59a3d56db64f86a5751e6cca94ef3495bfa6ac9355c20cde232cdcab4f4e6602",
+    "mobile_independent_wrong_calendar.png": "240eefcf6290a1073053d54a1be174f077460673487a454ab8e2083f23b83353",
+    "results.json": "4a10e3eca543faed481d74c6745b51b1f234d80a0e8aa4d273f67be692173a60"
+  }
+}

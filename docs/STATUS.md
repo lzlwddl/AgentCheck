@@ -1,5 +1,17 @@
 # Status — 2026-12-25
 
+## P1c current local handoff — 0.2.0a3
+
+**工程验收已完成，用户价值待验证。** [一页建议](P1C_REPORT.zh-CN.md)与[改动和复现](P1C_REPRODUCTION.zh-CN.md)是当前入口；已发布P1b保持原样，本轮仅本地提交、不推送。
+
+主区独立展示用户确认与实际提案的对象、范围、日期、时刻及时区；同为09:00的不同预约可直接区分。保留原要求只暂停偏离提案；接受新时间必须明确确认并重新核对；有效同值确认不虚增版本。已安装轻量包被拥有自有数据、表单、连接身份和工具的第二宿主复用，未修改check_calendar或原生评分器。未知写入字段完整保留，试选OK不构成最终PASS或写入许可。
+
+已安装核心195项通过/0跳过，独立宿主10项通过，既有研究环境原生组57项通过，对照规则4项通过。首次安装检查跳过1项可选Node smoke，最终补跑通过，保留两次记录。真实Chromium在1280×900与390×844通过首屏/动作回归，独立宿主14合成条件×2视口与CLI一致；截图、重复运行和测试子集不增加业务样本。
+
+同输入对照13个最终提案，另1个试选排除；可信确认11/13。AgentCheck与合理宿主规则同为PASS3/FAIL5/UNKNOWN5、提示10/13；每次人工复核基线提示13/13。合成规范下错误判PASS0/5、正常提醒0/3、正确静默3/3，不是独立人工准确率或实际风险发生率。字段锁定8/13可用是受控干预范围，不是客户覆盖率。真实模型纠正历史1例另列；新增模型调用0，真实写入0。
+
+外部用户/开发者/团队均0，人工接入工时、额外确认、复核耗时、留存、预算和付费意愿未知。已交付授权只读试用协议和空表，不代填。下一步为真实试用和合理替代方案选择；若锁定足够，优先锁定并保留轻量库，暂缓平台。远端CI及Python3.11/3.12矩阵未执行，见[测试分组](TESTING.md)。
+
 ## P1b current local prototype
 
 Version0.2.0a2 is published after a separate explicit user push instruction. [P1B_REPORT.zh-CN.md](P1B_REPORT.zh-CN.md) and [P1B_REPRODUCTION.zh-CN.md](P1B_REPRODUCTION.zh-CN.md) supersede P1a as the active development handoff. Historical GitHub v0.2.0a1 remains unchanged. The product is called a local calendar-rescheduling check prototype. Sealed validation snapshots retain their original pre-publication status; no evidence is rewritten for publishing.

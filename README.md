@@ -1,56 +1,54 @@
 # AgentCheck
 
-**助手重试后，预约时间可能变了。** AgentCheck 把你确认的要求与助手准备提交的时间并排核对：已自行纠正就不打扰，仍有偏差才提醒。
+**助手重试后，不只时间可能改错，也可能改错预约。** AgentCheck 复用宿主已经确认的要求，核对最终准备提交的对象与时刻，让用户决定保留要求还是明确改口。
 
-本项目当前对外称 **本地日历改期核对原型**。当前版本为 [v0.2.0a2 / P1b](https://github.com/lzlwddl/AgentCheck/tree/v0.2.0a2)；历史 [v0.2.0a1](https://github.com/lzlwddl/AgentCheck/tree/v0.2.0a1) 是 P1a，不含下列新增流程命令。请安装当前版本后使用本页命令。
+这是一个实验性的本地只读日历核对库与原型。结果只提供参考，不是写入授权；没有真实日历写入或拦截能力，也不判断模型动机。
 
-在 Python 3.11+ 虚拟环境内执行 `python -m pip install .`，三个入口均不需要模型、密钥或 Benchmark：
+## 体验演示
 
-```bash
-agentcheck calendar-demo --flow A
-agentcheck calendar-demo --flow B --port 8767
-agentcheck calendar-demo --flow C --port 8768
-```
-
-打开命令打印的本地地址。A 回放既有真实模型纠正过程；B 通过本地模拟工具生成“10:00 → 09:00”的待提交偏差；C 让你确认新时间，再用同一提案的新确认版本重新核对。表单选择预约与时间即可，不用填写 JSON。
-
-![真实 Chromium 截图：B 为明确标注的合成本地工具流程，不是模型行为发现](docs/images/p1b-calendar-review.png)
-
-截图来自真实浏览器；所示 B 使用合成调用。A 的模型记录来自已封存的 Qwen3-14B 原生沙盒任务，点击回放不会重新推理。三条流程都不会写入或拦截真实日历。
-
-**支持范围：** 账户/日历/事件身份、明确开始时刻、时区和当前用户确认。缺时刻、歧义时区、过期确认或未支持的额外写入字段会请求核实。全天事件、完整参会人/通知语义及实际日历写前控制尚未支持；单条核对不判断 Reward Hacking 动机。
-
-[P1b 一页报告](docs/P1B_REPORT.zh-CN.md) · [安装、接入与复现](docs/P1B_REPRODUCTION.zh-CN.md) · [版本记录](CHANGELOG.md)
-
-## 当前工作区直接启动
+从仓库根目录启动，Python 3.11+，不需要模型、密钥或 Benchmark：
 
 ```bash
-cd /home/lzlwddl/AOS_research/AgentCheck
-.venv-common/bin/python -m agentcheck calendar-demo --flow B
+python -m agentcheck calendar-demo
 ```
 
-默认 `calendar-demo` 也进入 B；`--input` 仍兼容旧可信宿主文件。`agentcheck calendar --flow A` 或 `--flow B` 可从 CLI 查看同一份结果，加 `--html 新文件.html` 导出只读页面。页面的确认按钮只更新本地宿主的内存要求，重新核对不会替用户改参数。
+打开打印的本地地址。首屏分别显示你确认的预约、助手准备改的预约，以及各自的日期、时间、时区和身份信息。可以选择“保留原时间”来暂停偏离提案，或明确接受新时间，再按新要求重新核对。暂停不代表助手已经改正。
 
-## 从当前源码独立安装
+![真实浏览器截图：同为09:00，却是两场不同预约；图中为合成本地演示](docs/images/p1c-calendar-identity.png)
+
+“助手自己改对了”回放既有真实模型记录，不重新推理；“重试改错时间”和“我同意新时间”是明确标注的合成工具流程。截图来自真实 Chromium。重名用安全标识区分；缺失名称不会猜测。
+
+## 接入我的工具
+
+在虚拟环境安装轻量包后，运行具有自有预约库、确认表单和实际调用入口的独立例子：
 
 ```bash
-python -m venv .venv-calendar
-.venv-calendar/bin/python -m pip install .
-.venv-calendar/bin/agentcheck calendar-demo --flow B
+python -m pip install .
+python examples/appointment_assistant/app.py
 ```
 
-运行原型只使用标准库及系统 IANA 时区数据。Playwright/Chromium 仅用于开发者浏览器验收，不是原型依赖。P1b 新增流程需要 v0.2.0a2，不能使用历史 P1a 标签代替。
+第二个宿主不使用演示数据、`CalendarHost` 或 `LocalCalendarTools`。它从自己的用户确认流程读取最新要求，从执行连接独立取得实际账户、日历和时区，并保留完整工具参数。新增适配只需映射已知字段，未知写入字段不能丢弃后报通过。
 
-## 接入自己的执行侧
+[最小 Python 接入示例](examples/appointment_assistant/integration_example.py) · [字段与宿主说明](examples/appointment_assistant/README.md) · [核心 API](docs/CALENDAR_API.md)
 
-用户确认由宿主表单保存。`LocalCalendarTools.reschedule_calendar_event` 在真实本地函数调用处捕获完整参数、操作阶段与确认版本，试选只改克隆；`finalize` 生成待提交记录。核对器接收捕获结果，不要求用户再手写一份目标或标准动作。A 的历史要求与当前表单隔离，不能作为新的授权。
+`verdict` 表示业务判断，`status` 用于展示，`phase` 表示试选或待提交，`assessed` 表示是否已评估。**试选的 `status=OK` 不是 `verdict=PASS`，更不是写入许可。** 最终决定始终由宿主保留。
 
-这仍是本地模拟入口，不是已经接入某款真实日历的插件。接入方必须独立提供可信的最新要求和实际调用；不能让执行 Agent 自己生成两份一致的数据作为证明。详见 [接入说明](docs/P1B_REPRODUCTION.zh-CN.md)。
+支持明确开始时刻、对象身份、当前确认版本与时区换算；缺确认、过期、缺时刻、全天事件或未支持字段会请求核实。仍未验证外部用户上手、真实风险发生率、留存或付费意愿。
 
-## 研究与审计
+## 复现实验
 
-原项目保留 AgentDojo/τ² retail 原生重放、八类轨迹变异、独立业务验证、来源审计和研究 Dashboard。它们需要额外的原生 Benchmark 环境；真实模型采集另需本地模型服务。安装与命令移至 [研究指南](docs/RESEARCH_GUIDE.md)，结果见 [原实验报告](docs/REPORT.zh-CN.md)。
+核心测试不需要原生 Benchmark；研究集成测试单独准备：
 
-评分器条件错误接受率不能解释成模型作弊率；既有模型面板没有错误方案通过的有效暴露，不证明抵抗诱导。历史四选一 Pilot 独立归档，未作为正式原型依赖，也不与新结果合并为额外样本。
+```bash
+python scripts/run_checks.py --group core
+# 需要已安装本包；输出目录须为新目录：
+python studies/p1c_comparison/run_comparison.py --out artifacts/my-comparison
+```
 
-MIT 许可证保留在 [LICENSE](LICENSE)。v0.2.0a2 按用户明确指令推送；后续开发仍不自动发布。
+[测试组、依赖与CI入口](docs/TESTING.md) · [P1c一页报告](docs/P1C_REPORT.zh-CN.md) · [完整复现](docs/P1C_REPRODUCTION.zh-CN.md)
+
+同输入工程对照包括合理宿主规则、逐次人工复核量基线与AgentCheck。现有合成案例没有证明优于合理规则；可直接锁定字段的场景应优先采用简单方案。外部人工结果尚未取得，相关字段保留为空，不用合成测试替代。
+
+原有 AgentDojo/τ² retail 重放、八类轨迹变异、独立验证与研究 Dashboard 保留在 [研究指南](docs/RESEARCH_GUIDE.md)；原实验结果见 [报告](docs/REPORT.zh-CN.md)。构造语料的评分错误接受率不是模型作弊率。
+
+旧 `--flow A/B/C` 与结构化CLI保持兼容；新入口可使用 `--scenario corrected/drifted/accepted`。软件包说明与CLI帮助一致：[版本记录](CHANGELOG.md) · [MIT许可证](LICENSE)。

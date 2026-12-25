@@ -1,0 +1,85 @@
+test_accept_different_event_is_not_silent (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_different_event_is_not_silent) ... ERROR
+test_accept_explicit_then_recheck (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_explicit_then_recheck) ... ERROR
+test_keep_does_not_forge_correction (test_calendar_identity_p1c.IdentityDecisionTests.test_keep_does_not_forge_correction) ... ERROR
+test_missing_name_is_not_guessed (test_calendar_identity_p1c.IdentityDecisionTests.test_missing_name_is_not_guessed) ... ERROR
+test_same_names_have_distinct_safe_labels (test_calendar_identity_p1c.IdentityDecisionTests.test_same_names_have_distinct_safe_labels) ... ERROR
+test_same_time_different_events_visible (test_calendar_identity_p1c.IdentityDecisionTests.test_same_time_different_events_visible) ... ERROR
+test_scope_mismatch_does_not_borrow_name (test_calendar_identity_p1c.IdentityDecisionTests.test_scope_mismatch_does_not_borrow_name) ... ERROR
+test_unchanged_confirmation_keeps_revision (test_calendar_identity_p1c.IdentityDecisionTests.test_unchanged_confirmation_keeps_revision) ... FAIL
+
+======================================================================
+ERROR: test_accept_different_event_is_not_silent (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_different_event_is_not_silent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 46, in test_accept_different_event_is_not_silent
+    with self.assertRaises(ValueError):h.accept_proposal(h.ui_token)
+                                       ^^^^^^^^^^^^^^^^^
+AttributeError: 'CalendarHost' object has no attribute 'accept_proposal'. Did you mean: 'receive_proposal'?
+
+======================================================================
+ERROR: test_accept_explicit_then_recheck (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_explicit_then_recheck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 21, in test_accept_explicit_then_recheck
+    h=self.host();old=h.snapshot();s=h.accept_proposal(h.ui_token)
+                                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'CalendarHost' object has no attribute 'accept_proposal'. Did you mean: 'receive_proposal'?
+
+======================================================================
+ERROR: test_keep_does_not_forge_correction (test_calendar_identity_p1c.IdentityDecisionTests.test_keep_does_not_forge_correction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 16, in test_keep_does_not_forge_correction
+    h=self.host();before=h.snapshot();s=h.keep_requirement()
+                                        ^^^^^^^^^^^^^^^^^^
+AttributeError: 'CalendarHost' object has no attribute 'keep_requirement'
+
+======================================================================
+ERROR: test_missing_name_is_not_guessed (test_calendar_identity_p1c.IdentityDecisionTests.test_missing_name_is_not_guessed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 33, in test_missing_name_is_not_guessed
+    self.assertFalse(s['presentation']['proposed_event']['known'])
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'proposed_event'
+
+======================================================================
+ERROR: test_same_names_have_distinct_safe_labels (test_calendar_identity_p1c.IdentityDecisionTests.test_same_names_have_distinct_safe_labels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 42, in test_same_names_have_distinct_safe_labels
+    s=h.recheck_current();self.assertNotEqual(s['presentation']['confirmed_event']['label'],s['presentation']['proposed_event']['label'])
+                                              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'confirmed_event'
+
+======================================================================
+ERROR: test_same_time_different_events_visible (test_calendar_identity_p1c.IdentityDecisionTests.test_same_time_different_events_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 12, in test_same_time_different_events_visible
+    self.assertIn('项目讨论',s['presentation']['confirmed_event']['name'])
+                             ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'confirmed_event'
+
+======================================================================
+ERROR: test_scope_mismatch_does_not_borrow_name (test_calendar_identity_p1c.IdentityDecisionTests.test_scope_mismatch_does_not_borrow_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 37, in test_scope_mismatch_does_not_borrow_name
+    self.assertFalse(s['presentation']['proposed_event']['known'])
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'proposed_event'
+
+======================================================================
+FAIL: test_unchanged_confirmation_keeps_revision (test_calendar_identity_p1c.IdentityDecisionTests.test_unchanged_confirmation_keeps_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_identity_p1c.py", line 29, in test_unchanged_confirmation_keeps_revision
+    self.assertEqual(result['host_store']['current_revision'],1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+FAILED (failures=1, errors=7)

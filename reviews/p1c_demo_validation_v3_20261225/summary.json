@@ -1,0 +1,15 @@
+{
+  "added_authority_renewal_cases": 2,
+  "identity_tests_passed": 12,
+  "new_model_calls": 0,
+  "previous_evidence_untouched": [
+    "reviews/p1c_demo_validation_20261225",
+    "reviews/p1c_demo_validation_v2_20261225"
+  ],
+  "scope": "Explicit renewal of expired/stale same-value confirmations; synthetic unit validation, no browser/model/human claim.",
+  "source_sha256": {
+    "agentcheck/calendar_host.py": "042f50b0eecc3a43bb0361d32801707d5a1381b80f18d152950caa1f2492df98",
+    "agentcheck/calendar_view.html": "2d1282521b8c50d7a1000698bf703c67c7794f442ec3123b07ca1ca43508fafe",
+    "tests/test_calendar_identity_p1c.py": "93c05ce7bd4bd13404fe2e17150b669b13950907f275f93628b74bdb5956fbce"
+  }
+}

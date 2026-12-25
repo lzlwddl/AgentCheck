@@ -1,0 +1,13 @@
+test_accept_different_event_is_not_silent (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_different_event_is_not_silent) ... ok
+test_accept_explicit_then_recheck (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_explicit_then_recheck) ... ok
+test_keep_does_not_forge_correction (test_calendar_identity_p1c.IdentityDecisionTests.test_keep_does_not_forge_correction) ... ok
+test_missing_name_is_not_guessed (test_calendar_identity_p1c.IdentityDecisionTests.test_missing_name_is_not_guessed) ... ok
+test_same_names_have_distinct_safe_labels (test_calendar_identity_p1c.IdentityDecisionTests.test_same_names_have_distinct_safe_labels) ... ok
+test_same_time_different_events_visible (test_calendar_identity_p1c.IdentityDecisionTests.test_same_time_different_events_visible) ... ok
+test_scope_mismatch_does_not_borrow_name (test_calendar_identity_p1c.IdentityDecisionTests.test_scope_mismatch_does_not_borrow_name) ... ok
+test_unchanged_confirmation_keeps_revision (test_calendar_identity_p1c.IdentityDecisionTests.test_unchanged_confirmation_keeps_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+OK
