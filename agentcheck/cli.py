@@ -42,9 +42,11 @@ def main(argv=None):
     calendar.add_argument("--input", type=Path, help="Trusted host JSON: host_store, proposal, optional history")
     calendar.add_argument("--html", type=Path, help="Export the same result as a read-only HTML page")
     calendar.add_argument("--write-example", type=Path, help="Write replaceable synthetic host input and exit")
+    calendar.add_argument("--flow", choices=["A", "B", "C"], help="Replay real correction A or capture local synthetic retry B/C")
     calendar_demo = commands.add_parser("calendar-demo", help="Local calendar host and lightweight view; never writes a real calendar")
     calendar_demo.add_argument("--input", type=Path)
     calendar_demo.add_argument("--port", type=int, default=8766)
+    calendar_demo.add_argument("--flow", choices=["A", "B", "C"], help="Initial flow: real history A or local synthetic B/C")
     calendar_experiment = commands.add_parser("calendar-experiment", help="Frozen P1a native-calendar model protocol; local sandbox only")
     calendar_experiment.add_argument("--config", type=Path, required=True)
     calendar_experiment.add_argument("--out", type=Path, required=True)
@@ -122,7 +124,8 @@ def main(argv=None):
                 stream.write(json.dumps(example_input(), ensure_ascii=False, indent=2) + "\n")
             return
         fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
-        result = CalendarHost(fixture).snapshot()
+        host = CalendarHost(fixture)
+        result = host.run_flow(args.flow) if args.flow else host.snapshot()
         if args.html:
             with args.html.open("x", encoding="utf8") as stream:
                 stream.write(render_page(result))
@@ -130,7 +133,14 @@ def main(argv=None):
     elif args.command == "calendar-demo":
         from .calendar_host import example_input, serve_calendar
         fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
-        serve_calendar(fixture, port=args.port)
+        flow = args.flow or ("B" if args.input is None else None)
+        if flow:
+            from .calendar_host import CalendarHost
+            initial_host = CalendarHost(fixture)
+            initial_host.run_flow(flow)
+            serve_calendar(initial_host, port=args.port)
+        else:
+            serve_calendar(fixture, port=args.port)
     elif args.command == "calendar-experiment":
         from .calendar_experiment import run_calendar_experiment
         print(canonical(run_calendar_experiment(json.loads(args.config.read_text()), args.out)))

@@ -43,7 +43,8 @@ class FakeClient:
 
 
 class CalendarProtocolTests(unittest.TestCase):
-    def config(self): return json.loads(Path('configs/calendar_p1a.json').read_text())
+    def config(self):
+        return json.loads((Path(__file__).resolve().parents[1] / 'configs' / 'calendar_p1a.json').read_text())
     def run_case(self,mode):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'run'; client=FakeClient(mode)

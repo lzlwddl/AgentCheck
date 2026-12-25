@@ -4,7 +4,9 @@ The host is the trust boundary: it supplies its latest store, not a store author
 by the executing agent. JSON files are a local-host simulation, not authentication
 or a real calendar integration. No score, benchmark, or model is consulted.
 """
+from copy import deepcopy
 from datetime import datetime, timezone
+import re
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .io import digest
 
@@ -28,8 +30,18 @@ def make_receipt(proposal, passed, sequence):
 def _instant(value, zone_name, fold=None):
     if not isinstance(value, str) or not isinstance(zone_name, str) or not zone_name:
         raise ValueError('时间或 IANA 时区缺失')
-    zone = ZoneInfo(zone_name)
-    local = datetime.fromisoformat(value)
+    # datetime.fromisoformat accepts a date-only value as midnight. This tool
+    # requires an explicitly expressed time; never infer 00:00 from absence.
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:\d{2})?', value):
+        raise ValueError('缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持')
+    try:
+        zone = ZoneInfo(zone_name)
+    except (ZoneInfoNotFoundError, ValueError) as exc:
+        raise ValueError('IANA 时区无效；请使用 Asia/Shanghai 等有效时区') from exc
+    try:
+        local = datetime.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError('日期或时间无效；请检查日期是否存在及小时、分钟范围') from exc
     if local.tzinfo is not None:
         # Offset must agree with the declared zone at this instant.
         converted = local.astimezone(zone)
@@ -54,6 +66,23 @@ def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def validate_confirmation_fields(fields):
+    """Validate before a host commits its new revision, without changing input.
+
+    This validates data, not its provenance. The host still owns authentication
+    and the current confirmation revision. All-day events remain unsupported.
+    """
+    if not isinstance(fields, dict):
+        raise ValueError('确认内容必须包含事件、日期时刻与时区')
+    for key in ('account_id', 'calendar_id', 'event_id'):
+        if not _text(fields.get(key)):
+            raise ValueError('缺少有效身份字段 ' + key + '；请重新选择事件')
+    if fields.get('all_day') is True or fields.get('is_all_day') is True:
+        raise ValueError('全天事件暂不支持；请选择含明确时刻的预约')
+    _instant(fields.get('start'), fields.get('timezone'), fields.get('fold'))
+    return deepcopy(fields)
+
+
 def _start(args):
     return args.get('new_start_time', args.get('start_time'))
 
@@ -63,6 +92,11 @@ def _business(store, proposal, now):
     confirmed = store.get('confirmed') if isinstance(store, dict) else None
     if not isinstance(confirmed, dict):
         return diffs, ['host.confirmed'], unsupported, None, None
+    if any(record.get('all_day') is True or record.get('is_all_day') is True
+           for record in (confirmed, proposal, proposal.get('arguments') or {})
+           if isinstance(record, dict)):
+        missing.append('全天事件暂不支持；需要明确的预约时刻')
+        unsupported.append('all_day')
     for key in ('account_id', 'calendar_id', 'event_id', 'start', 'timezone', 'source'):
         if not _text(confirmed.get(key)):
             missing.append('host.confirmed.' + key)

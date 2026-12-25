@@ -4,3 +4,8 @@ __pycache__/
 *.egg-info/
 artifacts/
 .coverage
+.browser-cache/
+build/
+dist/
+# Raw validation includes a generated interpreter cache; portable logs are tracked.
+/reviews/p1b_validation_20261225/
