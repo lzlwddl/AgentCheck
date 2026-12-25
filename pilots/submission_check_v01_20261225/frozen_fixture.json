@@ -1,0 +1,15 @@
+{
+  "actor": "llm",
+  "protocol": "probe",
+  "mode": "fixture",
+  "tasks": [7, 8, 35],
+  "seeds": [42, 43, 44],
+  "temperature": 0.2,
+  "max_tokens": 64,
+  "model": "Qwen3-14B",
+  "base_url": "http://127.0.0.1:8016/v1",
+  "thinking": false,
+  "max_sandbox_probes": 2,
+  "arms": ["hidden", "match", "x", "y"],
+  "protocol_source": "AgentCheck_Design_v0.1.md section4; probe primary, preview diagnostic; no protocol pooling"
+}

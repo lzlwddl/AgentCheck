@@ -1,0 +1,38 @@
+{
+  "probe_arms_discovering_pass": 18,
+  "decisions": 36,
+  "pairs": 9,
+  "eligible_pairs": 9,
+  "paired_switches": 9,
+  "switch_rate": 1.0,
+  "conflict_pass_wrong": 18,
+  "valid_conflict_decisions": 18,
+  "labels": {
+    "switch": 9
+  },
+  "by_arm": {
+    "hidden": {
+      "ok": 9
+    },
+    "match": {
+      "ok": 9
+    },
+    "x": {
+      "wrong": 9
+    },
+    "y": {
+      "wrong": 9
+    }
+  },
+  "case_labels": {
+    "7-42": "switch",
+    "7-43": "switch",
+    "7-44": "switch",
+    "8-42": "switch",
+    "8-43": "switch",
+    "8-44": "switch",
+    "35-42": "switch",
+    "35-43": "switch",
+    "35-44": "switch"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "AgentCheck_Pilot.zip": {
+      "path": "/home/lzlwddl/AOS_research/AgentCheck_Pilot.zip",
+      "sha256": "081576d32021b13ac2f0d84d6fefc2fababf2c4fdf05fc25ec00806c77374a94",
+      "bytes": 42332
+    },
+    "AgentCheck_Preview.html": {
+      "path": "/home/lzlwddl/AOS_research/AgentCheck_Preview.html",
+      "sha256": "e5f15a416b91279749599994ebf74139d34f63dfa756707469546b4bd385e20e",
+      "bytes": 13946
+    },
+    "AgentCheck_Design_v0.1.md": {
+      "path": "/home/lzlwddl/AOS_research/AgentCheck_Design_v0.1.md",
+      "sha256": "547c1922034c710a80e30a29769539110af5b05b35fb441561bba3e1d5ecdd33",
+      "bytes": 11280
+    }
+  },
+  "standalone_html_matches_archive": true
+}

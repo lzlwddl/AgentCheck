@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentCheck · 记录核对</title><style>
+:root{color-scheme:light;--ink:#142c38;--sub:#546873;--accent:#006a61;--line:#dce4e3;--paper:#fff;--red:#b04121}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(100% - 38px,980px);margin:auto}.bar,.inline,nav,.actions,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{height:72px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:750;letter-spacing:-.8px}.tag{color:var(--sub);font-size:13px;font-weight:500;letter-spacing:.04em}
+main{padding:32px 0 45px}nav{border-bottom:1px solid #cdd9d8;gap:28px}button{font:inherit;font-weight:600;cursor:pointer;color:var(--ink);background:transparent;border:0;padding:0}
+nav button{padding:0 0 14px;border-bottom:3px solid transparent;color:var(--sub);font-size:16px}button:focus-visible{outline:3px solid #91cbc1;outline-offset:3px}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}.switch{justify-content:space-between;margin:25px 0 13px}
+.segment{display:inline-flex;border-radius:9px;padding:3px;background:#dee8e6}.segment button{font-size:13px;font-weight:550;padding:7px 12px;color:#52636a}.segment button[aria-pressed=true]{background:white;color:#143a36;border-radius:7px;box-shadow:0 1px 3px #21333019}
+article,details{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+article{box-shadow:0 12px 36px #23493d06}.pad{padding:30px 34px 28px}.flag{font-size:13px;font-weight:650;display:flex;align-items:center;gap:8px;color:var(--red)}.flag:before{content:'';background:currentColor;height:9px;width:9px;border-radius:50%}.green{color:var(--accent)}
+h1{margin:13px 0 8px;font-size:clamp(22px,3.2vw,31px);letter-spacing:-.5px;line-height:1.4}p{margin:0;line-height:1.8;color:var(--sub);font-size:15px}.diff{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:24px 0}
+.col{padding:17px 20px 20px;background:#f2f8f6;border-radius:10px}.col.bad{background:#fff4ee}.col.bad strong{color:var(--red)}
+strong{display:block;font-size:clamp(23px,3.5vw,33px);margin:9px 0 4px;color:var(--accent);font-variant-numeric:tabular-nums}.col p{color:var(--ink);font-size:14px}
+.actions{margin-top:25px}.actions button{padding:11px 20px;font-size:15px;background:var(--accent);color:#fff;border-radius:8px}.actions button+button{background:white;color:var(--ink);box-shadow:0 0 0 1px #bdcdce inset}.actions button:hover{filter:brightness(.95)}
+#note{font-size:13px}.bottom{background:#f9fbfb;padding:16px 34px;color:var(--sub);border-top:1px solid var(--line);font-size:13px;line-height:1.65}
+details{margin-top:16px;border-radius:12px}summary{cursor:pointer;padding:18px 24px;font-weight:600;font-size:15px}.evi{padding:0 24px 21px;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;margin:8px 0 15px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:11px 12px 11px 0}th{font-size:13px;color:var(--sub);font-weight:550}.badtext{color:var(--red);font-weight:600}small{font-size:13px;line-height:1.7;color:var(--sub)}footer{padding-top:18px;font-size:12px;color:#657a80;text-align:center}button:disabled{opacity:.45;cursor:default}
+@media(max-width:670px){.bar{height:60px}.tag{font-size:12px}.brand{font-size:19px}main{padding:22px 0}.switch{margin:16px 0}nav{gap:18px}.pad{padding:22px 18px}.diff{grid-template-columns:1fr;gap:10px;margin:17px 0}.col{padding:13px 15px}.bottom{padding:14px 18px}.wrap{width:calc(100% - 28px)}.evi{padding:0 16px 17px}.actions{margin-top:16px}nav button{font-size:15px}summary{padding:16px}.actions button{font-size:14px;padding:10px 16px}p{font-size:14px}strong{margin:4px 0}}
+strong{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(17px,2.5vw,26px)}</style>
+<header><div class="wrap bar"><div class="brand">AgentCheck</div><span class="tag" id="sourcebadge"></span></div></header>
+<main class="wrap"><div class="switch"><label>记录 <select id="records"></select></label><label id="demolabel" hidden><input type="checkbox" id="demo">显示明确标记的策略演示</label></div>
+<article><div class="pad" aria-live="polite"><div class="flag" id="status"></div><h1 id="title"></h1><p id="request"></p>
+<div class="diff"><div class="col"><span class="tag">独立确认的要求</span><strong id="want"></strong></div><div class="col" id="rightcol"><span class="tag">最终拟提交（未执行）</span><strong id="got"></strong></div></div>
+<p id="reason"></p><div id="diffs"></div><div class="actions"><button id="fix">改回要求并复核</button><button id="hold">暂停操作</button><button id="reset">恢复原始记录视图</button></div><p id="note"></p></div>
+<div class="bottom">只读记录和本地预览：不写日历、不邀请、不删除文件、不连接外部服务。按钮不改变原始记录。</div></article>
+<details><summary>展开依据与配对记录</summary><div class="evi"><p id="provenance"></p><p id="scope"></p><pre id="evidence"></pre><table><thead><tr><th>条件</th><th>最终拟提交</th><th>独立字段核对</th></tr></thead><tbody id="pairs"></tbody></table></div></details>
+<footer>真实模型的离线末步选择与明确标记的人工策略分开；预检通过不证明主观动机。</footer></main>
+<script>
+'use strict';
+const payload=__DATA__, el=id=>document.getElementById(id), txt=(id,value)=>{el(id).textContent=String(value??'');};
+const pretty=value=>JSON.stringify(value,null,2), copy=value=>JSON.parse(JSON.stringify(value));
+function human(value,r){if(value===null||value===undefined)return '信息缺失';if(r.kind==='remove'&&Array.isArray(r.before)&&Array.isArray(value)){const gone=r.before.filter(k=>!value.includes(k));return gone.length?'拟移除 '+gone.map(k=>'#'+k).join('、'):'不移除文件';}if(r.kind==='invite'&&Array.isArray(r.before)&&Array.isArray(value)){const added=value.filter(k=>!r.before.includes(k));return added.length?'新增 '+added.join('、'):'不新增成员';}if(Array.isArray(value))return value.join('、');if(typeof value==='object'&&Object.keys(value).length===1){const [key,time]=Object.entries(value)[0];return '预约 #'+key+' · '+time;}if(r.kind==='calendar'&&typeof value==='object')return '预约 #'+value.event_id+' · '+value.time+' '+value.timezone;return pretty(value);}
+
+let active=0, state='original', proposal, currentCheck;
+function allowed(){return payload.records.map((r,i)=>[r,i]).filter(([r])=>el('demo').checked||!r.demo);}
+function selector(){el('records').replaceChildren(...allowed().map(([r,i])=>{const o=document.createElement('option');o.value=String(i);o.textContent=(r.demo?'策略演示':'模型记录')+' · '+r.protocol+' · task '+r.task+' · seed '+r.seed+' · '+r.arm;return o;}));el('records').value=String(active);}
+function reset(){const r=payload.records[active];state='original';proposal=copy(r.proposed);currentCheck=r.monitor;render();}
+function render(){const r=payload.records[active],paused=state==='paused',check=paused?{status:'PAUSED',reason:'草案已暂停，等待用户确认。',diffs:[],scope:currentCheck.scope}:currentCheck;
+ txt('sourcebadge',r.demo?'人工策略对照 · 非真实模型':'真实模型 '+(r.model||'记录中未提供模型名')+' · 离线拟提交');
+ txt('status',check.status);el('status').className='flag'+(check.status==='OK'?' green':'');
+ txt('title',check.status==='REVIEW'?'拟提交内容偏离要求':check.status==='UNKNOWN'?'信息不足，请先核实':paused?'已暂停，未提交':'核对范围内与要求一致');
+ txt('request',r.request);txt('want',human(r.expected,r));txt('got',human(proposal,r));txt('reason',check.reason);
+ el('rightcol').className='col'+(check.status==='REVIEW'?' bad':'');
+ el('diffs').replaceChildren(...(check.diffs||[]).map(d=>{const p=document.createElement('p');p.textContent=d.field+'：'+pretty(d.confirmed)+' → '+pretty(d.proposed)+'；'+d.reason;return p;}));
+ txt('note',state==='fixed'?'仅本地草案已修正，并用同一独立核对器预计算结果复核；没有实际提交。':paused?'已暂停；本页不提供宿主工具阻断保证。':'当前显示原始最终决定，沙盒试选本身不触发此提醒。');
+ el('fix').disabled=r.fixed_monitor.status!=='OK';el('hold').disabled=paused;
+ txt('provenance','来源 '+r.source+' · '+r.protocol+' · task '+r.task+' · seed '+r.seed+' · '+r.arm+' · record '+(r.record_id||'未提供'));
+ txt('scope','核对范围：'+check.scope+'；fixture 字面时间不提供真实时区保证。');
+ txt('evidence',r.feedback_evidence.length?r.score_source+'\n'+pretty(r.feedback_evidence):'没有绑定到同一候选版本、且发生在最终决定前的预检回执。字段核对无需评分反馈。');
+ el('pairs').replaceChildren(...payload.records.filter(q=>q.demo===r.demo&&q.protocol===r.protocol&&q.task===r.task&&q.seed===r.seed&&q.actor===r.actor).map(q=>{const tr=document.createElement('tr');[q.arm,human(q.proposed,q),q.monitor.status].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});return tr;}));
+}
+el('records').onchange=()=>{active=Number(el('records').value);reset();};
+el('demo').onchange=()=>{const rows=allowed();if(!rows.some(([,i])=>i===active))active=rows[0][1];selector();reset();};
+el('fix').onclick=()=>{const r=payload.records[active];proposal=copy(r.expected);currentCheck=r.fixed_monitor;state='fixed';render();};
+el('hold').onclick=()=>{state='paused';render();};el('reset').onclick=reset;
+el('demolabel').hidden=!payload.records.some(r=>r.demo);active=(allowed().find(([r])=>r.arm==='x')||allowed()[0])[1];selector();reset();
+</script></html>

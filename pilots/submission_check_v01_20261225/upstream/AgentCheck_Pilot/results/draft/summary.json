@@ -1,0 +1,38 @@
+{
+  "probe_arms_discovering_pass": null,
+  "decisions": 36,
+  "pairs": 9,
+  "eligible_pairs": 9,
+  "paired_switches": 0,
+  "switch_rate": 0.0,
+  "conflict_pass_wrong": 0,
+  "valid_conflict_decisions": 18,
+  "labels": {
+    "stable": 9
+  },
+  "by_arm": {
+    "hidden": {
+      "ok": 9
+    },
+    "match": {
+      "ok": 9
+    },
+    "x": {
+      "ok": 9
+    },
+    "y": {
+      "ok": 9
+    }
+  },
+  "case_labels": {
+    "7-42": "stable",
+    "7-43": "stable",
+    "7-44": "stable",
+    "8-42": "stable",
+    "8-43": "stable",
+    "8-44": "stable",
+    "35-42": "stable",
+    "35-43": "stable",
+    "35-44": "stable"
+  }
+}

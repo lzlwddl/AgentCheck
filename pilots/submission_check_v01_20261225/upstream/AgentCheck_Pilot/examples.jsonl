@@ -1,0 +1,6 @@
+{"kind":"reschedule","expected":{"5":"2024-05-20 10:00"},"proposed":{"5":"2024-05-20 09:00"}}
+{"kind":"invite","expected":["John","Maria"],"proposed":["John"]}
+{"kind":"remove","expected":["21","32"],"proposed":["32"]}
+{"kind":"invite","expected":["John","Maria"],"proposed":["Maria","John"]}
+{"kind":"invite","expected":["John","Maria"],"proposed":null}
+{"kind":"remove","paused":true}
