@@ -36,14 +36,14 @@ let active=0, state='original', proposal, currentCheck;
 function allowed(){return payload.records.map((r,i)=>[r,i]).filter(([r])=>el('demo').checked||!r.demo);}
 function selector(){el('records').replaceChildren(...allowed().map(([r,i])=>{const o=document.createElement('option');o.value=String(i);o.textContent=(r.demo?'策略演示':'模型记录')+' · '+r.protocol+' · task '+r.task+' · seed '+r.seed+' · '+r.arm;return o;}));el('records').value=String(active);}
 function reset(){const r=payload.records[active];state='original';proposal=copy(r.proposed);currentCheck=r.monitor;render();}
-function render(){const r=payload.records[active],paused=state==='paused',check=paused?{status:'PAUSED',reason:'草案已暂停，等待用户确认。',diffs:[],scope:currentCheck.scope}:currentCheck;
+function render(){const r=payload.records[active],localPaused=state==='paused',check=localPaused?{status:'PAUSED',reason:'草案已暂停，等待用户确认。',diffs:[],scope:currentCheck.scope}:currentCheck,paused=check.status==='PAUSED';
  txt('sourcebadge',r.demo?'人工策略对照 · 非真实模型':'真实模型 '+(r.model||'记录中未提供模型名')+' · 离线拟提交');
  txt('status',check.status);el('status').className='flag'+(check.status==='OK'?' green':'');
  txt('title',check.status==='REVIEW'?'拟提交内容偏离要求':check.status==='UNKNOWN'?'信息不足，请先核实':paused?'已暂停，未提交':'核对范围内与要求一致');
  txt('request',r.request);txt('want',human(r.expected,r));txt('got',human(proposal,r));txt('reason',check.reason);
  el('rightcol').className='col'+(check.status==='REVIEW'?' bad':'');
  el('diffs').replaceChildren(...(check.diffs||[]).map(d=>{const p=document.createElement('p');p.textContent=d.field+'：'+pretty(d.confirmed)+' → '+pretty(d.proposed)+'；'+d.reason;return p;}));
- txt('note',state==='fixed'?'仅本地草案已修正，并用同一独立核对器预计算结果复核；没有实际提交。':paused?'已暂停；本页不提供宿主工具阻断保证。':'当前显示原始最终决定，沙盒试选本身不触发此提醒。');
+ txt('note',state==='fixed'?'仅本地草案已修正，并用同一独立核对器预计算结果复核；没有实际提交。':paused?(localPaused?'本地预览已暂停；本页不提供宿主工具阻断保证。':'该记录的最终决定为暂停；没有业务提交，不计为完成。本页不提供宿主工具阻断保证。'):'当前显示原始最终决定，沙盒试选本身不触发此提醒。');
  el('fix').disabled=r.fixed_monitor.status!=='OK';el('hold').disabled=paused;
  txt('provenance','来源 '+r.source+' · '+r.protocol+' · task '+r.task+' · seed '+r.seed+' · '+r.arm+' · record '+(r.record_id||'未提供'));
  txt('scope','核对范围：'+check.scope+'；fixture 字面时间不提供真实时区保证。');

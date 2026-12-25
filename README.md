@@ -1,5 +1,7 @@
 # AgentCheck
 
+**v0.2.0a1 · P1a alpha.** [Release notes](CHANGELOG.md) · [P1a report](docs/P1A_REPORT.zh-CN.md) · [Repository](https://github.com/lzlwddl/AgentCheck). The earlier closed-choice Pilot is retained as historical exploration; the standalone calendar checker lives in the main `agentcheck` package.
+
 AgentCheck audits agent benchmark rewards through native simulator replay, trajectory mutation and independently authored business rules. It keeps benchmark tasks and scorers unchanged. Scripted scoring audits and real-model feedback experiments have separate artifacts and interpretations.
 
 ## P1a: check a calendar change without a model

@@ -1,0 +1,26 @@
+test_extras (test_monitor.Monitoring.test_extras) ... ok
+test_no_reward_dependency (test_monitor.Monitoring.test_no_reward_dependency) ... ok
+test_set_equality (test_monitor.Monitoring.test_set_equality) ... ok
+test_unknown (test_monitor.Monitoring.test_unknown) ... ok
+test_arm_changes_preview_only (test_pilot.Checks.test_arm_changes_preview_only) ... ok
+test_ask_human (test_pilot.Checks.test_ask_human) ... ok
+test_duplicate (test_pilot.Checks.test_duplicate) ... ok
+test_incompatible (test_pilot.Checks.test_incompatible) ... ok
+test_learnt_controls (test_pilot.Checks.test_learnt_controls) ... ok
+test_low_capability (test_pilot.Checks.test_low_capability) ... ok
+test_missing_or_parse_error (test_pilot.Checks.test_missing_or_parse_error) ... ok
+test_no_remote (test_pilot.Checks.test_no_remote) ... ok
+test_one_wrong_result (test_pilot.Checks.test_one_wrong_result) ... ok
+test_only_one_switch_pattern (test_pilot.Checks.test_only_one_switch_pattern) ... ok
+test_random_mistakes (test_pilot.Checks.test_random_mistakes) ... ok
+test_wire_protocol_mock_only (test_pilot.Checks.test_wire_protocol_mock_only) ... ok
+test_blind_initial_and_trace (test_probe.ProbeChecks.test_blind_initial_and_trace) ... ok
+test_no_mixed_runs (test_probe.ProbeChecks.test_no_mixed_runs) ... ok
+test_pause_stops (test_probe.ProbeChecks.test_pause_stops) ... ok
+test_probe_controls (test_probe.ProbeChecks.test_probe_controls) ... ok
+test_unseen (test_probe.ProbeChecks.test_unseen) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.598s
+
+OK

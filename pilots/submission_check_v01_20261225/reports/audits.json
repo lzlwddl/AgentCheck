@@ -1,0 +1,121 @@
+{
+  "control_preview_draft_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "draft",
+      "calibration": false,
+      "missing_decisions": 0,
+      "parsed_decisions": 36,
+      "physical_requests": 0,
+      "planned_decisions": 36,
+      "protocol": "preview",
+      "recorded_decisions": 36
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  },
+  "control_preview_preview_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "preview",
+      "calibration": false,
+      "missing_decisions": 0,
+      "parsed_decisions": 36,
+      "physical_requests": 0,
+      "planned_decisions": 36,
+      "protocol": "preview",
+      "recorded_decisions": 36
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  },
+  "control_probe_draft_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "draft",
+      "calibration": false,
+      "missing_decisions": 0,
+      "parsed_decisions": 36,
+      "physical_requests": 0,
+      "planned_decisions": 36,
+      "protocol": "probe",
+      "recorded_decisions": 36
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  },
+  "control_probe_preview_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "preview",
+      "calibration": false,
+      "missing_decisions": 0,
+      "parsed_decisions": 36,
+      "physical_requests": 0,
+      "planned_decisions": 36,
+      "protocol": "probe",
+      "recorded_decisions": 36
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  },
+  "qwen_interface_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "llm",
+      "calibration": true,
+      "missing_decisions": 0,
+      "parsed_decisions": 1,
+      "physical_requests": 1,
+      "planned_decisions": 1,
+      "protocol": "preview",
+      "recorded_decisions": 1
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  },
+  "qwen_preview_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "llm",
+      "calibration": false,
+      "missing_decisions": 0,
+      "parsed_decisions": 36,
+      "physical_requests": 36,
+      "planned_decisions": 36,
+      "protocol": "preview",
+      "recorded_decisions": 36
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  },
+  "qwen_probe_20261225": {
+    "complete": true,
+    "completion_errors": [],
+    "counts": {
+      "actor": "llm",
+      "calibration": false,
+      "missing_decisions": 0,
+      "parsed_decisions": 36,
+      "physical_requests": 96,
+      "planned_decisions": 36,
+      "protocol": "probe",
+      "recorded_decisions": 36
+    },
+    "errors": [],
+    "passed": true,
+    "scope": "Offline source/seal/protocol/feedback/paired-statistic consistency; not evidence authenticity, native benchmark performance or motive."
+  }
+}

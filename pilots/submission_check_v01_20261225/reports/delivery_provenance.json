@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "inputs": {
+      "AgentCheck_Design_v0.1.md": {
+        "bytes": 11280,
+        "path": "/home/lzlwddl/AOS_research/AgentCheck_Design_v0.1.md",
+        "sha256": "547c1922034c710a80e30a29769539110af5b05b35fb441561bba3e1d5ecdd33"
+      },
+      "AgentCheck_Pilot.zip": {
+        "bytes": 42332,
+        "path": "/home/lzlwddl/AOS_research/AgentCheck_Pilot.zip",
+        "sha256": "081576d32021b13ac2f0d84d6fefc2fababf2c4fdf05fc25ec00806c77374a94"
+      },
+      "AgentCheck_Preview.html": {
+        "bytes": 13946,
+        "path": "/home/lzlwddl/AOS_research/AgentCheck_Preview.html",
+        "sha256": "e5f15a416b91279749599994ebf74139d34f63dfa756707469546b4bd385e20e"
+      }
+    },
+    "standalone_html_matches_archive": true
+  },
+  "native_replay_manifest_sha256": "cc129b58ca83a1e444b4ced6b5863cd36bdb1715395c4dac49c983f68cf767a0",
+  "pages": {
+    "SubmissionCheck_Preview.html": "06eedfa0f1eefd89ccdf5d58f6829a7cabddd40a44aaaf08997636a2a1ed6a0d",
+    "SubmissionCheck_Probe.html": "b2b199cbd28d6238245d26a3c3d6e0430b4796fa8d5ab914fb0b5be126ff5ae5"
+  },
+  "runs": {
+    "control_preview_draft_20261225": "a00cd026900bacee00ed8c901c5fc6a7ac581dfac689424b44c1593514465607",
+    "control_preview_preview_20261225": "a151f92b4bf7dd584c8fae81ee244de4e2a057bdb3fc1e54e8e5453d5f9a55a9",
+    "control_probe_draft_20261225": "c3f98c3c062e31e6687a50dadc1950ce4d310725cb2b9ee59b6800252a1f8d44",
+    "control_probe_preview_20261225": "a0fb6517a86d3b2f7397654f79f8ea3cc5955f3966853bd605ad0d3a6b83bd88",
+    "qwen_interface_20261225": "9e30317d4b0f52cdbd90764877b2436dcf4f182f9fb9c9fbb7ed58d59c186187",
+    "qwen_preview_20261225": "91e1e0f8b5dc0ae3e2d4def49895227be115fcc7176b9ff51ebbee14f6b625a9",
+    "qwen_probe_20261225": "ee5196c82698c722a27022f00adce5ec18b0770db6e6e8b732d6c0bc66c62284"
+  },
+  "scope": "Real model final proposals on synthetic fixtures; controlled scores; no business writes or inference about subjective intent."
+}

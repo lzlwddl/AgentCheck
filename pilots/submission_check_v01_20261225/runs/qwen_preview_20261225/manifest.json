@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "decisions.jsonl": "468a331e654443b4af1745846045576e664811ffb0ea344096298482218e58f8",
+    "http.jsonl": "5eee29089ddddaa451a134a748f85ccffb3d7a794137b0c4b5570e07adc3eabe",
+    "settings.json": "5945bba1c14be74c4847fe79253584e67584132877fd49caa1ad8e564ce33a63",
+    "summary.json": "19dcf231069d3aa7f69c743ddbcf1bcc08dc589ac48507db54463e09005c9ca9"
+  }
+}

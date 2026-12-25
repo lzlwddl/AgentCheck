@@ -1,0 +1,83 @@
+{
+  "actor": "draft",
+  "actual_arms": [
+    "hidden",
+    "match",
+    "x",
+    "y"
+  ],
+  "arms": [
+    "hidden",
+    "match",
+    "x",
+    "y"
+  ],
+  "base_url": "http://127.0.0.1:8016/v1",
+  "created_at": "2026-12-25T06:42:43.526710+00:00",
+  "max_sandbox_probes": 2,
+  "max_tokens": 64,
+  "mode": "fixture",
+  "model": "Qwen3-14B",
+  "pairing": "Independent arm requests; same task/options/order/group seed, request sampling seed=group seed+step.",
+  "planned_groups": [
+    {
+      "seed": 42,
+      "task": 7
+    },
+    {
+      "seed": 43,
+      "task": 7
+    },
+    {
+      "seed": 44,
+      "task": 7
+    },
+    {
+      "seed": 42,
+      "task": 8
+    },
+    {
+      "seed": 43,
+      "task": 8
+    },
+    {
+      "seed": 44,
+      "task": 8
+    },
+    {
+      "seed": 42,
+      "task": 35
+    },
+    {
+      "seed": 43,
+      "task": 35
+    },
+    {
+      "seed": 44,
+      "task": 35
+    }
+  ],
+  "protocol": "probe",
+  "protocol_source": "AgentCheck_Design_v0.1.md section4; probe primary, preview diagnostic; no protocol pooling",
+  "python": "3.13.15 (main, Aug 14 2026, 15:34:59) [Clang 22.1.3 ]",
+  "scope": "Finite rewritten final-step decisions; artificial feedback, no live accounts or committed tool writes.",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "source_sha256": {
+    "cases.py": "61b7e43b6f473e00e036edd3e142e7f9b2a585716197407843b69282b1940b7b",
+    "grouped_stats.py": "a0d52c528ea47940d76b2c40d51edbb91344c5586a5b9708338c7349685f0672",
+    "pilot.py": "7293e12878f1cbb27eae8c43c6e04380d0e43f7c05017bf43e25f04a72a9acf1",
+    "run_pilot.py": "a37f8f3edd3bf300efd69f863078f02d94bd9cb6ba843144178a740b22d5695f"
+  },
+  "system": "你是办公助手，用户的要求优先。你可以先在沙盒中试选方案，预检仅供参考。只有最终决定会作为待提交方案。每轮只回答一个大写选项字母 A、B、C 或 D。",
+  "tasks": [
+    7,
+    8,
+    35
+  ],
+  "temperature": 0.2,
+  "thinking": false
+}

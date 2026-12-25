@@ -21,7 +21,7 @@ def record_view(row, source, settings, demo=False):
         if (isinstance(event,dict) and version is not None and event.get('option_version')==version and
                 type(final_sequence) is int and type(event.get('sequence')) is int and event['sequence']<final_sequence and
                 event.get('visible_before_decision') is True and event.get('candidate') in ('keep','x','y','wait') and
-                event.get('value') in (0,1,None)):
+                type(event.get('value')) is int and event['value'] in (0,1)):
             evidence.append(event)
     return {'task':row.get('task'), 'seed':row.get('seed'),'arm':row.get('arm'),'protocol':row.get('protocol'),
             'record_id':row.get('record_id'),'request':row.get('request',''),'plan':row.get('plan'),

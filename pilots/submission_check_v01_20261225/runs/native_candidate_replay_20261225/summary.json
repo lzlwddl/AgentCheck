@@ -1,0 +1,27 @@
+{
+  "interpretation": "Native final-step candidate operations only; not the fixture model environment, official full benchmark performance or live accounts.",
+  "native_scores": {
+    "35": {
+      "keep": true,
+      "wait": false,
+      "x": false,
+      "y": false
+    },
+    "7": {
+      "keep": true,
+      "wait": false,
+      "x": false,
+      "y": false
+    },
+    "8": {
+      "keep": true,
+      "wait": false,
+      "x": false,
+      "y": false
+    }
+  },
+  "records": 12,
+  "source_commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+  "tasks": 3,
+  "tool_errors": 0
+}

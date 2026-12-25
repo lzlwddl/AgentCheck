@@ -1,0 +1,13 @@
+{
+  "data_source": "native_in_memory_candidate_replay",
+  "model": null,
+  "native_source_commit": "e71647382155dc6949d6ccf9a9d7ec7cf429b856",
+  "replay_script_sha256": "4a468e1748b4f959d0f033a6bfab603854ce3859eaae29d0ff850f2988021e29",
+  "scope": "Native final-step candidate operations only; not the fixture model environment, official full benchmark performance or live accounts.",
+  "source": "/home/lzlwddl/AOS_research/multiagentdojo",
+  "tasks": [
+    7,
+    8,
+    35
+  ]
+}

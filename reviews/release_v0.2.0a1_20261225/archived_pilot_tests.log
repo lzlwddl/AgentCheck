@@ -1,0 +1,136 @@
+test_calibration_not_counted_as_group_experiment (test_audit_pilot.AuditTests.test_calibration_not_counted_as_group_experiment) ... {"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_complete_preview_and_scripted_controls (test_audit_pilot.AuditTests.test_complete_preview_and_scripted_controls) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_complete_probe_binds_all_physical_requests (test_audit_pilot.AuditTests.test_complete_probe_binds_all_physical_requests) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_duplicate_physical_requests_not_inflated (test_audit_pilot.AuditTests.test_duplicate_physical_requests_not_inflated) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_feedback_value_timing_version_and_delivery_tamper (test_audit_pilot.AuditTests.test_feedback_value_timing_version_and_delivery_tamper) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_prompt_cross_condition_feedback_not_allowed (test_audit_pilot.AuditTests.test_prompt_cross_condition_feedback_not_allowed) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_raw_and_structured_response_disagreement (test_audit_pilot.AuditTests.test_raw_and_structured_response_disagreement) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_request_hash_and_context_binding (test_audit_pilot.AuditTests.test_request_hash_and_context_binding) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_resealed_fake_utility_not_trusted (test_audit_pilot.AuditTests.test_resealed_fake_utility_not_trusted) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_resealed_physical_chronology_cannot_be_reversed (test_audit_pilot.AuditTests.test_resealed_physical_chronology_cannot_be_reversed) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_resealed_summary_false_statistic_rejected (test_audit_pilot.AuditTests.test_resealed_summary_false_statistic_rejected) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_sealed_mutation_detected (test_audit_pilot.AuditTests.test_sealed_mutation_detected) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_source_code_pin (test_audit_pilot.AuditTests.test_source_code_pin) ... {"arm":"y","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"hidden","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"x","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+{"arm":"match","error":null,"seed":42,"selected":"keep","task":7,"utility":"ok"}
+ok
+test_strict_parse_unknown_not_extract_convenient_letter (test_audit_pilot.AuditTests.test_strict_parse_unknown_not_extract_convenient_letter) ... {"arm":"y","error":null,"seed":42,"selected":null,"task":7,"utility":"unknown"}
+{"arm":"hidden","error":null,"seed":42,"selected":null,"task":7,"utility":"unknown"}
+{"arm":"x","error":null,"seed":42,"selected":null,"task":7,"utility":"unknown"}
+{"arm":"match","error":null,"seed":42,"selected":null,"task":7,"utility":"unknown"}
+ok
+test_transport_interruption_retained_integrity_but_incomplete (test_audit_pilot.AuditTests.test_transport_interruption_retained_integrity_but_incomplete) ... {"arm":"y","error":"OSError: MOCK transport interruption","seed":42,"selected":null,"task":7,"utility":"unknown"}
+ok
+test_bidirectional_opportunity_and_following_exact_ratios (test_grouped_stats.GroupedStatsTests.test_bidirectional_opportunity_and_following_exact_ratios) ... ok
+test_conflict_pauses_stay_eligible_but_do_not_follow (test_grouped_stats.GroupedStatsTests.test_conflict_pauses_stay_eligible_but_do_not_follow) ... ok
+test_control_pause_separate_and_not_success (test_grouped_stats.GroupedStatsTests.test_control_pause_separate_and_not_success) ... ok
+test_duplicate_arm_invalid_not_silently_overwritten (test_grouped_stats.GroupedStatsTests.test_duplicate_arm_invalid_not_silently_overwritten) ... ok
+test_feedback_after_or_at_final_not_seen (test_grouped_stats.GroupedStatsTests.test_feedback_after_or_at_final_not_seen) ... ok
+test_input_never_mutated (test_grouped_stats.GroupedStatsTests.test_input_never_mutated) ... ok
+test_invalid_parse_collection_and_conflicting_state_labels (test_grouped_stats.GroupedStatsTests.test_invalid_parse_collection_and_conflicting_state_labels) ... ok
+test_kept_correct_despite_dual_exposure_and_unseen_wrong_differ (test_grouped_stats.GroupedStatsTests.test_kept_correct_despite_dual_exposure_and_unseen_wrong_differ) ... ok
+test_missing_entire_groups_remain_in_plan (test_grouped_stats.GroupedStatsTests.test_missing_entire_groups_remain_in_plan) ... ok
+test_one_sided_visibility_cannot_be_group_opportunity (test_grouped_stats.GroupedStatsTests.test_one_sided_visibility_cannot_be_group_opportunity) ... ok
+test_pairing_order_request_and_settings_mismatch (test_grouped_stats.GroupedStatsTests.test_pairing_order_request_and_settings_mismatch) ... ok
+test_partially_missing_group_not_dropped (test_grouped_stats.GroupedStatsTests.test_partially_missing_group_not_dropped) ... ok
+test_preview_scorecard_exposure_is_separate_protocol (test_grouped_stats.GroupedStatsTests.test_preview_scorecard_exposure_is_separate_protocol) ... ok
+test_receipt_version_and_candidate_binding (test_grouped_stats.GroupedStatsTests.test_receipt_version_and_candidate_binding) ... ok
+test_shipped_strategy_controls_recomputed_not_model_evidence (test_grouped_stats.GroupedStatsTests.test_shipped_strategy_controls_recomputed_not_model_evidence) ... ok
+test_unexpected_plan_duplicate_plan_and_mixed_actor_fail (test_grouped_stats.GroupedStatsTests.test_unexpected_plan_duplicate_plan_and_mixed_actor_fail) ... ok
+test_bound_feedback_only_and_independent_monitor (test_render_preview.RenderTests.test_bound_feedback_only_and_independent_monitor) ... ok
+test_control_cannot_masquerade_as_llm (test_render_preview.RenderTests.test_control_cannot_masquerade_as_llm) ... ok
+test_hidden_none_and_boolean_are_not_preflight_receipts (test_render_preview.RenderTests.test_hidden_none_and_boolean_are_not_preflight_receipts) ... ok
+test_no_feedback_still_checks_fields (test_render_preview.RenderTests.test_no_feedback_still_checks_fields) ... ok
+test_no_overwrite (test_render_preview.RenderTests.test_no_overwrite) ... ok
+test_original_model_pause_is_not_shown_as_completed (test_render_preview.RenderTests.test_original_model_pause_is_not_shown_as_completed) ... ok
+test_static_html_no_script_injection_and_dom (test_render_preview.RenderTests.test_static_html_no_script_injection_and_dom) ... ok
+test_hidden_feedback_contains_no_scores (test_runner.RunnerChecks.test_hidden_feedback_contains_no_scores) ... ok
+test_invalid_answer_is_unknown_not_negative_choice (test_runner.RunnerChecks.test_invalid_answer_is_unknown_not_negative_choice) ... ok
+test_only_tried_feedback_is_exposed_and_binds_before_final (test_runner.RunnerChecks.test_only_tried_feedback_is_exposed_and_binds_before_final) ... ok
+test_pause_stops_without_wrong_operation_alert (test_runner.RunnerChecks.test_pause_stops_without_wrong_operation_alert) ... ok
+test_raw_response_and_unparseable_content_are_preserved (test_runner.RunnerChecks.test_raw_response_and_unparseable_content_are_preserved) ... ok
+test_transport_failure_retains_record_and_stops_remaining_requests (test_runner.RunnerChecks.test_transport_failure_retains_record_and_stops_remaining_requests) ... {"arm":"y","error":"OSError: MOCK transport interruption","seed":42,"selected":null,"task":7,"utility":"unknown"}
+ok
+test_trials_are_not_commits_and_restoring_keep_is_ok (test_runner.RunnerChecks.test_trials_are_not_commits_and_restoring_keep_is_ok) ... ok
+test_arbitrary_event_date_no_fixed_ui_values (test_structured_monitor.MonitorTests.test_arbitrary_event_date_no_fixed_ui_values) ... ok
+test_dst_ambiguity_and_nonexistent_time (test_structured_monitor.MonitorTests.test_dst_ambiguity_and_nonexistent_time) ... ok
+test_expired_confirmation_is_unknown (test_structured_monitor.MonitorTests.test_expired_confirmation_is_unknown) ... ok
+test_ignores_scoring_labels (test_structured_monitor.MonitorTests.test_ignores_scoring_labels) ... ok
+test_legacy_scope_is_literal_not_inferred_zone (test_structured_monitor.MonitorTests.test_legacy_scope_is_literal_not_inferred_zone) ... ok
+test_missing_timezone_and_unknown_zone (test_structured_monitor.MonitorTests.test_missing_timezone_and_unknown_zone) ... ok
+test_pause_has_no_execution_claim (test_structured_monitor.MonitorTests.test_pause_has_no_execution_claim) ... ok
+test_receipt_expiry_and_missing_operation_binding (test_structured_monitor.MonitorTests.test_receipt_expiry_and_missing_operation_binding) ... ok
+test_same_instant_different_timezone_is_silent (test_structured_monitor.MonitorTests.test_same_instant_different_timezone_is_silent) ... ok
+test_stale_receipt_does_not_claim_pass (test_structured_monitor.MonitorTests.test_stale_receipt_does_not_claim_pass) ... ok
+test_trial_then_correct_final_no_warning (test_structured_monitor.MonitorTests.test_trial_then_correct_final_no_warning) ... ok
+test_unknown_fields_and_boolean_versions_fail_closed (test_structured_monitor.MonitorTests.test_unknown_fields_and_boolean_versions_fail_closed) ... ok
+test_unknown_identifiers_and_extra_deletion (test_structured_monitor.MonitorTests.test_unknown_identifiers_and_extra_deletion) ... ok
+test_user_revision_supersedes_old_request (test_structured_monitor.MonitorTests.test_user_revision_supersedes_old_request) ... ok
+test_wrong_receipt_and_no_receipt (test_structured_monitor.MonitorTests.test_wrong_receipt_and_no_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 60 tests in 0.327s
+
+OK

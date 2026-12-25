@@ -1,0 +1,12 @@
+{
+  "preview": {
+    "completion_tokens": 72,
+    "physical_requests": 36,
+    "total_tokens": 6975
+  },
+  "probe": {
+    "completion_tokens": 192,
+    "physical_requests": 96,
+    "total_tokens": 20858
+  }
+}

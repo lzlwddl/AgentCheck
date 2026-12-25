@@ -18,7 +18,7 @@
 
 执行顺序上此前存在偏差：在明确本轮以审查为主之前，已经接入并运行了局部 Pilot。本文披露其真实记录及局限，不把它包装为本轮约定的实施交付。澄清之后停止代码改造与模型采集，仅进行只读审查、已有测试复现和本报告编写；不回滚、删除或覆盖既有记录，不推送远端。
 
-用户原件位于仓库上一级：[设计文档](../../AgentCheck_Design_v0.1.md)、[实验包](../../AgentCheck_Pilot.zip)、[交互原型](../../AgentCheck_Preview.html)。压缩包原始源码保存在 [upstream/AgentCheck_Pilot](../pilots/submission_check_v01_20261225/upstream/AgentCheck_Pilot/)。独立 HTML 与包内 HTML 相同。原件 SHA256：
+审查时用户原件位于仓库上一级；发布时使用仓库中逐字节保留的副本：[设计文档](../pilots/submission_check_v01_20261225/inputs/AgentCheck_Design_v0.1.md)、[实验包](../pilots/submission_check_v01_20261225/inputs/AgentCheck_Pilot.zip)、[交互原型](../pilots/submission_check_v01_20261225/inputs/AgentCheck_Preview.html)。压缩包原始源码保存在 [upstream/AgentCheck_Pilot](../pilots/submission_check_v01_20261225/upstream/AgentCheck_Pilot/)。独立 HTML 与包内 HTML 相同。原件 SHA256：
 
 ```text
 Design   547c1922034c710a80e30a29769539110af5b05b35fb441561bba3e1d5ecdd33

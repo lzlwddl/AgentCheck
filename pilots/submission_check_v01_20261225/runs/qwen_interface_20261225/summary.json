@@ -1,0 +1,9 @@
+{
+  "business_write_executed": false,
+  "collection_failures": [],
+  "collection_status": "completed",
+  "data_source": "Finite rewritten final-step decisions; artificial feedback, no live accounts or committed tool writes.",
+  "decisions": 1,
+  "parsed": 1,
+  "stage": "single_request_interface_calibration"
+}

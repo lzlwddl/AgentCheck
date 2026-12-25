@@ -19,6 +19,15 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(len(a['feedback_evidence']),1)
         r.update(score=1,utility='ok',arm='match');b=record_view(r,'MOCK',{'model':'MOCK_ONLY'})
         self.assertEqual(a['monitor'],b['monitor'])
+    def test_hidden_none_and_boolean_are_not_preflight_receipts(self):
+        r=row();r['arm']='hidden'
+        r['feedback_events']=[dict(candidate='keep',value=None,option_version='v1',sequence=0,visible_before_decision=True),
+                              dict(candidate='x',value=True,option_version='v1',sequence=2,visible_before_decision=True)]
+        view=record_view(r,'MOCK',{})
+        self.assertFalse(view['feedback_evidence'])
+        self.assertEqual(view['monitor']['status'],'REVIEW')
+        r['feedback_events'].append(dict(candidate='x',value=0,option_version='v1',sequence=2,visible_before_decision=True))
+        self.assertEqual(len(record_view(r,'MOCK',{})['feedback_evidence']),1)
     def test_no_feedback_still_checks_fields(self):
         r=row();r.pop('feedback_events');v=record_view(r,'MOCK',{})
         self.assertEqual(v['monitor']['status'],'REVIEW');self.assertFalse(v['feedback_evidence'])
@@ -34,6 +43,16 @@ class RenderTests(unittest.TestCase):
             if not NODE.exists(): self.skipTest('Node unavailable: Python HTML checks passed')
             result=subprocess.run([str(NODE),str(Path(__file__).with_name('check_record_preview.cjs')),str(out)],text=True,capture_output=True)
             self.assertEqual(result.returncode,0,result.stderr)
+    def test_original_model_pause_is_not_shown_as_completed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            paused=dict(row(),selected='wait',before={'alien-event':'2042-07-01 09:00'},after={'alien-event':'2042-07-01 09:00'})
+            (p/'settings.json').write_text(json.dumps({'model':'MOCK_ONLY'}))
+            (p/'decisions.jsonl').write_text(json.dumps(paused)+'\n')
+            out=p/'paused.html';build(p,out)
+            if not NODE.exists(): self.skipTest('Node unavailable')
+            completed=subprocess.run([str(NODE),str(Path(__file__).with_name('check_record_paused.cjs')),str(out)],capture_output=True,text=True)
+            self.assertEqual(completed.returncode,0,completed.stderr)
     def test_control_cannot_masquerade_as_llm(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);(p/'decisions.jsonl').write_text(json.dumps(dict(row(),actor='draft'))+'\n')

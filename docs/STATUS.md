@@ -1,5 +1,7 @@
 # Status — 2026-12-25
 
+GitHub publication: `v0.2.0a1` (P1a alpha) joins the owner-created GitHub history and retains its MIT license. Runtime changes since the P1a freeze are version metadata only; see CHANGELOG.md. Release-specific offline wheel/version/resource checks are in `reviews/release_v0.2.0a1_20261225`, supplementing the original P1a install snapshots without rewriting their source hashes. Earlier pending Pilot files are now explicitly archived as historical exploration, outside the main package runtime.
+
 ## P1a current handoff
 
 The accepted review led to a single calendar-check product slice. Read [P1A_REPORT.zh-CN.md](P1A_REPORT.zh-CN.md) and [P1A_REPRODUCTION.zh-CN.md](P1A_REPRODUCTION.zh-CN.md). `agentcheck calendar-demo` starts a stdlib-only local host; `calendar --input` and HTML share the same result. Latest host confirmations and feedback history cannot be replaced through the executor proposal entry. Extra write fields, stale versions and missing identity/timezone stay explicit. No real calendar write/interception is implemented.

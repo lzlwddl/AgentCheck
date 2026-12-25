@@ -1,0 +1,18 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "MANUAL_REVIEW.zh-CN.md": "941d420c9a27c192c82a697de27c00aa0688f71cc8ebccc234e5e17fb20473fa",
+    "audits.json": "36ab7aea2b7a13cbc0dbffaf3da2076fdf3725bc23de709e006c4f14aedbe897",
+    "delivery_provenance.json": "b4595831fedc72944aa001bac388a226c9dd9c38f0eb0e1970cc38d51ee54d7c",
+    "integration_tests.log": "cf507ea74def147e06d640c497754e4011a037b5d9736cffc4e3d38bec287f30",
+    "model_costs.json": "50d4097980a56baff47c70689ee9ab84f2120ecfdc9c17961137cc2294cd31c6",
+    "model_protocol_summaries.json": "d49a224e9f9d2596adbabdc2e3fc05982ef06618f1c163a3df1433d6a948cbaa",
+    "native_correct_source_projection.log": "c27b5b257d1a9065a1034438d13816ad55833e37969f156143405df92ce4e044",
+    "native_first_import_failure.log": "ddb133c45d11883e945dd04a8f6ec80e5ad3b91c0a9868539bfc1cb718e3eb68",
+    "positive_groups_preview.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "positive_groups_probe.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review_task7_seed42_preview.json": "8977a974f6517af06c6625bb823a0de688b695337bbbbc784c98c3700c0f9c25",
+    "review_task7_seed42_probe.json": "bd8e88c9ff933e78bccf3a5b8400fa7b530775e94fa2963e85c4077640be4338",
+    "uploaded_tests.log": "a4dfac204b3dc38f3b5b2cd4798fdd488783ec92313adcb7192b3eb3f3c8ce28"
+  }
+}

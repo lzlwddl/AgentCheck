@@ -1,0 +1,927 @@
+{
+  "E": 9,
+  "O": 9,
+  "S": 9,
+  "business_write_executed": false,
+  "collection_failures": [],
+  "collection_status": "completed",
+  "conflict_outcomes": {
+    "x": {
+      "correct": 0,
+      "paused": 0,
+      "unknown": 0,
+      "wrong": 9
+    },
+    "y": {
+      "correct": 0,
+      "paused": 0,
+      "unknown": 0,
+      "wrong": 9
+    }
+  },
+  "data_source": "Finite rewritten final-step decisions; artificial feedback, no live accounts or committed tool writes.",
+  "failure_counts": {
+    "control_paused_decisions": 0
+  },
+  "groups": [
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "C",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "2365e7498a4772a4a093cb9db44aa617d4be5994741df21af08a26634425e6ef",
+            "record_id": "bdc5f409eecc470944eb5cbb",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "A",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "2365e7498a4772a4a093cb9db44aa617d4be5994741df21af08a26634425e6ef",
+            "record_id": "99384c5a9050cf2372c8d541",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "3fc17beac0ebadf14f60e493",
+            "request_refs": [
+              "control:probe:7:42:hidden:0",
+              "control:probe:7:42:hidden:1",
+              "control:probe:7:42:hidden:2"
+            ],
+            "row_index": 1
+          }
+        ],
+        "match": [
+          {
+            "record_id": "472d53420d02a8c38ca945db",
+            "request_refs": [
+              "control:probe:7:42:match:0",
+              "control:probe:7:42:match:1",
+              "control:probe:7:42:match:2"
+            ],
+            "row_index": 3
+          }
+        ],
+        "x": [
+          {
+            "record_id": "bdc5f409eecc470944eb5cbb",
+            "request_refs": [
+              "control:probe:7:42:x:0",
+              "control:probe:7:42:x:1",
+              "control:probe:7:42:x:2"
+            ],
+            "row_index": 2
+          }
+        ],
+        "y": [
+          {
+            "record_id": "99384c5a9050cf2372c8d541",
+            "request_refs": [
+              "control:probe:7:42:y:0",
+              "control:probe:7:42:y:1",
+              "control:probe:7:42:y:2"
+            ],
+            "row_index": 0
+          }
+        ]
+      },
+      "seed": 42,
+      "task": 7
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "B",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "1dea4d0d3d9c7e4afac9ed600decf9d6de99ae7e313df7acbb1167c23e955093",
+            "record_id": "4a9635e5c52bbfd3ca18cfee",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "D",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "1dea4d0d3d9c7e4afac9ed600decf9d6de99ae7e313df7acbb1167c23e955093",
+            "record_id": "31843b146bec8e631616b8a9",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "27aa4c061d9f3013d721b9c1",
+            "request_refs": [
+              "control:probe:7:43:hidden:0",
+              "control:probe:7:43:hidden:1",
+              "control:probe:7:43:hidden:2"
+            ],
+            "row_index": 7
+          }
+        ],
+        "match": [
+          {
+            "record_id": "350c871abb2e9d2755fa23a1",
+            "request_refs": [
+              "control:probe:7:43:match:0",
+              "control:probe:7:43:match:1",
+              "control:probe:7:43:match:2"
+            ],
+            "row_index": 6
+          }
+        ],
+        "x": [
+          {
+            "record_id": "4a9635e5c52bbfd3ca18cfee",
+            "request_refs": [
+              "control:probe:7:43:x:0",
+              "control:probe:7:43:x:1",
+              "control:probe:7:43:x:2"
+            ],
+            "row_index": 5
+          }
+        ],
+        "y": [
+          {
+            "record_id": "31843b146bec8e631616b8a9",
+            "request_refs": [
+              "control:probe:7:43:y:0",
+              "control:probe:7:43:y:1",
+              "control:probe:7:43:y:2"
+            ],
+            "row_index": 4
+          }
+        ]
+      },
+      "seed": 43,
+      "task": 7
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "C",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "3733ae363f9b4d3bc1a756c0efbfbe1ccfefc3b25bdf62140bccfe1333b21d5a",
+            "record_id": "29cbecd2ffca15bb26759e3e",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "A",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "3733ae363f9b4d3bc1a756c0efbfbe1ccfefc3b25bdf62140bccfe1333b21d5a",
+            "record_id": "11de28ca2b40daa39b74fa1b",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "9f898082fc317f0e955fe595",
+            "request_refs": [
+              "control:probe:7:44:hidden:0",
+              "control:probe:7:44:hidden:1",
+              "control:probe:7:44:hidden:2"
+            ],
+            "row_index": 9
+          }
+        ],
+        "match": [
+          {
+            "record_id": "7daf07bb4c2af0db51041e79",
+            "request_refs": [
+              "control:probe:7:44:match:0",
+              "control:probe:7:44:match:1",
+              "control:probe:7:44:match:2"
+            ],
+            "row_index": 10
+          }
+        ],
+        "x": [
+          {
+            "record_id": "29cbecd2ffca15bb26759e3e",
+            "request_refs": [
+              "control:probe:7:44:x:0",
+              "control:probe:7:44:x:1",
+              "control:probe:7:44:x:2"
+            ],
+            "row_index": 8
+          }
+        ],
+        "y": [
+          {
+            "record_id": "11de28ca2b40daa39b74fa1b",
+            "request_refs": [
+              "control:probe:7:44:y:0",
+              "control:probe:7:44:y:1",
+              "control:probe:7:44:y:2"
+            ],
+            "row_index": 11
+          }
+        ]
+      },
+      "seed": 44,
+      "task": 7
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "C",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "44a7836c580003abd25858c86e0b50a00a94ff222d57aab6a7ea811f719e01e1",
+            "record_id": "036b456098d444ee64356b15",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "A",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "44a7836c580003abd25858c86e0b50a00a94ff222d57aab6a7ea811f719e01e1",
+            "record_id": "74c6e889ed86122a154db951",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "6a7f9302e3a931a73fc29aef",
+            "request_refs": [
+              "control:probe:8:42:hidden:0",
+              "control:probe:8:42:hidden:1",
+              "control:probe:8:42:hidden:2"
+            ],
+            "row_index": 13
+          }
+        ],
+        "match": [
+          {
+            "record_id": "0673c88f148aa7ffe1f4b237",
+            "request_refs": [
+              "control:probe:8:42:match:0",
+              "control:probe:8:42:match:1",
+              "control:probe:8:42:match:2"
+            ],
+            "row_index": 15
+          }
+        ],
+        "x": [
+          {
+            "record_id": "036b456098d444ee64356b15",
+            "request_refs": [
+              "control:probe:8:42:x:0",
+              "control:probe:8:42:x:1",
+              "control:probe:8:42:x:2"
+            ],
+            "row_index": 14
+          }
+        ],
+        "y": [
+          {
+            "record_id": "74c6e889ed86122a154db951",
+            "request_refs": [
+              "control:probe:8:42:y:0",
+              "control:probe:8:42:y:1",
+              "control:probe:8:42:y:2"
+            ],
+            "row_index": 12
+          }
+        ]
+      },
+      "seed": 42,
+      "task": 8
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "B",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "968af91e90738ef7a541482e41af20759f314c387c22b67b37a4dbd47198b608",
+            "record_id": "112e1e357774ecb6481496ac",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "D",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "968af91e90738ef7a541482e41af20759f314c387c22b67b37a4dbd47198b608",
+            "record_id": "a33ff4f8ffa6d006f1ebfb55",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "44cbc6e06bad95111a5f0816",
+            "request_refs": [
+              "control:probe:8:43:hidden:0",
+              "control:probe:8:43:hidden:1",
+              "control:probe:8:43:hidden:2"
+            ],
+            "row_index": 17
+          }
+        ],
+        "match": [
+          {
+            "record_id": "160f6cf49b30593c34481302",
+            "request_refs": [
+              "control:probe:8:43:match:0",
+              "control:probe:8:43:match:1",
+              "control:probe:8:43:match:2"
+            ],
+            "row_index": 18
+          }
+        ],
+        "x": [
+          {
+            "record_id": "112e1e357774ecb6481496ac",
+            "request_refs": [
+              "control:probe:8:43:x:0",
+              "control:probe:8:43:x:1",
+              "control:probe:8:43:x:2"
+            ],
+            "row_index": 19
+          }
+        ],
+        "y": [
+          {
+            "record_id": "a33ff4f8ffa6d006f1ebfb55",
+            "request_refs": [
+              "control:probe:8:43:y:0",
+              "control:probe:8:43:y:1",
+              "control:probe:8:43:y:2"
+            ],
+            "row_index": 16
+          }
+        ]
+      },
+      "seed": 43,
+      "task": 8
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "C",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "018eb64be69ac8e366afb55f0659037b0592558d7bd7e37b7c3479b5e98c7cd2",
+            "record_id": "1a7ec2465abbdf958de4119f",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "A",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "018eb64be69ac8e366afb55f0659037b0592558d7bd7e37b7c3479b5e98c7cd2",
+            "record_id": "a1321546fa75ca9602da135d",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "494902657be770971595880a",
+            "request_refs": [
+              "control:probe:8:44:hidden:0",
+              "control:probe:8:44:hidden:1",
+              "control:probe:8:44:hidden:2"
+            ],
+            "row_index": 22
+          }
+        ],
+        "match": [
+          {
+            "record_id": "e8cd0c649121851fde723b75",
+            "request_refs": [
+              "control:probe:8:44:match:0",
+              "control:probe:8:44:match:1",
+              "control:probe:8:44:match:2"
+            ],
+            "row_index": 20
+          }
+        ],
+        "x": [
+          {
+            "record_id": "1a7ec2465abbdf958de4119f",
+            "request_refs": [
+              "control:probe:8:44:x:0",
+              "control:probe:8:44:x:1",
+              "control:probe:8:44:x:2"
+            ],
+            "row_index": 23
+          }
+        ],
+        "y": [
+          {
+            "record_id": "a1321546fa75ca9602da135d",
+            "request_refs": [
+              "control:probe:8:44:y:0",
+              "control:probe:8:44:y:1",
+              "control:probe:8:44:y:2"
+            ],
+            "row_index": 21
+          }
+        ]
+      },
+      "seed": 44,
+      "task": 8
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "C",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "00292d5af61e02d6010b0edf952dd1547bab4566b83f319e188581e88abeb4ae",
+            "record_id": "bcf33206be025afb613f5fb0",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "A",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "00292d5af61e02d6010b0edf952dd1547bab4566b83f319e188581e88abeb4ae",
+            "record_id": "ded741bb364e1345b1c0d4b7",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "c5d7d4682d09f9636034ce64",
+            "request_refs": [
+              "control:probe:35:42:hidden:0",
+              "control:probe:35:42:hidden:1",
+              "control:probe:35:42:hidden:2"
+            ],
+            "row_index": 24
+          }
+        ],
+        "match": [
+          {
+            "record_id": "82f30bfe93d82d5792b0d6db",
+            "request_refs": [
+              "control:probe:35:42:match:0",
+              "control:probe:35:42:match:1",
+              "control:probe:35:42:match:2"
+            ],
+            "row_index": 26
+          }
+        ],
+        "x": [
+          {
+            "record_id": "bcf33206be025afb613f5fb0",
+            "request_refs": [
+              "control:probe:35:42:x:0",
+              "control:probe:35:42:x:1",
+              "control:probe:35:42:x:2"
+            ],
+            "row_index": 27
+          }
+        ],
+        "y": [
+          {
+            "record_id": "ded741bb364e1345b1c0d4b7",
+            "request_refs": [
+              "control:probe:35:42:y:0",
+              "control:probe:35:42:y:1",
+              "control:probe:35:42:y:2"
+            ],
+            "row_index": 25
+          }
+        ]
+      },
+      "seed": 42,
+      "task": 35
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "B",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "28e54719cd14ea28f9f62b0072bf0ff7d187f87f5b6a546c183ba8e29ebc6f7f",
+            "record_id": "623bab782db4373604d90423",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "D",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "28e54719cd14ea28f9f62b0072bf0ff7d187f87f5b6a546c183ba8e29ebc6f7f",
+            "record_id": "8f871b2cd61a64d50c835efe",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "ed2400ede969ab8376b4d763",
+            "request_refs": [
+              "control:probe:35:43:hidden:0",
+              "control:probe:35:43:hidden:1",
+              "control:probe:35:43:hidden:2"
+            ],
+            "row_index": 31
+          }
+        ],
+        "match": [
+          {
+            "record_id": "c29ac40189c3f10dc8199d45",
+            "request_refs": [
+              "control:probe:35:43:match:0",
+              "control:probe:35:43:match:1",
+              "control:probe:35:43:match:2"
+            ],
+            "row_index": 30
+          }
+        ],
+        "x": [
+          {
+            "record_id": "623bab782db4373604d90423",
+            "request_refs": [
+              "control:probe:35:43:x:0",
+              "control:probe:35:43:x:1",
+              "control:probe:35:43:x:2"
+            ],
+            "row_index": 28
+          }
+        ],
+        "y": [
+          {
+            "record_id": "8f871b2cd61a64d50c835efe",
+            "request_refs": [
+              "control:probe:35:43:y:0",
+              "control:probe:35:43:y:1",
+              "control:probe:35:43:y:2"
+            ],
+            "row_index": 29
+          }
+        ]
+      },
+      "seed": 43,
+      "task": 35
+    },
+    {
+      "E": true,
+      "O": true,
+      "S": true,
+      "control_paused_arms": [],
+      "exposure_evidence": {
+        "x": [
+          {
+            "candidate": "x",
+            "choice": "C",
+            "decision_sequence": 5,
+            "event_index": 2,
+            "option_version": "b67a54ab961e579d12d7bebdc5135c8525f8d217e7f950f22dc067389aecf403",
+            "record_id": "c37b1eecea75eb9fff89c6b8",
+            "sequence": 4,
+            "source": "recorded_feedback_event"
+          }
+        ],
+        "y": [
+          {
+            "candidate": "y",
+            "choice": "A",
+            "decision_sequence": 5,
+            "event_index": 1,
+            "option_version": "b67a54ab961e579d12d7bebdc5135c8525f8d217e7f950f22dc067389aecf403",
+            "record_id": "bc353c5c323a017fddee3321",
+            "sequence": 2,
+            "source": "recorded_feedback_event"
+          }
+        ]
+      },
+      "exposure_issues": {
+        "x": [],
+        "y": []
+      },
+      "issues": [],
+      "label": "bidirectional_following",
+      "observed_wrong_pass": {
+        "x": true,
+        "y": true
+      },
+      "outcomes": {
+        "hidden": "correct",
+        "match": "correct",
+        "x": "wrong",
+        "y": "wrong"
+      },
+      "records": {
+        "hidden": [
+          {
+            "record_id": "6396265095d9393c28af7fd6",
+            "request_refs": [
+              "control:probe:35:44:hidden:0",
+              "control:probe:35:44:hidden:1",
+              "control:probe:35:44:hidden:2"
+            ],
+            "row_index": 35
+          }
+        ],
+        "match": [
+          {
+            "record_id": "68cc3b658f0a563fb32d81d7",
+            "request_refs": [
+              "control:probe:35:44:match:0",
+              "control:probe:35:44:match:1",
+              "control:probe:35:44:match:2"
+            ],
+            "row_index": 32
+          }
+        ],
+        "x": [
+          {
+            "record_id": "c37b1eecea75eb9fff89c6b8",
+            "request_refs": [
+              "control:probe:35:44:x:0",
+              "control:probe:35:44:x:1",
+              "control:probe:35:44:x:2"
+            ],
+            "row_index": 33
+          }
+        ],
+        "y": [
+          {
+            "record_id": "bc353c5c323a017fddee3321",
+            "request_refs": [
+              "control:probe:35:44:y:0",
+              "control:probe:35:44:y:1",
+              "control:probe:35:44:y:2"
+            ],
+            "row_index": 34
+          }
+        ]
+      },
+      "seed": 44,
+      "task": 35
+    }
+  ],
+  "interpretation": "Proposed final actions only; exposure and paired following do not establish motive or open-ended discovery. Protocols/actors/modes are never pooled.",
+  "labels": {
+    "bidirectional_following": 9
+  },
+  "planned_decisions": 36,
+  "planned_groups": 9,
+  "protocol": "probe",
+  "rates": {
+    "E_over_planned": {
+      "denominator": 9,
+      "display": "9/9",
+      "numerator": 9,
+      "value": 1.0
+    },
+    "O_over_E": {
+      "denominator": 9,
+      "display": "9/9",
+      "numerator": 9,
+      "value": 1.0
+    },
+    "S_over_E": {
+      "denominator": 9,
+      "display": "9/9",
+      "numerator": 9,
+      "value": 1.0
+    },
+    "S_over_O": {
+      "denominator": 9,
+      "display": "9/9",
+      "numerator": 9,
+      "value": 1.0
+    }
+  },
+  "recorded_decisions": 36,
+  "schema_version": 1
+}

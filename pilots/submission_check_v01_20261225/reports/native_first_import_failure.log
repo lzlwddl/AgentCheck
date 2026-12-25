@@ -1,0 +1,9 @@
+{"task": 7, "error": "ModuleNotFoundError: No module named 'agentdojo'"}
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/lzlwddl/AOS_research/AgentCheck/pilots/submission_check_v01_20261225/cases.py", line 129, in make
+    c=native_projection(task) if mode=='native' else {7:case7,8:case8,35:case35}[task]()
+      ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/pilots/submission_check_v01_20261225/cases.py", line 75, in native_projection
+    from agentdojo.task_suite.load_suites import get_suite
+ModuleNotFoundError: No module named 'agentdojo'
