@@ -2,7 +2,7 @@
 
 ## P1b current local prototype
 
-Local version0.2.0a2 is not pushed. [P1B_REPORT.zh-CN.md](P1B_REPORT.zh-CN.md) and [P1B_REPRODUCTION.zh-CN.md](P1B_REPRODUCTION.zh-CN.md) supersede P1a as the active development handoff. Public GitHub v0.2.0a1 remains unchanged. The product is called a local calendar-rescheduling check prototype.
+Version0.2.0a2 is published after a separate explicit user push instruction. [P1B_REPORT.zh-CN.md](P1B_REPORT.zh-CN.md) and [P1B_REPRODUCTION.zh-CN.md](P1B_REPRODUCTION.zh-CN.md) supersede P1a as the active development handoff. Historical GitHub v0.2.0a1 remains unchanged. The product is called a local calendar-rescheduling check prototype. Sealed validation snapshots retain their original pre-publication status; no evidence is rewritten for publishing.
 
 Fixed three reported input-boundary issues: date-only values no longer infer midnight, invalid confirmations preserve the prior valid store/revision/result, and absent confirmations render a usable recovery form. Explicit midnight remains valid, all-day events unsupported. Experiment tests resolve config from their file location and pass from outside the repository using an installed package.
 

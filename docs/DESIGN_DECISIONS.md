@@ -5,7 +5,7 @@
 - The primary P1b path uses host forms and actual local tool-call capture. Keep legacy structured CLI inputs for developers, but do not require users to assemble confirmation and proposal objects. Local trial effects use clones; finalization remains a pending call, not a live write.
 - A is an immutable existing-model replay with separate historical authority, B/C are explicit synthetic host scripts. Current confirmations are never replaced by loading the replay. Old receipts may remain as history but cannot support a new-revision reward narrative. Equal displayed times under different versions still require recheck.
 - Prefer ordinary event/time/difference wording; put raw JSON, versions, receipts and timing behind technical details. Missing lists are hidden. Actual desktop/mobile screenshots and browser errors are recorded without generated visuals; no automated timing is represented as an external usability trial.
-- P1b does not authorize a remote push, actual calendar account integration, further model calls or new task families. Earlier publication permission was specific to the P1a push.
+- The P1b goal does not authorize automatic pushes, actual calendar account integration, further model calls or new task families. A subsequent explicit user instruction authorizes v0.2.0a2 publication; it does not expand development scope or authorize later automatic pushes.
 
 - Isolate AgentCheck as its own local Git repository: workspace top-level `.git` is an empty protected marker and not a functioning repository. No historical project is reinitialized or changed.
 - Keep core dependencies stdlib-only; lazy-load native adapters. Local dependency reuse is supported with an isolated environment; a portable locked installation is not yet claimed.

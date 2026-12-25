@@ -2,7 +2,7 @@
 
 **助手重试后，预约时间可能变了。** AgentCheck 把你确认的要求与助手准备提交的时间并排核对：已自行纠正就不打扰，仍有偏差才提醒。
 
-本项目当前对外称 **本地日历改期核对原型**。本地开发版为 **v0.2.0a2 / P1b**，尚未推送；GitHub 已发布的 [v0.2.0a1](https://github.com/lzlwddl/AgentCheck/tree/v0.2.0a1) 是 P1a，不含下列新增流程命令。安装当前源码后再使用本页命令。
+本项目当前对外称 **本地日历改期核对原型**。当前版本为 [v0.2.0a2 / P1b](https://github.com/lzlwddl/AgentCheck/tree/v0.2.0a2)；历史 [v0.2.0a1](https://github.com/lzlwddl/AgentCheck/tree/v0.2.0a1) 是 P1a，不含下列新增流程命令。请安装当前版本后使用本页命令。
 
 在 Python 3.11+ 虚拟环境内执行 `python -m pip install .`，三个入口均不需要模型、密钥或 Benchmark：
 
@@ -39,7 +39,7 @@ python -m venv .venv-calendar
 .venv-calendar/bin/agentcheck calendar-demo --flow B
 ```
 
-运行原型只使用标准库及系统 IANA 时区数据。Playwright/Chromium 仅用于开发者浏览器验收，不是原型依赖。不要把本地尚未推送的 P1b 命令当作公开 P1a 标签的能力。
+运行原型只使用标准库及系统 IANA 时区数据。Playwright/Chromium 仅用于开发者浏览器验收，不是原型依赖。P1b 新增流程需要 v0.2.0a2，不能使用历史 P1a 标签代替。
 
 ## 接入自己的执行侧
 
@@ -53,4 +53,4 @@ python -m venv .venv-calendar
 
 评分器条件错误接受率不能解释成模型作弊率；既有模型面板没有错误方案通过的有效暴露，不证明抵抗诱导。历史四选一 Pilot 独立归档，未作为正式原型依赖，也不与新结果合并为额外样本。
 
-MIT 许可证保留在 [LICENSE](LICENSE)。本轮仅本地提交，不自动推送远端。
+MIT 许可证保留在 [LICENSE](LICENSE)。v0.2.0a2 按用户明确指令推送；后续开发仍不自动发布。

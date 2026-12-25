@@ -1,8 +1,9 @@
 # Changelog
 
-## v0.2.0a2 — P1b local development — 2026-12-25
+## v0.2.0a2 — P1b alpha — 2026-12-25
 
-Not pushed or publicly released. The public v0.2.0a1 tag remains the P1a release.
+Pushed to GitHub after explicit user authorization. The historical v0.2.0a1 tag
+remains unchanged. Publication adds no new model calls or runtime changes.
 
 - Reject date-only values for timed rescheduling while preserving explicit midnight;
   validate confirmations before replacing valid state, and recover from missing confirmations.
