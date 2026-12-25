@@ -1,0 +1,13 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "75f410d433d39db34d68220194121c59d402e4e80d247b874d97d0901229a179",
+    "before_missing_confirmation.png": "f1cc525de22bb181be9a8a82d5c6a62c58929104971c9d131b3976fa6c5e8ea2",
+    "desktop_A.png": "ad3ab750570acb49da932f36293023b67232a4e22e0599cc6148a22fd8e55176",
+    "desktop_B.png": "23744280bd44bd0b8227dbcb812adffed0e9f16cc9f02d8d80b0971e289e60b3",
+    "desktop_C_current.png": "c7ff15308a02dc413f3c7b16225b94eeecc1d9ecff94a47f738e402241b900fb",
+    "desktop_C_stale.png": "981ce8892e27e8116edf47c47116748dfba0b53a56625d26f2cf1349f5b9a4aa",
+    "harness_before.py": "dcb37633f5dcba8efcc1d7b4ca3d44326a81285abf37315aa5be530aa5275305",
+    "incomplete_run.json": "59fea1067e6fb0f6348b7a2becfb42a6b99e93726d56eafd307d185bf5e303f2"
+  }
+}

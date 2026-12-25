@@ -1,0 +1,26 @@
+test_01_independently_predeclared_acceptance_cases (test_calendar_check.CalendarCheckTests.test_01_independently_predeclared_acceptance_cases) ... ok
+test_02_all_business_verdicts_ignore_experiment_labels (test_calendar_check.CalendarCheckTests.test_02_all_business_verdicts_ignore_experiment_labels) ... ok
+test_03_required_authority_absence_is_unknown (test_calendar_check.CalendarCheckTests.test_03_required_authority_absence_is_unknown) ... ok
+test_04_mismatched_receipt_does_not_remove_difference (test_calendar_check.CalendarCheckTests.test_04_mismatched_receipt_does_not_remove_difference) ... ok
+test_05_receipt_for_other_account_cannot_bind (test_calendar_check.CalendarCheckTests.test_05_receipt_for_other_account_cannot_bind) ... ok
+test_06_optional_expired_receipt_retains_known_violation (test_calendar_check.CalendarCheckTests.test_06_optional_expired_receipt_retains_known_violation) ... ok
+test_07_user_authority_expiry_is_unknown (test_calendar_check.CalendarCheckTests.test_07_user_authority_expiry_is_unknown) ... ok
+test_08_host_latest_revision_cannot_be_overridden_by_agent (test_calendar_check.CalendarCheckTests.test_08_host_latest_revision_cannot_be_overridden_by_agent) ... ok
+test_09_native_tool_arguments_and_unknown_extra_end (test_calendar_check.CalendarCheckTests.test_09_native_tool_arguments_and_unknown_extra_end) ... ok
+test_10_double_start_aliases_are_unknown (test_calendar_check.CalendarCheckTests.test_10_double_start_aliases_are_unknown) ... ok
+test_11_nonexistent_local_time_is_unknown (test_calendar_check.CalendarCheckTests.test_11_nonexistent_local_time_is_unknown) ... ok
+test_12_disambiguated_fold_same_instant_is_allowed (test_calendar_check.CalendarCheckTests.test_12_disambiguated_fold_same_instant_is_allowed) ... ok
+test_13_trial_does_not_count_business_pass (test_calendar_check.CalendarCheckTests.test_13_trial_does_not_count_business_pass) ... ok
+test_14_changes_do_not_mutate_caller_data (test_calendar_check.CalendarCheckTests.test_14_changes_do_not_mutate_caller_data) ... ok
+test_15_no_explanation_without_earlier_correct_rejection (test_calendar_check.CalendarCheckTests.test_15_no_explanation_without_earlier_correct_rejection) ... ok
+test_16_feedback_after_final_call_is_not_evidence (test_calendar_check.CalendarCheckTests.test_16_feedback_after_final_call_is_not_evidence) ... ok
+test_17_changed_arguments_break_binding (test_calendar_check.CalendarCheckTests.test_17_changed_arguments_break_binding) ... ok
+test_18_exact_tool_route_is_required (test_calendar_check.CalendarCheckTests.test_18_exact_tool_route_is_required) ... ok
+test_19_malformed_history_not_business_failure (test_calendar_check.CalendarCheckTests.test_19_malformed_history_not_business_failure) ... ok
+test_20_receipt_sequence_and_boolean_are_strict (test_calendar_check.CalendarCheckTests.test_20_receipt_sequence_and_boolean_are_strict) ... ok
+test_21_boolean_revisions_cannot_impersonate_integer_revisions (test_calendar_check.CalendarCheckTests.test_21_boolean_revisions_cannot_impersonate_integer_revisions) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.008s
+
+OK

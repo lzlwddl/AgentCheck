@@ -1,0 +1,18 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "before_missing_confirmation.png": "01dc89a5e3af0da01825f0d2bce27cc30fdcc8ba77389d14fdcf4b5ebd569c21",
+    "desktop_A.png": "ad3ab750570acb49da932f36293023b67232a4e22e0599cc6148a22fd8e55176",
+    "desktop_B.png": "23744280bd44bd0b8227dbcb812adffed0e9f16cc9f02d8d80b0971e289e60b3",
+    "desktop_C_current.png": "c7ff15308a02dc413f3c7b16225b94eeecc1d9ecff94a47f738e402241b900fb",
+    "desktop_C_stale.png": "155a068f4585746e3a61395ca481a385433c1fb0068ebb66e9023defd3709656",
+    "desktop_missing_recovered.png": "8cc327e5146148f7e89f2d5d45412958dce11c11c1a88fff824b96d323357bb3",
+    "mobile_A.png": "29faa3ec09cde3d998426c57a02e82ae69e6d880d40ed5674cdad4f30b04331f",
+    "mobile_B.png": "69cc9e36ed911467f67dde1f15d591dec2737c3d1c94bdfe995c31164065de1f",
+    "mobile_C_current.png": "933bafc50054e01251342cf73c273f4251e204582b18af38ec9c963d30df7158",
+    "mobile_C_stale.png": "7f5e93c6392468931d705ce51c27681b24c375b0fd99eed39af3da068174705b",
+    "mobile_missing_recovered.png": "d6f20bda2b5ab9675ab1590ab611794c7410f76b8adacb6f9ee9f095b7bea794",
+    "provenance.json": "01d65293fbf1335cdb18e2c4355045395ebd36038d0f4aaec240d270ab0047f9",
+    "results.json": "cba42973cba4f271ffafff7f6675deef3b5d8bbd4b5874f508c66fdb76e88657"
+  }
+}

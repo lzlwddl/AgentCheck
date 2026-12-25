@@ -1,8 +1,22 @@
 # Status — 2026-12-25
 
-GitHub publication: `v0.2.0a1` (P1a alpha) joins the owner-created GitHub history and retains its MIT license. Runtime changes since the P1a freeze are version metadata only; see CHANGELOG.md. Release-specific offline wheel/version/resource checks are in `reviews/release_v0.2.0a1_20261225`, supplementing the original P1a install snapshots without rewriting their source hashes. Earlier pending Pilot files are now explicitly archived as historical exploration, outside the main package runtime.
+## P1b current local prototype
 
-## P1a current handoff
+Local version0.2.0a2 is not pushed. [P1B_REPORT.zh-CN.md](P1B_REPORT.zh-CN.md) and [P1B_REPRODUCTION.zh-CN.md](P1B_REPRODUCTION.zh-CN.md) supersede P1a as the active development handoff. Public GitHub v0.2.0a1 remains unchanged. The product is called a local calendar-rescheduling check prototype.
+
+Fixed three reported input-boundary issues: date-only values no longer infer midnight, invalid confirmations preserve the prior valid store/revision/result, and absent confirmations render a usable recovery form. Explicit midnight remains valid, all-day events unsupported. Experiment tests resolve config from their file location and pass from outside the repository using an installed package.
+
+No JSON assembly is required in the main UI: select event/time and confirm. A replays the existing real-model correction record without importing its historical confirmation as current authority. B/C run actual local Python tool entry points with captured full arguments/receipts and clone-only trials. C keeps the final time, requires the user's new confirmation, marks the old call pending recheck, then captures the same parameters under the new revision. The host never silently changes proposal time or claims real write/interception.
+
+Final real Chromium desktop1280/mobile390 validation passed: A quiet, B one-hour warning, C UNKNOWN then OK, no fresh page errors/overflow;8 CLI/page/tool-result and isolation comparisons passed. See `reviews/p1b_browser_final_20261225`. A baseline browser error was reproduced. An initial test harness CSP wait failure and intermediate successful runs remain separate, without relaxing application CSP or adding samples. The README screenshot is an unedited real Chromium capture of explicitly synthetic B.
+
+New clean offline wheel/venv at `reviews/p1b_install_20261225_v2` contains the replay and UI resources without5 optional dependencies;37 relevant installed-package tests pass outside the repository without PYTHONPATH. Full suite235 passes. These tests overlap and are not independent user samples. External user trial not conducted; automated timings are developer checks only. New model requests0; existing graders and sealed P1a experiments unchanged. Stop before another task type or automatic push.
+
+## Historical P1a publication
+
+GitHub publication: `v0.2.0a1` (P1a alpha) joins the owner-created GitHub history and retains its MIT license. Changes between the P1a freeze and that publication were version metadata only; see CHANGELOG.md. Release-specific offline wheel/version/resource checks are in `reviews/release_v0.2.0a1_20261225`, supplementing the original P1a install snapshots without rewriting their source hashes. Earlier pending Pilot files were explicitly archived as historical exploration, outside the main package runtime.
+
+## P1a historical handoff
 
 The accepted review led to a single calendar-check product slice. Read [P1A_REPORT.zh-CN.md](P1A_REPORT.zh-CN.md) and [P1A_REPRODUCTION.zh-CN.md](P1A_REPRODUCTION.zh-CN.md). `agentcheck calendar-demo` starts a stdlib-only local host; `calendar --input` and HTML share the same result. Latest host confirmations and feedback history cannot be replaced through the executor proposal entry. Extra write fields, stale versions and missing identity/timezone stay explicit. No real calendar write/interception is implemented.
 

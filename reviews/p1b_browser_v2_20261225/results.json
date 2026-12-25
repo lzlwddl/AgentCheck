@@ -1,0 +1,136 @@
+{
+  "browser": "161.0.8219.4",
+  "cases": [
+    {
+      "baseline": "6e1c467",
+      "case": "P1a_missing_confirmation",
+      "expected_failure_reproduced": true,
+      "page_errors": [
+        "Cannot read properties of undefined (reading 'account_id')"
+      ]
+    },
+    {
+      "case": "desktop_ABC",
+      "invalid_confirmation_preserved_state": true,
+      "no_horizontal_overflow": true,
+      "page_errors": [],
+      "passed": true,
+      "viewport": {
+        "height": 900,
+        "width": 1280
+      }
+    },
+    {
+      "case": "desktop_missing_confirmation",
+      "form_recovered": true,
+      "new_revision": 2,
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "case": "mobile_ABC",
+      "invalid_confirmation_preserved_state": true,
+      "no_horizontal_overflow": true,
+      "page_errors": [],
+      "passed": true,
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    },
+    {
+      "case": "mobile_missing_confirmation",
+      "form_recovered": true,
+      "new_revision": 2,
+      "page_errors": [],
+      "passed": true
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "desktop_B",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "2485c371356bde50c576d8898ac88345a81d5f1c02ae97841108bf043676258a",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "REVIEW"
+    },
+    {
+      "case": "desktop_A",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "7921387ee5b4a012fd1970c3c0a30f3120d5d187cf33a04c441c4ef71c25387f",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "OK"
+    },
+    {
+      "case": "desktop_C_stale",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "61f40acfe54e68c735531013fb444317dc1ff006eefe62b2ebbdd3aa032d8a32",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "desktop_C_current",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "09b97876552ecf35cfe3232c56f35262373752e1ff10f2eed50d7d013a322778",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "OK"
+    },
+    {
+      "case": "mobile_B",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "2485c371356bde50c576d8898ac88345a81d5f1c02ae97841108bf043676258a",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "REVIEW"
+    },
+    {
+      "case": "mobile_A",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "7921387ee5b4a012fd1970c3c0a30f3120d5d187cf33a04c441c4ef71c25387f",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "OK"
+    },
+    {
+      "case": "mobile_C_stale",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "61f40acfe54e68c735531013fb444317dc1ff006eefe62b2ebbdd3aa032d8a32",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "mobile_C_current",
+      "cli_page_tool_result_equal": true,
+      "input_hash": "09b97876552ecf35cfe3232c56f35262373752e1ff10f2eed50d7d013a322778",
+      "label_invariant": true,
+      "missing_authority_unknown": true,
+      "model_calls": 0,
+      "receipt_absence_preserves_business": true,
+      "status": "OK"
+    }
+  ],
+  "elapsed_seconds": 5.800065234303474,
+  "model_requests": 0,
+  "passed": true,
+  "playwright": "1.66.1",
+  "scope": "Developer automated real Chromium checks on local synthetic tools and existing model replay; no outside-user trial."
+}

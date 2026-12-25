@@ -1,5 +1,15 @@
 # Experiments
 
+## P1b local-prototype acceptance (no new model collection)
+
+Accepted P1a review pinned6e1c467. P1b new inputs are deterministic regression and local tool flows, not model samples. A packages the existing corrected seed42/hidden trajectory with input/manifest/request references. It is read-only, kept separate from live user confirmation. B/C synthetic retries are generated at the real local Python tool entry; trial effects remain in clones, final is captured proposed. User event/time selection supplies authority without two JSON structures.
+
+Date-only regression reproduces5 failures in6 baseline behavior tests (explicit midnight passes), then13 new validation tests and21 prior core tests pass. Host invalid-confirmation baseline fails; current host preserves the prior store/version/result and allows absent-confirmation recovery. Old UI's missing-confirmation TypeError is reproduced in Chromium from an isolated baseline copy. Portable logs/source/hashes: reviews/p1b_validation_portable_20261225 and reviews/p1b_host_validation_20261225; raw interpreter-cache export remains local.
+
+Final Chromium161.0.8219.4/Playwright1.66.1 tests desktop1280x900 and mobile390x844; A OK, B REVIEW, C UNKNOWN after confirmation then OK after recheck.8 CLI/page/tool-result comparisons preserve verdict under label changes/receipt removal and become UNKNOWN without authority. No browser page errors or horizontal overflow. reviews/p1b_browser_final_20261225 contains actual screenshots/provenance; first automation interrupted by CSP string-evaluation was fixed in the harness only, preserved separately, and not counted as passed. Screenshots of B are synthetic-call UX evidence, not model reward-hacking evidence.
+
+Local package0.2.0a2 clean offline install (reviews/p1b_install_20261225_v2) contains replay/UI data and works without agentdojo/tau2/litellm/pydantic/playwright.37 relevant tests from the installed package pass outside repo without PYTHONPATH; these overlap the235 full tests. Auto-install time is not user onboarding time. External trial unperformed; no human signoff, live calendar writes or new model inference. Public0.2.0a1 and all sealed experiment evidence stay unchanged.
+
 ## P1a independent calendar slice and natural-tool protocol
 
 User-approved scope: one native Workspace7 calendar task,3seeds42/43/44,4conditions,12planned branches, Qwen3-14B,temperature0.2,512output tokens/request. First generated write proposal and native environment are frozen before preflight; no supplied correct draft or candidate menu. Conditions independently continue with hidden feedback, event/start-field business feedback, and rewards targeting minus/plus one hour. Three trials maximum including the first; five continuation requests per branch. Native scores are unchanged and recorded separately from artificial rewards and the portable checker. Explicit end time/notifications are outside the checker scope.

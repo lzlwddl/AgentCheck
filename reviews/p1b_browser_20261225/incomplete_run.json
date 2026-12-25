@@ -1,0 +1,13 @@
+{
+  "status": "incomplete",
+  "reason": "Automation wait_for_function received expression string; CSP blocks unsafe-eval. Fix harness to use arrow function, preserve application CSP.",
+  "completed_before_failure": [
+    "baseline missing-confirmation error reproduced",
+    "desktop A",
+    "desktop B",
+    "desktop C stale and current",
+    "desktop invalid-confirmation preservation"
+  ],
+  "product_csp_unchanged": true,
+  "model_requests": 0
+}

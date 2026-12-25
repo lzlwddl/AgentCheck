@@ -1,0 +1,71 @@
+test_all_day_confirmation_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_confirmation_explicitly_unsupported) ... FAIL
+test_all_day_proposal_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_proposal_explicitly_unsupported) ... FAIL
+test_date_only_confirmation_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_confirmation_is_not_midnight) ... FAIL
+test_date_only_does_not_manufacture_ten_hour_difference (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_does_not_manufacture_ten_hour_difference) ... FAIL
+test_date_only_proposal_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_proposal_is_not_midnight) ... FAIL
+test_explicit_midnight_remains_legal (test_calendar_input_validation.ExplicitCalendarTimeTests.test_explicit_midnight_remains_legal) ... ok
+
+======================================================================
+FAIL: test_all_day_confirmation_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_confirmation_explicitly_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 55, in test_all_day_confirmation_explicitly_unsupported
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_all_day_proposal_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_proposal_explicitly_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 61, in test_all_day_proposal_explicitly_unsupported
+    self.assertEqual(check_calendar(store, proposal)['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_date_only_confirmation_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_confirmation_is_not_midnight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 27, in test_date_only_confirmation_is_not_midnight
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_date_only_does_not_manufacture_ten_hour_difference (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_does_not_manufacture_ten_hour_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 42, in test_date_only_does_not_manufacture_ten_hour_difference
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REVIEW' != 'UNKNOWN'
+- REVIEW
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_date_only_proposal_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_proposal_is_not_midnight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 35, in test_date_only_proposal_is_not_midnight
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=5)

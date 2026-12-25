@@ -1,0 +1,22 @@
+{
+  "browser": {
+    "cli_page_tool_comparisons": 8,
+    "desktop": "1280x900",
+    "mobile": "390x844",
+    "passed": true,
+    "source": "reviews/p1b_browser_final_20261225"
+  },
+  "external_user_trial": "not conducted",
+  "full_tests": {
+    "passed": 235,
+    "seconds": 45.919
+  },
+  "human_signoff": false,
+  "installed_tests": {
+    "overlaps_full_suite": true,
+    "passed": 37
+  },
+  "new_model_calls": 0,
+  "publication": "local only; not pushed",
+  "version": "0.2.0a2"
+}

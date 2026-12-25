@@ -1,0 +1,7 @@
+{
+  "baseline": "6e1c467",
+  "baseline_tests": 1,
+  "baseline_returncode": 1,
+  "after_returncode": 0,
+  "note": "Isolated old host/checker source, no alteration of old evidence; automatic regression, not human signoff."
+}

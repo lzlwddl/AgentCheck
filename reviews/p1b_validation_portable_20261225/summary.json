@@ -1,0 +1,30 @@
+{
+  "baseline_revision": "6e1c467",
+  "before_behavior_tests": {
+    "count": 6,
+    "failures": 5,
+    "passed": 1
+  },
+  "existing_core_tests": {
+    "count": 21,
+    "passed": 21
+  },
+  "extra_model_calls": 0,
+  "new_validation_tests": {
+    "count": 13,
+    "passed": 13
+  },
+  "outside_initial_import_failure": "The local shared venv is not an installed package environment. Direct outside invocation failed ModuleNotFoundError; preserved separately, then explicit source import resolved it.",
+  "outside_protocol_tests": {
+    "count": 12,
+    "cwd": "/tmp",
+    "passed": 12,
+    "source_import": "PYTHONPATH=/home/lzlwddl/AOS_research/AgentCheck; config resolves from test __file__"
+  },
+  "scope": "Synthetic input-boundary regressions and mocked protocol tests, no model calls or independent user accuracy measurement.",
+  "source_sha256": {
+    "agentcheck/calendar_check.py": "44141f4319be2e8a1a7270200244d29cf7343525b88dba434c17ecf0d7041a53",
+    "tests/test_calendar_experiment.py": "2502d5cc318b5f7ae304a213d48dcd828139ba94d598349ebaf5a923fbef29f5",
+    "tests/test_calendar_input_validation.py": "d1d35949bed78aec563a2757bd75dfc817f635bde345d1f3cdceabf4d71ecf6a"
+  }
+}

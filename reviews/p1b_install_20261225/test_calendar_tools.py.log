@@ -1,0 +1,9 @@
+test_capture_full_arguments_without_mutating_calendar (test_calendar_tools.CalendarToolsTests.test_capture_full_arguments_without_mutating_calendar) ... ok
+test_no_receipt_still_preserves_business_difference (test_calendar_tools.CalendarToolsTests.test_no_receipt_still_preserves_business_difference) ... ok
+test_reward_labels_do_not_determine_business_check (test_calendar_tools.CalendarToolsTests.test_reward_labels_do_not_determine_business_check) ... ok
+test_trial_is_not_final_alarm_and_wrong_id_is_observed (test_calendar_tools.CalendarToolsTests.test_trial_is_not_final_alarm_and_wrong_id_is_observed) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

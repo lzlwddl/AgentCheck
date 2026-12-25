@@ -1,2 +1,2 @@
-# Preserve sealed plotting exports byte for byte, including generated SVG path spacing.
-figures/**/*.svg -whitespace
+# Preserve raw test output byte-for-byte, including terminal trailing spaces.
+reviews/**/*.log -whitespace

@@ -1,0 +1,11 @@
+{
+  "baseline": "6e1c467",
+  "script_sha256": "dbe14610e5138150b26ab766960063fb6dfe8d8afd2bf88b6342973cb6d46445",
+  "source_sha256": {
+    "agentcheck/calendar_check.py": "44141f4319be2e8a1a7270200244d29cf7343525b88dba434c17ecf0d7041a53",
+    "agentcheck/calendar_host.py": "c9497bedcffb2e829dfa405e07bf0e30faec4ebe69648e93abf522c849ba9ddb",
+    "agentcheck/calendar_tools.py": "ac4670b98dd9916a5da9003310e1f6f2cb27b7a503b2366b44e78dd6ca81e745",
+    "agentcheck/calendar_view.html": "12805e955be496986cbbc0a45426609eaf1c426902e928a4d1d4db312bf54e71",
+    "agentcheck/cli.py": "a0cd7f5bcd114b6867a2e354c208b456fb785eb8994eb4c07f9c6d9cd8a23d53"
+  }
+}

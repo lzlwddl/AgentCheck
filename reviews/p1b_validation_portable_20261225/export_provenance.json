@@ -1,0 +1,19 @@
+{
+  "copied_file_sha256": {
+    "README.md": "a82cde62f7336a9c0c96b4b88c0f816e11aa25425bdc113bdd0f11975c27ffd1",
+    "after.log": "c1cd1ab397537e37d47852ba1a8efd1e0aea5c1cc3adae813aeec442db9f7246",
+    "before.log": "f8f25b221bda756c4c5ea10b04d9be7bf2eb5d1002adb57b18f0aa4247d1a6db",
+    "before_after_cases.json": "033405b79828bf9ab3baa0899f4d085c0b4a9f4b4ab5a2284886bac388ae9a26",
+    "before_behavior.log": "bd959f512fe181e8a513099ef950025bdc1884e3cdf59ad9be3b57bcc638f4ef",
+    "calendar_check_after.py": "44141f4319be2e8a1a7270200244d29cf7343525b88dba434c17ecf0d7041a53",
+    "calendar_check_before.py": "fa1cf3ea8ec2bbb841c1bbfad6080e778c8d9ce76a98ce4f2b11e0b6465fe890",
+    "existing_calendar_tests.log": "8a8c8a4e369bb7e75901153e707f6e5f1c2a98fa07c4071cd1b24e3cef90b9b1",
+    "outside_experiment_tests.log": "78a1ea5ec3e2de0473abca7184f4fe2e65a61c8526926fe34ebe75ec29edeb37",
+    "outside_with_source_import.log": "24dc07a2d745503fcc8c34e804fd2ae90e33cac6ba7f7bf9c25239d1da9da4d1",
+    "summary.json": "89aa5362913a6c9048263a6581b3c7da2cf3e18d9bcf3a2affd832e260a31dfc"
+  },
+  "excluded": "Interpreter-generated __pycache__ and original manifest; no result or source text changed.",
+  "sample_count_change": 0,
+  "source_directory": "reviews/p1b_validation_20261225",
+  "source_manifest_sha256": "50de427ca44d41d39cf3146e7d5556d5327d7c9be2517536fb433f782b46508f"
+}

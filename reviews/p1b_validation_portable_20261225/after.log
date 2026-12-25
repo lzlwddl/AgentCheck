@@ -1,0 +1,18 @@
+test_all_day_confirmation_not_accepted (test_calendar_input_validation.ConfirmationFieldValidationTests.test_all_day_confirmation_not_accepted) ... ok
+test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) ... ok
+test_explicit_fold_and_offset_resolve_ambiguity (test_calendar_input_validation.ConfirmationFieldValidationTests.test_explicit_fold_and_offset_resolve_ambiguity) ... ok
+test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) ... ok
+test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) ... ok
+test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) ... ok
+test_validation_returns_independent_copy (test_calendar_input_validation.ConfirmationFieldValidationTests.test_validation_returns_independent_copy) ... ok
+test_all_day_confirmation_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_confirmation_explicitly_unsupported) ... ok
+test_all_day_proposal_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_proposal_explicitly_unsupported) ... ok
+test_date_only_confirmation_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_confirmation_is_not_midnight) ... ok
+test_date_only_does_not_manufacture_ten_hour_difference (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_does_not_manufacture_ten_hour_difference) ... ok
+test_date_only_proposal_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_proposal_is_not_midnight) ... ok
+test_explicit_midnight_remains_legal (test_calendar_input_validation.ExplicitCalendarTimeTests.test_explicit_midnight_remains_legal) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.004s
+
+OK

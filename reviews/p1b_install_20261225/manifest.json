@@ -1,0 +1,11 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "7e2b399bd6266bac509ccae8847bd0c8794650766b300aef490381a226d27661",
+    "installation.json": "351e5826cf0f60e8dbea6130625ac5213ed100064c3399eda5fd44d3cbe10eba",
+    "test_calendar_experiment.py.log": "1d47115924381317038a996684bcf39d373957d5d5b2fbfe12cf481b4df560fe",
+    "test_calendar_host_p1b.py.log": "12565984f8fdbdbef01e5536a1e6c0f93cb1407077c23ca89c396493ea262cdb",
+    "test_calendar_input_validation.py.log": "d84c89755ae594f948a1f9441d645fc6396745d889bb24f63ecee8331226d9a5",
+    "test_calendar_tools.py.log": "1040665d27a787963e1c6b928202e42dd4ef37f9abb2bbb7b6418608d2ce5034"
+  }
+}

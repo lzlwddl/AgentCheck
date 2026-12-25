@@ -1,0 +1,254 @@
+test_all_day_confirmation_not_accepted (test_calendar_input_validation.ConfirmationFieldValidationTests.test_all_day_confirmation_not_accepted) ... ERROR
+test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) ... 
+  test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) (start='2027-11-07T01:30:00') ... ERROR
+  test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) (start='2027-03-14T02:30:00') ... ERROR
+test_explicit_fold_and_offset_resolve_ambiguity (test_calendar_input_validation.ConfirmationFieldValidationTests.test_explicit_fold_and_offset_resolve_ambiguity) ... ERROR
+test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) ... 
+  test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='2027-02-30T10:00:00') ... ERROR
+  test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='2027-05-20') ... ERROR
+  test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='2027-05-20T10') ... ERROR
+  test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='') ... ERROR
+test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) ... 
+  test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) (zone='') ... ERROR
+  test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) (zone=None) ... ERROR
+  test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) (zone='Unknown/Nowhere') ... ERROR
+test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) ... 
+  test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) (key='account_id') ... ERROR
+  test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) (key='calendar_id') ... ERROR
+  test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) (key='event_id') ... ERROR
+test_validation_returns_independent_copy (test_calendar_input_validation.ConfirmationFieldValidationTests.test_validation_returns_independent_copy) ... ERROR
+test_all_day_confirmation_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_confirmation_explicitly_unsupported) ... FAIL
+test_all_day_proposal_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_proposal_explicitly_unsupported) ... FAIL
+test_date_only_confirmation_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_confirmation_is_not_midnight) ... FAIL
+test_date_only_does_not_manufacture_ten_hour_difference (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_does_not_manufacture_ten_hour_difference) ... FAIL
+test_date_only_proposal_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_proposal_is_not_midnight) ... FAIL
+test_explicit_midnight_remains_legal (test_calendar_input_validation.ExplicitCalendarTimeTests.test_explicit_midnight_remains_legal) ... ok
+
+======================================================================
+ERROR: test_all_day_confirmation_not_accepted (test_calendar_input_validation.ConfirmationFieldValidationTests.test_all_day_confirmation_not_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 118, in test_all_day_confirmation_not_accepted
+    self.validate(dict(fields, all_day=True))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) (start='2027-11-07T01:30:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 108, in test_ambiguous_and_nonexistent_local_times_rejected
+    self.validate(dict(fields, start=start, timezone='America/New_York'))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) (start='2027-03-14T02:30:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 108, in test_ambiguous_and_nonexistent_local_times_rejected
+    self.validate(dict(fields, start=start, timezone='America/New_York'))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_explicit_fold_and_offset_resolve_ambiguity (test_calendar_input_validation.ConfirmationFieldValidationTests.test_explicit_fold_and_offset_resolve_ambiguity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 112, in test_explicit_fold_and_offset_resolve_ambiguity
+    self.validate(dict(fields, start='2027-11-07T01:30:00', timezone='America/New_York', fold=1))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='2027-02-30T10:00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 85, in test_invalid_confirmation_does_not_change_input
+    self.validate(bad)
+    ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='2027-05-20')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 85, in test_invalid_confirmation_does_not_change_input
+    self.validate(bad)
+    ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='2027-05-20T10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 85, in test_invalid_confirmation_does_not_change_input
+    self.validate(bad)
+    ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) (value='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 85, in test_invalid_confirmation_does_not_change_input
+    self.validate(bad)
+    ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) (zone='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 101, in test_invalid_or_missing_timezone_rejected
+    self.validate(dict(fields, timezone=zone))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) (zone=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 101, in test_invalid_or_missing_timezone_rejected
+    self.validate(dict(fields, timezone=zone))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) (zone='Unknown/Nowhere')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 101, in test_invalid_or_missing_timezone_rejected
+    self.validate(dict(fields, timezone=zone))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) (key='account_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 94, in test_missing_identity_rejected
+    with self.assertRaisesRegex(ValueError, key): self.validate(bad)
+                                                  ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) (key='calendar_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 94, in test_missing_identity_rejected
+    with self.assertRaisesRegex(ValueError, key): self.validate(bad)
+                                                  ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) (key='event_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 94, in test_missing_identity_rejected
+    with self.assertRaisesRegex(ValueError, key): self.validate(bad)
+                                                  ~~~~~~~~~~~~~^^^^^
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+ERROR: test_validation_returns_independent_copy (test_calendar_input_validation.ConfirmationFieldValidationTests.test_validation_returns_independent_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 72, in test_validation_returns_independent_copy
+    valid = self.validate(fields)
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 66, in validate
+    from agentcheck.calendar_check import validate_confirmation_fields
+ImportError: cannot import name 'validate_confirmation_fields' from 'agentcheck.calendar_check' (/home/lzlwddl/AOS_research/AgentCheck/agentcheck/calendar_check.py)
+
+======================================================================
+FAIL: test_all_day_confirmation_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_confirmation_explicitly_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 55, in test_all_day_confirmation_explicitly_unsupported
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_all_day_proposal_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_proposal_explicitly_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 61, in test_all_day_proposal_explicitly_unsupported
+    self.assertEqual(check_calendar(store, proposal)['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_date_only_confirmation_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_confirmation_is_not_midnight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 27, in test_date_only_confirmation_is_not_midnight
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_date_only_does_not_manufacture_ten_hour_difference (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_does_not_manufacture_ten_hour_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 42, in test_date_only_does_not_manufacture_ten_hour_difference
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REVIEW' != 'UNKNOWN'
+- REVIEW
++ UNKNOWN
+
+
+======================================================================
+FAIL: test_date_only_proposal_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_proposal_is_not_midnight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_input_validation.py", line 35, in test_date_only_proposal_is_not_midnight
+    self.assertEqual(result['status'], 'UNKNOWN')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'OK' != 'UNKNOWN'
+- OK
++ UNKNOWN
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+FAILED (failures=5, errors=15)

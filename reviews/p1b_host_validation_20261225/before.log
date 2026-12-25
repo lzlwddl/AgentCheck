@@ -1,0 +1,15 @@
+test_invalid_confirmation_is_transactional (p1btest.HostP1bTests.test_invalid_confirmation_is_transactional) ... FAIL
+
+======================================================================
+FAIL: test_invalid_confirmation_is_transactional (p1btest.HostP1bTests.test_invalid_confirmation_is_transactional)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lzlwddl/AOS_research/AgentCheck/tests/test_calendar_host_p1b.py", line 13, in test_invalid_confirmation_is_transactional
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

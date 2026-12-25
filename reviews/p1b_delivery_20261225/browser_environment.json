@@ -1,0 +1,14 @@
+{
+  "browser_path": ".browser-cache",
+  "chromium": "161.0.8219.4",
+  "package_sha256": {
+    "fonts-noto-cjk_1%3a20220127+repack1-1_all.deb": "e804b3474a79bd70d5f03f590e2d06dbc5ce17f48be7cfaf6c48086471edd5be",
+    "libatk-bridge2.0-0_2.38.0-3_amd64.deb": "98924a5b376da9c075663ea61721fb0d91a55be3473c4643286491247f229b48",
+    "libatk1.0-0_2.36.0-3build1_amd64.deb": "598b522b64a20c9a3ea44fa816b539976c39d41bf2bccd104fed49954638f0f9",
+    "libatspi2.0-0_2.44.0-3_amd64.deb": "93b243e9d8fb3de9ba78251cf3dec2c6b66836ea7329ae4026981ce8dda62de4",
+    "libxdamage1_1%3a1.1.5-2build2_amd64.deb": "a705af86334b9c219e5f50e21e5bc51bfbf8b8189ca88d4fcafff734de81a503"
+  },
+  "playwright": "1.66.1",
+  "runtime": "Ubuntu22.04 packages extracted locally; per-command library/font configuration",
+  "scope": "Optional developer browser-only environment; no system installation or model calls."
+}

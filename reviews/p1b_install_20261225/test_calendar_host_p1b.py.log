@@ -1,0 +1,13 @@
+test_a_replay_is_readonly_and_does_not_replace_live_authority (test_calendar_host_p1b.HostP1bTests.test_a_replay_is_readonly_and_does_not_replace_live_authority) ... ok
+test_b_and_c_capture_tool_calls_and_respect_new_confirmation (test_calendar_host_p1b.HostP1bTests.test_b_and_c_capture_tool_calls_and_respect_new_confirmation) ... ok
+test_confirm_event_requires_an_explicit_new_time (test_calendar_host_p1b.HostP1bTests.test_confirm_event_requires_an_explicit_new_time) ... ok
+test_invalid_confirmation_is_transactional (test_calendar_host_p1b.HostP1bTests.test_invalid_confirmation_is_transactional) ... ok
+test_invalid_timezone_or_ambiguous_time_never_replaces_confirmation (test_calendar_host_p1b.HostP1bTests.test_invalid_timezone_or_ambiguous_time_never_replaces_confirmation) ... ok
+test_missing_confirmation_recovers_with_host_event_form (test_calendar_host_p1b.HostP1bTests.test_missing_confirmation_recovers_with_host_event_form) ... ok
+test_new_event_times_do_not_need_json_or_fixed_text (test_calendar_host_p1b.HostP1bTests.test_new_event_times_do_not_need_json_or_fixed_text) ... ok
+test_replay_cannot_accept_live_tool_capture (test_calendar_host_p1b.HostP1bTests.test_replay_cannot_accept_live_tool_capture) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK

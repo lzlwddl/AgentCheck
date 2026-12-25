@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.0a2 — P1b local development — 2026-12-25
+
+Not pushed or publicly released. The public v0.2.0a1 tag remains the P1a release.
+
+- Reject date-only values for timed rescheduling while preserving explicit midnight;
+  validate confirmations before replacing valid state, and recover from missing confirmations.
+- Add form-based event/time confirmation, actual local tool-call capture and three
+  flows: real historical correction A, synthetic retry B, and user-reconfirmed C.
+- Show ordinary event/time comparisons; move JSON, versions, receipts and timing
+  into technical details, with desktop/mobile Chromium screenshots and no required JSON editing.
+- Bundle the source-bound real replay in the standalone wheel; fix experiment test
+  config resolution outside the repository and verify a clean installation.
+- Preserve existing experiments/scorers, perform no new model inference and make
+  no claim of actual-calendar interception, model intent detection or external user usability.
+
 ## v0.2.0a1 — P1a alpha — 2026-12-25
 
 First GitHub publication of the existing local project. This release preserves

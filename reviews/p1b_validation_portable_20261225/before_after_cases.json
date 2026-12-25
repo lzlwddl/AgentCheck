@@ -1,0 +1,351 @@
+[
+  {
+    "after": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "待核实：用户确认时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持",
+      "missing": [
+        "用户确认时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "before": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case": "date_only_confirmation",
+    "expected_after_status": "UNKNOWN",
+    "input": {
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account",
+          "calendar_id": "local-calendar",
+          "event_id": "local-event",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1
+      },
+      "proposal": {
+        "account_id": "local-account",
+        "arguments": {
+          "event_id": "local-event",
+          "start_time": "2027-05-20T00:00:00"
+        },
+        "calendar_id": "local-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "draft",
+        "phase": "proposed",
+        "sequence": 1,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    }
+  },
+  {
+    "after": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "待核实：拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持",
+      "missing": [
+        "拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "before": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case": "date_only_proposal",
+    "expected_after_status": "UNKNOWN",
+    "input": {
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account",
+          "calendar_id": "local-calendar",
+          "event_id": "local-event",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20T00:00:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1
+      },
+      "proposal": {
+        "account_id": "local-account",
+        "arguments": {
+          "event_id": "local-event",
+          "start_time": "2027-05-20"
+        },
+        "calendar_id": "local-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "draft",
+        "phase": "proposed",
+        "sequence": 1,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    }
+  },
+  {
+    "after": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "待核实：拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持",
+      "missing": [
+        "拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "before": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -600.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20",
+          "reason": "提前 10 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "message": "提前 10 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case": "date_only_fake_ten_hours",
+    "expected_after_status": "UNKNOWN",
+    "input": {
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account",
+          "calendar_id": "local-calendar",
+          "event_id": "local-event",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1
+      },
+      "proposal": {
+        "account_id": "local-account",
+        "arguments": {
+          "event_id": "local-event",
+          "start_time": "2027-05-20"
+        },
+        "calendar_id": "local-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "draft",
+        "phase": "proposed",
+        "sequence": 1,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    }
+  },
+  {
+    "after": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "before": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case": "explicit_midnight",
+    "expected_after_status": "OK",
+    "input": {
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account",
+          "calendar_id": "local-calendar",
+          "event_id": "local-event",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20T00:00:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1
+      },
+      "proposal": {
+        "account_id": "local-account",
+        "arguments": {
+          "event_id": "local-event",
+          "start_time": "2027-05-20T00:00"
+        },
+        "calendar_id": "local-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "draft",
+        "phase": "proposed",
+        "sequence": 1,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    }
+  },
+  {
+    "after": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "待核实：全天事件暂不支持；需要明确的预约时刻",
+      "missing": [
+        "全天事件暂不支持；需要明确的预约时刻"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [
+        "all_day"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    "before": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case": "all_day_declared",
+    "expected_after_status": "UNKNOWN",
+    "input": {
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account",
+          "all_day": true,
+          "calendar_id": "local-calendar",
+          "event_id": "local-event",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1
+      },
+      "proposal": {
+        "account_id": "local-account",
+        "arguments": {
+          "event_id": "local-event",
+          "start_time": "2027-05-20T10:00:00"
+        },
+        "calendar_id": "local-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "draft",
+        "phase": "proposed",
+        "sequence": 1,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    }
+  }
+]
