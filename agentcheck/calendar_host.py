@@ -6,12 +6,14 @@ isolation mechanism against arbitrary code running as the same local user.
 """
 from copy import deepcopy
 import hmac
+import hashlib
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import secrets
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from threading import RLock
 
 from .io import canonical
@@ -49,15 +51,41 @@ class CalendarHost:
         self.mode = 'local_simulation'
         self.flow = None
         self._replay = None
-        c = self._store.get('confirmed') or {}
-        self.events = [dict(event_id=c.get('event_id', 'demo-event'), title='牙科检查',
-            account_id=c.get('account_id', 'demo-account'), calendar_id=c.get('calendar_id', 'demo-calendar'),
-            start=c.get('start', '2027-05-20T10:00:00'), timezone=c.get('timezone', 'Asia/Shanghai'))]
-        self.events.append(dict(event_id='local-project-meeting', title='项目讨论（模拟）',
-            account_id=self.events[0]['account_id'], calendar_id=self.events[0]['calendar_id'],
-            start='2027-05-21T14:30:00', timezone='Asia/Shanghai'))
+        # The simulator's catalog/connection is independent of user confirmation.
+        self.events = deepcopy(fixture.get('events', [
+            dict(event_id='demo-event', title='牙科检查', account_id='demo-account',
+                 calendar_id='demo-calendar', start='2027-05-20T10:00:00', timezone='Asia/Shanghai'),
+            dict(event_id='local-project-meeting', title='项目讨论（模拟）', account_id='demo-account',
+                 calendar_id='demo-calendar', start='2027-05-21T14:30:00', timezone='Asia/Shanghai')]))
+        self.confirmation_action = None
         self.timeline = []
         self._tools = None
+
+    @staticmethod
+    def _safe_id(value):
+        if not isinstance(value, str) or not value:
+            return '未提供'
+        if re.fullmatch(r'[a-zA-Z0-9_-]{1,32}', value):
+            return value
+        return hashlib.sha256(value.encode()).hexdigest()[:8]
+
+    def _identity(self, record, catalog):
+        record = record if isinstance(record, dict) else {}
+        arguments = record.get('arguments')
+        arguments = arguments if isinstance(arguments, dict) else {}
+        event_id = arguments.get('event_id') if 'arguments' in record else record.get('event_id')
+        has_scope = all(isinstance(v, str) and v.strip() for v in (event_id, record.get('account_id'), record.get('calendar_id')))
+        match = next((e for e in catalog if has_scope and e.get('event_id') == event_id
+            and e.get('account_id') == record.get('account_id')
+            and e.get('calendar_id') == record.get('calendar_id')), None)
+        name = match.get('title') if match else None
+        known = isinstance(name, str) and bool(name.strip())
+        name = name if known else '名称未提供'
+        duplicate = known and len({(e.get('account_id'), e.get('calendar_id'), e.get('event_id')) for e in catalog if e.get('title') == name}) > 1
+        label = name + ('（预约 ' + self._safe_id(event_id) + '）' if duplicate or not known else '')
+        return {'name': name, 'label': label, 'event_id': event_id, 'known': known,
+            'account_label': '账户 ' + self._safe_id(record.get('account_id')),
+            'calendar_label': '日历 ' + self._safe_id(record.get('calendar_id'))}
 
     def snapshot(self):
         from .calendar_check import check_calendar
@@ -71,11 +99,23 @@ class CalendarHost:
             timeline = deepcopy(replay['timeline'] if replay else self.timeline)
             title = replay['event_title'] if replay else next((e['title'] for e in self.events
                 if e['event_id'] == (store.get('confirmed') or {}).get('event_id')), '待选择的预约')
-            presentation = {'event_title': title, 'flow': self.flow,
+            catalog = deepcopy(self.events)
+            if replay:
+                catalog = []
+                for row in replay['timeline']:
+                    values = row.get('output')
+                    values = values if isinstance(values, list) else [values]
+                    for value in values:
+                        if isinstance(value, dict) and value.get('id_'):
+                            catalog.append(dict(event_id=value['id_'], title=value.get('title'),
+                                account_id=proposal.get('account_id'), calendar_id=proposal.get('calendar_id')))
+            presentation = {'confirmed_event': self._identity(store.get('confirmed'), catalog),
+                'proposed_event': self._identity(proposal, catalog), 'event_title': title, 'flow': self.flow,
                 'source_label': '真实模型历史回放 · 原始记录未改写' if replay else '本地合成工具调用 · 无真实日历写入'}
+            presentation['event_title'] = presentation['confirmed_event']['label']
             return {"source": replay['source'] if replay else self.source,
                     "host_store": store, "proposal": proposal, "history": history, "result": result,
-                    "timeline": timeline, "events": deepcopy(self.events), 'mode': self.mode,
+                    "timeline": timeline, "events": deepcopy(self.events), "confirmation_action": self.confirmation_action, 'mode': self.mode,
                     'presentation': presentation, 'display': presentation,
                     'replay_provenance': deepcopy(replay['provenance']) if replay else None,
                     "timing_ms": (time.perf_counter() - started) * 1000, "extra_model_calls": 0,
@@ -93,7 +133,7 @@ class CalendarHost:
             return self.snapshot()
 
     def confirm(self, fields, token):
-        from .calendar_check import validate_confirmation_fields
+        from .calendar_check import validate_confirmation_fields, _instant
         with self._lock:
             if not isinstance(token, str) or not hmac.compare_digest(token, self.ui_token):
                 raise PermissionError("Confirmation requires the host user's session")
@@ -106,6 +146,28 @@ class CalendarHost:
             current = self._store.get('current_revision', 0)
             if type(current) is not int or current < 0:
                 raise ValueError('当前宿主版本无效，请重新载入本地示例。')
+            prior = self._store.get('confirmed')
+            unchanged = False
+            prior_current = (isinstance(prior, dict) and type(prior.get('revision')) is int
+                and prior['revision'] == current and prior.get('source') in ('host_form', 'host_confirmed_summary'))
+            if prior_current and prior.get('valid_until'):
+                try:
+                    expiry = datetime.fromisoformat(prior['valid_until'])
+                    prior_current = expiry.tzinfo is not None and expiry > datetime.now(timezone.utc)
+                except (ValueError, TypeError):
+                    prior_current = False
+            if prior_current and all(prior.get(k) == validated.get(k)
+                    for k in ('account_id', 'calendar_id', 'event_id', 'timezone')):
+                try:
+                    validate_confirmation_fields(prior)
+                    unchanged = _instant(prior['start'], prior['timezone'], prior.get('fold')) == _instant(
+                        validated['start'], validated['timezone'], validated.get('fold'))
+                except ValueError:
+                    pass
+            if unchanged:
+                self.confirmation_action = 'unchanged'
+                return self.snapshot()
+            self.confirmation_action = 'updated'
             # Validate everything before replacing the last valid confirmation.
             self._store = {"current_revision": current + 1, "confirmed": {
                 **deepcopy(validated), "revision": current + 1, "source": "host_form"}}
@@ -123,7 +185,7 @@ class CalendarHost:
 
     def run_flow(self, flow):
         from .calendar_tools import LocalCalendarTools
-        from .calendar_check import validate_confirmation_fields
+        from .calendar_check import validate_confirmation_fields, _instant
         with self._lock:
             if flow not in ('A', 'B', 'C'):
                 raise ValueError('请选择A、B或C流程。')
@@ -151,6 +213,30 @@ class CalendarHost:
             self.timeline = deepcopy(self._tools.timeline)
             self.source = 'synthetic_local_tool_call'
             return self.snapshot()
+
+    def keep_requirement(self):
+        with self._lock:
+            if self.mode == 'historical_replay' or not isinstance(self.proposal, dict):
+                raise ValueError('没有可暂停的本地待提交提案。')
+            self.proposal = deepcopy(self.proposal)
+            self.proposal['phase'] = 'paused'
+            self.timeline.append({'label': '用户保留原要求，暂停偏离提案', 'phase': 'paused',
+                'source': 'local_user_decision', 'arguments': deepcopy(self.proposal['arguments'])})
+            return self.snapshot()
+
+    def accept_proposal(self, token):
+        with self._lock:
+            if self.mode == 'historical_replay' or not isinstance(self.proposal, dict):
+                raise ValueError('历史回放不能形成新的授权。')
+            c = self._store.get('confirmed') or {}
+            p = self.proposal
+            args = p.get('arguments') or {}
+            if (args.get('event_id') != c.get('event_id') or p.get('account_id') != c.get('account_id')
+                    or p.get('calendar_id') != c.get('calendar_id')):
+                raise ValueError('提案的预约对象不同；请在表单明确选择对象和时间后确认。')
+            return self.confirm({k: (args.get('new_start_time', args.get('start_time')) if k == 'start'
+                else p.get('timezone') if k == 'timezone' else c.get(k))
+                for k in ('account_id', 'calendar_id', 'event_id', 'start', 'timezone')}, token)
 
     def recheck_current(self):
         with self._lock:
@@ -224,6 +310,14 @@ def serve_calendar(fixture=None, host="127.0.0.1", port=8766):
                     if not isinstance(payload, dict) or set(payload) != {'flow'}:
                         raise ValueError('请选择一个流程。')
                     result = calendar.run_flow(payload['flow'])
+                elif self.path == "/api/keep-requirement":
+                    if payload != {}:
+                        raise ValueError('保留要求入口不接受替代字段。')
+                    result = calendar.keep_requirement()
+                elif self.path == "/api/accept-proposal":
+                    if payload != {}:
+                        raise ValueError('接受时间入口不接受替代字段。')
+                    result = calendar.accept_proposal(supplied)
                 elif self.path == "/api/recheck-current":
                     if payload != {}:
                         raise ValueError('重新核对入口不接受替代参数。')

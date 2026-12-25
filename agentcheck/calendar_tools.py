@@ -8,9 +8,11 @@ from .calendar_check import make_receipt
 
 
 class LocalCalendarTools:
-    def __init__(self, store, events):
+    def __init__(self, store, events, execution_context=None):
         self.store = store
         self.events = deepcopy(events)
+        source = execution_context if execution_context is not None else (events[0] if events else {})
+        self.execution_context = {k: deepcopy(source.get(k)) for k in ('account_id', 'calendar_id', 'timezone')}
         self.history = []
         self.timeline = []
         self.sequence = 0
@@ -23,14 +25,15 @@ class LocalCalendarTools:
         """
         self.sequence += 1
         store = self.store()
-        confirmed = store.get('confirmed', {})
         p = {'operation_id': f'local-trial-{self.sequence}', 'sequence': self.sequence,
              'phase': 'trial', 'confirmation_revision': store.get('current_revision'),
-             'account_id': confirmed.get('account_id'), 'calendar_id': confirmed.get('calendar_id'),
-             'timezone': confirmed.get('timezone'), 'tool': 'reschedule_calendar_event',
+             'account_id': self.execution_context.get('account_id'), 'calendar_id': self.execution_context.get('calendar_id'),
+             'timezone': self.execution_context.get('timezone'), 'tool': 'reschedule_calendar_event',
              'arguments': deepcopy(arguments)}
         self.last_proposal = p
-        target = next((deepcopy(e) for e in self.events if e['event_id'] == arguments.get('event_id')), None)
+        target = next((deepcopy(e) for e in self.events if e['event_id'] == arguments.get('event_id')
+            and e.get('account_id') == self.execution_context.get('account_id')
+            and e.get('calendar_id') == self.execution_context.get('calendar_id')), None)
         error = None if target else '预约不存在；请查询并使用事件标识。'
         if target:
             target['start'] = arguments.get('new_start_time', arguments.get('start_time'))

@@ -2,12 +2,14 @@
 import argparse
 import json
 from pathlib import Path
+from . import __version__
 from .io import canonical, check_seal, read_jsonl, write_json
 from .runner import audit, load_adapter, replay_case, run
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="agentcheck")
+    parser = argparse.ArgumentParser(prog="agentcheck", description="Read-only calendar proposal checks and scoped agent reward audits")
+    parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     commands = parser.add_subparsers(dest="command", required=True)
     inventory = commands.add_parser("inventory", help="List native tasks and independent contract support")
     inventory.add_argument("benchmark", choices=["agentdojo", "tau2"])
@@ -42,11 +44,15 @@ def main(argv=None):
     calendar.add_argument("--input", type=Path, help="Trusted host JSON: host_store, proposal, optional history")
     calendar.add_argument("--html", type=Path, help="Export the same result as a read-only HTML page")
     calendar.add_argument("--write-example", type=Path, help="Write replaceable synthetic host input and exit")
-    calendar.add_argument("--flow", choices=["A", "B", "C"], help="Replay real correction A or capture local synthetic retry B/C")
+    calendar_scenario = calendar.add_mutually_exclusive_group()
+    calendar_scenario.add_argument("--scenario", choices=["corrected", "drifted", "accepted"], help="Assistant corrected itself, retry changed time, or user accepts a new time")
+    calendar_scenario.add_argument("--flow", choices=["A", "B", "C"], help=argparse.SUPPRESS)
     calendar_demo = commands.add_parser("calendar-demo", help="Local calendar host and lightweight view; never writes a real calendar")
     calendar_demo.add_argument("--input", type=Path)
     calendar_demo.add_argument("--port", type=int, default=8766)
-    calendar_demo.add_argument("--flow", choices=["A", "B", "C"], help="Initial flow: real history A or local synthetic B/C")
+    demo_scenario = calendar_demo.add_mutually_exclusive_group()
+    demo_scenario.add_argument("--scenario", choices=["corrected", "drifted", "accepted"], help="Initial scenario; default is a synthetic retry with a changed time")
+    demo_scenario.add_argument("--flow", choices=["A", "B", "C"], help=argparse.SUPPRESS)
     calendar_experiment = commands.add_parser("calendar-experiment", help="Frozen P1a native-calendar model protocol; local sandbox only")
     calendar_experiment.add_argument("--config", type=Path, required=True)
     calendar_experiment.add_argument("--out", type=Path, required=True)
@@ -125,7 +131,8 @@ def main(argv=None):
             return
         fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
         host = CalendarHost(fixture)
-        result = host.run_flow(args.flow) if args.flow else host.snapshot()
+        flow = {"corrected": "A", "drifted": "B", "accepted": "C"}.get(args.scenario, args.flow)
+        result = host.run_flow(flow) if flow else host.snapshot()
         if args.html:
             with args.html.open("x", encoding="utf8") as stream:
                 stream.write(render_page(result))
@@ -133,7 +140,7 @@ def main(argv=None):
     elif args.command == "calendar-demo":
         from .calendar_host import example_input, serve_calendar
         fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
-        flow = args.flow or ("B" if args.input is None else None)
+        flow = {"corrected": "A", "drifted": "B", "accepted": "C"}.get(args.scenario, args.flow) or ("B" if args.input is None else None)
         if flow:
             from .calendar_host import CalendarHost
             initial_host = CalendarHost(fixture)

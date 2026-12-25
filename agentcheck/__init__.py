@@ -1,2 +1,2 @@
-"""AgentCheck: native benchmark replay with independent, scoped verification."""
-__version__ = "0.2.0a2"
+"""AgentCheck: read-only calendar proposal checks and scoped agent reward audits."""
+__version__ = "0.2.0a3"

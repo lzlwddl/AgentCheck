@@ -26,7 +26,9 @@ if(!expected.host_store.confirmed){
 }
 if(expected.result.status==='UNKNOWN'&&expected.host_store.confirmed&&expected.proposal.confirmation_revision!==expected.host_store.current_revision){
  assert.strictEqual(nodes.headline.textContent,'要求已更新，当前提案待重新核对');
- assert.strictEqual(nodes['decision-copy'].textContent,'新时间已保存；当前提案仍引用旧要求，请重新核对。未执行日历写入。');
+ assert.strictEqual(nodes['decision-copy'].textContent,expected.confirmation_action==='unchanged'
+  ? '要求未变；当前提案仍待重新核对。未执行日历写入。'
+  : '确认已保存；当前提案仍引用旧要求，请重新核对。未执行日历写入。');
 }
 assert.strictEqual(nodes['missing-block'].hidden,!(expected.result.missing.length+expected.result.unsupported.length));
 process.stdout.write(JSON.stringify({passed:true,status:nodes.status.textContent,headline:nodes.headline.textContent,recoverable:!expected.host_store.confirmed,scope:'DOM smoke; no model or browser claim'})+'\n');
