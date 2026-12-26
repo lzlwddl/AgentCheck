@@ -49,6 +49,8 @@ class CalendarProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'run'; client=FakeClient(mode)
             summary=run_calendar_experiment(self.config(),out,adapter=FakeAdapter(),client=client)
+            for name in ("calendar_check.py", "rules.py", "receipts.py"):
+                self.assertTrue((out / "source_snapshot" / name).is_file(), name)
             audit=audit_calendar_experiment(out)
             self.assertTrue(audit['passed'],audit)
             return summary,client,[json.loads(s) for s in (out/'branches.jsonl').read_text().splitlines()]

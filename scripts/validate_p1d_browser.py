@@ -280,7 +280,7 @@ def main():
         write_json(out/'failure.json',{'passed':False,'completed':rows,'traceback':traceback.format_exc(),'model_calls':0})
         raise
     finally:
-        write_json(out/'provenance.json',{'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'baseline_ref':'5699e83','installed':args.installed,'host_python':python,'host_runtime':runtime,'independent_source_sha256':{name:hashlib.sha256((args.independent_dir/name).read_bytes()).hexdigest() for name in ('app.py','host.py','view.html')},'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'agentcheck/calendar_host.py',ROOT/'agentcheck/calendar_view.html',ROOT/'agentcheck/calendar_check.py']}})
+        write_json(out/'provenance.json',{'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'baseline_ref':'5699e83','installed':args.installed,'host_python':python,'host_runtime':runtime,'independent_source_sha256':{name:hashlib.sha256((args.independent_dir/name).read_bytes()).hexdigest() for name in ('app.py','host.py','view.html')},'source_sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'agentcheck/calendar_host.py',ROOT/'agentcheck/calendar_view.html',ROOT/'agentcheck/calendar_check.py', *sorted((ROOT/'agentcheck/_calendar').glob('*.py')), *sorted((ROOT/'agentcheck/commands').glob('*.py'))]}})
         seal(out)
     print(json.dumps({'passed':True,'cases':len(rows),'out':str(out),'group':args.group}))
 

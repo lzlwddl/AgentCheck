@@ -161,6 +161,10 @@ def export(source, legacy, out):
                    'caveat': 'V1 condition names leaked through operation identifiers. Historical evidence and cost only; never pooled with main V2.'},
         'export_script_sha256': checksum(__file__),
         'checker_current_sha256': checksum(Path(__file__).resolve().parents[1] / 'agentcheck' / 'calendar_check.py'),
+        'checker_components_sha256': {
+            item.name: checksum(item)
+            for item in sorted((Path(__file__).resolve().parents[1] / 'agentcheck' / '_calendar').glob('*.py'))
+        },
         'identity_handling': 'Native benchmark identities already synthetic; no JSON values rewritten. Original request and response hashes retained.',
         'review': 'Automatic consistency export and agent review, not human signoff.'})
     (out / 'README.md').write_text('''# P1a 四条件证据包

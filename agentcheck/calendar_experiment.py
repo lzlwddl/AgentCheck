@@ -119,6 +119,8 @@ def run_calendar_experiment(config, out, *, adapter=None, client=None):
     write_json(root/'initial_state.json',initial)
     write_json(root/'task_snapshot.json',task)
     source_files=[Path(__file__),Path(__file__).with_name('calendar_check.py'),Path(__file__).with_name('io.py'),Path(__file__).with_name('behavior.py')]
+    # Include the extracted checker implementations in future source snapshots.
+    source_files.extend(sorted((Path(__file__).parent / '_calendar').glob('*.py')))
     native_source=task['metadata'].get('source_file')
     if native_source: source_files.extend([Path(config['workspace'])/native_source,Path(config['workspace'])/'multiagentdojo/src/agentdojo/default_suites/v1/tools/calendar_client.py'])
     snapshot=root/'source_snapshot';snapshot.mkdir()

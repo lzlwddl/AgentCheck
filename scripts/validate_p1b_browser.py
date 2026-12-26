@@ -217,7 +217,7 @@ def main():
     write_json(out / 'provenance.json', {'baseline': args.baseline_ref,
         'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'source_sha256': {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in [ROOT/'agentcheck/calendar_check.py', ROOT/'agentcheck/calendar_host.py',
+                          for p in [ROOT/'agentcheck/calendar_check.py', *sorted((ROOT/'agentcheck/_calendar').glob('*.py')), *sorted((ROOT/'agentcheck/commands').glob('*.py')), ROOT/'agentcheck/calendar_host.py',
                                     ROOT/'agentcheck/calendar_tools.py', ROOT/'agentcheck/calendar_view.html',
                                     ROOT/'agentcheck/cli.py']}})
     seal(out)

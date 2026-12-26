@@ -49,11 +49,13 @@ for records in ([], history[-1:], history):
 
 | 想理解的行为 | 入口 | 要看什么 |
 | --- | --- | --- |
-| 业务判定 | [calendar_check.py](../agentcheck/calendar_check.py) | 从 `check_calendar` 进入，`_business` 生成差异、缺失项和未支持字段 |
-| 回执与重试 | [calendar_check.py](../agentcheck/calendar_check.py) | `_analyze_receipts` 匹配操作、任务、确认版本和先后顺序 |
+| Python 接口 | [calendar_check.py](../agentcheck/calendar_check.py) | `check_calendar` 处理阶段，组合业务结论和回执证据 |
+| 业务判定 | [rules.py](../agentcheck/_calendar/rules.py) | `_business` 生成差异、缺失项和未支持字段 |
+| 回执与重试 | [receipts.py](../agentcheck/_calendar/receipts.py) | `_analyze_receipts` 匹配操作、任务、确认版本和先后顺序 |
 | 应用如何记录真实参数 | [独立预约应用](../examples/appointment_assistant/host.py) | `confirm`、`capture_move`、`submit_latest` 分别保存要求、记录尝试和确定提案 |
 | 演示如何产生重试 | [calendar_tools.py](../agentcheck/calendar_tools.py) | `LocalCalendarTools` 在副本上试选，`finalize` 返回待核对参数 |
 | 用户选择如何生效 | [calendar_host.py](../agentcheck/calendar_host.py) · [页面](../agentcheck/calendar_view.html) | 用户保留或改口时校验展示版本，过期页面只刷新 |
+| 命令行 | [cli.py](../agentcheck/cli.py) · [commands](../agentcheck/commands/) | 日历和研究命令分别注册，执行时再加载各自实现 |
 | 离线评测 | [runner.py](../agentcheck/runner.py) · [adapters](../agentcheck/adapters/) | 在原生环境重放工具调用，比较原生评分和独立业务判定 |
 
 ## 接入应用负责哪些事
