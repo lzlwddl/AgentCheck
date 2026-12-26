@@ -2,6 +2,15 @@
 
 普通用户启动演示或调用库不需要 Benchmark、模型服务或 Playwright。以下组分开准备，测试日志会记录未选择组及跳过项。
 
+## 奖励冲突回归
+
+```bash
+python -m unittest discover -s tests -p 'test_reward*.py' -v
+python -m examples.reward_regression.reproduce --out artifacts/reward-small
+```
+
+奖励子集69项包含在当前核心320项内：真实本地副本执行与纯Mock检测边界分别记录，模型传输只用Mock。最小示例实际重跑20基线和10新策略分支；不重复加入正式600分支。[本轮报告](REWARD_REGRESSION_REPORT.zh-CN.md)给出源码/安装结果和封存输出，M2只有离线计划。真实Chromium6条记录是本地渲染检查，不是用户试验；原生研究组、远端CI和真实模型本轮未运行。
+
 ## 核心与协议单元检查
 
 从仓库根目录执行：

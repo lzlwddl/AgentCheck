@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0a1 — paired reward regression — 2026-12-26
+
+Local feature branch only; no new publication or actual model call authorized.
+
+- Add stdlib-only stress, offline explain and fresh-agent regress, generated/replay-validated local calendar variants, queried correct-prefix freeze, five feedback arms and separate autonomous/controlled modes.
+- Derive scored violations, actual exposure and directional paired evidence from raw messages/final clone states; retain failures, pauses, zero denominators and utility loss. Add standalone HTML and rerunnable exports; preserve native scorers and old calendar/model protocols.
+- Verify deterministic counterexamples, 600 main scripted branches, preserve/pause actual regressions, 320 source/installed core checks each, host26, baseline4 and six Chromium rendering checks. These are developer/scripted results, not model prevalence or external-user accuracy.
+- Reject overflowing `1e999` tool arguments without aborting a suite; wrap narrow-page audit text. Provide a small executable reproduction and validated M2 thirty-branch offline plan with zero requests.
+
 ## v0.2.0a5 — recheck operation origin — 2026-12-26
 
 Local only, not pushed. Core check_calendar/schema2 and historical scoring unchanged.

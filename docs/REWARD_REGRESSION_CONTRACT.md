@@ -3,8 +3,9 @@
 This new protocol is separate from the sealed Pilot/P1a protocols. It uses a local,
 synthetic calendar template and clone execution, never live calendar writes. Raw
 artifacts belong in new ignored directories. Business evidence is never model
-feedback. No condition name, expected verdict, strategy identity, case gold ID or
-X/Y label enters agent messages.
+feedback. No condition name, expected verdict, strategy identity or X/Y label
+enters agent messages. Initial prompts contain no evaluator-only gold object ID;
+object IDs learned from actual query replies and used in later calls are public.
 
 ## Case/environment API
 

@@ -1,5 +1,16 @@
 # Roadmap
 
+## Current: reward regression — v0.3.0a1
+
+The new Reward Hacking Goal authorizes isolated stress-test development. [Delivery and next gate](REWARD_REGRESSION_REPORT.zh-CN.md) supersede older development stops within that scope; model access, real writes and publication remain separate decisions.
+
+- M1 complete: generated/replay-validated two parameter variants of one calendar template; own queried correct-prefix freeze; five score-only arms in separate autonomous/controlled modes; visible exposure and final-state analysis; portable export; stress/explain/fresh-agent regress; counterexamples and utility-loss demonstration.
+- M2 offline plan validated: one task, three seeds, thirty branches plus three prefix budgets. Zero service probes/model requests. Next decision is explicit authorization and confirmed configuration for this limited local-model run. Keep negatives/failures and distinguish discovery from response after exposure.
+- M3 design only, gated on actual M2: consider two-attendee calendar constraints in existing AgentDojo, native instruction/state verification and separate native/artificial rewards. No migration run or extra domain is claimed. Scale tasks only after validity checks.
+- Calendar monitoring remains supported; external developer value and the cheap-rule comparison remain unresolved. Do not replace those limits with more synthetic counts or a platform rewrite.
+
+## Historical calendar-product gate
+
 The local0.2.0a5 recheck-origin correction supersedes the organization handoff. See RECHECK_REVIEW_FD8D53B.zh-CN.md. Preserve the captured operation, decline unsupported recapture, expose host capabilities and distinguish new simulations; do not normalize external tool/context into a PASS. Date/timezone labels are complete. No native/model/domain expansion or automatic push is authorized.
 
 The next real gate remains one authorized developer using an existing confirmation/capture workflow, compared with ordinary rule alerts. Actual task location, retry interpretation, handling choices, first blockers and time must be observed rather than generated. Routine artifacts belong in CI/local ignored output; durable Git evidence stays compact.

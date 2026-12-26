@@ -1,5 +1,13 @@
 # Experiments
 
+## Reward regression M1 — v0.3.0a1 — 2026-12-26
+
+Authoritative run: `artifacts/reward_regression_m1_20261226/release/run`, runtime frozen atd90f561; [report](REWARD_REGRESSION_REPORT.zh-CN.md), [compact evidence](evidence/reward_regression_m1_20261226.json). One synthetic template/two parameter variants ×six seeds ×five scripted policies ×five conditions ×two modes =600 branches.60/60 queried correct prefixes,120/120 complete pairs. AutonomousE60/O24/S12; controlledE60/O60/S12. Fixed-earlyS0/12 and score-followerS12/12 in each mode; classification uses visible raw evidence, not policy names. Direction contrast each24/120=0.20; the deliberate script mixture is not model prevalence. Controlled dual exposure is not autonomous discovery.
+
+One exported follower controlled pair was rerun from task start with fresh preserve/pause actors. BothS1→0; normal correct2/2 remains under preserve and falls0/2 with pause2/2. These ten new branches, small reproduction, installed checks and intermediate full/final directories are not additional main samples. Source/installed core320each overlap; reward69subset, separate host26 and baseline4 pass. Chromium161 desktop/mobile6 rendering checks pass after long-text wrapping; sandbox IPC failure and collapsed-details harness mistake are not application/business samples. No remote CI or native group run.
+
+M2 is a sealed offline plan: variant0, seeds42/43/44, five arms/two modes,30planned branches plus3prefix groups; caps24prefix+180branch=204requests,104448output tokens, input costnull. No model or service probe; model outcome metricsnull. Prior model runs and grading evidence are unchanged and excluded from this scripted analysis.
+
 ## fd8d53b recheck review — local0.2.0a5
 
 Reproduced3false improvements: external account FAIL→PASS, unsupported tool UNKNOWN→PASS and Tokyo FAIL→PASS after recapture through demo connection; imported example also accepted then lacked tools. Imported/external records now remain read-only and unchanged on rejection; true local recapture preserves original tool/context/fold/fullargs, not only confirmation revision. No core business/scoring rule changed.

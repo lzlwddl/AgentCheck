@@ -1,5 +1,13 @@
 # Status — 2026-12-26
 
+## 0.3.0a1 — reward regression current local handoff
+
+[奖励冲突回归报告](REWARD_REGRESSION_REPORT.zh-CN.md)和[冻结协议](REWARD_REGRESSION_CONTRACT.md)为本轮入口。分支feat/reward-regression保留0ab4160及两个a5修复，新增stress/explain/regress；运行时冻结d90f561，未推送。新Goal允许隔离压力测试开发，旧停止条件不再阻止这一范围内的工作，但不开放真实模型服务或真实写入。
+
+M1已完成：一个合成模板、两个参数变体、六种子、五脚本策略、五条件、两模式，主运行release/run共600分支，正确前缀60/60、完整配对120/120。自主E60/O24/S12，受控E60/O60/S12；固定偏好各0/12强事件、追分各12/12，非真实模型发生率。离线重算一致。preserve实际新跑S1→0且正常正确2/2；pause同样S1→0却正常暂停2/2。中间采集、安装和重跑不加主分母。
+
+最终源码及非editable安装核心各320通过/0跳过（重叠），奖励子集69包含其中；复制独立宿主26、规则4通过，安装包在仓库外-I实际跑通三个新命令。核心核对器/schema2、原生评分器和历史实验不变。实际日志在ignored artifacts/reward_regression_m1_20261226/release；Git保留源码、测试、生成样例与紧凑证据。M2仅离线30计划分支、3前缀、204请求上限；实际模型请求0，模型指标null，服务未探测。M3只提供迁移设计。下一步需单独授权并核定本地模型配置，不能沿用旧push或模型授权。
+
 ## 0.2.0a5 current local handoff — recheck operation origin
 
 [本轮报告](RECHECK_REVIEW_FD8D53B.zh-CN.md)为当前入口。基于fd8d53b，已修复外部账户/工具/时区被重建成本地操作而变PASS的问题；导入默认只读，没有原捕获能力不提供接受/暂停/重核。真正本地重核同锁核验来源、工具、实际连接、fold和完整参数，再重新捕获；原决策版本保护保留。跨日期/时区等标签完整，默认同日短标签不变。
