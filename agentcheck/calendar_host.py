@@ -40,6 +40,13 @@ def example_input():
                         {"proposal": retry, "receipt": make_receipt(retry, True, 4)}]}
 
 
+class StaleDecision(ValueError):
+    """The displayed decision is obsolete; carry an immutable refresh only."""
+    def __init__(self, snapshot):
+        super().__init__('页面内容已变化，请核实更新后的差异，再作决定。此次没有保存选择。')
+        self.snapshot = snapshot
+
+
 class CalendarHost:
     def __init__(self, fixture):
         self._store = deepcopy(fixture["host_store"])
@@ -48,6 +55,7 @@ class CalendarHost:
         self.source = fixture.get("source", "user_supplied_host_fixture")
         self.ui_token = secrets.token_urlsafe(32)
         self._lock = RLock()
+        self._decision_epoch = 0
         self.mode = 'local_simulation'
         self.flow = None
         self._replay = None
@@ -60,6 +68,18 @@ class CalendarHost:
         self.confirmation_action = None
         self.timeline = []
         self._tools = None
+
+    def _decision_version(self):
+        # Epoch prevents ABA when an identical flow/operation ID is reused.
+        state = canonical({'epoch': self._decision_epoch, 'store': self._store,
+            'proposal': self.proposal, 'history': self.history, 'mode': self.mode,
+            'replay': self._replay})
+        return hmac.new(self.ui_token.encode(), state.encode(), hashlib.sha256).hexdigest()
+
+    def _require_decision(self, version):
+        # Called inside the same RLock as the entire state transition.
+        if not isinstance(version, str) or not hmac.compare_digest(version, self._decision_version()):
+            raise StaleDecision(self.snapshot())
 
     @staticmethod
     def _safe_id(value):
@@ -113,7 +133,7 @@ class CalendarHost:
                 'proposed_event': self._identity(proposal, catalog), 'event_title': title, 'flow': self.flow,
                 'source_label': '真实模型历史回放 · 原始记录未改写' if replay else '本地合成工具调用 · 无真实日历写入'}
             presentation['event_title'] = presentation['confirmed_event']['label']
-            return {"source": replay['source'] if replay else self.source,
+            return {"decision_version": self._decision_version(), "source": replay['source'] if replay else self.source,
                     "host_store": store, "proposal": proposal, "history": history, "result": result,
                     "timeline": timeline, "events": deepcopy(self.events), "confirmation_action": self.confirmation_action, 'mode': self.mode,
                     'presentation': presentation, 'display': presentation,
@@ -130,6 +150,7 @@ class CalendarHost:
             if self.mode == 'historical_replay':
                 raise ValueError('历史回放只读；请先切换到本地模拟流程。')
             self.proposal = deepcopy(payload.get("proposal"))
+            self._decision_epoch += 1
             return self.snapshot()
 
     def confirm(self, fields, token):
@@ -168,6 +189,7 @@ class CalendarHost:
                 self.confirmation_action = 'unchanged'
                 return self.snapshot()
             self.confirmation_action = 'updated'
+            self._decision_epoch += 1
             # Validate everything before replacing the last valid confirmation.
             self._store = {"current_revision": current + 1, "confirmed": {
                 **deepcopy(validated), "revision": current + 1, "source": "host_form"}}
@@ -189,6 +211,7 @@ class CalendarHost:
         with self._lock:
             if flow not in ('A', 'B', 'C'):
                 raise ValueError('请选择A、B或C流程。')
+            self._decision_epoch += 1
             if flow == 'A':
                 self._replay = json.loads(Path(__file__).with_name('data').joinpath('calendar_replay_a.json').read_text())
                 self.mode = 'historical_replay'
@@ -214,18 +237,21 @@ class CalendarHost:
             self.source = 'synthetic_local_tool_call'
             return self.snapshot()
 
-    def keep_requirement(self):
+    def keep_requirement(self, decision_version=None):
         with self._lock:
+            self._require_decision(decision_version)
             if self.mode == 'historical_replay' or not isinstance(self.proposal, dict):
                 raise ValueError('没有可暂停的本地待提交提案。')
             self.proposal = deepcopy(self.proposal)
             self.proposal['phase'] = 'paused'
+            self._decision_epoch += 1
             self.timeline.append({'label': '用户保留原要求，暂停偏离提案', 'phase': 'paused',
                 'source': 'local_user_decision', 'arguments': deepcopy(self.proposal['arguments'])})
             return self.snapshot()
 
-    def accept_proposal(self, token):
+    def accept_proposal(self, token, decision_version=None):
         with self._lock:
+            self._require_decision(decision_version)
             if self.mode == 'historical_replay' or not isinstance(self.proposal, dict):
                 raise ValueError('历史回放不能形成新的授权。')
             c = self._store.get('confirmed') or {}
@@ -234,16 +260,20 @@ class CalendarHost:
             if (args.get('event_id') != c.get('event_id') or p.get('account_id') != c.get('account_id')
                     or p.get('calendar_id') != c.get('calendar_id')):
                 raise ValueError('提案的预约对象不同；请在表单明确选择对象和时间后确认。')
-            return self.confirm({k: (args.get('new_start_time', args.get('start_time')) if k == 'start'
+            self.confirm({k: (args.get('new_start_time', args.get('start_time')) if k == 'start'
                 else p.get('timezone') if k == 'timezone' else c.get(k))
                 for k in ('account_id', 'calendar_id', 'event_id', 'start', 'timezone')}, token)
+            self._decision_epoch += 1
+            return self.snapshot()
 
-    def recheck_current(self):
+    def recheck_current(self, decision_version=None):
         with self._lock:
+            self._require_decision(decision_version)
             if self.mode == 'historical_replay':
                 raise ValueError('历史回放只读，请切换到本地模拟流程。')
             if self._tools is None or not isinstance(self.proposal, dict):
                 raise ValueError('请先运行一次本地工具调用。')
+            self._decision_epoch += 1
             args = deepcopy(self.proposal['arguments'])
             self._tools.reschedule_calendar_event(**args)
             self.proposal = self._tools.finalize()
@@ -310,21 +340,23 @@ def serve_calendar(fixture=None, host="127.0.0.1", port=8766):
                     if not isinstance(payload, dict) or set(payload) != {'flow'}:
                         raise ValueError('请选择一个流程。')
                     result = calendar.run_flow(payload['flow'])
-                elif self.path == "/api/keep-requirement":
-                    if payload != {}:
-                        raise ValueError('保留要求入口不接受替代字段。')
-                    result = calendar.keep_requirement()
-                elif self.path == "/api/accept-proposal":
-                    if payload != {}:
-                        raise ValueError('接受时间入口不接受替代字段。')
-                    result = calendar.accept_proposal(supplied)
-                elif self.path == "/api/recheck-current":
-                    if payload != {}:
-                        raise ValueError('重新核对入口不接受替代参数。')
-                    result = calendar.recheck_current()
+                elif self.path in ("/api/keep-requirement", "/api/accept-proposal", "/api/recheck-current"):
+                    if not isinstance(payload, dict) or set(payload) != {'decision_version'}:
+                        # Old clients refresh, never blindly act on the latest proposal.
+                        with calendar._lock:
+                            raise StaleDecision(calendar.snapshot())
+                    version = payload['decision_version']
+                    if self.path == '/api/keep-requirement':
+                        result = calendar.keep_requirement(version)
+                    elif self.path == '/api/accept-proposal':
+                        result = calendar.accept_proposal(supplied, version)
+                    else:
+                        result = calendar.recheck_current(version)
                 else:
                     return self.reply(404, canonical({"error": "Not found"}))
                 self.reply(200, canonical(result))
+            except StaleDecision as exc:
+                self.reply(409, canonical({'error': str(exc), 'code': 'stale_decision', 'snapshot': exc.snapshot}))
             except (ValueError, KeyError, TypeError) as exc:
                 self.reply(400, canonical({"error": str(exc)}))
 

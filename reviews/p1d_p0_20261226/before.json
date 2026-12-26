@@ -1,0 +1,9 @@
+{
+  "base": "5699e83",
+  "page_A_displayed": "2027-05-20T09:00:00",
+  "page_B_new_proposal": "2027-05-20T14:00:00",
+  "old_page_empty_accept_saved": "2027-05-20T14:00:00",
+  "revision_before": 2,
+  "revision_after": 3,
+  "scope": "synthetic in-memory reproduction, no real writes"
+}

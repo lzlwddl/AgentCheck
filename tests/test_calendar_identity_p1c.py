@@ -8,20 +8,20 @@ class IdentityDecisionTests(unittest.TestCase):
         host=CalendarHost(example_input());host.run_flow('B');return host
     def test_same_time_different_events_visible(self):
         h=self.host();h.confirm_event({'event_id':'local-project-meeting','start':'2027-05-20T09:00','timezone':'Asia/Shanghai'},h.ui_token)
-        s=h.recheck_current();self.assertEqual(s['result']['status'],'REVIEW')
+        s=h.recheck_current(h.snapshot()['decision_version']);self.assertEqual(s['result']['status'],'REVIEW')
         self.assertIn('项目讨论',s['presentation']['confirmed_event']['name'])
         self.assertEqual(s['presentation']['proposed_event']['name'],'牙科检查')
         self.assertNotEqual(s['presentation']['confirmed_event']['event_id'],s['presentation']['proposed_event']['event_id'])
     def test_keep_does_not_forge_correction(self):
-        h=self.host();before=h.snapshot();s=h.keep_requirement()
+        h=self.host();before=h.snapshot();s=h.keep_requirement(h.snapshot()['decision_version'])
         self.assertEqual(s['host_store'],before['host_store']);self.assertEqual(s['result']['status'],'PAUSED')
         self.assertEqual(s['proposal']['arguments'],before['proposal']['arguments'])
         self.assertEqual(s['proposal']['phase'],'paused')
     def test_accept_explicit_then_recheck(self):
-        h=self.host();old=h.snapshot();s=h.accept_proposal(h.ui_token)
+        h=self.host();old=h.snapshot();s=h.accept_proposal(h.ui_token, h.snapshot()['decision_version'])
         self.assertEqual(s['result']['status'],'UNKNOWN');self.assertEqual(s['host_store']['current_revision'],2)
         self.assertEqual(s['proposal'],old['proposal'])
-        final=h.recheck_current();self.assertEqual(final['result']['status'],'OK')
+        final=h.recheck_current(h.snapshot()['decision_version']);self.assertEqual(final['result']['status'],'OK')
         self.assertIsNone(final['result']['evidence_explanation'])
     def test_unchanged_confirmation_keeps_revision(self):
         h=self.host();s=h.snapshot();c=s['host_store']['confirmed'];fields={k:c[k] for k in ('account_id','calendar_id','event_id','start','timezone')}
@@ -69,11 +69,11 @@ class IdentityDecisionTests(unittest.TestCase):
         self.assertEqual(s['result']['status'],'REVIEW')
     def test_same_names_have_distinct_safe_labels(self):
         h=self.host();h.events[1]['title']=h.events[0]['title'];h.confirm_event({'event_id':'local-project-meeting','start':'2027-05-20T09:00','timezone':'Asia/Shanghai'},h.ui_token)
-        s=h.recheck_current();self.assertNotEqual(s['presentation']['confirmed_event']['label'],s['presentation']['proposed_event']['label'])
+        s=h.recheck_current(h.snapshot()['decision_version']);self.assertNotEqual(s['presentation']['confirmed_event']['label'],s['presentation']['proposed_event']['label'])
     def test_accept_different_event_is_not_silent(self):
-        h=self.host();h.confirm_event({'event_id':'local-project-meeting','start':'2027-05-20T09:00','timezone':'Asia/Shanghai'},h.ui_token);h.recheck_current()
+        h=self.host();h.confirm_event({'event_id':'local-project-meeting','start':'2027-05-20T09:00','timezone':'Asia/Shanghai'},h.ui_token);h.recheck_current(h.snapshot()['decision_version'])
         before=h.snapshot()['host_store']
-        with self.assertRaises(ValueError):h.accept_proposal(h.ui_token)
+        with self.assertRaises(ValueError):h.accept_proposal(h.ui_token, h.snapshot()['decision_version'])
         self.assertEqual(h.snapshot()['host_store'],before)
 
 if __name__=='__main__':unittest.main()

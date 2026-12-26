@@ -46,7 +46,7 @@ class HostP1bTests(unittest.TestCase):
         stale = host.confirm_event({'event_id': 'demo-event', 'start': '2027-05-20T09:00',
                                     'timezone': 'Asia/Shanghai'}, host.ui_token)
         self.assertEqual(stale['result']['status'], 'UNKNOWN')
-        current = host.recheck_current()
+        current = host.recheck_current(host.snapshot()['decision_version'])
         self.assertEqual(current['result']['status'], 'OK')
         self.assertEqual(current['proposal']['arguments'], old_args)
         self.assertIsNone(current['result']['evidence_explanation'])
@@ -80,5 +80,5 @@ class HostP1bTests(unittest.TestCase):
 
     def test_replay_cannot_accept_live_tool_capture(self):
         host=CalendarHost(example_input());host.run_flow('A')
-        with self.assertRaises(ValueError):host.recheck_current()
+        with self.assertRaises(ValueError):host.recheck_current(host.snapshot()['decision_version'])
         with self.assertRaises(ValueError):host.receive_proposal({'proposal':host.proposal})

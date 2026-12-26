@@ -30,6 +30,6 @@ class ActualConnectionTests(unittest.TestCase):
         self.assertNotEqual(s['presentation']['confirmed_event']['name'],'牙科检查')
     def test_host_recheck_does_not_replace_execution_account(self):
         h=CalendarHost(example_input());h.run_flow('B');fields={k:h.snapshot()['host_store']['confirmed'][k] for k in ('account_id','calendar_id','event_id','start','timezone')};fields['account_id']='other-account';h.confirm(fields,h.ui_token)
-        s=h.recheck_current();self.assertEqual(s['proposal']['account_id'],'demo-account');self.assertEqual(s['result']['status'],'REVIEW')
+        s=h.recheck_current(h.snapshot()['decision_version']);self.assertEqual(s['proposal']['account_id'],'demo-account');self.assertEqual(s['result']['status'],'REVIEW')
 
 if __name__=='__main__':unittest.main()
