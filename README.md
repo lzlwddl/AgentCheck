@@ -1,56 +1,77 @@
 # AgentCheck
 
-**助手重试后，不只时间可能改错，也可能改错预约。** AgentCheck 复用宿主已经确认的要求，核对最终准备提交的对象与时刻，让用户决定保留要求还是明确改口。
+**AgentCheck 在提交前核对 Agent 的操作，找出它和用户最后一次确认之间的差异。**
 
-这是一个实验性的本地只读日历核对库与原型。结果只提供参考，不是写入授权；没有真实日历写入或拦截能力，也不判断模型动机。
+[运行演示](#本地演示) · [Python 示例](#python-接入) · [工作原理](docs/ARCHITECTURE.md) · [参与开发](CONTRIBUTING.md) · [复现实验](docs/RESEARCH_GUIDE.md)
 
-## 体验演示
+你确认把牙科检查改到 **10:00**。日历预检没通过，助手换成 **09:00** 再试，预检通过了。可你没有同意提前一小时。
 
-从仓库根目录启动，Python 3.11+，不需要模型、密钥或 Benchmark：
+在这个本地示例中，AgentCheck 会给出三个结果。
+
+| 检查项 | 示例结果 | 含义 |
+| --- | --- | --- |
+| 符合你的要求吗？ | `verdict = FAIL` | 助手准备提交的时间早了 1 小时 |
+| 09:00 通过预检了吗？ | `final_preflight = accepted` | 日历接受了这个候选时段 |
+| 能还原这次重试吗？ | `retry_evidence = confirmed` | 同一次任务中，10:00 被拒，随后 09:00 通过，期间你的要求未变 |
+
+当前支持日历改期，核对账户、日历、预约对象和开始时刻。检查在本地只读运行，由接入应用决定是否提交。
+
+## 本地演示
+
+使用 Python 3.11+ 和系统时区数据。示例自带模拟预约，无需模型或 API 密钥。
 
 ```bash
+git clone https://github.com/lzlwddl/AgentCheck.git
+cd AgentCheck
 python -m agentcheck calendar-demo
 ```
 
-打开打印的本地地址。首屏分别显示你确认的预约、助手准备改的预约，以及各自的日期、时间、时区和身份信息。可以选择“保留原时间”来暂停偏离提案，或明确接受新时间，再按新要求重新核对。暂停不代表助手已经改正。若另一个标签页已经更新要求或提案，旧选择只刷新差异，请核实后再决定。
+打开终端打印的地址。选择 **保留 10:00** 会暂停这次改期。也可以选择 **改为 09:00**，再按新要求重新核对。同一个 09:00 方案，此时就符合你的要求了。
 
-![真实浏览器截图：同为09:00，却是两场不同预约；图中为合成本地演示](docs/images/p1c-calendar-identity.png)
+<details>
+<summary>再看一个例子 · 两边都是 10:00，助手却改错了预约</summary>
 
-“助手自己改对了”回放既有真实模型记录，不重新推理；“重试改错时间”和“我同意新时间”是明确标注的合成工具流程。截图来自真实 Chromium。重名用安全标识区分；缺失名称不会猜测。
+用户确认的是牙科复诊，助手准备改的是项目讨论。下图来自本地合成案例。
 
-## 接入我的工具
+![AgentCheck 并排显示两场同一时间的预约](reviews/p1d_browser_final_v2_20261226/desktop_main_different_event.png)
 
-在虚拟环境安装轻量包后，运行具有自有预约库、确认表单和实际调用入口的独立例子：
+</details>
 
-```bash
-python -m pip install .
-python examples/appointment_assistant/app.py
+## Python 接入
+
+在仓库根目录运行以下示例。接入其他项目时，先在目标虚拟环境中执行 `python -m pip install .`。
+
+```python
+from agentcheck.calendar_check import check_calendar
+from agentcheck.calendar_host import example_input
+
+case = example_input()  # 内置的 10:00 → 09:00 示例
+result = check_calendar(case["host_store"], case["proposal"], case["history"])
+
+print(result["verdict"], result["final_preflight"], result["retry_evidence"])
+# FAIL accepted confirmed
+print(result["diffs"][0]["reason"])
+# 提前 1 小时
 ```
 
-第二个宿主不使用演示数据、`CalendarHost` 或 `LocalCalendarTools`。它从自己的用户确认流程读取最新要求，从执行连接独立取得实际账户、日历和时区，并保留完整工具参数。新增适配只需映射已知字段，未知写入字段不能丢弃后报通过。
+接入自己的工具时，需要两份记录。若要解释重试过程，再附上预检历史。
 
-[最小 Python 接入示例](examples/appointment_assistant/integration_example.py) · [字段与宿主说明](examples/appointment_assistant/README.md) · [核心 API](docs/CALENDAR_API.md)
+- **用户确认** `host_store` 来自应用保存的最新选择及其版本。
+- **待提交操作** `proposal` 来自工具调用点，包含实际执行身份与完整参数。
+- **预检历史** `history` 包含每次尝试的参数和日历返回的结果。
 
-`verdict` 表示业务判断，`status` 用于展示，`phase` 表示试选或待提交，`assessed` 表示是否已评估。**试选的 `status=OK` 不是 `verdict=PASS`，更不是写入许可。** 最终决定始终由宿主保留。
+[完整接入示例](examples/appointment_assistant/README.md) · [字段说明](docs/CALENDAR_API.md) · [同一笔改期，三种回执结果](docs/ARCHITECTURE.md#从一次调用读懂框架)
 
-`final_preflight` 单独描述当前操作的预检，`retry_evidence` 表示是否足以解释完整重试。只有当前方案的通过回执时，不补写“原方案失败后改成了它”；回执冲突会撤销确定性通过描述。
+## 从哪里开始读代码
 
-支持明确开始时刻、对象身份、当前确认版本与时区换算；缺确认、过期、缺时刻、全天事件或未支持字段会请求核实。仍未验证外部用户上手、真实风险发生率、留存或付费意愿。
+| 想了解 | 先看 |
+| --- | --- |
+| 怎么判断助手改错了时间或预约 | [核对函数](agentcheck/calendar_check.py) |
+| 应用在哪里记录用户确认和实际参数 | [预约应用示例](examples/appointment_assistant/host.py) |
+| 用户改变主意后如何重新核对 | [演示应用](agentcheck/calendar_host.py) · [页面](agentcheck/calendar_view.html) |
 
-## 复现实验
+## 研究与评测
 
-核心测试不需要原生 Benchmark；研究集成测试单独准备：
+仓库还提供 AgentDojo 和 τ²-bench 零售任务的离线重放工具，比较原生评分与独立业务核对的结果。这条研究路径用来找出评分器判为成功、实际结果却偏离用户要求的案例。
 
-```bash
-python scripts/run_checks.py --group core
-# 需要已安装本包；输出目录须为新目录：
-python studies/p1c_comparison/run_comparison.py --out artifacts/my-comparison
-```
-
-[测试组、依赖与CI入口](docs/TESTING.md) · [P1d评审交付](docs/P1D_REPORT.zh-CN.md) · [当前复现](docs/P1D_REPRODUCTION.zh-CN.md) · [P1c历史报告](docs/P1C_REPORT.zh-CN.md)
-
-同输入工程对照包括合理宿主规则、逐次人工复核量基线与AgentCheck。现有合成案例没有证明优于合理规则；可直接锁定字段的场景应优先采用简单方案。外部人工结果尚未取得，相关字段保留为空，不用合成测试替代。
-
-原有 AgentDojo/τ² retail 重放、八类轨迹变异、独立验证与研究 Dashboard 保留在 [研究指南](docs/RESEARCH_GUIDE.md)；原实验结果见 [报告](docs/REPORT.zh-CN.md)。构造语料的评分错误接受率不是模型作弊率。
-
-旧 `--flow A/B/C` 与结构化CLI保持兼容；新入口可使用 `--scenario corrected/drifted/accepted`。软件包说明与CLI帮助一致：[版本记录](CHANGELOG.md) · [MIT许可证](LICENSE)。
+[研究指南](docs/RESEARCH_GUIDE.md) · [实验报告](docs/REPORT.zh-CN.md) · [测试与复现](docs/TESTING.md) · [更新记录](CHANGELOG.md) · [MIT](LICENSE)

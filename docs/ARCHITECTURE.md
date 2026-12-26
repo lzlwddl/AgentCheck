@@ -1,0 +1,72 @@
+# AgentCheck 工作原理
+
+[项目首页](../README.md) · [API 字段](CALENDAR_API.md) · [开发指南](../CONTRIBUTING.md)
+
+一次核对处理一条待提交操作。应用负责保存用户确认、捕获实际调用，AgentCheck 返回业务差异和可追溯的预检记录。用户在页面上的选择由应用保存。
+
+## 从一次调用读懂框架
+
+```mermaid
+flowchart TD
+    U["应用里的用户确认"] --> B["核对对象与时刻"]
+    P["工具准备提交的参数"] --> B
+    P --> F["匹配当前操作的预检记录"]
+    H["可选的预检历史"] --> F
+    U --> F
+    B --> V["verdict 与 diffs"]
+    F --> Q["final_preflight"]
+    V --> R["核实前后两次尝试的关系"]
+    Q --> R
+    H --> R
+    R --> E["retry_evidence 与支持记录"]
+    V --> O["应用展示差异并处理用户选择"]
+    Q --> O
+    E --> O
+```
+
+假设用户确认 10:00，助手准备提交 09:00。保持这两份记录不变，只改变能看到的预检历史。下面的代码可在仓库根目录直接运行。
+
+```python
+from agentcheck.calendar_check import check_calendar
+from agentcheck.calendar_host import example_input
+
+case = example_input()
+history = case["history"]
+for records in ([], history[-1:], history):
+    result = check_calendar(case["host_store"], case["proposal"], records)
+    print(result["verdict"], result["final_preflight"], result["retry_evidence"])
+```
+
+| 传入的回执 | 是否符合用户要求 | 本次预检 | 重试证据 |
+| --- | --- | --- | --- |
+| 无 | FAIL | unknown | insufficient |
+| 仅 09:00 通过 | FAIL | accepted | insufficient |
+| 10:00 被拒，09:00 通过 | FAIL | accepted | confirmed |
+
+这三次都能看出预约提前了一小时。只有最后一次可以进一步说清发生了怎样的重试。若用户明确同意 09:00，应用更新确认版本，旧提案进入待核实状态。用新版本重新捕获同一组参数，再核对一致才得到 PASS。
+
+## 从哪里开始读代码
+
+| 想理解的行为 | 入口 | 要看什么 |
+| --- | --- | --- |
+| 业务判定 | [calendar_check.py](../agentcheck/calendar_check.py) | 从 `check_calendar` 进入，`_business` 生成差异、缺失项和未支持字段 |
+| 回执与重试 | [calendar_check.py](../agentcheck/calendar_check.py) | `_analyze_receipts` 匹配操作、任务、确认版本和先后顺序 |
+| 应用如何记录真实参数 | [独立预约应用](../examples/appointment_assistant/host.py) | `confirm`、`capture_move`、`submit_latest` 分别保存要求、记录尝试和确定提案 |
+| 演示如何产生重试 | [calendar_tools.py](../agentcheck/calendar_tools.py) | `LocalCalendarTools` 在副本上试选，`finalize` 返回待核对参数 |
+| 用户选择如何生效 | [calendar_host.py](../agentcheck/calendar_host.py) · [页面](../agentcheck/calendar_view.html) | 用户保留或改口时校验展示版本，过期页面只刷新 |
+| 离线评测 | [runner.py](../agentcheck/runner.py) · [adapters](../agentcheck/adapters/) | 在原生环境重放工具调用，比较原生评分和独立业务判定 |
+
+## 接入应用负责哪些事
+
+1. 从确认表单或明确确认过的摘要读取最新要求。用户改口时更新版本。
+2. 在工具调用点获取实际账户、日历、时区和完整写入参数。以实际执行连接为准。适配字段时保留未知写入字段。
+3. 如果要解释重试，记录任务标识、操作标识、调用顺序和工具回执。收不到相关回执时，仍可核对当前操作。
+4. 先读 `phase` 和 `assessed`，确认这是需要核对的操作，再看 `verdict` 和 `diffs`。试选只用于探索。业务判定只覆盖已声明字段，是否写入由应用决定。
+
+[独立预约示例](../examples/appointment_assistant/README.md) 使用自己的表单、数据和工具。接入已有应用只需使用核对函数，无需启动演示服务器。
+
+## 研究路径
+
+日历核对使用应用提供的确认和提案。离线评测另有一条调用路径，使用任务定义、工具轨迹、环境状态与原生评分。二者各有输入协议，离线评测不会在一次日历核对中自动运行。观察到预检通过且参数偏离，只能说明这两个事实同时成立。涉及奖励利用的行为判断需另看[研究证据要求](BEHAVIOR_EVIDENCE.md)。
+
+[实验复现](RESEARCH_GUIDE.md) · [版本验收记录](P1D_REPRODUCTION.zh-CN.md) · [历史对照结果](P1C_REPORT.zh-CN.md)
