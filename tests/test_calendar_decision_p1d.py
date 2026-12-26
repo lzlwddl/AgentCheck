@@ -34,7 +34,8 @@ class DecisionVersionTests(unittest.TestCase):
     def test_reused_operation_id_still_invalidates_decision(self):
         h=self.host();old=h.snapshot();current=h.run_flow('B')
         self.assertEqual(old['proposal']['operation_id'],current['proposal']['operation_id'])
-        self.assertEqual(old['host_store'],current['host_store'])
+        self.assertEqual(old['host_store']['confirmed'],current['host_store']['confirmed'])
+        self.assertEqual(old['host_store']['current_revision'],current['host_store']['current_revision'])
         self.assertNotEqual(old['decision_version'],current['decision_version'])
 
     def test_new_proposal_under_same_confirmation_invalidates(self):

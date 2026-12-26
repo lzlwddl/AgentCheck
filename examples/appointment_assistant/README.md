@@ -76,3 +76,27 @@ assert result["verdict"] == "FAIL"
 
 所有信息默认只保留在本机内存中，HTTP服务器不记录请求正文。
 预置案例会重置合成示例，页面明确标注；没有真人反馈、留存或付费证据。
+
+## P1d：页面决策与回执事实
+
+宿主为每个执行流程提供独立 `task_ref`；同流程多次尝试共享它，显式
+`begin_execution` 开始新的流程，重置示例也会换任务。`recheck` 保留任务关联，
+但根据当前确认更新执行版本。完整参数、实际连接身份与任务关联一起交给核对器。
+
+页面只读取核心的 `feedback_summary`、`final_preflight` 和 `retry_evidence`，
+不会根据两个时间自行拼接“先失败再通过”的故事。只有最终回执时可以说明
+当前提案通过，不能补造前序失败；冲突回执不提供确定性通过背书。
+
+重新核对需要用户页面看到的 `decision_version`：
+
+```python
+shown = app.snapshot()
+# 用户在这个页面上选择重核。
+app.recheck(shown["decision_version"])
+```
+
+HTTP `POST /api/recheck` 同样发送 `{"decision_version": shown_version}`。
+宿主在同一把锁内检查版本和操作。期间确认、提案、阶段或执行流程改变，
+旧页会收到409和当前snapshot；只刷新差异，不改变要求或当前提案。
+重复点击及重置后的相同操作ID也不能复用旧版本。
+确认表单和新工具调用继续传用户明确输入的值，不会按旧页按钮暗取新提案。

@@ -46,8 +46,8 @@ function paint(s){
  node('decision-actions').hidden=!choice||!bootstrap.token;
  text('keep-requirement','保留 '+clock(c.start));text('accept-proposal','改为 '+clock(startOf(p)));
  node('accept-proposal').hidden=identityDiff;
- const hasBound=r.evidence_explanation&&r.status==='REVIEW';
- text('primary-feedback',hasBound?clock(c.start)+' 预检未通过，'+clock(startOf(p))+' 通过。你还没有确认改到 '+clock(startOf(p))+'。':'');node('primary-feedback').hidden=!hasBound;
+ const feedback=r.feedback_summary;
+ text('primary-feedback',feedback||'');node('primary-feedback').hidden=!feedback;
  const gaps=[...(r.missing||[]),...(r.unsupported||[]),...(r.reasons||[])];text('missing',gaps.join('\n'));node('missing-block').hidden=!gaps.length;const diffs=r.diffs||[];text('differences',diffs.length?pretty(diffs):'');node('diff-block').hidden=!diffs.length;
  const explanation=r.evidence_explanation;node('explanation-panel').hidden=!explanation;node('receipt-block').hidden=!explanation;text('feedback-summary',explanation?.message||'');text('explanation',explanation?pretty(explanation):'');text('confirmed',pretty(s.host_store||{}));text('proposed',pretty(s.proposal));text('raw-result',pretty(r));text('scope','核对范围：'+(r.scope||'事件身份与开始时刻'));text('timing','核对耗时 '+Number(s.timing_ms||0).toFixed(3)+' ms；额外模型调用 '+(s.extra_model_calls||0)+' 次。');node('proposal-input').value=pretty({proposal:s.proposal});renderTimeline(s);
  const select=node('event-select');select.replaceChildren();const choices=events.length?events:(c.event_id?[{event_id:c.event_id,title:'预约 '+c.event_id}]:[]),placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='请选择要改期的预约';select.appendChild(placeholder);for(const event of choices){const option=document.createElement('option');option.value=event.event_id||event.id;option.textContent=event.title||option.value;select.appendChild(option);}select.value=c.event_id||'';

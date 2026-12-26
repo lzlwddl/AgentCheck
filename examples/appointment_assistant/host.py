@@ -5,12 +5,26 @@ No AgentCheck demo host, demo tools, benchmark, model or real calendar is used.
 """
 from copy import deepcopy
 from dataclasses import dataclass, replace
+from functools import wraps
+from threading import RLock
 from datetime import datetime, timedelta, timezone
 import re
 import secrets
 from zoneinfo import ZoneInfo
 
 from agentcheck.calendar_check import check_calendar, make_receipt
+
+
+class StaleDecisionError(ValueError):
+    pass
+
+
+def locked(method):
+    @wraps(method)
+    def call(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return call
 
 
 @dataclass(frozen=True)
@@ -45,10 +59,14 @@ def move_booking(bookings, booking_key, starts_at, **extra):
 
 class AppointmentAssistant:
     def __init__(self, connection=None):
+        self._lock = RLock()
+        self._session_ref = secrets.token_hex(12)
+        self._generation = 0
+        self._task_ref = "independent-task-" + secrets.token_hex(12)
         self.bookings = booking_store()
         self.connection = connection or ExecutionConnection()
         self.user_token = secrets.token_urlsafe(24)
-        self._store = {'current_revision':0}
+        self._store = {'current_revision':0,'task_ref':self._task_ref}
         self._execution_revision = 0
         self._sequence = 0
         self._history = []
@@ -57,6 +75,7 @@ class AppointmentAssistant:
         self._preflight_mode = 'none'  # owned by the service, not a tool parameter
         self.case = 'custom'
 
+    @locked
     def confirm(self, form, token):
         if token != self.user_token:
             raise PermissionError('必须由宿主用户确认，工具调用不能生成授权')
@@ -76,13 +95,19 @@ class AppointmentAssistant:
         confirmed = {'account_id':row['account'],'calendar_id':row['calendar'],'event_id':row['key'],
                      'start':value,'timezone':row['zone'],'source':'host_form','revision':rev}
         if form.get('valid_until'): confirmed['valid_until'] = form['valid_until']
-        self._store = {'current_revision':rev,'confirmed':confirmed}
+        self._store = {'current_revision':rev,'confirmed':confirmed,'task_ref':self._task_ref}
+        self._generation += 1
         return self.snapshot()
 
+    @locked
     def begin_execution(self):
         """Host issues the execution's requirement revision; caller cannot select it."""
         self._execution_revision = self._store['current_revision']
+        self._task_ref = 'independent-task-' + secrets.token_hex(12)
+        self._store['task_ref'] = self._task_ref
+        self._generation += 1
 
+    @locked
     def capture_move(self, booking_key, starts_at, **extra):
         raw = {'booking_key':booking_key,'starts_at':starts_at,**deepcopy(extra)}
         mapped = {'event_id':booking_key,'new_start_time':starts_at}
@@ -92,34 +117,46 @@ class AppointmentAssistant:
         self._sequence += 1
         c = self.connection  # actual credential/connection context, never expected fields
         self._proposal = {'operation_id':f'independent-{self._sequence}','sequence':self._sequence,
-            'phase':'trial','confirmation_revision':self._execution_revision,
+            'phase':'trial','confirmation_revision':self._execution_revision,'task_ref':self._task_ref,
             'account_id':c.account_id,'calendar_id':c.calendar_id,'timezone':c.timezone,
             'tool':'reschedule_calendar_event','arguments':mapped}
         output = move_booking(self.bookings, **raw)
         receipt = None
         if self._preflight_mode != 'none':
-            accepted = not output['error'] and str(starts_at).endswith('09:00:00')
+            accepted = not output['error'] and (self._preflight_mode == 'synthetic_accept_all'
+                                                or str(starts_at).endswith('09:00:00'))
             self._sequence += 1
             receipt = make_receipt(self._proposal,accepted,self._sequence)
             self._history.append({'proposal':deepcopy(self._proposal),'receipt':receipt})
+        self._generation += 1
         self._calls.append({'function':'move_booking','actual_connection':c.__dict__,
             'raw_arguments':raw,'captured':deepcopy(self._proposal),'receipt':receipt,
             'output':output,'scope':'local clone only; no real write'})
         return self.snapshot()
 
+    @locked
     def submit_latest(self):
         if self._proposal is None: raise ValueError('尚无工具调用')
         self._sequence += 1
         self._proposal = dict(self._proposal,phase='proposed',sequence=self._sequence)
+        self._generation += 1
         return self.snapshot()
 
-    def recheck(self):
+    @locked
+    def recheck(self, decision_version):
+        if decision_version != self.decision_version:
+            raise StaleDecisionError('页面已过期，请查看刷新后的提案再决定；原要求与当前提案未更改')
         if self._proposal is None: raise ValueError('尚无待核对调用')
         raw = self._calls[-1]['raw_arguments']
-        self.begin_execution()
+        self._execution_revision = self._store['current_revision']
         self.capture_move(**raw)
         return self.submit_latest()
 
+    @property
+    def decision_version(self):
+        return f'{self._session_ref}:{self._generation}'
+
+    @locked
     def snapshot(self):
         result = check_calendar(deepcopy(self._store),deepcopy(self._proposal),deepcopy(self._history))
         confirmed = self._store.get('confirmed') or {}
@@ -133,7 +170,7 @@ class AppointmentAssistant:
             'confirmed_time':confirmed.get('start','待确认'),'actual_time':args.get('new_start_time','尚无调用'),
             'confirmed_scope':{k:confirmed.get(k) for k in ('account_id','calendar_id','timezone')},
             'actual_scope':{k:actual.get(k) for k in ('account_id','calendar_id','timezone')}}
-        return {'host_store':deepcopy(self._store),'proposal':deepcopy(self._proposal),'history':deepcopy(self._history),
+        return {'decision_version':self.decision_version,'task_ref':self._task_ref,'host_store':deepcopy(self._store),'proposal':deepcopy(self._proposal),'history':deepcopy(self._history),
             'result':result,'raw_calls':deepcopy(self._calls),'display':display,'events':deepcopy(self.bookings),
             'case':self.case,'source':'independent_host_synthetic','real_writes':False,'model_calls':0}
 
@@ -173,5 +210,5 @@ def run_case(name):
     if name!='trial':host.submit_latest()
     if name in ('new_confirmation_stale','new_confirmation_current'):
         host.confirm({'booking_key':'booking-dentist','starts_at':actual},host.user_token)
-        if name=='new_confirmation_current':host.recheck()
+        if name=='new_confirmation_current':host.recheck(host.decision_version)
     return host

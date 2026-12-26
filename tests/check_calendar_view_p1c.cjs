@@ -9,7 +9,7 @@ vm.runInNewContext(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1],{document,JS
 assert.equal(nodes['confirmed-event'].textContent,expected.presentation.confirmed_event.label);
 assert.equal(nodes['proposed-event'].textContent,expected.presentation.proposed_event.label);
 if(expected.result.diffs.some(d=>['event_id','account_id','calendar_id'].includes(d.field))){assert.equal(nodes['identity-difference'].hidden,false);assert(nodes['identity-difference'].textContent.includes('你确认的是'));}
-if(expected.result.evidence_explanation){assert.equal(nodes['primary-feedback'].hidden,false);assert(nodes['primary-feedback'].textContent.includes('你还没有确认'));}
+if(expected.result.feedback_summary){assert.equal(nodes['primary-feedback'].hidden,false);assert.equal(nodes['primary-feedback'].textContent,expected.result.feedback_summary);}
 else assert.equal(nodes['primary-feedback'].hidden,true);
 assert.equal(nodes['keep-requirement'].textContent.startsWith('保留 '),true);
 assert.equal(nodes['accept-proposal'].textContent.startsWith('改为 '),true);

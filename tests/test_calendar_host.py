@@ -26,7 +26,9 @@ def bootstrap(html):
 
 
 def cli(*args):
-    completed = subprocess.run([sys.executable, '-m', 'agentcheck', *args], cwd=ROOT,
+    installed = os.environ.get('AGENTCHECK_TEST_INSTALLED') == '1'
+    completed = subprocess.run([sys.executable, *(['-I'] if installed else []), '-m', 'agentcheck', *args],
+                               cwd=tempfile.gettempdir() if installed else ROOT,
                                capture_output=True, text=True, timeout=30)
     if completed.returncode:
         raise AssertionError(completed.stderr)

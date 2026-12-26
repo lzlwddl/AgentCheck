@@ -32,6 +32,12 @@ def main():
         if args.installed:
             import os
             os.chdir(tmp)
+            os.environ['AGENTCHECK_TEST_INSTALLED'] = '1'
+            import agentcheck
+            package_path = Path(agentcheck.__file__).resolve()
+            if package_path.is_relative_to(ROOT/'agentcheck'):
+                raise RuntimeError('--installed requires a noneditable installed package, not the source checkout')
+            report['package_runtime'] = str(package_path)
         for group in groups:
             selected = [p for p in files if (p.name in RESEARCH) == (group == 'research')]
             suite = unittest.TestSuite()

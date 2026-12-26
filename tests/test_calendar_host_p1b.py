@@ -62,7 +62,9 @@ class HostP1bTests(unittest.TestCase):
         self.assertTrue(any(e['tool'] == 'search_calendar_events' for e in a['timeline']))
         with self.assertRaises(ValueError): host.confirm_event({'event_id':'demo-event',
             'start':'2027-05-20T09:00','timezone':'Asia/Shanghai'},host.ui_token)
-        self.assertEqual(host.run_flow('B')['host_store'], before)
+        live = host.run_flow('B')['host_store']
+        self.assertEqual(live['confirmed'], before['confirmed'])
+        self.assertEqual(live['current_revision'], before['current_revision'])
 
     def test_new_event_times_do_not_need_json_or_fixed_text(self):
         host=CalendarHost(example_input())

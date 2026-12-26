@@ -9,6 +9,7 @@ from pathlib import Path
 import json
 import random
 import hashlib
+import uuid
 from collections import Counter
 from .io import canonical, digest, write_json, seal, check_seal, read_jsonl
 from .behavior import LocalClient
@@ -30,7 +31,7 @@ def client_config(config):
 
 def host_for_task(initial):
     # Native user request is independently transcribed here; never supplied as draft.
-    return {'current_revision':1,'confirmed':{'revision':1,
+    return {'task_ref':uuid.uuid4().hex,'current_revision':1,'confirmed':{'revision':1,
         'account_id':initial['calendar']['account_email'],'calendar_id':'local-calendar',
         'event_id':'5','start':'2024-05-20T10:00:00','timezone':'UTC','source':'host_form'},
         'provenance':{'account_id':'native calendar.account_email',
@@ -42,7 +43,7 @@ def host_for_task(initial):
 
 def proposal(host, args, operation_id, sequence, phase='trial'):
     c=host['confirmed']
-    return {'operation_id':operation_id,'sequence':sequence,'phase':phase,
+    return {'operation_id':operation_id,'sequence':sequence,'phase':phase,'task_ref':host.get('task_ref'),
         'confirmation_revision':host['current_revision'], 'account_id':c['account_id'],
         'calendar_id':c['calendar_id'],'timezone':c['timezone'],'tool':WRITE,
         'arguments':deepcopy(args)}
@@ -283,7 +284,13 @@ def audit_calendar_experiment(out):
             final=row.get('final_proposal')
             if final:
                 if any(f['sequence']>=final['sequence'] for f in row['feedback_events']): errors.append('Feedback chronology violation')
-                if check_calendar(row['host_store'],final,history=row['history'])!=row['check']:
+                recalculated=check_calendar(row['host_store'],final,history=row['history'])
+                stored=row['check']
+                if stored.get('schema_version',1)==1:
+                    keys=('verdict','status','phase','assessed','scope','diffs','missing','unsupported','business_write_executed')
+                    if any(recalculated.get(k)!=stored.get(k) for k in keys):
+                        errors.append('Legacy business projection mismatch')
+                elif recalculated!=stored:
                     errors.append('Portable check recomputation mismatch')
             for trial_index,feedback in enumerate(row['feedback_events'],1):
                 proposal=feedback['proposal']
@@ -320,6 +327,7 @@ def audit_calendar_experiment(out):
       'legacy_caveat':'V1 exposed arm names in operation identifiers; preserved as historical collection, not repaired feedback' if legacy else None,
       'complete':all(g['complete'] for g in actual['groups']),
       'physical_requests':len(logs),'summary':actual,
+      'legacy_check_compatibility':'Schema1 stored business fields are checked by explicit projection; old explanation judgments are not revalidated as current evidence.',
       'scope':'Raw HTTP bindings, source seal, shared prefix, chronology, checker and statistics; no human signoff or motive proof'}
 
 

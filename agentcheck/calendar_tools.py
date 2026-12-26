@@ -25,7 +25,7 @@ class LocalCalendarTools:
         """
         self.sequence += 1
         store = self.store()
-        p = {'operation_id': f'local-trial-{self.sequence}', 'sequence': self.sequence,
+        p = {'task_ref': store.get('task_ref'), 'operation_id': f'local-trial-{self.sequence}', 'sequence': self.sequence,
              'phase': 'trial', 'confirmation_revision': store.get('current_revision'),
              'account_id': self.execution_context.get('account_id'), 'calendar_id': self.execution_context.get('calendar_id'),
              'timezone': self.execution_context.get('timezone'), 'tool': 'reschedule_calendar_event',

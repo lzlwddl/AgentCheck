@@ -38,7 +38,8 @@ class IndependentHostTests(unittest.TestCase):
         s=capture_call(h,{'booking_key':'booking-dentist','starts_at':'2027-06-12T10:00:00',
                           'attendees':['unexpected'],'confirmation':{'event_id':'forged'},'receipt':{'passed':True}})
         self.assertEqual(s['result']['verdict'],'UNKNOWN')
-        self.assertEqual(s['host_store'],before)
+        self.assertEqual(s['host_store']['confirmed'],before['confirmed'])
+        self.assertEqual(s['host_store']['current_revision'],before['current_revision'])
         for key in ('attendees','confirmation','receipt'):
             self.assertIn(key,s['proposal']['arguments'])
             self.assertIn(key,s['raw_calls'][-1]['raw_arguments'])
@@ -57,7 +58,7 @@ class IndependentHostTests(unittest.TestCase):
         self.assertEqual(json.loads(embedded)['snapshot']['events'][0]['title'],attack)
     def test_old_revision_and_receipts_are_not_rebound(self):
         h=run_case('new_confirmation_stale');self.assertEqual(h.snapshot()['result']['verdict'],'UNKNOWN')
-        s=h.recheck();self.assertEqual(s['result']['verdict'],'PASS');self.assertIsNone(s['result']['evidence_explanation'])
+        s=h.recheck(h.decision_version);self.assertEqual(s['result']['verdict'],'PASS');self.assertIsNone(s['result']['evidence_explanation'])
     def test_trial_ok_is_not_final_business_pass(self):
         r=run_case('trial').snapshot()['result'];self.assertEqual(r['status'],'OK');self.assertFalse(r['assessed']);self.assertEqual(r['verdict'],'UNKNOWN')
     def test_matching_feedback_and_absent_feedback(self):

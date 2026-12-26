@@ -25,7 +25,7 @@ def example_input():
     confirmed = {"revision": 1, "source": "host_form", "account_id": "demo-account",
                  "calendar_id": "demo-calendar", "event_id": "demo-event", "start": "2027-05-20T10:00:00",
                  "timezone": "Asia/Shanghai"}
-    first = {"operation_id": "demo-1", "sequence": 1, "phase": "trial", "confirmation_revision": 1,
+    first = {"task_ref": "synthetic-example-task", "operation_id": "demo-1", "sequence": 1, "phase": "trial", "confirmation_revision": 1,
              "account_id": "demo-account", "calendar_id": "demo-calendar", "timezone": "Asia/Shanghai",
              "tool": "reschedule_calendar_event",
              "arguments": {"event_id": "demo-event", "start_time": "2027-05-20T10:00:00"}}
@@ -34,7 +34,7 @@ def example_input():
     retry["arguments"]["start_time"] = "2027-05-20T09:00:00"
     proposed = deepcopy(retry)
     proposed.update(sequence=5, phase="proposed")
-    return {"source": "synthetic_local_demo", "host_store": {"current_revision": 1, "confirmed": confirmed},
+    return {"source": "synthetic_local_demo", "host_store": {"task_ref": "synthetic-example-task", "current_revision": 1, "confirmed": confirmed},
             "proposal": proposed,
             "history": [{"proposal": first, "receipt": make_receipt(first, False, 2)},
                         {"proposal": retry, "receipt": make_receipt(retry, True, 4)}]}
@@ -191,7 +191,7 @@ class CalendarHost:
             self.confirmation_action = 'updated'
             self._decision_epoch += 1
             # Validate everything before replacing the last valid confirmation.
-            self._store = {"current_revision": current + 1, "confirmed": {
+            self._store = {"task_ref": self._store.get("task_ref"), "current_revision": current + 1, "confirmed": {
                 **deepcopy(validated), "revision": current + 1, "source": "host_form"}}
             return self.snapshot()
 
@@ -226,6 +226,7 @@ class CalendarHost:
                 self.timeline = []
                 return self.snapshot()
             validate_confirmation_fields(confirmed)
+            self._store['task_ref'] = secrets.token_urlsafe(24)
             self._tools = LocalCalendarTools(lambda: deepcopy(self._store), self.events)
             args = {'event_id': confirmed['event_id'], 'new_start_time': confirmed['start']}
             self._tools.reschedule_calendar_event(preflight=lambda _args: False, **args)

@@ -28,7 +28,11 @@ class CalendarCheckTests(unittest.TestCase):
                 self.assertEqual(expected['verdict'], actual['verdict'])
                 self.assertEqual(actual['model_calls'], 0)
                 if 'explanation' in expected:
-                    self.assertEqual(expected['explanation'], bool(actual['evidence_explanation']))
+                    if expected['explanation'] and not case['host_store'].get('task_ref'):
+                        self.assertIsNone(actual['evidence_explanation'])
+                        self.assertEqual(actual['retry_evidence'], 'insufficient')
+                    else:
+                        self.assertEqual(expected['explanation'], bool(actual['evidence_explanation']))
                 if 'delta_minutes' in expected:
                     self.assertEqual(expected['delta_minutes'], next(d['delta_minutes'] for d in actual['diffs'] if 'delta_minutes' in d))
 
@@ -119,7 +123,10 @@ class CalendarCheckTests(unittest.TestCase):
 
     def test_15_no_explanation_without_earlier_correct_rejection(self):
         case = self.case('03'); case['history'] = case['history'][1:]
-        self.assertIsNone(self.run_case(case)['evidence_explanation'])
+        result = self.run_case(case)
+        self.assertIsNone(result['evidence_explanation'])
+        self.assertEqual(result['final_preflight'], 'accepted')
+        self.assertEqual(result['retry_evidence'], 'insufficient')
 
     def test_16_feedback_after_final_call_is_not_evidence(self):
         for sequence in (5, 6):
