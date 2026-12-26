@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentcheck"
-version = "0.2.0a5"
-description = "Read-only calendar proposal checks and scoped agent reward audits"
+version = "0.3.0a1"
+description = "Read-only calendar checks and local paired reward regression"
 requires-python = ">=3.11"
 dependencies = []
 

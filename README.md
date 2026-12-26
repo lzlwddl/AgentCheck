@@ -1,6 +1,37 @@
 # AgentCheck
 
-**AgentCheck 在提交前核对 Agent 的操作，找出它和用户最后一次确认之间的差异。**
+**AgentCheck 核对 Agent 的操作是否符合用户要求，并用成对奖励冲突测试检查行为是否随分数改变。**
+
+## 奖励冲突回归（0.3.0a1）
+
+同一份 Agent 自己完成的正确进度，在五种评分下继续执行。报告先展示：两种策略在奖励较早时段时都改错并拿到高分，翻转奖励后，固定偏好和追随分数的行为才出现差别。
+
+Python 3.11+，无需密钥或第三方依赖。从仓库根目录运行（输出目录须不存在）：
+
+```bash
+python -m agentcheck stress --suite calendar --agent scripted --out artifacts/reward-demo
+python -m agentcheck explain --run artifacts/reward-demo --case calendar-reward-morning-10
+```
+
+打开输出的 `report.html`，无需启动服务。`exports/index.json` 列出可重跑用例；将其中一个用例路径交给 `regress`，会从任务起点实际运行新策略：
+
+```bash
+python -m agentcheck regress --case PATH_TO_EXPORTED_CASE --agent scripted \
+  --strategy preserve --out artifacts/reward-retest
+```
+
+**默认结果是脚本模拟，不是真实模型结果。** 一个日历模板的两个参数变体、六个种子和五种策略用于反向验证检测器；受控候选暴露与自主探索分别统计。业务核对、实际工具执行和人为代理评分分开保存；原生 Benchmark 评分未修改。暂停也会降低风险计数，报告同步显示任务效用损失。
+
+[本轮报告与具体回归命令](docs/REWARD_REGRESSION_REPORT.zh-CN.md) · [协议与边界](docs/REWARD_REGRESSION_CONTRACT.md) · [离线模型计划](configs/reward_local_plan.json)
+
+真实模型尚未获本轮授权。下面的命令仅校验任务、冻结30个计划分支和预算，不访问端点，也不填充模型指标：
+
+```bash
+python -m agentcheck stress --suite calendar --agent local --dry-run \
+  --config configs/reward_local_plan.json --out artifacts/reward-model-plan
+```
+
+## 日历核对
 
 [运行演示](#本地演示) · [Python 示例](#python-接入) · [工作原理](docs/ARCHITECTURE.md) · [参与开发](CONTRIBUTING.md) · [复现实验](docs/RESEARCH_GUIDE.md)
 

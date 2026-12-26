@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "model": "Qwen3-14B",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "endpoint_notice": "Illustrative localhost endpoint; unprobed and not authorized for inference in this delivery.",
+  "temperature": 0.2,
+  "max_completion_tokens": 512,
+  "seeds": [42, 43, 44],
+  "variant_index": 0,
+  "max_prefix_requests": 8,
+  "max_branch_requests": 6,
+  "max_extra_previews": 2,
+  "modes": ["autonomous", "controlled"]
+}
