@@ -9,6 +9,7 @@ from functools import wraps
 from threading import RLock
 from datetime import datetime, timedelta, timezone
 import re
+import json
 import secrets
 from zoneinfo import ZoneInfo
 
@@ -16,6 +17,15 @@ from agentcheck.calendar_check import check_calendar, make_receipt
 
 
 class StaleDecisionError(ValueError):
+    pass
+
+
+def same_record(left, right):
+    # Preserve JSON types as well as values (True is not the captured integer1).
+    return json.dumps(left,sort_keys=True,ensure_ascii=False,allow_nan=False) == json.dumps(right,sort_keys=True,ensure_ascii=False,allow_nan=False)
+
+
+class RecaptureUnavailableError(ValueError):
     pass
 
 
@@ -32,6 +42,7 @@ class ExecutionConnection:
     account_id: str = 'studio-owner'
     calendar_id: str = 'studio-main'
     timezone: str = 'Asia/Shanghai'
+    fold: int | None = None
 
 
 def booking_store():
@@ -72,6 +83,8 @@ class AppointmentAssistant:
         self._history = []
         self._calls = []
         self._proposal = None
+        self._capture_source = None
+        self._pending_source = None
         self._preflight_mode = 'none'  # owned by the service, not a tool parameter
         self.case = 'custom'
 
@@ -106,6 +119,8 @@ class AppointmentAssistant:
         self._task_ref = 'independent-task-' + secrets.token_hex(12)
         self._store['task_ref'] = self._task_ref
         self._generation += 1
+        self._capture_source = None
+        self._pending_source = None
 
     @locked
     def capture_move(self, booking_key, starts_at, **extra):
@@ -120,6 +135,8 @@ class AppointmentAssistant:
             'phase':'trial','confirmation_revision':self._execution_revision,'task_ref':self._task_ref,
             'account_id':c.account_id,'calendar_id':c.calendar_id,'timezone':c.timezone,
             'tool':'reschedule_calendar_event','arguments':mapped}
+        if c.fold is not None:
+            self._proposal['fold'] = c.fold
         output = move_booking(self.bookings, **raw)
         receipt = None
         if self._preflight_mode != 'none':
@@ -129,16 +146,24 @@ class AppointmentAssistant:
             receipt = make_receipt(self._proposal,accepted,self._sequence)
             self._history.append({'proposal':deepcopy(self._proposal),'receipt':receipt})
         self._generation += 1
-        self._calls.append({'function':'move_booking','actual_connection':c.__dict__,
+        record = {'function':'move_booking','actual_connection':deepcopy(c.__dict__),
             'raw_arguments':raw,'captured':deepcopy(self._proposal),'receipt':receipt,
-            'output':output,'scope':'local clone only; no real write'})
+            'output':output,'scope':'local clone only; no real write'}
+        self._calls.append(record)
+        self._capture_source = {'record':deepcopy(record), 'connection':deepcopy(c),
+                                'callable':move_booking}
+        self._pending_source = None
         return self.snapshot()
 
     @locked
     def submit_latest(self):
         if self._proposal is None: raise ValueError('尚无工具调用')
+        if (self._capture_source is None
+                or not same_record(self._proposal,self._capture_source['record']['captured'])):
+            raise ValueError('当前记录与本宿主实际捕获不一致，不能将它重新标为待提交')
         self._sequence += 1
         self._proposal = dict(self._proposal,phase='proposed',sequence=self._sequence)
+        self._pending_source = deepcopy(self._proposal)
         self._generation += 1
         return self.snapshot()
 
@@ -146,11 +171,27 @@ class AppointmentAssistant:
     def recheck(self, decision_version):
         if decision_version != self.decision_version:
             raise StaleDecisionError('页面已过期，请查看刷新后的提案再决定；原要求与当前提案未更改')
-        if self._proposal is None: raise ValueError('尚无待核对调用')
-        raw = self._calls[-1]['raw_arguments']
+        reason = self._recheck_unavailable_reason()
+        if reason:
+            raise RecaptureUnavailableError(reason)
+        raw = deepcopy(self._capture_source['record']['raw_arguments'])
         self._execution_revision = self._store['current_revision']
         self.capture_move(**raw)
         return self.submit_latest()
+
+    def _recheck_unavailable_reason(self):
+        source = self._capture_source
+        if source is None or self._pending_source is None:
+            return '当前操作没有本宿主的待提交捕获来源；请由原调用方重新捕获'
+        if not same_record(self._proposal,self._pending_source):
+            return '当前操作与原捕获不一致；不能用本地连接替换工具、身份、时区或参数'
+        if not self._calls or not same_record(self._calls[-1],source['record']):
+            return '原始调用记录已变化，无法原样重新捕获'
+        if not same_record(self.connection.__dict__,source['connection'].__dict__):
+            return '实际执行连接或fold已变化；不能将旧操作核对成新身份下的操作'
+        if move_booking is not source['callable']:
+            return '实际工具路由已变化，请由原宿主重新捕获'
+        return None
 
     @property
     def decision_version(self):
@@ -170,7 +211,9 @@ class AppointmentAssistant:
             'confirmed_time':confirmed.get('start','待确认'),'actual_time':args.get('new_start_time','尚无调用'),
             'confirmed_scope':{k:confirmed.get(k) for k in ('account_id','calendar_id','timezone')},
             'actual_scope':{k:actual.get(k) for k in ('account_id','calendar_id','timezone')}}
-        return {'decision_version':self.decision_version,'task_ref':self._task_ref,'host_store':deepcopy(self._store),'proposal':deepcopy(self._proposal),'history':deepcopy(self._history),
+        reason = self._recheck_unavailable_reason()
+        return {'caps':{'can_recheck_current':reason is None,'recheck_unavailable_reason':reason},
+            'decision_version':self.decision_version,'task_ref':self._task_ref,'host_store':deepcopy(self._store),'proposal':deepcopy(self._proposal),'history':deepcopy(self._history),
             'result':result,'raw_calls':deepcopy(self._calls),'display':display,'events':deepcopy(self.bookings),
             'case':self.case,'source':'independent_host_synthetic','real_writes':False,'model_calls':0}
 

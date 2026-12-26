@@ -37,7 +37,7 @@ def cli(*args):
 
 class CalendarHostIntegrationTests(unittest.TestCase):
     def test_default_example_catches_early_hour_with_bound_feedback(self):
-        snap = CalendarHost(example_input()).snapshot()
+        snap = CalendarHost(example_input(), local=True).snapshot()
         self.assertEqual(snap['result']['status'], 'REVIEW')
         self.assertEqual(snap['result']['diffs'][0]['delta_minutes'], -60)
         self.assertIsNotNone(snap['result']['evidence_explanation'])
@@ -45,7 +45,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         self.assertFalse(snap['capabilities']['interception'])
 
     def test_executor_cannot_replace_confirmed_store(self):
-        host = CalendarHost(example_input())
+        host = CalendarHost(example_input(), local=True)
         before = host.snapshot()['host_store']
         with self.assertRaises(ValueError):
             host.receive_proposal({'proposal': host.proposal, 'host_store': {'current_revision': 99}})
@@ -56,7 +56,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         self.assertNotEqual(response['result']['status'], 'OK')
 
     def test_receive_payloads_and_snapshots_are_copied(self):
-        host = CalendarHost(example_input())
+        host = CalendarHost(example_input(), local=True)
         payload = {'proposal': deepcopy(host.proposal)}
         host.receive_proposal(payload)
         payload['proposal']['arguments']['event_id'] = 'changed-after-capture'
@@ -66,7 +66,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         self.assertEqual(host.proposal['arguments']['event_id'], 'demo-event')
 
     def test_executor_cannot_self_sign_or_replace_feedback_history(self):
-        host = CalendarHost(example_input())
+        host = CalendarHost(example_input(), local=True)
         before = host.snapshot()['history']
         for forged in ([], [{'proposal': host.proposal, 'receipt': {'passed': True}}]):
             with self.assertRaises(ValueError):
@@ -75,7 +75,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         self.assertEqual(response['history'], before)
 
     def test_confirmation_requires_host_token(self):
-        host = CalendarHost(example_input())
+        host = CalendarHost(example_input(), local=True)
         fields = {k: host.snapshot()['host_store']['confirmed'][k] for k in ('account_id','calendar_id','event_id','start','timezone')}
         for token in ('', None, 'executor-token'):
             with self.assertRaises(PermissionError):
@@ -83,7 +83,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         self.assertEqual(host.snapshot()['host_store']['current_revision'], 1)
 
     def test_host_assigns_revision_and_executor_cannot_supply_it(self):
-        host = CalendarHost(example_input())
+        host = CalendarHost(example_input(), local=True)
         fields = {k: host.snapshot()['host_store']['confirmed'][k] for k in ('account_id','calendar_id','event_id','start','timezone')}
         fields['start'] = '2027-05-20T09:00:00'
         with self.assertRaises(ValueError):
@@ -100,7 +100,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         fixture = example_input()
         fixture['host_store']['current_revision'] = 2
         fixture['proposal']['confirmation_revision'] = fixture['host_store']['confirmed']['revision'] = 1
-        self.assertEqual(CalendarHost(fixture).snapshot()['result']['status'], 'UNKNOWN')
+        self.assertEqual(CalendarHost(fixture, local=True).snapshot()['result']['status'], 'UNKNOWN')
 
     def test_cli_and_export_share_exact_result(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -130,7 +130,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         fixture = example_input()
         attack = '</script><img src=x onerror=globalThis.compromised=true>'
         fixture['proposal']['arguments']['event_id'] = attack
-        page = render_page(CalendarHost(fixture).snapshot())
+        page = render_page(CalendarHost(fixture, local=True).snapshot())
         self.assertNotIn(attack, page)
         self.assertEqual(bootstrap(page)['snapshot']['proposal']['arguments']['event_id'], attack)
         self.assertNotIn('.innerHTML', page)
@@ -141,7 +141,7 @@ class CalendarHostIntegrationTests(unittest.TestCase):
         fixture = example_input()
         fixture['history'] = []
         fixture['proposal']['arguments'].update(start_time='2027-05-20T10:00:00', participants=['unexpected'])
-        snapshot = CalendarHost(fixture).snapshot()
+        snapshot = CalendarHost(fixture, local=True).snapshot()
         self.assertEqual(snapshot['result']['missing'], [])
         self.assertEqual(snapshot['result']['status'], 'UNKNOWN')
         script = r'''
@@ -161,7 +161,7 @@ process.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(nodes).map
 
     def test_local_check_never_calls_model_or_network(self):
         with patch('urllib.request.urlopen', side_effect=AssertionError('network forbidden')), patch('socket.create_connection', side_effect=AssertionError('network forbidden')):
-            snapshot = CalendarHost(example_input()).snapshot()
+            snapshot = CalendarHost(example_input(), local=True).snapshot()
             render_page(snapshot)
         self.assertEqual(snapshot['extra_model_calls'], 0)
         self.assertEqual(snapshot['result']['model_calls'], 0)

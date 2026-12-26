@@ -5,6 +5,7 @@ function element(){return {textContent:'',value:'',hidden:false,className:'',dis
 const document={getElementById(id){return nodes[id]||(nodes[id]=element())},createElement(){return element()}};
 document.getElementById('agentcheck-data').textContent=html.match(/id="agentcheck-data">([\s\S]*?)<\/script>/)[1];
 const expected=JSON.parse(nodes['agentcheck-data'].textContent).snapshot;
+const session=JSON.parse(nodes['agentcheck-data'].textContent).token;
 vm.runInNewContext(html.match(/<script>\s*([\s\S]*?)<\/script>/)[1],{document,JSON,console,fetch(){throw Error('No network')}});
 assert.equal(nodes['confirmed-event'].textContent,expected.presentation.confirmed_event.label);
 assert.equal(nodes['proposed-event'].textContent,expected.presentation.proposed_event.label);
@@ -14,4 +15,8 @@ else assert.equal(nodes['primary-feedback'].hidden,true);
 assert.equal(nodes['keep-requirement'].textContent.startsWith('保留 '),true);
 assert.equal(nodes['accept-proposal'].textContent.startsWith('改为 '),true);
 assert.deepEqual(JSON.parse(nodes['raw-result'].textContent),expected.result);
+assert.equal(nodes['source-label'].textContent,expected.operation_source?.label||'操作来源待核实');
+assert.equal(nodes['recheck-button'].hidden,!session||expected.capabilities?.can_recheck_current!==true);
+if(expected.capabilities?.can_keep_requirement!==true)assert.equal(nodes['keep-requirement'].hidden,true);
+if(expected.capabilities?.can_accept_proposal!==true)assert.equal(nodes['accept-proposal'].hidden,true);
 console.log(JSON.stringify({passed:true,status:expected.result.status,confirmed:nodes['confirmed-event'].textContent,proposed:nodes['proposed-event'].textContent,difference:nodes['identity-difference'].textContent,scope:'DOM smoke only'}));

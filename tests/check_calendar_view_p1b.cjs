@@ -6,6 +6,7 @@ function element(){return {textContent:'',value:'',hidden:false,className:'',dis
 const document={getElementById(id){return nodes[id]||(nodes[id]=element());},createElement(){return element();}};
 document.getElementById('agentcheck-data').textContent=html.match(/id="agentcheck-data">([\s\S]*?)<\/script>/)[1];
 const expected=JSON.parse(document.getElementById('agentcheck-data').textContent).snapshot;
+const session=JSON.parse(document.getElementById('agentcheck-data').textContent).token;
 const js=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const context={document,JSON,console,fetch(){throw Error('Unexpected network');}};
 vm.runInNewContext(js,context);
@@ -21,8 +22,8 @@ if(!expected.host_store.confirmed){
  assert(html.includes('id="target-time"'));
  assert(nodes['event-select'].children.length>0);
  assert.strictEqual(nodes['target-time'].value,'');
- assert.strictEqual(nodes['confirm-button'].disabled,false);
- assert(nodes['form-help'].textContent.includes('没有有效确认'));
+ assert.strictEqual(nodes['confirm-button'].disabled,!session||expected.capabilities?.can_confirm!==true);
+ assert(nodes['form-help'].textContent.includes(session&&expected.capabilities?.can_confirm?'没有有效确认':'原宿主'));
 }
 if(expected.result.status==='UNKNOWN'&&expected.host_store.confirmed&&expected.proposal.confirmation_revision!==expected.host_store.current_revision){
  assert.strictEqual(nodes.headline.textContent,'要求已更新，当前提案待重新核对');
@@ -30,5 +31,6 @@ if(expected.result.status==='UNKNOWN'&&expected.host_store.confirmed&&expected.p
   ? '要求未变；当前提案仍待重新核对。未执行日历写入。'
   : '确认已保存；当前提案仍引用旧要求，请重新核对。未执行日历写入。');
 }
-assert.strictEqual(nodes['missing-block'].hidden,!(expected.result.missing.length+expected.result.unsupported.length));
+assert.strictEqual(nodes['missing-block'].hidden,!(expected.result.missing.length+expected.result.unsupported.length+(expected.result.reasons||[]).length));
+assert.strictEqual(nodes['recheck-button'].hidden,!session||expected.capabilities?.can_recheck_current!==true);
 process.stdout.write(JSON.stringify({passed:true,status:nodes.status.textContent,headline:nodes.headline.textContent,recoverable:!expected.host_store.confirmed,scope:'DOM smoke; no model or browser claim'})+'\n');

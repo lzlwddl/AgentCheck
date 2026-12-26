@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import RLock
 
-from host import AppointmentAssistant, CASE_NAMES, StaleDecisionError, run_case
+from host import AppointmentAssistant, CASE_NAMES, StaleDecisionError, RecaptureUnavailableError, run_case
 
 
 def render_page(host):
@@ -65,6 +65,8 @@ def serve(port):
                 self.reply(200,state['host'].snapshot())
             except StaleDecisionError as exc:
                 self.reply(409,{'error':str(exc),'snapshot':state['host'].snapshot()})
+            except RecaptureUnavailableError as exc:
+                self.reply(400,{'error':str(exc),'snapshot':state['host'].snapshot()})
             except (ValueError,KeyError,TypeError) as exc:self.reply(400,{'error':str(exc)})
     server=ThreadingHTTPServer(('127.0.0.1',port),Handler)
     print(f'Independent appointment app: http://127.0.0.1:{server.server_port}',flush=True)

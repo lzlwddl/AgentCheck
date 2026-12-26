@@ -32,7 +32,7 @@ def dispatch(args, parser):
                 stream.write(json.dumps(example_input(), ensure_ascii=False, indent=2) + "\n")
             return
         fixture = json.loads(args.input.read_text(encoding="utf8")) if args.input else example_input()
-        host = CalendarHost(fixture)
+        host = CalendarHost(fixture, local=args.input is None)
         flow = {"corrected": "A", "drifted": "B", "accepted": "C"}.get(args.scenario, args.flow)
         result = host.run_flow(flow) if flow else host.snapshot()
         if args.html:
@@ -45,7 +45,7 @@ def dispatch(args, parser):
         flow = {"corrected": "A", "drifted": "B", "accepted": "C"}.get(args.scenario, args.flow) or ("B" if args.input is None else None)
         if flow:
             from ..calendar_host import CalendarHost
-            initial_host = CalendarHost(fixture)
+            initial_host = CalendarHost(fixture, local=args.input is None)
             initial_host.run_flow(flow)
             serve_calendar(initial_host, port=args.port)
         else:

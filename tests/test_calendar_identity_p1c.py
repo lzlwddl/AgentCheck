@@ -5,7 +5,7 @@ from agentcheck.calendar_host import CalendarHost, example_input
 
 class IdentityDecisionTests(unittest.TestCase):
     def host(self):
-        host=CalendarHost(example_input());host.run_flow('B');return host
+        host=CalendarHost(example_input(), local=True);host.run_flow('B');return host
     def test_same_time_different_events_visible(self):
         h=self.host();h.confirm_event({'event_id':'local-project-meeting','start':'2027-05-20T09:00','timezone':'Asia/Shanghai'},h.ui_token)
         s=h.recheck_current(h.snapshot()['decision_version']);self.assertEqual(s['result']['status'],'REVIEW')

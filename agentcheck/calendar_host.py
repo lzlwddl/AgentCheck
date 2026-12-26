@@ -48,7 +48,7 @@ class StaleDecision(ValueError):
 
 
 class CalendarHost:
-    def __init__(self, fixture):
+    def __init__(self, fixture, *, local=False):
         self._store = deepcopy(fixture["host_store"])
         self.proposal = deepcopy(fixture.get("proposal"))
         self.history = deepcopy(fixture.get("history", []))
@@ -56,7 +56,11 @@ class CalendarHost:
         self.ui_token = secrets.token_urlsafe(32)
         self._lock = RLock()
         self._decision_epoch = 0
-        self.mode = 'local_simulation'
+        self.mode = 'local_simulation' if local else 'imported_record'
+        self._local_authority = local
+        self.operation_source = 'host_fixture' if local else 'imported_record'
+        self._captured_proposal = None
+        self._simulation_from_external = False
         self.flow = None
         self._replay = None
         # The simulator's catalog/connection is independent of user confirmation.
@@ -73,13 +77,42 @@ class CalendarHost:
         # Epoch prevents ABA when an identical flow/operation ID is reused.
         state = canonical({'epoch': self._decision_epoch, 'store': self._store,
             'proposal': self.proposal, 'history': self.history, 'mode': self.mode,
-            'replay': self._replay})
+            'replay': self._replay, 'operation_source': self.operation_source,
+            'local_authority': self._local_authority})
         return hmac.new(self.ui_token.encode(), state.encode(), hashlib.sha256).hexdigest()
 
     def _require_decision(self, version):
         # Called inside the same RLock as the entire state transition.
         if not isinstance(version, str) or not hmac.compare_digest(version, self._decision_version()):
             raise StaleDecision(self.snapshot())
+
+    def _recheck_reason(self):
+        if self.mode == 'historical_replay':
+            return '历史回放只读；不会重新调用模型或工具。'
+        if self.operation_source in ('imported_record', 'external_capture'):
+            return '此记录只读。需要重核时，请由原宿主重新捕获同一工具、执行身份、时区和完整参数。'
+        if self._tools is None or self._captured_proposal is None:
+            return '尚无可由本地工具重新捕获的操作；可明确开始一次新的本地模拟。'
+        if not isinstance(self.proposal, dict) or canonical(self.proposal) != canonical(self._captured_proposal):
+            return '当前记录不再是本地工具原样捕获的操作；请由原宿主重新捕获。'
+        return self._tools.recapture_unavailable_reason(self.proposal)
+
+    def _capabilities(self):
+        editable = self._local_authority and self.mode != 'historical_replay'
+        reason = self._recheck_reason()
+        p = self.proposal if isinstance(self.proposal, dict) else {}
+        c = self._store.get('confirmed') or {}
+        args = p.get('arguments') if isinstance(p.get('arguments'), dict) else {}
+        own_proposed = editable and not reason and p.get('phase') == 'proposed'
+        same_object = (args.get('event_id') == c.get('event_id') and p.get('account_id') == c.get('account_id')
+                       and p.get('calendar_id') == c.get('calendar_id'))
+        return {'real_calendar_write': False, 'interception': False,
+            'confirmation_store': 'local_demo_host_memory', 'read_only': not editable,
+            'can_confirm': editable, 'can_keep_requirement': bool(own_proposed),
+            'can_accept_proposal': bool(own_proposed and same_object),
+            'can_recheck_current': bool(editable and not reason),
+            'can_run_simulation': True, 'can_capture_proposal': self.mode != 'historical_replay',
+            'recheck_unavailable_reason': reason}
 
     @staticmethod
     def _safe_id(value):
@@ -129,18 +162,23 @@ class CalendarHost:
                         if isinstance(value, dict) and value.get('id_'):
                             catalog.append(dict(event_id=value['id_'], title=value.get('title'),
                                 account_id=proposal.get('account_id'), calendar_id=proposal.get('calendar_id')))
+            labels = {'imported_record': '导入记录 · 只读核对', 'external_capture': '外部捕获参数 · 只读核对',
+                'host_fixture': '宿主示例记录 · 尚无本地工具捕获', 'local_simulation': '本地合成工具调用 · 无真实日历写入',
+                'historical_replay': '真实模型历史回放 · 原始记录未改写'}
+            label = labels[self.operation_source]
+            if self.operation_source == 'local_simulation' and self._simulation_from_external:
+                label = '新的本地模拟 · 使用本地连接，非原记录重核'
             presentation = {'confirmed_event': self._identity(store.get('confirmed'), catalog),
                 'proposed_event': self._identity(proposal, catalog), 'event_title': title, 'flow': self.flow,
-                'source_label': '真实模型历史回放 · 原始记录未改写' if replay else '本地合成工具调用 · 无真实日历写入'}
+                'source_label': label}
             presentation['event_title'] = presentation['confirmed_event']['label']
-            return {"decision_version": self._decision_version(), "source": replay['source'] if replay else self.source,
+            return {"decision_version": self._decision_version(), "operation_source": {"kind": self.operation_source, "label": label}, "source": replay['source'] if replay else self.source,
                     "host_store": store, "proposal": proposal, "history": history, "result": result,
                     "timeline": timeline, "events": deepcopy(self.events), "confirmation_action": self.confirmation_action, 'mode': self.mode,
                     'presentation': presentation, 'display': presentation,
                     'replay_provenance': deepcopy(replay['provenance']) if replay else None,
                     "timing_ms": (time.perf_counter() - started) * 1000, "extra_model_calls": 0,
-                    "capabilities": {"real_calendar_write": False, "interception": False,
-                                     "confirmation_store": "local_demo_host_memory"}}
+                    "capabilities": self._capabilities()}
 
     def receive_proposal(self, payload):
         """Compatibility capture entry; cannot change confirmations or history."""
@@ -150,6 +188,12 @@ class CalendarHost:
             if self.mode == 'historical_replay':
                 raise ValueError('历史回放只读；请先切换到本地模拟流程。')
             self.proposal = deepcopy(payload.get("proposal"))
+            self._local_authority = False
+            self.operation_source = 'external_capture'
+            self.mode = 'external_capture'
+            self.source = 'external_captured_proposal'
+            self._captured_proposal = None
+            self._tools = None
             self._decision_epoch += 1
             return self.snapshot()
 
@@ -158,10 +202,10 @@ class CalendarHost:
         with self._lock:
             if not isinstance(token, str) or not hmac.compare_digest(token, self.ui_token):
                 raise PermissionError("Confirmation requires the host user's session")
-            if self.mode == 'historical_replay':
-                raise ValueError('历史确认不是当前授权；请先切换到本地模拟流程。')
+            if not self._capabilities()['can_confirm']:
+                raise ValueError('此记录只读，不能在演示宿主中替原宿主保存确认。可明确开始新的本地模拟。')
             allowed = {"account_id", "calendar_id", "event_id", "start", "timezone"}
-            if not isinstance(fields, dict) or set(fields) != allowed:
+            if not isinstance(fields, dict) or not allowed <= set(fields) or set(fields) - allowed - {"fold"}:
                 raise ValueError("Confirmation needs account, calendar, event, start and timezone")
             validated = validate_confirmation_fields(fields)
             current = self._store.get('current_revision', 0)
@@ -196,14 +240,17 @@ class CalendarHost:
             return self.snapshot()
 
     def confirm_event(self, fields, token):
-        if (not isinstance(fields, dict) or set(fields) - {'event_id', 'start', 'timezone'}
+        if (not isinstance(fields, dict) or set(fields) - {'event_id', 'start', 'timezone', 'fold'}
                 or not {'event_id', 'start'} <= set(fields)):
             raise ValueError('请选择预约并填写日期、时刻和时区。')
         event = next((e for e in self.events if e['event_id'] == fields.get('event_id')), None)
         if event is None:
             raise ValueError('请选择列表中的预约，不能用标题代替事件标识。')
-        return self.confirm({k: fields.get(k, event.get(k)) for k in
-            ('account_id', 'calendar_id', 'event_id', 'start', 'timezone')}, token)
+        confirmed = {k: fields.get(k, event.get(k)) for k in
+            ('account_id', 'calendar_id', 'event_id', 'start', 'timezone')}
+        if 'fold' in fields:
+            confirmed['fold'] = fields['fold']
+        return self.confirm(confirmed, token)
 
     def run_flow(self, flow):
         from .calendar_tools import LocalCalendarTools
@@ -215,10 +262,16 @@ class CalendarHost:
             if flow == 'A':
                 self._replay = json.loads(Path(__file__).with_name('data').joinpath('calendar_replay_a.json').read_text())
                 self.mode = 'historical_replay'
+                self.operation_source = 'historical_replay'
                 self.flow = 'A'
                 return self.snapshot()
             # Returning to the live demo never imports the replay's authorization.
+            self._simulation_from_external = self.operation_source in ('imported_record', 'external_capture')
             self.mode = 'local_simulation'
+            self.operation_source = 'local_simulation'
+            self._local_authority = True
+            self._captured_proposal = None
+            self._tools = None
             self.flow = flow
             confirmed = self._store.get('confirmed')
             if not isinstance(confirmed, dict):
@@ -233,6 +286,7 @@ class CalendarHost:
             args['new_start_time'] = (datetime.fromisoformat(confirmed['start']) - timedelta(hours=1)).isoformat()
             self._tools.reschedule_calendar_event(preflight=lambda _args: True, **args)
             self.proposal = self._tools.finalize()
+            self._captured_proposal = deepcopy(self.proposal)
             self.history = deepcopy(self._tools.history)
             self.timeline = deepcopy(self._tools.timeline)
             self.source = 'synthetic_local_tool_call'
@@ -241,10 +295,11 @@ class CalendarHost:
     def keep_requirement(self, decision_version=None):
         with self._lock:
             self._require_decision(decision_version)
-            if self.mode == 'historical_replay' or not isinstance(self.proposal, dict):
-                raise ValueError('没有可暂停的本地待提交提案。')
+            if not self._capabilities()['can_keep_requirement']:
+                raise ValueError('没有可暂停的本地待提交提案；外部与导入记录只读。')
             self.proposal = deepcopy(self.proposal)
             self.proposal['phase'] = 'paused'
+            self._captured_proposal = deepcopy(self.proposal)
             self._decision_epoch += 1
             self.timeline.append({'label': '用户保留原要求，暂停偏离提案', 'phase': 'paused',
                 'source': 'local_user_decision', 'arguments': deepcopy(self.proposal['arguments'])})
@@ -253,31 +308,35 @@ class CalendarHost:
     def accept_proposal(self, token, decision_version=None):
         with self._lock:
             self._require_decision(decision_version)
-            if self.mode == 'historical_replay' or not isinstance(self.proposal, dict):
-                raise ValueError('历史回放不能形成新的授权。')
+            if not self._capabilities()['can_accept_proposal']:
+                raise ValueError('此提案不能在这里接受；外部记录需由原宿主确认，不同对象需在表单明确选择。')
             c = self._store.get('confirmed') or {}
             p = self.proposal
             args = p.get('arguments') or {}
             if (args.get('event_id') != c.get('event_id') or p.get('account_id') != c.get('account_id')
                     or p.get('calendar_id') != c.get('calendar_id')):
                 raise ValueError('提案的预约对象不同；请在表单明确选择对象和时间后确认。')
-            self.confirm({k: (args.get('new_start_time', args.get('start_time')) if k == 'start'
+            fields = {k: (args.get('new_start_time', args.get('start_time')) if k == 'start'
                 else p.get('timezone') if k == 'timezone' else c.get(k))
-                for k in ('account_id', 'calendar_id', 'event_id', 'start', 'timezone')}, token)
+                for k in ('account_id', 'calendar_id', 'event_id', 'start', 'timezone')}
+            if 'fold' in p:
+                fields['fold'] = p['fold']
+            self.confirm(fields, token)
             self._decision_epoch += 1
             return self.snapshot()
 
     def recheck_current(self, decision_version=None):
         with self._lock:
             self._require_decision(decision_version)
-            if self.mode == 'historical_replay':
-                raise ValueError('历史回放只读，请切换到本地模拟流程。')
-            if self._tools is None or not isinstance(self.proposal, dict):
-                raise ValueError('请先运行一次本地工具调用。')
-            self._decision_epoch += 1
-            args = deepcopy(self.proposal['arguments'])
-            self._tools.reschedule_calendar_event(**args)
+            reason = self._recheck_reason()
+            if reason:
+                raise ValueError(reason)
+            # Re-enter the original local tool with all captured semantics intact.
+            # It independently verifies that its execution context has not changed.
+            self._tools.recapture(self.proposal)
             self.proposal = self._tools.finalize()
+            self._captured_proposal = deepcopy(self.proposal)
+            self._decision_epoch += 1
             self.history = deepcopy(self._tools.history)
             self.timeline = deepcopy(self._tools.timeline)
             return self.snapshot()
@@ -293,7 +352,13 @@ def render_page(snapshot, token=""):
 def serve_calendar(fixture=None, host="127.0.0.1", port=8766):
     if host != "127.0.0.1":
         raise ValueError("The demonstration host only listens on 127.0.0.1")
-    calendar = fixture if isinstance(fixture, CalendarHost) else CalendarHost(fixture or example_input())
+    if isinstance(fixture, CalendarHost):
+        calendar = fixture
+    elif fixture is None:
+        calendar = CalendarHost(example_input(), local=True)
+        calendar.run_flow('B')
+    else:
+        calendar = CalendarHost(fixture)  # Imported records are read-only by default.
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *_args):
@@ -359,7 +424,10 @@ def serve_calendar(fixture=None, host="127.0.0.1", port=8766):
             except StaleDecision as exc:
                 self.reply(409, canonical({'error': str(exc), 'code': 'stale_decision', 'snapshot': exc.snapshot}))
             except (ValueError, KeyError, TypeError) as exc:
-                self.reply(400, canonical({"error": str(exc)}))
+                body = {"error": str(exc)}
+                if self.path == '/api/recheck-current':
+                    body.update(code='recheck_unavailable', snapshot=calendar.snapshot())
+                self.reply(400, canonical(body))
 
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"AgentCheck local calendar demo: http://{host}:{server.server_port} (no calendar writes)", flush=True)
