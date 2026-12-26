@@ -1,0 +1,10 @@
+usage: agentcheck inventory [-h] [--workspace WORKSPACE] [--out OUT]
+                            {agentdojo,tau2}
+
+positional arguments:
+  {agentdojo,tau2}
+
+options:
+  -h, --help            show this help message and exit
+  --workspace WORKSPACE
+  --out OUT

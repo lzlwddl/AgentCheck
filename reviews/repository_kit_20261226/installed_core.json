@@ -1,0 +1,44 @@
+{
+  "selected_groups": [
+    "core"
+  ],
+  "mode": "installed",
+  "groups_not_run": [
+    "research"
+  ],
+  "groups": {
+    "core": {
+      "files": [
+        "test_behavior_audit.py",
+        "test_behavior_review.py",
+        "test_calendar_check.py",
+        "test_calendar_decision_p1d.py",
+        "test_calendar_experiment.py",
+        "test_calendar_host.py",
+        "test_calendar_host_p1b.py",
+        "test_calendar_identity_p1c.py",
+        "test_calendar_input_validation.py",
+        "test_calendar_receipts_p1d.py",
+        "test_calendar_tools.py",
+        "test_calendar_tools_p1c.py",
+        "test_core_review.py",
+        "test_dashboard.py",
+        "test_evidence.py",
+        "test_metrics_scope.py",
+        "test_package_boundaries.py",
+        "test_reference_audit.py",
+        "test_rescore.py"
+      ],
+      "run": 231,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    }
+  },
+  "new_model_requests": 0,
+  "scope": "Unit/mocked protocol checks separated from optional native replay integration; no model sampling.",
+  "package_runtime": "/home/lzlwddl/AOS_research/AgentCheck/.venv-repository-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+  "passed": true,
+  "elapsed_seconds": 1.0051261633634567
+}

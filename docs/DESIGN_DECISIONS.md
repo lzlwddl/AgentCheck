@@ -1,5 +1,10 @@
 # Design decisions
 
+- Adopt the supplied Repository Kit in two reviewable steps: document current behavior first, then move unchanged implementation. Keep version0.2.0a4 because no business protocol changed; commits identify the organization change explicitly.
+- Keep calendar_check as public facade; internal rules own time/identity/version and receipts own binding/conflict/retry. CLI entry registers calendar/research handlers without eager research execution imports. Keep source-root python -m agentcheck, old command arguments and actual workspace defaults; help wording/order may improve.
+- Include extracted checker files in future collector/export/browser provenance. Preserve old snapshots and reports. Verify exact fixed outputs, import boundaries, package discovery and full expected-tree equality rather than inferring safety from moving text alone.
+- New homepage and contribution guide should direct a first developer to actual confirmation/capture sources. Automatic examples and browser checks are not that developer's feedback. No new model, domain, platform, real write or remote publication follows automatically from repository organization.
+
 - P1d binds user actions to the displayed decision version, not an operation ID alone. Full proposal/authority/phase/history plus monotonic generation prevent stale pages, ID reuse and ABA. Compare and transition under one lock; stale/missing409 returns refresh-only. No automatic resubmission of a user's old choice.
 - Separate business verdict, current preflight fact and full retry evidence. Same-input business status/diffs stay independent of optional history. Current acceptance alone cannot prove prior refusal or a motive; contradictory valid receipts have no assumed override rule.
 - Preserve legacy operation_digest and samples. New v2 receipts add actual UTC instant, fold and host task_ref binding; unsupported legacy task/fold inference degrades evidence only. Complete narratives need current-version, same-task v2 records and strict event sequence; arrays need not be ordered. Both pages directly display a core summary based on actual diffs.

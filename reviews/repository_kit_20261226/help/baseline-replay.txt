@@ -1,0 +1,9 @@
+usage: agentcheck replay [-h] --case CASE [--workspace WORKSPACE] run_dir
+
+positional arguments:
+  run_dir
+
+options:
+  -h, --help            show this help message and exit
+  --case CASE
+  --workspace WORKSPACE

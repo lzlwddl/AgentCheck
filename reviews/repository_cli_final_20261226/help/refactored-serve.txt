@@ -1,0 +1,9 @@
+usage: agentcheck serve [-h] [--host HOST] [--port PORT] run_dir
+
+positional arguments:
+  run_dir
+
+options:
+  -h, --help   show this help message and exit
+  --host HOST
+  --port PORT

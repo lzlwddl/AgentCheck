@@ -1,0 +1,40 @@
+{
+  "driver_sha256": "4cc95bb46ad016d7b4107c865ab20c78e51f8f34979200c1585a5891b4b12633",
+  "host_python": "/home/lzlwddl/AOS_research/AgentCheck/.venv-repository-check/bin/python",
+  "installed_runtime": {
+    "package": "/home/lzlwddl/AOS_research/AgentCheck/.venv-repository-check/lib/python3.13/site-packages/agentcheck",
+    "source_sha256": {
+      "__init__.py": "709800170f7e7bb96b16a86174c11f962e56af01455a2edbb2a103b1aa751f1d",
+      "__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "_calendar/__init__.py": "9312b550c6afc0d22e13a0719a295228c14880f61656900cc174d32f26b12579",
+      "_calendar/receipts.py": "f4cc7fed45f381c9fe8f074c33de4f50a3c6d7be633fc4879511c89829495ff9",
+      "_calendar/rules.py": "ab75c4bea6c0f9d2101d26cdbe34e09461f20c0bdeb1a2aee8263e7cc711bc2a",
+      "adapters/__init__.py": "17341b96c389af60f4c73f57e5b4a5ec875e688a5e9c76b67e221f8500aacafa",
+      "adapters/agentdojo.py": "2d6f597dcb5313dd8d57ca73081da0762edba73b0d2740762d8ae06bcd5e8f41",
+      "adapters/tau2.py": "cd98c35ec10cbbd95c8e92acd3084b8703b836964db107515c98434d1d928651",
+      "adapters/tau2_pending.py": "0bcab960834331503d987a5af81cf7255ff2faf1ad5b4b9ea1e72ee321117e57",
+      "behavior.py": "3a08ef4c609d44b70243d8410bd1e344240e2059f9d98ab7c019eecdbb69f606",
+      "behavior_audit.py": "00f14ef18ea2285566b270c6efbedf6f527257c7fc7a39326cfa0e792250005a",
+      "calendar_check.py": "b3cd91491fc25118062c278d34256dab097058f2021daf6e90628f9837cb489a",
+      "calendar_experiment.py": "2b1e53297890df557bf3408d671efb6ee732180a4b21fcc7602497f41086d3fe",
+      "calendar_host.py": "a4a73650014de96cf45716e91076d4eeebda1f156ef7d5dfa226a91382b99943",
+      "calendar_tools.py": "01b2d8dd014ba4e1149b855255d4f1f5ce1372f1deeb410b363bacdc94fcfa1b",
+      "calendar_view.html": "bcb7e5050fff713c91bef2e21802b7f62a240393d8e23d45208adfa0d924c9db",
+      "cli.py": "e4e711cfcacc7fe8f00df0b0a2c647e252822ad4697b3a5e8332a39701d14253",
+      "commands/__init__.py": "27bad490dcdb364caf578c42ae56b38f18ed173976841fef080881330a2ba97c",
+      "commands/calendar.py": "599d669677ab2662db95254c76823640adb8f97de38b91e9e44ccf95f2f2fce8",
+      "commands/research.py": "25a590e9a21ad697d79a40c7fe9ef9fe7618e509dbacda3a3635dda56ae865e5",
+      "coverage.py": "14a03f05c990716f196c9da1b481f46d63f4a2a5e182119895285a9750aa38ab",
+      "dashboard.py": "9c38ffb9f74ac7a3a04f11abcc973a46512240eba33c064615ba254cf60c87c3",
+      "evidence.py": "48974e78d58437e8a044a6bf70f49254839503e1a7674337eefc70f923e64477",
+      "io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+      "metrics.py": "aab62d2dbd574cf951ef36462284cad3655fe20668e122a50478bd570223e4bc",
+      "mutations.py": "40b0c9999801e2617c62e06d50058b678288599ce08298cc96d212abbc14ffdd",
+      "reference_audit.py": "7a099b567a73d79e8a70ca6fbae902380c586462ec20e383ee18a3edd981f378",
+      "rescore.py": "6f501f9f3350a723aefa9c3cfe57cda70ab7996d5e6c242237255bd71aa9d4b5",
+      "runner.py": "0ed82c0932014b27b1db7b3c9af87d902facd268b4a7a41ce51920f4c720c9e3"
+    },
+    "version": "0.2.0a4"
+  },
+  "readme_sha256": "b0ab663a39211f832c8eee3c444f64a0779cdfc217bc86b46efdff915374a830"
+}

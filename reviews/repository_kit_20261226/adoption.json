@@ -1,0 +1,41 @@
+{
+  "base": "26e2c10d64dcb11abf5df8c426fd1a500239ddf2",
+  "docs_commit": "929fd3e",
+  "supplied_zip_sha256": "368900ce0f8a1a4e6a43168c5b90a6d6715f36113774f7193c76c6b4f0642f02",
+  "kit_files": {
+    "01-docs.patch": "dbadb9ed48240845889c569c5638caf82c320366457b20719d5645afc1493aa8",
+    "02-structure.patch": "f1ce3f80ee0aec0955cb1fcd3fe2e2ce8af21ebc32f96341b8512ee744260742",
+    "AgentCheck_Repository_Guide.md": "a17f4b5ac908fa232039fa2efc4e491c86aaf34fee286c0fc1773577e9cb00fb",
+    "CONTRIBUTING.md": "8c8364511f573ddaec5635200f01f9ac7386e099d70d08b5458508e21661c45b",
+    "README.md": "b0ab663a39211f832c8eee3c444f64a0779cdfc217bc86b46efdff915374a830",
+    "docs/ARCHITECTURE.md": "c6d590b3b24720dc054d611a8c9a3dd38ac2d845b64b15f37e616fdd60b8d63d"
+  },
+  "adoption": "01-docs applied and committed separately; 02-structure reviewed independently before application",
+  "docs_examples": [
+    [
+      "FAIL",
+      "unknown",
+      "insufficient"
+    ],
+    [
+      "FAIL",
+      "accepted",
+      "insufficient"
+    ],
+    [
+      "FAIL",
+      "accepted",
+      "confirmed"
+    ]
+  ],
+  "docs_loopback_startup": {
+    "http_status": 200,
+    "confirmed": "2027-05-20T10:00:00",
+    "proposed": "2027-05-20T09:00:00",
+    "verdict": "FAIL"
+  },
+  "environment_note": "Default sandbox forbids listening sockets; loopback startup was verified using scoped approved execution. No application code was changed for that environment restriction.",
+  "new_model_calls": 0,
+  "real_writes": 0,
+  "pushed": false
+}

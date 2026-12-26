@@ -1,0 +1,18 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "desktop_01_review.json": "04239e6aa018cdc7319f4fe42e6b76375e4c2e819d90418b24026d878f6892d4",
+    "desktop_01_review.png": "ac502b34df47c3fdf3f95b04fd4fec7bd01d22a927b1c7e875374e68c840ad57",
+    "desktop_02_accepted_unchecked.json": "790eedd8816b965c2aafa4781011c3c4d0145b2594564c9e0332f94530914861",
+    "desktop_02_accepted_unchecked.png": "6d3e3c9ecc2b7b91a3d32efbc5bd1cfb4f0739e806a14ae360d5dcf13f99b8ac",
+    "desktop_03_rechecked_ok.json": "b9844020e3d919a29dbb5f49dcdb9f412b75d09c6cb45803b6f509650cbf1a95",
+    "desktop_03_rechecked_ok.png": "d1261815a7e3b70a0939495eac3226e696cb9c410137828b79739557325ff969",
+    "driver.py": "4cc95bb46ad016d7b4107c865ab20c78e51f8f34979200c1585a5891b4b12633",
+    "mobile_01_review.json": "4dbcb3809de4e65d35298754d466090ead7b00ec14c289e4707bc83c5f999328",
+    "mobile_01_review.png": "1d9cfa63077cad004f8e619bf2a1974b361b148492b9eefc423633dc5e4e02f5",
+    "mobile_02_paused_keep_10.json": "d4ecc7f178f11ce5ecd6c97f0bbd64d359bfd8e888612e223f12d54c2e7d4d10",
+    "mobile_02_paused_keep_10.png": "27a02d5f60c834976ae9a5a9418d760a07aca51fb7d7437dfa7f35ddd343aebd",
+    "provenance.json": "c1c77ba964ff3fc8e191c7700d0deb4eb13c5592343dfe84880ecbadefbb1a75",
+    "results.json": "fd140467d5e5af32eeb139fda76ad948d8f763133a941ffad22ff3c30f839b9d"
+  }
+}

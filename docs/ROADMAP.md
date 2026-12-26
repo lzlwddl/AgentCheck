@@ -1,5 +1,9 @@
 # Roadmap
 
+Repository organization is locally complete on0.2.0a4: README/architecture/contribution docs first, then unchanged-rule package and lazy CLI extraction. See REPOSITORY_UPDATE.zh-CN.md. Do not treat organization or added boundary tests as expanded detection coverage. No automatic publication authorized.
+
+The next guide-specific check is a developer unfamiliar with research reports integrating an existing scheduling flow: identify latest confirmation, capture actual tool parameters, and explain why no history still permits detecting a time difference. Record the first actual point of confusion. No such external observation has occurred; do not fabricate a result or restart model/domain expansion.
+
 P1d is the current engineering slice0.2.0a4, based on5699e83. Read P1D_REPORT.zh-CN.md and P1D_REPRODUCTION.zh-CN.md. Atomic displayed-decision guards and independently traceable preflight/retry explanations are delivered; old samples, native graders and sealed history are preserved. Following local delivery, the user separately authorized this P1d GitHub publication on2026-12-26; no later automatic publication is authorized.
 
 Stop at 本地工程通过，使用价值待验证: no real authorized host is present. The next gate is ONE external appointment application with existing confirmation and autonomous retries, in an authorized read-only sidecar trial. First allow direct field locking. Record independent-confirmation/captured-call coverage, corroboration time, false alerts, handling decisions and actual integration cost using studies/p1d_review/READ_ONLY_TRIAL.md. Do not substitute synthetic scenarios or agent timings. Earlier broad P1c recruitment targets remain historical plans, not permission to contact anyone. No Coding Agent, second domain, new model or real-write expansion.

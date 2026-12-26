@@ -1,0 +1,41 @@
+{
+  "additional_business_samples": 0,
+  "browser": "161.0.8219.4",
+  "external_users": 0,
+  "flows": [
+    {
+      "flow": "desktop_accept_09_then_recheck",
+      "page_errors": [],
+      "passed": true,
+      "proposal_unchanged_until_recheck": true,
+      "statuses": [
+        "REVIEW",
+        "UNKNOWN",
+        "OK"
+      ],
+      "viewport": {
+        "height": 900,
+        "width": 1280
+      }
+    },
+    {
+      "confirmation_unchanged": true,
+      "flow": "mobile_keep_10_pause_09_proposal",
+      "page_errors": [],
+      "passed": true,
+      "proposal_arguments_unchanged": true,
+      "statuses": [
+        "REVIEW",
+        "PAUSED"
+      ],
+      "viewport": {
+        "height": 844,
+        "width": 390
+      }
+    }
+  ],
+  "live_writes": 0,
+  "model_calls": 0,
+  "passed": true,
+  "scope": "Two real Chromium developer flows over the existing synthetic README example; not user acceptance."
+}

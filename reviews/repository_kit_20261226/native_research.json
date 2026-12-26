@@ -1,0 +1,28 @@
+{
+  "selected_groups": [
+    "research"
+  ],
+  "mode": "source",
+  "groups_not_run": [
+    "core"
+  ],
+  "groups": {
+    "research": {
+      "files": [
+        "test_agentdojo.py",
+        "test_reference_policy.py",
+        "test_tau2.py",
+        "test_tau2_pending.py"
+      ],
+      "run": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    }
+  },
+  "new_model_requests": 0,
+  "scope": "Unit/mocked protocol checks separated from optional native replay integration; no model sampling.",
+  "passed": true,
+  "elapsed_seconds": 44.89547864347696
+}

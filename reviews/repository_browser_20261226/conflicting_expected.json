@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "verdict": "FAIL",
+  "status": "REVIEW",
+  "phase": "proposed",
+  "assessed": true,
+  "scope": "calendar identity and start instant only",
+  "diffs": [
+    {
+      "field": "start_time",
+      "expected": "2027-06-12T10:00:00",
+      "proposed": "2027-06-12T09:00:00",
+      "delta_minutes": -60.0,
+      "reason": "提前 1 小时"
+    }
+  ],
+  "missing": [],
+  "unsupported": [],
+  "evidence_explanation": null,
+  "receipt_status": "valid",
+  "receipt_issues": [],
+  "final_preflight": "conflicting",
+  "retry_evidence": "conflicting",
+  "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+  "receipt_details": {
+    "current_records": [
+      {
+        "history_index": 0,
+        "operation_id": "late",
+        "candidate_sequence": 3,
+        "sequence": 4,
+        "task_ref": "browser-conflicting",
+        "confirmation_revision": 1,
+        "instant_utc": "2027-06-12T01:00:00+00:00",
+        "passed": true,
+        "binding_version": 2
+      },
+      {
+        "history_index": 1,
+        "operation_id": "late",
+        "candidate_sequence": 3,
+        "sequence": 5,
+        "task_ref": "browser-conflicting",
+        "confirmation_revision": 1,
+        "instant_utc": "2027-06-12T01:00:00+00:00",
+        "passed": false,
+        "binding_version": 2
+      }
+    ],
+    "earlier_rejections": [],
+    "issues": [],
+    "task_ref": "browser-conflicting",
+    "confirmation_revision": 1
+  },
+  "model_calls": 0,
+  "business_write_executed": false,
+  "message": "提前 1 小时"
+}

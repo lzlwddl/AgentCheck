@@ -1,0 +1,6 @@
+usage: agentcheck run [-h] --config CONFIG --out OUT
+
+options:
+  -h, --help       show this help message and exit
+  --config CONFIG
+  --out OUT

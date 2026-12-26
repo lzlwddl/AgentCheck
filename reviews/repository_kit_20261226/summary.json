@@ -1,0 +1,41 @@
+{
+  "version": "0.2.0a4",
+  "base": "26e2c10d64dcb11abf5df8c426fd1a500239ddf2",
+  "docs_commit": "929fd3e",
+  "structure_commit": "a0529fd",
+  "patches_applied_unchanged": true,
+  "expected_tree_files_equal": 827,
+  "checker_functions_ast_equal": 13,
+  "fixed_existing_inputs_equal": 41,
+  "groups": {
+    "source_core": 231,
+    "installed_core": 231,
+    "independent_installed_host": 18,
+    "native_research": 57,
+    "baseline": 4
+  },
+  "core_skips": 0,
+  "core_runs_overlap": true,
+  "browser": {
+    "existing_records": 36,
+    "expected_baseline_failure_records": 2,
+    "readme_action_flows": 2,
+    "external_human_trials": 0
+  },
+  "cli": {
+    "commands_per_build": 11,
+    "help_text_and_order_intentionally_changed": true,
+    "flags_and_exit_behavior_compatible": true,
+    "calendar_no_research_execution_imports": true
+  },
+  "new_model_calls": 0,
+  "real_writes": 0,
+  "external_developer_observations": 0,
+  "not_run": [
+    "remote CI",
+    "Python3.11/3.12 matrix",
+    "external developer usability/adoption observation"
+  ],
+  "pushed": false,
+  "scope": "Repository organization and engineering regression only; P1d business/reward conclusions unchanged."
+}

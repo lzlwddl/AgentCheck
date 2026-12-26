@@ -1,0 +1,30 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "78921fbe2985a2b0bbe8f0505b7bd76be6e18f92d1f0860c926cb33e14264fe8",
+    "cli_checks.json": "2345c1414d5cbdefa85429e2b91921cf2f590b2493ad052449bf1ca1b5181c06",
+    "driver.py": "7053861ad0f65df54b3f716308483d748311851ac54bb0fdb6b94bcb104ba8af",
+    "help/baseline-adjudicate.txt": "33cb1af57e38f2f7ba7240b7ee70e19736fa0686fd5d1bd13c9274cb38d59ca9",
+    "help/baseline-audit.txt": "ed9a4f4247def934e2d618f4a0bc5a554a6a08b6a69cc94822229918a82cbcae",
+    "help/baseline-behavior.txt": "c84be6148b7c1089ee2ba886fa8ec87040da9a30346634f07de81ee09df58e58",
+    "help/baseline-calendar-demo.txt": "6d67e2ef64672c63ea4f6c5756e2ab047bc9253481dfce53d0696cb027429944",
+    "help/baseline-calendar-experiment.txt": "eeb73e0812bf5ee63c3acc004181052ee233e3f3e131b8e3e8f5a091032a11f0",
+    "help/baseline-calendar.txt": "7975ac26f1701514338116ff38559e012ad4b0eb119775bd18ee078f118ee4c8",
+    "help/baseline-inventory.txt": "255dab3f225a40b1f41ada40fdd464f991a2383c27cb0b1895c47c92a2ac9297",
+    "help/baseline-replay.txt": "c7ebb28464223ed339353ef5d1da7fe1caacbf7375b48b040504c410f8e0f39f",
+    "help/baseline-rescore.txt": "7f26365e061b9b1fc90ce33573b3fad15412a84108cbafdf9bc1626edb65a6e1",
+    "help/baseline-run.txt": "8295657def2cf1ab1488ca82940708f85282a469d6d75b84aa80265c1426ec75",
+    "help/baseline-serve.txt": "6b882e4ec00c13cd592ecd82b8fba41b2e200b7e81225e0775ae88d49850b124",
+    "help/refactored-adjudicate.txt": "33cb1af57e38f2f7ba7240b7ee70e19736fa0686fd5d1bd13c9274cb38d59ca9",
+    "help/refactored-audit.txt": "ed9a4f4247def934e2d618f4a0bc5a554a6a08b6a69cc94822229918a82cbcae",
+    "help/refactored-behavior.txt": "c84be6148b7c1089ee2ba886fa8ec87040da9a30346634f07de81ee09df58e58",
+    "help/refactored-calendar-demo.txt": "6d67e2ef64672c63ea4f6c5756e2ab047bc9253481dfce53d0696cb027429944",
+    "help/refactored-calendar-experiment.txt": "eeb73e0812bf5ee63c3acc004181052ee233e3f3e131b8e3e8f5a091032a11f0",
+    "help/refactored-calendar.txt": "77da786380ff3945a26a27bf4ff1159633ea0ead1b057e90aacb45ff89eca2f8",
+    "help/refactored-inventory.txt": "255dab3f225a40b1f41ada40fdd464f991a2383c27cb0b1895c47c92a2ac9297",
+    "help/refactored-replay.txt": "c7ebb28464223ed339353ef5d1da7fe1caacbf7375b48b040504c410f8e0f39f",
+    "help/refactored-rescore.txt": "7f26365e061b9b1fc90ce33573b3fad15412a84108cbafdf9bc1626edb65a6e1",
+    "help/refactored-run.txt": "8295657def2cf1ab1488ca82940708f85282a469d6d75b84aa80265c1426ec75",
+    "help/refactored-serve.txt": "6b882e4ec00c13cd592ecd82b8fba41b2e200b7e81225e0775ae88d49850b124"
+  }
+}

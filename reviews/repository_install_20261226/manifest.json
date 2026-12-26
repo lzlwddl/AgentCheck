@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "050eb2c165da3b69da06422879da16325b9446956824417881b4bf4707576f44",
+    "commands.json": "79088d86299301fb273c43d88d083feb2537241813a056e4cf220e6a23977780",
+    "independent_tests.log": "eadf13323f9a36fb677de03e42503e9f845ecb42e5fdb757a6db7dda0943c215",
+    "install_driver.py": "5a94a044ff597ea57b44ee9fcc24d962ec93fb4df10e77eb854b910c5a717aca",
+    "installation.json": "c48de46a16ad1596ae0cf20d438fbdacc1f51d108fb1a79306a1b939be17f424"
+  }
+}

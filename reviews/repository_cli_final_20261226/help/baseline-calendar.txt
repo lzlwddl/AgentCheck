@@ -1,0 +1,14 @@
+usage: agentcheck calendar [-h] [--input INPUT] [--html HTML]
+                           [--write-example WRITE_EXAMPLE]
+                           [--scenario {corrected,drifted,accepted}]
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT         Trusted host JSON: host_store, proposal, optional
+                        history
+  --html HTML           Export the same result as a read-only HTML page
+  --write-example WRITE_EXAMPLE
+                        Write replaceable synthetic host input and exit
+  --scenario {corrected,drifted,accepted}
+                        Assistant corrected itself, retry changed time, or
+                        user accepts a new time

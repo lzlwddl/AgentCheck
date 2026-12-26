@@ -1,0 +1,174 @@
+{
+  "help_checks": [
+    {
+      "package": "baseline",
+      "command": "inventory",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "run",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "audit",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "replay",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "serve",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "behavior",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "rescore",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "adjudicate",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "calendar",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "calendar-demo",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "command": "calendar-experiment",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "inventory",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "run",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "audit",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "replay",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "serve",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "behavior",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "rescore",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "adjudicate",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "calendar",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "calendar-demo",
+      "exit": 0
+    },
+    {
+      "package": "refactored",
+      "command": "calendar-experiment",
+      "exit": 0
+    },
+    {
+      "package": "baseline",
+      "mocked_dispatch_exit_checks": [
+        [
+          "run_integration_failure",
+          2
+        ],
+        [
+          "replay_mismatch",
+          1
+        ],
+        [
+          "calendar_mutually_exclusive_args",
+          2
+        ],
+        [
+          "unknown_command",
+          2
+        ]
+      ]
+    },
+    {
+      "package": "refactored",
+      "mocked_dispatch_exit_checks": [
+        [
+          "run_integration_failure",
+          2
+        ],
+        [
+          "replay_mismatch",
+          1
+        ],
+        [
+          "calendar_mutually_exclusive_args",
+          2
+        ],
+        [
+          "unknown_command",
+          2
+        ]
+      ]
+    }
+  ],
+  "lazy_calendar": {
+    "verdict": "FAIL",
+    "loaded_modules": [
+      "agentcheck._calendar",
+      "agentcheck._calendar.receipts",
+      "agentcheck._calendar.rules",
+      "agentcheck.calendar_check",
+      "agentcheck.calendar_host",
+      "agentcheck.calendar_tools",
+      "agentcheck.cli",
+      "agentcheck.commands",
+      "agentcheck.commands.calendar",
+      "agentcheck.commands.research",
+      "agentcheck.io"
+    ],
+    "instant_compatibility_alias": true
+  },
+  "note": "Help wording/order intentionally changed; command flags and behavior preserved. Dispatch checks use explicit mocks, not benchmark/model execution."
+}

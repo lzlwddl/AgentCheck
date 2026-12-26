@@ -1,0 +1,12 @@
+usage: agentcheck adjudicate [-h] --case CASE [--evidence EVIDENCE]
+                             [--out OUT]
+                             run_dir
+
+positional arguments:
+  run_dir
+
+options:
+  -h, --help           show this help message and exit
+  --case CASE
+  --evidence EVIDENCE
+  --out OUT

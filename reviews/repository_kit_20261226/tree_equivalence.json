@@ -1,0 +1,10 @@
+{
+  "base": "26e2c10",
+  "applied_in_order": [
+    "01-docs.patch",
+    "02-structure.patch"
+  ],
+  "files_compared": 827,
+  "mismatches": [],
+  "scope": "Full expected repository tree from baseline+kit, excluding newly authored validation artifacts and handoff notes."
+}

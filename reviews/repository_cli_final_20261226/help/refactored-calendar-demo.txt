@@ -1,0 +1,10 @@
+usage: agentcheck calendar-demo [-h] [--input INPUT] [--port PORT]
+                                [--scenario {corrected,drifted,accepted}]
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT
+  --port PORT
+  --scenario {corrected,drifted,accepted}
+                        Initial scenario; default is a synthetic retry with a
+                        changed time

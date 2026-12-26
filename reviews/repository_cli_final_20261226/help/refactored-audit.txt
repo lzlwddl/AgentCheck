@@ -1,0 +1,7 @@
+usage: agentcheck audit [-h] run_dir
+
+positional arguments:
+  run_dir
+
+options:
+  -h, --help  show this help message and exit

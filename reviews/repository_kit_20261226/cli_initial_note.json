@@ -1,0 +1,7 @@
+{
+  "status": "incomplete",
+  "help_checks_completed": 22,
+  "issue": "The test patched runner symbols after the legacy CLI had already imported bound aliases. It did not intercept the baseline execution.",
+  "correction": "Patch each build at its actual lookup site; preserve initial help output and use a new final validation directory.",
+  "scope": "Validation harness issue; no application or acceptance semantics changed."
+}

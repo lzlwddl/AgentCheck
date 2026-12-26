@@ -1,0 +1,8 @@
+usage: agentcheck rescore [-h] --source SOURCE --out OUT
+                          [--workspace WORKSPACE]
+
+options:
+  -h, --help            show this help message and exit
+  --source SOURCE
+  --out OUT
+  --workspace WORKSPACE

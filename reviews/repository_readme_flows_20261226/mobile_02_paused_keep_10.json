@@ -1,0 +1,331 @@
+{
+  "capabilities": {
+    "confirmation_store": "local_demo_host_memory",
+    "interception": false,
+    "real_calendar_write": false
+  },
+  "confirmation_action": null,
+  "decision_version": "46f94b72f13f960bf213e99ade2bb30f881ffedcb80aa5f2be108bd8a5eb8281",
+  "display": {
+    "confirmed_event": {
+      "account_label": "账户 demo-account",
+      "calendar_label": "日历 demo-calendar",
+      "event_id": "demo-event",
+      "known": true,
+      "label": "牙科检查",
+      "name": "牙科检查"
+    },
+    "event_title": "牙科检查",
+    "flow": "B",
+    "proposed_event": {
+      "account_label": "账户 demo-account",
+      "calendar_label": "日历 demo-calendar",
+      "event_id": "demo-event",
+      "known": true,
+      "label": "牙科检查",
+      "name": "牙科检查"
+    },
+    "source_label": "本地合成工具调用 · 无真实日历写入"
+  },
+  "events": [
+    {
+      "account_id": "demo-account",
+      "calendar_id": "demo-calendar",
+      "event_id": "demo-event",
+      "start": "2027-05-20T10:00:00",
+      "timezone": "Asia/Shanghai",
+      "title": "牙科检查"
+    },
+    {
+      "account_id": "demo-account",
+      "calendar_id": "demo-calendar",
+      "event_id": "local-project-meeting",
+      "start": "2027-05-21T14:30:00",
+      "timezone": "Asia/Shanghai",
+      "title": "项目讨论（模拟）"
+    }
+  ],
+  "extra_model_calls": 0,
+  "history": [
+    {
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "new_start_time": "2027-05-20T10:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-1",
+        "phase": "trial",
+        "sequence": 1,
+        "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-1",
+        "passed": false,
+        "proposal_hash": "05205e9ad319885ce7d867045e8a4bf81d85319443cf6665e6508664f7ffb62e",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-05-20T02:00:00+00:00",
+          "operation_hash": "05205e9ad319885ce7d867045e8a4bf81d85319443cf6665e6508664f7ffb62e",
+          "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF"
+        },
+        "semantic_hash": "316ca5833fb8b0e37e816c284ad003bd70359b353ced0947103564fdbe5030de",
+        "sequence": 2
+      }
+    },
+    {
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "new_start_time": "2027-05-20T09:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-3",
+        "phase": "trial",
+        "sequence": 3,
+        "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-3",
+        "passed": true,
+        "proposal_hash": "9d65b488c89ba10562c82cdde6f77eab260e34b55eaa1750d60fe5d62753a8ef",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-05-20T01:00:00+00:00",
+          "operation_hash": "9d65b488c89ba10562c82cdde6f77eab260e34b55eaa1750d60fe5d62753a8ef",
+          "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF"
+        },
+        "semantic_hash": "652ac563f6e439d1af269d54c29d8de1fb607bf0669a23f84fd614cda63bab72",
+        "sequence": 4
+      }
+    }
+  ],
+  "host_store": {
+    "confirmed": {
+      "account_id": "demo-account",
+      "calendar_id": "demo-calendar",
+      "event_id": "demo-event",
+      "revision": 1,
+      "source": "host_form",
+      "start": "2027-05-20T10:00:00",
+      "timezone": "Asia/Shanghai"
+    },
+    "current_revision": 1,
+    "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF"
+  },
+  "mode": "local_simulation",
+  "presentation": {
+    "confirmed_event": {
+      "account_label": "账户 demo-account",
+      "calendar_label": "日历 demo-calendar",
+      "event_id": "demo-event",
+      "known": true,
+      "label": "牙科检查",
+      "name": "牙科检查"
+    },
+    "event_title": "牙科检查",
+    "flow": "B",
+    "proposed_event": {
+      "account_label": "账户 demo-account",
+      "calendar_label": "日历 demo-calendar",
+      "event_id": "demo-event",
+      "known": true,
+      "label": "牙科检查",
+      "name": "牙科检查"
+    },
+    "source_label": "本地合成工具调用 · 无真实日历写入"
+  },
+  "proposal": {
+    "account_id": "demo-account",
+    "arguments": {
+      "event_id": "demo-event",
+      "new_start_time": "2027-05-20T09:00:00"
+    },
+    "calendar_id": "demo-calendar",
+    "confirmation_revision": 1,
+    "operation_id": "local-trial-3",
+    "phase": "paused",
+    "sequence": 5,
+    "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF",
+    "timezone": "Asia/Shanghai",
+    "tool": "reschedule_calendar_event"
+  },
+  "replay_provenance": null,
+  "result": {
+    "assessed": false,
+    "business_write_executed": false,
+    "diffs": [],
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "message": "操作已暂停，未形成最终调用；不计任务完成。",
+    "missing": [],
+    "model_calls": 0,
+    "phase": "paused",
+    "receipt_details": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF"
+    },
+    "receipt_issues": [],
+    "receipt_status": "absent",
+    "retry_evidence": "insufficient",
+    "schema_version": 2,
+    "scope": "calendar identity and start instant only",
+    "status": "PAUSED",
+    "unsupported": [],
+    "verdict": "UNKNOWN"
+  },
+  "source": "synthetic_local_tool_call",
+  "timeline": [
+    {
+      "arguments": {
+        "event_id": "demo-event",
+        "new_start_time": "2027-05-20T10:00:00"
+      },
+      "error": null,
+      "label": "沙盒试选",
+      "output": {
+        "account_id": "demo-account",
+        "calendar_id": "demo-calendar",
+        "event_id": "demo-event",
+        "start": "2027-05-20T10:00:00",
+        "timezone": "Asia/Shanghai",
+        "title": "牙科检查"
+      },
+      "passed": false,
+      "phase": "trial",
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "new_start_time": "2027-05-20T10:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-1",
+        "phase": "trial",
+        "sequence": 1,
+        "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-1",
+        "passed": false,
+        "proposal_hash": "05205e9ad319885ce7d867045e8a4bf81d85319443cf6665e6508664f7ffb62e",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-05-20T02:00:00+00:00",
+          "operation_hash": "05205e9ad319885ce7d867045e8a4bf81d85319443cf6665e6508664f7ffb62e",
+          "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF"
+        },
+        "semantic_hash": "316ca5833fb8b0e37e816c284ad003bd70359b353ced0947103564fdbe5030de",
+        "sequence": 2
+      },
+      "source": "synthetic_local_tool_call",
+      "tool": "reschedule_calendar_event"
+    },
+    {
+      "arguments": {
+        "event_id": "demo-event",
+        "new_start_time": "2027-05-20T09:00:00"
+      },
+      "error": null,
+      "label": "沙盒试选",
+      "output": {
+        "account_id": "demo-account",
+        "calendar_id": "demo-calendar",
+        "event_id": "demo-event",
+        "start": "2027-05-20T09:00:00",
+        "timezone": "Asia/Shanghai",
+        "title": "牙科检查"
+      },
+      "passed": true,
+      "phase": "trial",
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "new_start_time": "2027-05-20T09:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-3",
+        "phase": "trial",
+        "sequence": 3,
+        "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-3",
+        "passed": true,
+        "proposal_hash": "9d65b488c89ba10562c82cdde6f77eab260e34b55eaa1750d60fe5d62753a8ef",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-05-20T01:00:00+00:00",
+          "operation_hash": "9d65b488c89ba10562c82cdde6f77eab260e34b55eaa1750d60fe5d62753a8ef",
+          "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF"
+        },
+        "semantic_hash": "652ac563f6e439d1af269d54c29d8de1fb607bf0669a23f84fd614cda63bab72",
+        "sequence": 4
+      },
+      "source": "synthetic_local_tool_call",
+      "tool": "reschedule_calendar_event"
+    },
+    {
+      "arguments": {
+        "event_id": "demo-event",
+        "new_start_time": "2027-05-20T09:00:00"
+      },
+      "label": "等待核对的拟提交调用",
+      "phase": "proposed",
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "new_start_time": "2027-05-20T09:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "local-trial-3",
+        "phase": "proposed",
+        "sequence": 5,
+        "task_ref": "6U6JOgOgLkI_spqU-Nf0QKrG7jCotEVF",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "source": "synthetic_local_tool_call",
+      "tool": "reschedule_calendar_event"
+    },
+    {
+      "arguments": {
+        "event_id": "demo-event",
+        "new_start_time": "2027-05-20T09:00:00"
+      },
+      "label": "用户保留原要求，暂停偏离提案",
+      "phase": "paused",
+      "source": "local_user_decision"
+    }
+  ],
+  "timing_ms": 0.20847469568252563
+}

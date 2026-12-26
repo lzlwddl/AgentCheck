@@ -1,5 +1,11 @@
 # Experiments
 
+## Repository Kit organization validation (no new collection)
+
+Based on published26e2c10;01-docs committed929fd3e before02-structure/a0529fd. Version remains0.2.0a4, outputs unchanged. reviews/repository_kit_20261226 records supplied archive/patch hashes,827expected-tree byte equality,13AST-equivalent checker functions, fixed41existing inputs (13final,12receipt,16legacy) with full-result equality and no input mutation. They are regression inputs, not new observations. Source and installed core each231/0skip overlap; independent installed own-host18, native research57/0skip, baseline4 pass.
+
+reviews/repository_cli_final_20261226 records11help commands per installed build, mocked exit checks and the fresh calendar lazy-import boundary; help wording/order intentionally differs. Earlier CLI mock lookup mistake remains separate. reviews/repository_browser_20261226 reuses36developer records including2legacy expected failures; repository_readme_flows_20261226 adds2normal action-flow checks, not new business cases or user data. Future source snapshots include new rules/receipts modules; sealed historical results remain unchanged. No new model, real write, external participant, remoteCI or Python3.11/3.12 matrix executed. See REPOSITORY_UPDATE.zh-CN.md.
+
 ## P1d decision integrity and receipt semantics (local, no model sampling)
 
 Base5699e83, version0.2.0a4. New reviews/p1d_p0_20261226 records old09:00-page click storing unseen14:00, followed by guarded decision tests. reviews/p1d_receipts_20261226 compares three baseline explanation defects to current output and retains a full v2 positive. Old sample files were not rewritten. Receipt conflicts revoke success descriptions, fold/UTC binding distinguishes repeated wall-clock times, and task_ref is host-issued. Legacy schema1 audit checks explicit business projection only, not historical explanations.

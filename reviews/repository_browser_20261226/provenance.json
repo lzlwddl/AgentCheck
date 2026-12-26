@@ -1,0 +1,26 @@
+{
+  "baseline_ref": "5699e83",
+  "host_python": "/home/lzlwddl/AOS_research/AgentCheck/.venv-repository-check/bin/python",
+  "host_runtime": {
+    "package": "/home/lzlwddl/AOS_research/AgentCheck/.venv-repository-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+    "version": "0.2.0a4"
+  },
+  "independent_source_sha256": {
+    "app.py": "9f1f17dfd9d030d7e2758822cd8c050d357eceb3f731ba6119a222d47a104aa7",
+    "host.py": "269a699182a3a05ae1b2b2e7fcadd4d04d76c197138cb872c9ea02073c7d7b04",
+    "view.html": "19aa2da2d23e8f0c14a015c7184d31d269cdd425fec0b646c15b60e914a706a8"
+  },
+  "installed": true,
+  "script_sha256": "f3969a857db6092a7572c83bfa1ec75a556b467bca94a15b4bc3f651284edaa5",
+  "source_sha256": {
+    "agentcheck/_calendar/__init__.py": "9312b550c6afc0d22e13a0719a295228c14880f61656900cc174d32f26b12579",
+    "agentcheck/_calendar/receipts.py": "f4cc7fed45f381c9fe8f074c33de4f50a3c6d7be633fc4879511c89829495ff9",
+    "agentcheck/_calendar/rules.py": "ab75c4bea6c0f9d2101d26cdbe34e09461f20c0bdeb1a2aee8263e7cc711bc2a",
+    "agentcheck/calendar_check.py": "b3cd91491fc25118062c278d34256dab097058f2021daf6e90628f9837cb489a",
+    "agentcheck/calendar_host.py": "a4a73650014de96cf45716e91076d4eeebda1f156ef7d5dfa226a91382b99943",
+    "agentcheck/calendar_view.html": "bcb7e5050fff713c91bef2e21802b7f62a240393d8e23d45208adfa0d924c9db",
+    "agentcheck/commands/__init__.py": "27bad490dcdb364caf578c42ae56b38f18ed173976841fef080881330a2ba97c",
+    "agentcheck/commands/calendar.py": "599d669677ab2662db95254c76823640adb8f97de38b91e9e44ccf95f2f2fce8",
+    "agentcheck/commands/research.py": "25a590e9a21ad697d79a40c7fe9ef9fe7618e509dbacda3a3635dda56ae865e5"
+  }
+}
