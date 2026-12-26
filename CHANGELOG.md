@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.2.0a4 — P1d local alpha — 2026-12-26
+## v0.2.0a4 — P1d alpha — 2026-12-26
 
-**本地工程通过，使用价值待验证。** Local only, not pushed.
+**本地工程通过，使用价值待验证。** Completed locally; the user separately authorized GitHub main publication on2026-12-26. Publication adds no runtime or experiment changes; sealed local evidence remains unchanged.
 
 - Bind accept/keep/recheck to the exact displayed decision under one lock; stale pages, same-ID resets and double clicks refresh without saving unseen choices. Add the independent host's own guard.
 - Separate current preflight and complete retry evidence; bind v2 receipts to actual UTC instant/fold/task/full operation, detect conflicts, and explain object differences without fictional time changes. Retain conservative legacy compatibility and historical business-only audit projection.
