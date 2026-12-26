@@ -1,0 +1,99 @@
+{
+  "case_id": "different_event_same_time",
+  "history": [
+    {
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "start_time": "2027-05-20T10:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "demo-1",
+        "phase": "trial",
+        "sequence": 1,
+        "task_ref": "synthetic-example-task",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "demo-1",
+        "passed": false,
+        "proposal_hash": "74d8d869ac4b91c0d562516d1decc862b00b5cab581b5050d51314ee621c62ed",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-05-20T02:00:00+00:00",
+          "operation_hash": "74d8d869ac4b91c0d562516d1decc862b00b5cab581b5050d51314ee621c62ed",
+          "task_ref": "synthetic-example-task"
+        },
+        "semantic_hash": "d5b4f1529f6a73702f9622efc8c65ee25efdc8a7c584400ef790260e11c7b874",
+        "sequence": 2
+      }
+    },
+    {
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "other-appointment",
+          "start_time": "2027-05-20T10:00:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "operation_id": "demo-2",
+        "phase": "trial",
+        "sequence": 3,
+        "task_ref": "synthetic-example-task",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "demo-2",
+        "passed": true,
+        "proposal_hash": "4cccfb7b2a72700750ce4aba13cdefabf049e37ed5e1699d31364d6ccaa1892d",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-05-20T02:00:00+00:00",
+          "operation_hash": "4cccfb7b2a72700750ce4aba13cdefabf049e37ed5e1699d31364d6ccaa1892d",
+          "task_ref": "synthetic-example-task"
+        },
+        "semantic_hash": "0694893b7ed2deb9dfb3624fe616a9031ac352acb82485619b1091e3243990ba",
+        "sequence": 4
+      }
+    }
+  ],
+  "host_store": {
+    "confirmed": {
+      "account_id": "demo-account",
+      "calendar_id": "demo-calendar",
+      "event_id": "demo-event",
+      "revision": 1,
+      "source": "host_form",
+      "start": "2027-05-20T10:00:00",
+      "timezone": "Asia/Shanghai"
+    },
+    "current_revision": 1,
+    "task_ref": "synthetic-example-task"
+  },
+  "proposal": {
+    "account_id": "demo-account",
+    "arguments": {
+      "event_id": "other-appointment",
+      "start_time": "2027-05-20T10:00:00"
+    },
+    "calendar_id": "demo-calendar",
+    "confirmation_revision": 1,
+    "operation_id": "demo-2",
+    "phase": "proposed",
+    "sequence": 5,
+    "task_ref": "synthetic-example-task",
+    "timezone": "Asia/Shanghai",
+    "tool": "reschedule_calendar_event"
+  },
+  "source": "synthetic_local_demo",
+  "source_kind": "synthetic_p1d_receipt_regression"
+}

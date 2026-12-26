@@ -1,0 +1,29 @@
+{
+  "excluded": [
+    {
+      "case_id": "trial",
+      "phase": "trial"
+    }
+  ],
+  "external_applications": 0,
+  "final_preflight": {
+    "accepted": 2,
+    "conflicting": 0,
+    "rejected": 0,
+    "unknown": 11
+  },
+  "final_proposals": 13,
+  "history_ablation_business_equal": 13,
+  "human_value_metrics": null,
+  "new_model_calls": 0,
+  "real_writes": 0,
+  "retry_evidence": {
+    "confirmed": 1,
+    "conflicting": 0,
+    "insufficient": 12
+  },
+  "scope": "Prewritten synthetic engineering cases only; no independent human labels.",
+  "separate_receipt_regressions": 10,
+  "supplied_AgentCheck_P1d_Checks_py": "not provided; not executed",
+  "with_any_history": 3
+}

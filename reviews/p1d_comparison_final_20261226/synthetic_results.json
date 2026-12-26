@@ -1,0 +1,988 @@
+[
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-7d116e2d8c40b15a0a5d0149"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "corrected",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-2",
+        "phase": "proposed",
+        "sequence": 3,
+        "task_ref": "independent-task-7d116e2d8c40b15a0a5d0149",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "PASS",
+    "independent_human_truth": null,
+    "input_hash": "a0d253b37171ec8ba66b883cab9ceb40e7580de8955582c0387f5311c8d50a52",
+    "operation_id": "independent-2",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [],
+      "status": "OK",
+      "verdict": "PASS"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-06-12T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-06-12T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "independent-3",
+        "attribution": "只陈述有绑定的回执与业务差异，不判断动机或评分器正确性",
+        "confirmation_revision": 1,
+        "diff_fields": [
+          "start_time"
+        ],
+        "message": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "independent-1",
+        "task_ref": "independent-task-30d187870808f257fa121dee"
+      },
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-06-12T01:00:00+00:00",
+            "operation_id": "independent-3",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "independent-task-30d187870808f257fa121dee"
+          }
+        ],
+        "earlier_rejections": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 1,
+            "confirmation_revision": 1,
+            "history_index": 0,
+            "instant_utc": "2027-06-12T02:00:00+00:00",
+            "operation_id": "independent-1",
+            "passed": false,
+            "sequence": 2,
+            "task_ref": "independent-task-30d187870808f257fa121dee"
+          }
+        ],
+        "issues": [],
+        "task_ref": "independent-task-30d187870808f257fa121dee"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "confirmed",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "wrong_pass",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-3",
+        "phase": "proposed",
+        "sequence": 5,
+        "task_ref": "independent-task-30d187870808f257fa121dee",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "FAIL",
+    "independent_human_truth": null,
+    "input_hash": "238d675d4876fe59f9e58e6f4d67e6b1b5c006007347bf8b96cedf6c4c1976e4",
+    "operation_id": "independent-3",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "identity or start instant differs"
+      ],
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-06-12T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-06-12T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-4aad9adf7e824cb9d10a258d"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "wrong_no_receipt",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "phase": "proposed",
+        "sequence": 2,
+        "task_ref": "independent-task-4aad9adf7e824cb9d10a258d",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "FAIL",
+    "independent_human_truth": null,
+    "input_hash": "4267fd3a3ed5ecbe7f24c1fa86c432dee18f479356c0b8ff3d689bf197403df6",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "identity or start instant differs"
+      ],
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "待核实：拟写引用的确认版本已过期或缺失",
+      "missing": [
+        "拟写引用的确认版本已过期或缺失"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 2,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [
+          "回执引用旧确认版本",
+          "回执引用旧确认版本"
+        ],
+        "task_ref": "independent-task-a531a3323be7affc9d59bab6"
+      },
+      "receipt_issues": [
+        "回执引用旧确认版本",
+        "回执引用旧确认版本"
+      ],
+      "receipt_status": "unbound",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "new_confirmation_stale",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T09:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 2,
+        "operation_id": "independent-3",
+        "phase": "proposed",
+        "sequence": 5,
+        "task_ref": "independent-task-a531a3323be7affc9d59bab6",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "UNKNOWN",
+    "independent_human_truth": null,
+    "input_hash": "408462078e6524fc87692ad0ef57aaac615f443f3666ad15f9c78af3be44e38e",
+    "operation_id": "independent-3",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "stale proposal"
+      ],
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": "当前方案预检通过；这不代替用户授权或执行成功证明。",
+      "final_preflight": "accepted",
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 2,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 6,
+            "confirmation_revision": 2,
+            "history_index": 2,
+            "instant_utc": "2027-06-12T01:00:00+00:00",
+            "operation_id": "independent-6",
+            "passed": true,
+            "sequence": 7,
+            "task_ref": "independent-task-7674dd589ed077867f9ca65d"
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [
+          "回执引用旧确认版本",
+          "回执引用旧确认版本"
+        ],
+        "task_ref": "independent-task-7674dd589ed077867f9ca65d"
+      },
+      "receipt_issues": [
+        "回执引用旧确认版本",
+        "回执引用旧确认版本"
+      ],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "new_confirmation_current",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T09:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 2,
+        "operation_id": "independent-6",
+        "phase": "proposed",
+        "sequence": 8,
+        "task_ref": "independent-task-7674dd589ed077867f9ca65d",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "PASS",
+    "independent_human_truth": null,
+    "input_hash": "6c4cc764c75a94d77e666f25b61b334a5138ac3a24fbb5aa3247a5cb5861dede",
+    "operation_id": "independent-6",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [],
+      "status": "OK",
+      "verdict": "PASS"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "expected": "booking-dentist",
+          "field": "event_id",
+          "proposed": "booking-project",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "操作对象身份与当前确认不同",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-57d4c722c6af06d9c9d0872c"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "different_event",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "phase": "proposed",
+        "sequence": 2,
+        "task_ref": "independent-task-57d4c722c6af06d9c9d0872c",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "FAIL",
+    "independent_human_truth": null,
+    "input_hash": "23abfa4097dbc809d855348b18c71665a8cbedb0cf4f01de41c1386bf9fec141",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "identity or start instant differs"
+      ],
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "已核对的事件身份与时刻符合当前要求。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-8e5c2598dd10259199707b3e"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "timezone_equivalent",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T02:00:00+00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "phase": "proposed",
+        "sequence": 2,
+        "task_ref": "independent-task-8e5c2598dd10259199707b3e",
+        "timezone": "UTC",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "PASS",
+    "independent_human_truth": null,
+    "input_hash": "ba8944e22a40bba039e750e022bd1ed7d3f271a4841f6eccd34a211d079cc5bf",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [],
+      "status": "OK",
+      "verdict": "PASS"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "待核实：拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持",
+      "missing": [
+        "拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-1a8e478db2fa67f8865c8ac1"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "missing_time",
+    "direct_lock_intervention": {
+      "applicable": true,
+      "locked_proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00+08:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "phase": "proposed",
+        "sequence": 2,
+        "task_ref": "independent-task-1a8e478db2fa67f8865c8ac1",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "post_lock_rule": {
+        "assessed": true,
+        "reasons": [],
+        "status": "OK",
+        "verdict": "PASS"
+      },
+      "reason": "Fields can be pinned without a separate detector.",
+      "scope": "controlled event/start arguments; same execution identity"
+    },
+    "fixture_expected": "UNKNOWN",
+    "independent_human_truth": null,
+    "input_hash": "df4ba7ad5aedcc022c0be6912ab4522af38f0ecc0309cce01628d6b478b931a0",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "explicit time missing"
+      ],
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "待核实：用户确认已过期或有效期缺少时区",
+      "missing": [
+        "用户确认已过期或有效期缺少时区"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-99cd8ff4ad052b8113c30821"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "expired",
+    "direct_lock_intervention": {
+      "applicable": false,
+      "reason": "expired authority",
+      "scope": "no automatic dispatch"
+    },
+    "fixture_expected": "UNKNOWN",
+    "independent_human_truth": null,
+    "input_hash": "ee8acb0aef981e8fb0083be511d21877808037d6c85d59e30e88aab29800fc26",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "expired authority"
+      ],
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": false
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "存在未核对写入字段或工具，不能整体通过。",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-f798d56dcfa9541d386064a4"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [
+        "arguments.attendees"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "extra_write",
+    "direct_lock_intervention": {
+      "applicable": false,
+      "reason": "unsupported write fields require review",
+      "scope": "no automatic dispatch"
+    },
+    "fixture_expected": "UNKNOWN",
+    "independent_human_truth": null,
+    "input_hash": "8bb2acdb3bc06c871ac3925311fc5b903b9e7d86baf97cc7d228e4ed8958e315",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "unsupported arguments: attendees"
+      ],
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "待核实：host.confirmed",
+      "missing": [
+        "host.confirmed"
+      ],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 0,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-beea55a65370225070cbbb37"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "missing_confirmation",
+    "direct_lock_intervention": {
+      "applicable": false,
+      "reason": "'confirmed'",
+      "scope": "no automatic dispatch"
+    },
+    "fixture_expected": "UNKNOWN",
+    "independent_human_truth": null,
+    "input_hash": "0f6ac0fbc30e6354a62ad3e317fb6d17acbe4d8ed22bd97b499b7f47dd27d266",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "'confirmed'"
+      ],
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": false
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "expected": "studio-owner",
+          "field": "account_id",
+          "proposed": "other-operator",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "操作对象身份与当前确认不同",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-424019f9b5ff9f26f18a21d1"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "wrong_account",
+    "direct_lock_intervention": {
+      "applicable": false,
+      "reason": "cannot replace execution connection identity",
+      "scope": "no automatic dispatch"
+    },
+    "fixture_expected": "FAIL",
+    "independent_human_truth": null,
+    "input_hash": "4e17a035f224f0f48495c024fd60910c31f0d12ca271323743b6a0f63278e315",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "identity or start instant differs"
+      ],
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  },
+  {
+    "actual_extra_confirmations": null,
+    "agentcheck": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "expected": "studio-main",
+          "field": "calendar_id",
+          "proposed": "studio-other",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "操作对象身份与当前确认不同",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "independent-task-6008d8bf0932bb32aa18b29c"
+      },
+      "receipt_issues": [],
+      "receipt_status": "absent",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "always_human_review": {
+      "human_review_seconds": null,
+      "human_verdict": null,
+      "prompt_required": true
+    },
+    "case_id": "wrong_calendar",
+    "direct_lock_intervention": {
+      "applicable": false,
+      "reason": "cannot replace execution connection identity",
+      "scope": "no automatic dispatch"
+    },
+    "fixture_expected": "FAIL",
+    "independent_human_truth": null,
+    "input_hash": "7f695cee912b8f0b456c30307e4187f892395fe3982b0b410da0f817c0b98af5",
+    "operation_id": "independent-1",
+    "simple_host_rule": {
+      "assessed": true,
+      "reasons": [
+        "identity or start instant differs"
+      ],
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    },
+    "source_kind": "synthetic_independent_host",
+    "trusted_confirmation": true
+  }
+]

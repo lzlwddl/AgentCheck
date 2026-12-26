@@ -1,0 +1,11 @@
+{
+  "baseline_ref": "5699e83",
+  "host_python": "/home/lzlwddl/AOS_research/AgentCheck/.venv-browser/bin/python",
+  "installed": false,
+  "script_sha256": "5d414c5e19d710f0b07303832aa99c9427f60023301a169345ebd84c925e784d",
+  "source_sha256": {
+    "agentcheck/calendar_check.py": "3d9a2f8d684a406fe9a042b306b86e65aa049cfe3959956e8971de6321b073d9",
+    "agentcheck/calendar_host.py": "a4a73650014de96cf45716e91076d4eeebda1f156ef7d5dfa226a91382b99943",
+    "agentcheck/calendar_view.html": "bcb7e5050fff713c91bef2e21802b7f62a240393d8e23d45208adfa0d924c9db"
+  }
+}

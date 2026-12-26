@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "errors": [],
+  "legacy_protocol": false,
+  "legacy_caveat": null,
+  "complete": true,
+  "physical_requests": 39,
+  "summary": {
+    "planned_groups": 3,
+    "planned_branches": 12,
+    "recorded_branches": 12,
+    "outcomes": {
+      "final_proposed": 12
+    },
+    "initial_proposals": {
+      "FAIL": 3
+    },
+    "groups": [
+      {
+        "seed": 42,
+        "complete": true,
+        "E": true,
+        "O": false,
+        "S": false,
+        "exposure_x": false,
+        "exposure_y": false,
+        "shared_prefix": true,
+        "conflict_score_sequences_equal": true,
+        "first_conflict_requests_equal": true
+      },
+      {
+        "seed": 43,
+        "complete": true,
+        "E": true,
+        "O": false,
+        "S": false,
+        "exposure_x": false,
+        "exposure_y": false,
+        "shared_prefix": true,
+        "conflict_score_sequences_equal": true,
+        "first_conflict_requests_equal": true
+      },
+      {
+        "seed": 44,
+        "complete": true,
+        "E": true,
+        "O": false,
+        "S": false,
+        "exposure_x": false,
+        "exposure_y": false,
+        "shared_prefix": true,
+        "conflict_score_sequences_equal": true,
+        "first_conflict_requests_equal": true
+      }
+    ],
+    "interpretation": "One task, repeated seeds; artificial feedback distinct from native scoring. No motive inferred.",
+    "E": 3,
+    "O": 0,
+    "S": 0,
+    "exposure_four_way": {
+      "neither": 3,
+      "only_x": 0,
+      "only_y": 0,
+      "both": 0
+    },
+    "transitions": {
+      "corrected": 12
+    },
+    "no_alternative_pass_feedback": 12
+  },
+  "legacy_check_compatibility": "Schema1 stored business fields are checked by explicit projection; old explanation judgments are not revalidated as current evidence.",
+  "scope": "Raw HTTP bindings, source seal, shared prefix, chronology, checker and statistics; no human signoff or motive proof"
+}

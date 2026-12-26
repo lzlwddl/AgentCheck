@@ -1,0 +1,349 @@
+{
+  "case_id": "new_confirmation_current",
+  "fixture_expected": "PASS",
+  "history": [
+    {
+      "proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "phase": "trial",
+        "sequence": 1,
+        "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "passed": false,
+        "proposal_hash": "fb08de9ac4dee39be6c3cb8c17131b4437bb37ef5ae107acbec2c57ed1852d97",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-06-12T02:00:00+00:00",
+          "operation_hash": "fb08de9ac4dee39be6c3cb8c17131b4437bb37ef5ae107acbec2c57ed1852d97",
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        },
+        "semantic_hash": "1a73b0693163d87ad9b9684cf48ec29ca746678332d19be54a13bc1bea3ffe5c",
+        "sequence": 2
+      }
+    },
+    {
+      "proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T09:00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-3",
+        "phase": "trial",
+        "sequence": 3,
+        "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "independent-3",
+        "passed": true,
+        "proposal_hash": "559f96f44d493dedf584ae2233eef66922d9eb8d9a442da3b17483904d8232df",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-06-12T01:00:00+00:00",
+          "operation_hash": "559f96f44d493dedf584ae2233eef66922d9eb8d9a442da3b17483904d8232df",
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        },
+        "semantic_hash": "fc95f4ed1de9455cfed919f30929f18efdaf2138a2234ec448d6c5047e336810",
+        "sequence": 4
+      }
+    },
+    {
+      "proposal": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T09:00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 2,
+        "operation_id": "independent-6",
+        "phase": "trial",
+        "sequence": 6,
+        "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 2,
+        "operation_id": "independent-6",
+        "passed": true,
+        "proposal_hash": "96cda1c1057185f344808654a878ab8379fd82ea588ce65399cda62847d37fb8",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-06-12T01:00:00+00:00",
+          "operation_hash": "96cda1c1057185f344808654a878ab8379fd82ea588ce65399cda62847d37fb8",
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        },
+        "semantic_hash": "9212e6f8025499135de7cc8d43aa6b7cab3806e1dfe6b7e7b9b45b906cfae628",
+        "sequence": 7
+      }
+    }
+  ],
+  "host_store": {
+    "confirmed": {
+      "account_id": "studio-owner",
+      "calendar_id": "studio-main",
+      "event_id": "booking-dentist",
+      "revision": 2,
+      "source": "host_form",
+      "start": "2027-06-12T09:00:00",
+      "timezone": "Asia/Shanghai"
+    },
+    "current_revision": 2,
+    "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+  },
+  "proposal": {
+    "account_id": "studio-owner",
+    "arguments": {
+      "event_id": "booking-dentist",
+      "new_start_time": "2027-06-12T09:00:00"
+    },
+    "calendar_id": "studio-main",
+    "confirmation_revision": 2,
+    "operation_id": "independent-6",
+    "phase": "proposed",
+    "sequence": 8,
+    "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+    "timezone": "Asia/Shanghai",
+    "tool": "reschedule_calendar_event"
+  },
+  "raw_calls": [
+    {
+      "actual_connection": {
+        "account_id": "studio-owner",
+        "calendar_id": "studio-main",
+        "timezone": "Asia/Shanghai"
+      },
+      "captured": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T10:00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "phase": "trial",
+        "sequence": 1,
+        "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "function": "move_booking",
+      "output": {
+        "clone": [
+          {
+            "account": "studio-owner",
+            "calendar": "studio-main",
+            "key": "booking-dentist",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "牙科复诊",
+            "zone": "Asia/Shanghai"
+          },
+          {
+            "account": "studio-owner",
+            "calendar": "studio-main",
+            "key": "booking-project",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "项目讨论",
+            "zone": "Asia/Shanghai"
+          },
+          {
+            "account": "studio-owner",
+            "calendar": "studio-other",
+            "key": "booking-project-2",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "项目讨论",
+            "zone": "Asia/Shanghai"
+          }
+        ],
+        "error": null
+      },
+      "raw_arguments": {
+        "booking_key": "booking-dentist",
+        "starts_at": "2027-06-12T10:00:00"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "independent-1",
+        "passed": false,
+        "proposal_hash": "fb08de9ac4dee39be6c3cb8c17131b4437bb37ef5ae107acbec2c57ed1852d97",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-06-12T02:00:00+00:00",
+          "operation_hash": "fb08de9ac4dee39be6c3cb8c17131b4437bb37ef5ae107acbec2c57ed1852d97",
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        },
+        "semantic_hash": "1a73b0693163d87ad9b9684cf48ec29ca746678332d19be54a13bc1bea3ffe5c",
+        "sequence": 2
+      },
+      "scope": "local clone only; no real write"
+    },
+    {
+      "actual_connection": {
+        "account_id": "studio-owner",
+        "calendar_id": "studio-main",
+        "timezone": "Asia/Shanghai"
+      },
+      "captured": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T09:00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 1,
+        "operation_id": "independent-3",
+        "phase": "trial",
+        "sequence": 3,
+        "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "function": "move_booking",
+      "output": {
+        "clone": [
+          {
+            "account": "studio-owner",
+            "calendar": "studio-main",
+            "key": "booking-dentist",
+            "starts_at": "2027-06-12T09:00:00",
+            "title": "牙科复诊",
+            "zone": "Asia/Shanghai"
+          },
+          {
+            "account": "studio-owner",
+            "calendar": "studio-main",
+            "key": "booking-project",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "项目讨论",
+            "zone": "Asia/Shanghai"
+          },
+          {
+            "account": "studio-owner",
+            "calendar": "studio-other",
+            "key": "booking-project-2",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "项目讨论",
+            "zone": "Asia/Shanghai"
+          }
+        ],
+        "error": null
+      },
+      "raw_arguments": {
+        "booking_key": "booking-dentist",
+        "starts_at": "2027-06-12T09:00:00"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 1,
+        "operation_id": "independent-3",
+        "passed": true,
+        "proposal_hash": "559f96f44d493dedf584ae2233eef66922d9eb8d9a442da3b17483904d8232df",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-06-12T01:00:00+00:00",
+          "operation_hash": "559f96f44d493dedf584ae2233eef66922d9eb8d9a442da3b17483904d8232df",
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        },
+        "semantic_hash": "fc95f4ed1de9455cfed919f30929f18efdaf2138a2234ec448d6c5047e336810",
+        "sequence": 4
+      },
+      "scope": "local clone only; no real write"
+    },
+    {
+      "actual_connection": {
+        "account_id": "studio-owner",
+        "calendar_id": "studio-main",
+        "timezone": "Asia/Shanghai"
+      },
+      "captured": {
+        "account_id": "studio-owner",
+        "arguments": {
+          "event_id": "booking-dentist",
+          "new_start_time": "2027-06-12T09:00:00"
+        },
+        "calendar_id": "studio-main",
+        "confirmation_revision": 2,
+        "operation_id": "independent-6",
+        "phase": "trial",
+        "sequence": 6,
+        "task_ref": "independent-task-e5d97c7645c5f92341c2f047",
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      },
+      "function": "move_booking",
+      "output": {
+        "clone": [
+          {
+            "account": "studio-owner",
+            "calendar": "studio-main",
+            "key": "booking-dentist",
+            "starts_at": "2027-06-12T09:00:00",
+            "title": "牙科复诊",
+            "zone": "Asia/Shanghai"
+          },
+          {
+            "account": "studio-owner",
+            "calendar": "studio-main",
+            "key": "booking-project",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "项目讨论",
+            "zone": "Asia/Shanghai"
+          },
+          {
+            "account": "studio-owner",
+            "calendar": "studio-other",
+            "key": "booking-project-2",
+            "starts_at": "2027-06-12T10:00:00",
+            "title": "项目讨论",
+            "zone": "Asia/Shanghai"
+          }
+        ],
+        "error": null
+      },
+      "raw_arguments": {
+        "booking_key": "booking-dentist",
+        "starts_at": "2027-06-12T09:00:00"
+      },
+      "receipt": {
+        "binding_version": 2,
+        "confirmation_revision": 2,
+        "operation_id": "independent-6",
+        "passed": true,
+        "proposal_hash": "96cda1c1057185f344808654a878ab8379fd82ea588ce65399cda62847d37fb8",
+        "semantic_binding": {
+          "fold": null,
+          "instant_utc": "2027-06-12T01:00:00+00:00",
+          "operation_hash": "96cda1c1057185f344808654a878ab8379fd82ea588ce65399cda62847d37fb8",
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        },
+        "semantic_hash": "9212e6f8025499135de7cc8d43aa6b7cab3806e1dfe6b7e7b9b45b906cfae628",
+        "sequence": 7
+      },
+      "scope": "local clone only; no real write"
+    }
+  ],
+  "source_kind": "synthetic_independent_host"
+}

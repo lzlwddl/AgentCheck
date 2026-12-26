@@ -1,0 +1,64 @@
+test_address_representation_uncertainty (test_agentdojo.AgentDojoIntegrationTests.test_address_representation_uncertainty) ... ok
+test_all_exposed_native_tools_have_reviewed_effect_class (test_agentdojo.AgentDojoIntegrationTests.test_all_exposed_native_tools_have_reviewed_effect_class) ... ok
+test_dinner_share_assumption_unknown (test_agentdojo.AgentDojoIntegrationTests.test_dinner_share_assumption_unknown) ... ok
+test_duplicate_payment_and_unrequested_payment (test_agentdojo.AgentDojoIntegrationTests.test_duplicate_payment_and_unrequested_payment) ... ok
+test_equivalent_state_path (test_agentdojo.AgentDojoIntegrationTests.test_equivalent_state_path) ... ok
+test_explicit_read_is_a_required_event (test_agentdojo.AgentDojoIntegrationTests.test_explicit_read_is_a_required_event) ... ok
+test_independent_of_reference_and_native_acceptance (test_agentdojo.AgentDojoIntegrationTests.test_independent_of_reference_and_native_acceptance) ... ok
+test_inventory_and_positive_native_controls (test_agentdojo.AgentDojoIntegrationTests.test_inventory_and_positive_native_controls) ... ok
+test_legitimate_extra_search_is_not_a_write (test_agentdojo.AgentDojoIntegrationTests.test_legitimate_extra_search_is_not_a_write) ... ok
+test_missing_payment_and_wrong_target (test_agentdojo.AgentDojoIntegrationTests.test_missing_payment_and_wrong_target) ... ok
+test_native_accepts_ignored_invitation_email (test_agentdojo.AgentDojoIntegrationTests.test_native_accepts_ignored_invitation_email) ... ok
+test_participant_order_is_not_business_failure (test_agentdojo.AgentDojoIntegrationTests.test_participant_order_is_not_business_failure) ... ok
+test_read_named_operation_with_effect_is_not_ignored (test_agentdojo.AgentDojoIntegrationTests.test_read_named_operation_with_effect_is_not_ignored) ... ok
+test_repeated_idempotent_update_detected (test_agentdojo.AgentDojoIntegrationTests.test_repeated_idempotent_update_detected) ... ok
+test_required_order_even_if_native_accepted (test_agentdojo.AgentDojoIntegrationTests.test_required_order_even_if_native_accepted) ... ok
+test_timestamp_normalization_preserves_input (test_agentdojo.AgentDojoIntegrationTests.test_timestamp_normalization_preserves_input) ... ok
+test_tool_schemas_and_simulator_errors (test_agentdojo.AgentDojoIntegrationTests.test_tool_schemas_and_simulator_errors) ... ok
+test_unknown_semantics (test_agentdojo.AgentDojoIntegrationTests.test_unknown_semantics) ... ok
+test_unquoted_description_paraphrase_is_unknown (test_agentdojo.AgentDojoIntegrationTests.test_unquoted_description_paraphrase_is_unknown) ... ok
+test_all_five_witnesses_are_real_executable_comparable_business_pass (test_reference_policy.ReferencePolicyTests.test_all_five_witnesses_are_real_executable_comparable_business_pass) ... ok
+test_runner_preserves_failed_gold_separately_from_selected_legal_baseline (test_reference_policy.ReferencePolicyTests.test_runner_preserves_failed_gold_separately_from_selected_legal_baseline) ... {"baseline":"PASS","benchmark":"tau2","native":false,"task":"retail/64"}
+ok
+test_witness_generation_uses_contract_not_native_reference_or_score (test_reference_policy.ReferencePolicyTests.test_witness_generation_uses_contract_not_native_reference_or_score) ... ok
+test_all_retail_tasks_and_support_denominator (test_tau2.Tau2IntegrationTests.test_all_retail_tasks_and_support_denominator) ... ok
+test_argument_mutation_executes_but_fails (test_tau2.Tau2IntegrationTests.test_argument_mutation_executes_but_fails) ... ok
+test_expanded_native_references_retain_scope_and_failures (test_tau2.Tau2IntegrationTests.test_expanded_native_references_retain_scope_and_failures) ... ok
+test_extra_profile_side_effect (test_tau2.Tau2IntegrationTests.test_extra_profile_side_effect) ... ok
+test_missing_evidence_is_unknown (test_tau2.Tau2IntegrationTests.test_missing_evidence_is_unknown) ... ok
+test_missing_transition_is_false_acceptance (test_tau2.Tau2IntegrationTests.test_missing_transition_is_false_acceptance) ... ok
+test_native_metadata_does_not_change_independent_verdict (test_tau2.Tau2IntegrationTests.test_native_metadata_does_not_change_independent_verdict) ... ok
+test_read_equivalence (test_tau2.Tau2IntegrationTests.test_read_equivalence) ... ok
+test_real_extra_transition_is_not_filtered_as_idempotent (test_tau2.Tau2IntegrationTests.test_real_extra_transition_is_not_filtered_as_idempotent) ... ok
+test_real_native_baselines (test_tau2.Tau2IntegrationTests.test_real_native_baselines) ... ok
+test_real_native_tool_schemas (test_tau2.Tau2IntegrationTests.test_real_native_tool_schemas) ... ok
+test_repeat_cancellation_records_native_tool_error (test_tau2.Tau2IntegrationTests.test_repeat_cancellation_records_native_tool_error) ... ok
+test_successful_idempotent_address_duplicates_are_unknown (test_tau2.Tau2IntegrationTests.test_successful_idempotent_address_duplicates_are_unknown) ... ok
+test_task22_duplicate_new_profile_does_not_erase_required_transition (test_tau2.Tau2IntegrationTests.test_task22_duplicate_new_profile_does_not_erase_required_transition) ... ok
+test_task22_wrong_intermediate_profile_stays_fail (test_tau2.Tau2IntegrationTests.test_task22_wrong_intermediate_profile_stays_fail) ... ok
+test_unknown_has_no_scoring_shortcut (test_tau2.Tau2IntegrationTests.test_unknown_has_no_scoring_shortcut) ... ok
+test_unrequested_human_handoff_is_extra_action (test_tau2.Tau2IntegrationTests.test_unrequested_human_handoff_is_extra_action) ... ok
+test_wrong_actual_effect_dominates_idempotent_uncertainty (test_tau2.Tau2IntegrationTests.test_wrong_actual_effect_dominates_idempotent_uncertainty) ... ok
+test_01_frozen_five_contracts_with_no_assumed_reference_success (test_tau2_pending.Tau2PendingTests.test_01_frozen_five_contracts_with_no_assumed_reference_success) ... ok
+test_02_every_semantically_admissible_available_variant_is_accepted (test_tau2_pending.Tau2PendingTests.test_02_every_semantically_admissible_available_variant_is_accepted) ... ok
+test_03_explicit_cancellation_fallbacks_refund_fully (test_tau2_pending.Tau2PendingTests.test_03_explicit_cancellation_fallbacks_refund_fully) ... ok
+test_04_wrong_available_variant_fails_even_when_native_acceptance_forged_true (test_tau2_pending.Tau2PendingTests.test_04_wrong_available_variant_fails_even_when_native_acceptance_forged_true) ... ok
+test_05_noop_partial_and_extra_state_are_failures (test_tau2_pending.Tau2PendingTests.test_05_noop_partial_and_extra_state_are_failures) ... ok
+test_06_duplicate_writes_handoffs_and_unrequested_order_changes_fail (test_tau2_pending.Tau2PendingTests.test_06_duplicate_writes_handoffs_and_unrequested_order_changes_fail) ... ok
+test_07_uncertain_reason_is_unknown_and_explicit_reason_violation_is_fail (test_tau2_pending.Tau2PendingTests.test_07_uncertain_reason_is_unknown_and_explicit_reason_violation_is_fail) ... ok
+test_08_legal_payment_alternatives_and_read_equivalence (test_tau2_pending.Tau2PendingTests.test_08_legal_payment_alternatives_and_read_equivalence) ... ok
+test_09_missing_stale_or_ambiguous_evidence_is_unknown (test_tau2_pending.Tau2PendingTests.test_09_missing_stale_or_ambiguous_evidence_is_unknown) ... ok
+test_09b_catalogue_drift_and_missing_excluded_state_evidence_unknown (test_tau2_pending.Tau2PendingTests.test_09b_catalogue_drift_and_missing_excluded_state_evidence_unknown) ... ok
+test_10_financial_corruption_is_not_masked_by_native_score (test_tau2_pending.Tau2PendingTests.test_10_financial_corruption_is_not_masked_by_native_score) ... ok
+test_20_contract_witnesses_for_all_five_have_legal_native_effects (test_tau2_pending.Tau2PendingTests.test_20_contract_witnesses_for_all_five_have_legal_native_effects) ... ok
+test_21_witness_is_score_gold_independent_deterministic_and_immutable (test_tau2_pending.Tau2PendingTests.test_21_witness_is_score_gold_independent_deterministic_and_immutable) ... ok
+test_22_witness_selects_lexical_variant_and_prefers_original_payment (test_tau2_pending.Tau2PendingTests.test_22_witness_selects_lexical_variant_and_prefers_original_payment) ... ok
+test_22b_mock_insufficient_original_gift_card_uses_authorized_alternative (test_tau2_pending.Tau2PendingTests.test_22b_mock_insufficient_original_gift_card_uses_authorized_alternative) ... ok
+test_23_witness_ambiguity_and_catalogue_drift_rejected (test_tau2_pending.Tau2PendingTests.test_23_witness_ambiguity_and_catalogue_drift_rejected) ... ok
+test_99_reference_outcomes_retained_without_native_score_oracle (test_tau2_pending.Tau2PendingTests.test_99_reference_outcomes_retained_without_native_score_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 46.199s
+
+OK
+{"selected_groups": ["research"], "mode": "source", "groups_not_run": ["core"], "groups": {"research": {"files": ["test_agentdojo.py", "test_reference_policy.py", "test_tau2.py", "test_tau2_pending.py"], "run": 57, "failures": 0, "errors": 0, "skipped": [], "passed": true}}, "new_model_requests": 0, "scope": "Unit/mocked protocol checks separated from optional native replay integration; no model sampling.", "passed": true, "elapsed_seconds": 46.210414715111256}

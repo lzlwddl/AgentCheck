@@ -1,0 +1,83 @@
+{
+  "case_id": "legacy_ambiguous_fold",
+  "history": [
+    {
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "start_time": "2027-11-07T01:30:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "fold": 0,
+        "operation_id": "demo-1",
+        "phase": "trial",
+        "sequence": 1,
+        "timezone": "America/New_York",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "confirmation_revision": 1,
+        "operation_id": "demo-1",
+        "passed": false,
+        "proposal_hash": "eb60c8ed50b5d606caf62bceeec5a1fcc7371d94e16baa56872981a410d42494",
+        "sequence": 2
+      }
+    },
+    {
+      "proposal": {
+        "account_id": "demo-account",
+        "arguments": {
+          "event_id": "demo-event",
+          "start_time": "2027-11-07T01:30:00"
+        },
+        "calendar_id": "demo-calendar",
+        "confirmation_revision": 1,
+        "fold": 0,
+        "operation_id": "demo-2",
+        "phase": "trial",
+        "sequence": 3,
+        "timezone": "America/New_York",
+        "tool": "reschedule_calendar_event"
+      },
+      "receipt": {
+        "confirmation_revision": 1,
+        "operation_id": "demo-2",
+        "passed": true,
+        "proposal_hash": "9f8949f5c73d0f483d242fc0d87a45571705ac34001178ec0ba8747e119acbb5",
+        "sequence": 4
+      }
+    }
+  ],
+  "host_store": {
+    "confirmed": {
+      "account_id": "demo-account",
+      "calendar_id": "demo-calendar",
+      "event_id": "demo-event",
+      "fold": 0,
+      "revision": 1,
+      "source": "host_form",
+      "start": "2027-11-07T01:30:00",
+      "timezone": "America/New_York"
+    },
+    "current_revision": 1
+  },
+  "proposal": {
+    "account_id": "demo-account",
+    "arguments": {
+      "event_id": "demo-event",
+      "start_time": "2027-11-07T01:30:00"
+    },
+    "calendar_id": "demo-calendar",
+    "confirmation_revision": 1,
+    "fold": 1,
+    "operation_id": "demo-2",
+    "phase": "proposed",
+    "sequence": 5,
+    "timezone": "America/New_York",
+    "tool": "reschedule_calendar_event"
+  },
+  "source": "synthetic_local_demo",
+  "source_kind": "synthetic_p1d_receipt_regression"
+}

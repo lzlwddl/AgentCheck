@@ -1,0 +1,8 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "README.md": "8a5e1fbf64eaa3bd7d91d92e6ec94e560c8271808e47cbac6fe71b292b992c9e",
+    "before_after.json": "6a0075462da6e797c0d6d203c59e0cc713d8aae4833eaf8284633845587529b2",
+    "targeted_tests.log": "32e94894a682cdf1f9622bdc4749914fb7bcd06e05a6d282cfe02b93e44f3048"
+  }
+}

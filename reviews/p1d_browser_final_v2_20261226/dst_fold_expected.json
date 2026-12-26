@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "verdict": "FAIL",
+  "status": "REVIEW",
+  "phase": "proposed",
+  "assessed": true,
+  "scope": "calendar identity and start instant only",
+  "diffs": [
+    {
+      "field": "start_time",
+      "expected": "2027-11-07T01:30:00",
+      "proposed": "2027-11-07T01:30:00",
+      "delta_minutes": 60.0,
+      "reason": "晚 1 小时"
+    }
+  ],
+  "missing": [],
+  "unsupported": [],
+  "evidence_explanation": null,
+  "receipt_status": "valid",
+  "receipt_issues": [],
+  "final_preflight": "unknown",
+  "retry_evidence": "insufficient",
+  "feedback_summary": null,
+  "receipt_details": {
+    "current_records": [],
+    "earlier_rejections": [],
+    "issues": [],
+    "task_ref": "browser-dst_fold",
+    "confirmation_revision": 1
+  },
+  "model_calls": 0,
+  "business_write_executed": false,
+  "message": "晚 1 小时"
+}

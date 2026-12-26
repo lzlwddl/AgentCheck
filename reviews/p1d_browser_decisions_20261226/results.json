@@ -1,0 +1,112 @@
+{
+  "browser": "161.0.8219.4",
+  "cases": [
+    {
+      "baseline": "5699e83",
+      "case": "desktop_baseline_unseen_14_saved",
+      "displayed_choice": "09:00",
+      "expected_failure_reproduced": true,
+      "saved_confirmation": "2027-05-20T14:00:00"
+    },
+    {
+      "case": "desktop_stale_accept-proposal",
+      "http_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_stale_keep-requirement",
+      "http_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_stale_recheck-current",
+      "http_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_same_revision_reused_id_changed_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "desktop_flow_reuses_id_and_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "desktop_double_click",
+      "http_statuses": [
+        200,
+        409
+      ],
+      "passed": true,
+      "single_revision_increment": true
+    },
+    {
+      "baseline": "5699e83",
+      "case": "mobile_baseline_unseen_14_saved",
+      "displayed_choice": "09:00",
+      "expected_failure_reproduced": true,
+      "saved_confirmation": "2027-05-20T14:00:00"
+    },
+    {
+      "case": "mobile_stale_accept-proposal",
+      "http_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_stale_keep-requirement",
+      "http_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_stale_recheck-current",
+      "http_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_same_revision_reused_id_changed_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "mobile_flow_reuses_id_and_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "mobile_double_click",
+      "http_statuses": [
+        200,
+        409
+      ],
+      "passed": true,
+      "single_revision_increment": true
+    }
+  ],
+  "external_user_trial": false,
+  "group": "decisions",
+  "live_writes": 0,
+  "model_calls": 0,
+  "passed": true,
+  "reviewer_attachment_checks_run": false,
+  "scope": "Real Chromium developer checks; no human signoff or actual-user risk estimate."
+}

@@ -1,0 +1,23 @@
+test_caller_cannot_replace_confirmation_or_receipts (test_host.IndependentHostTests.test_caller_cannot_replace_confirmation_or_receipts) ... ok
+test_execution_identity_does_not_come_from_confirmation (test_host.IndependentHostTests.test_execution_identity_does_not_come_from_confirmation) ... ok
+test_extra_fields_not_projected_away (test_host.IndependentHostTests.test_extra_fields_not_projected_away) ... ok
+test_html_bootstrap_safe_and_lossless (test_host.IndependentHostTests.test_html_bootstrap_safe_and_lossless) ... ok
+test_http_adapter_preserves_extra_kwargs_and_authority (test_host.IndependentHostTests.test_http_adapter_preserves_extra_kwargs_and_authority) ... ok
+test_matching_feedback_and_absent_feedback (test_host.IndependentHostTests.test_matching_feedback_and_absent_feedback) ... ok
+test_missing_actual_time_stays_unknown_and_raw (test_host.IndependentHostTests.test_missing_actual_time_stays_unknown_and_raw) ... ok
+test_old_revision_and_receipts_are_not_rebound (test_host.IndependentHostTests.test_old_revision_and_receipts_are_not_rebound) ... ok
+test_predeclared_cases (test_host.IndependentHostTests.test_predeclared_cases) ... ok
+test_trial_ok_is_not_final_business_pass (test_host.IndependentHostTests.test_trial_ok_is_not_final_business_pass) ... ok
+test_conflicting_receipts_revoke_accepted_claim (test_p1d.P1dIndependentTests.test_conflicting_receipts_revoke_accepted_claim) ... ok
+test_double_click_and_confirmation_invalidate_decision (test_p1d.P1dIndependentTests.test_double_click_and_confirmation_invalidate_decision) ... ok
+test_final_only_receipt_does_not_invent_retry (test_p1d.P1dIndependentTests.test_final_only_receipt_does_not_invent_retry) ... ok
+test_page_uses_fact_fields_and_guarded_recheck (test_p1d.P1dIndependentTests.test_page_uses_fact_fields_and_guarded_recheck) ... ok
+test_reset_cannot_reuse_an_old_page_version (test_p1d.P1dIndependentTests.test_reset_cannot_reuse_an_old_page_version) ... ok
+test_same_task_retries_and_new_execution_task (test_p1d.P1dIndependentTests.test_same_task_retries_and_new_execution_task) ... ok
+test_same_time_different_object_uses_core_summary (test_p1d.P1dIndependentTests.test_same_time_different_object_uses_core_summary) ... ok
+test_stale_page_recheck_does_not_change_new_call (test_p1d.P1dIndependentTests.test_stale_page_recheck_does_not_change_new_call) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.043s
+
+OK

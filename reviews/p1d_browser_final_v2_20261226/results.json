@@ -1,0 +1,330 @@
+{
+  "browser": "161.0.8219.4",
+  "cases": [
+    {
+      "baseline": "5699e83",
+      "case": "desktop_baseline_unseen_14_saved",
+      "displayed_choice": "09:00",
+      "expected_failure_reproduced": true,
+      "saved_confirmation": "2027-05-20T14:00:00"
+    },
+    {
+      "case": "desktop_stale_accept-proposal",
+      "http_status": 409,
+      "legacy_empty_request_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_stale_keep-requirement",
+      "http_status": 409,
+      "legacy_empty_request_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_stale_recheck-current",
+      "http_status": 409,
+      "legacy_empty_request_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_same_revision_reused_id_changed_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "desktop_flow_reuses_id_and_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "desktop_double_click",
+      "http_statuses": [
+        200,
+        409
+      ],
+      "passed": true,
+      "single_revision_increment": true
+    },
+    {
+      "baseline": "5699e83",
+      "case": "mobile_baseline_unseen_14_saved",
+      "displayed_choice": "09:00",
+      "expected_failure_reproduced": true,
+      "saved_confirmation": "2027-05-20T14:00:00"
+    },
+    {
+      "case": "mobile_stale_accept-proposal",
+      "http_status": 409,
+      "legacy_empty_request_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_stale_keep-requirement",
+      "http_status": 409,
+      "legacy_empty_request_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_stale_recheck-current",
+      "http_status": 409,
+      "legacy_empty_request_status": 409,
+      "page_errors": [],
+      "page_refreshed_without_action": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_same_revision_reused_id_changed_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "mobile_flow_reuses_id_and_parameters",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "mobile_double_click",
+      "http_statuses": [
+        200,
+        409
+      ],
+      "passed": true,
+      "single_revision_increment": true
+    },
+    {
+      "case": "desktop_independent_stale_recheck",
+      "http_status": 409,
+      "page_refreshed": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "desktop_independent_legacy_empty_request",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "desktop_independent_case_reset_reuses_id",
+      "http_status": 409,
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "case": "mobile_independent_stale_recheck",
+      "http_status": 409,
+      "page_refreshed": true,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "case": "mobile_independent_legacy_empty_request",
+      "http_status": 409,
+      "passed": true
+    },
+    {
+      "case": "mobile_independent_case_reset_reuses_id",
+      "http_status": 409,
+      "page_errors": [],
+      "passed": true
+    },
+    {
+      "case": "desktop_main_final_only",
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_main_final_only",
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_independent_final_only",
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_independent_final_only",
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_main_different_event",
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但预约对象与用户确认不符。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "confirmed",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_main_different_event",
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但预约对象与用户确认不符。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "confirmed",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_independent_different_event",
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但预约对象与用户确认不符。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "confirmed",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_independent_different_event",
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但预约对象与用户确认不符。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "confirmed",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_main_conflicting",
+      "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+      "final_preflight": "conflicting",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "conflicting",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_main_conflicting",
+      "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+      "final_preflight": "conflicting",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "conflicting",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_independent_conflicting",
+      "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+      "final_preflight": "conflicting",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "conflicting",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_independent_conflicting",
+      "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+      "final_preflight": "conflicting",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "conflicting",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_main_dst_fold",
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_main_dst_fold",
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "desktop_independent_dst_fold",
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "mobile_independent_dst_fold",
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "page_errors": [],
+      "passed": true,
+      "rendered_core_summary_exactly": true,
+      "retry_evidence": "insufficient",
+      "scope": "Read-only production-renderer check over synthetic receipt facts; not a new model/host sample.",
+      "verdict": "FAIL"
+    }
+  ],
+  "external_user_trial": false,
+  "group": "all",
+  "live_writes": 0,
+  "model_calls": 0,
+  "passed": true,
+  "reviewer_attachment_checks_run": false,
+  "scope": "Real Chromium developer checks; no human signoff or actual-user risk estimate."
+}

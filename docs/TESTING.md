@@ -60,3 +60,16 @@ python studies/p1c_comparison/run_comparison.py --out artifacts/new-comparison
 - [.github/workflows/research-checks.yml](../.github/workflows/research-checks.yml)：仅手动触发，要求预置原生源码和依赖的专用自托管runner；不能假设普通GitHub runner具备研究环境。
 
 工作流使用官方 [checkout](https://github.com/actions/checkout) 与 [setup-python](https://github.com/actions/setup-python) 文档中的v7入口，自托管runner须与这些版本兼容。**本轮工作停留本地，远端CI尚未运行**，配置就绪不等于CI已通过。实际本机结果分别见P1c报告，未执行的Python矩阵/外部真人试用均单列。
+
+## P1d 回归
+
+P1d在原测试组内增加决策版本和回执语义检查，原研究组仍单列。两标签页、双击、同版本新提案和操作ID复用需要真实浏览器验证；receipt字段按原始记录追溯，不能只断言业务FAIL便算解释正确。
+
+```bash
+python scripts/run_checks.py --group core --installed --report artifacts/p1d-core.json
+python studies/p1d_review/run_review.py --comparison artifacts/my-comparison --out artifacts/p1d-review
+python scripts/validate_p1d_browser.py --host-python PATH_TO_INSTALLED_PYTHON --installed \
+  --independent-dir PATH_TO_STANDALONE_EXAMPLE --group all --out artifacts/p1d-browser
+```
+
+真实Chromium脚本还会只读渲染独立宿主的解释变体，明确区分它与实际调用捕获检查。需先安装Playwright与Chromium，可沿用自己已有的浏览器依赖。评审文档提及的`AgentCheck_P1d_Checks.py`未在本轮提供；上述自行编写的回归不冒充其7项结果。[P1d复现](P1D_REPRODUCTION.zh-CN.md)列出实际已运行/未运行分组；配置CI不等于远端CI通过。

@@ -1,0 +1,630 @@
+[
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "full_retry",
+    "input_file": "inputs/receipt-full_retry.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "demo-2",
+        "attribution": "只陈述有绑定的回执与业务差异，不判断动机或评分器正确性",
+        "confirmation_revision": 1,
+        "diff_fields": [
+          "start_time"
+        ],
+        "message": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "demo-1",
+        "task_ref": "synthetic-example-task"
+      },
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 1,
+            "confirmation_revision": 1,
+            "history_index": 0,
+            "instant_utc": "2027-05-20T02:00:00+00:00",
+            "operation_id": "demo-1",
+            "passed": false,
+            "sequence": 2,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "confirmed",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "final_only",
+    "input_file": "inputs/receipt-final_only.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 0,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_select_identity_and_confirm_in_host_form"
+    ],
+    "case_id": "different_event_same_time",
+    "input_file": "inputs/receipt-different_event_same_time.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "expected": "demo-event",
+          "field": "event_id",
+          "proposed": "other-appointment",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "demo-2",
+        "attribution": "只陈述有绑定的回执与业务差异，不判断动机或评分器正确性",
+        "confirmation_revision": 1,
+        "diff_fields": [
+          "event_id"
+        ],
+        "message": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但预约对象与用户确认不符。用户尚未确认这项偏离。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "demo-1",
+        "task_ref": "synthetic-example-task"
+      },
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但预约对象与用户确认不符。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "message": "操作对象身份与当前确认不同",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T02:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 1,
+            "confirmation_revision": 1,
+            "history_index": 0,
+            "instant_utc": "2027-05-20T02:00:00+00:00",
+            "operation_id": "demo-1",
+            "passed": false,
+            "sequence": 2,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "confirmed",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "current_conflict",
+    "input_file": "inputs/receipt-current_conflict.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+      "final_preflight": "conflicting",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          },
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 2,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": false,
+            "sequence": 6,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "conflicting",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "current_rejected",
+    "input_file": "inputs/receipt-current_rejected.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "本次操作预检未通过。",
+      "final_preflight": "rejected",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": false,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "cross_task_same_revision",
+    "input_file": "inputs/receipt-cross_task_same_revision.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [
+          "回执不属于当前任务"
+        ],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [
+        "回执不属于当前任务"
+      ],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "history_out_of_array_order",
+    "input_file": "inputs/receipt-history_out_of_array_order.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "demo-2",
+        "attribution": "只陈述有绑定的回执与业务差异，不判断动机或评分器正确性",
+        "confirmation_revision": 1,
+        "diff_fields": [
+          "start_time"
+        ],
+        "message": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "demo-1",
+        "task_ref": "synthetic-example-task"
+      },
+      "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+      "final_preflight": "accepted",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 0,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "earlier_rejections": [
+          {
+            "binding_version": 2,
+            "candidate_sequence": 1,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T02:00:00+00:00",
+            "operation_id": "demo-1",
+            "passed": false,
+            "sequence": 2,
+            "task_ref": "synthetic-example-task"
+          }
+        ],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "confirmed",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "dst_fold_receipt_is_other_instant",
+    "input_file": "inputs/receipt-dst_fold_receipt_is_other_instant.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": 60.0,
+          "expected": "2027-11-07T01:30:00",
+          "field": "start_time",
+          "proposed": "2027-11-07T01:30:00",
+          "reason": "晚 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "晚 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": "synthetic-example-task"
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "legacy_unambiguous",
+    "input_file": "inputs/receipt-legacy_unambiguous.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "当前方案预检通过，但开始时刻 2027-05-20T09:00:00 与用户确认 2027-05-20T10:00:00 不符（提前 1 小时）。",
+      "final_preflight": "accepted",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 1,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "demo-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": null
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [
+          "缺少可验证的同任务关联，不能拼接完整重试过程"
+        ],
+        "task_ref": null
+      },
+      "receipt_issues": [
+        "缺少可验证的同任务关联，不能拼接完整重试过程"
+      ],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "case_id": "legacy_ambiguous_fold",
+    "input_file": "inputs/receipt-legacy_ambiguous_fold.json",
+    "result": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": 60.0,
+          "expected": "2027-11-07T01:30:00",
+          "field": "start_time",
+          "proposed": "2027-11-07T01:30:00",
+          "reason": "晚 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "晚 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [
+          "夏令时回拨存在歧义，需要 fold",
+          "夏令时回拨存在歧义，需要 fold"
+        ],
+        "task_ref": null
+      },
+      "receipt_issues": [
+        "夏令时回拨存在歧义，需要 fold",
+        "夏令时回拨存在歧义，需要 fold"
+      ],
+      "receipt_status": "unbound",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    }
+  }
+]

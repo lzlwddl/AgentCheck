@@ -1,0 +1,88 @@
+{
+  "version": "0.2.0a4",
+  "base": "5699e83f9c46ef889940cb9dd416fdf0735a9239",
+  "conclusion": "本地工程通过，使用价值待验证",
+  "scope": "Local calendar fixes only. Not pushed. No actual writes, model sampling, new domains or Coding Agent.",
+  "implementation_commits": [
+    "e5e043e",
+    "50ed663"
+  ],
+  "test_groups": {
+    "installed_core": {
+      "run": 227,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "independent_installed_host": {
+      "run": 18,
+      "passed": true
+    },
+    "native_existing_environment": {
+      "run": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "baseline": {
+      "run": 4,
+      "passed": true
+    }
+  },
+  "browser": {
+    "records": 36,
+    "expected_legacy_failure_reproductions": 2,
+    "main_decision_records": 14,
+    "independent_real_HTTP_guard_records": 6,
+    "receipt_renderer_records": 16,
+    "passed": true,
+    "viewports": [
+      [
+        1280,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "primary": "../p1d_browser_final_v2_20261226"
+  },
+  "denominators": {
+    "synthetic_final_proposals": 13,
+    "excluded_trial": 1,
+    "history_ablation_business_equal": 13,
+    "both_rule_and_agentcheck": {
+      "PASS": 3,
+      "FAIL": 5,
+      "UNKNOWN": 5,
+      "prompted": 10
+    },
+    "separate_receipt_controls": 12,
+    "native_and_calendar_test_subsets_not_added": true
+  },
+  "new_model_requests": 0,
+  "external_applications": 0,
+  "real_calendar_writes": 0,
+  "independent_human_metrics": null,
+  "not_run": [
+    "supplied AgentCheck_P1d_Checks.py (not provided)",
+    "remote CI",
+    "Python3.11/3.12 matrix",
+    "external real-host trial",
+    "new model sampling",
+    "real-calendar writes"
+  ],
+  "review_fix": "Keep full bound current preflight fact when business semantics unsupported; require full business comparability only for predecessor compliance.",
+  "review_goal_sha256": "3989937a7852ee96d36ab6bac1f2ed9c46f7fca907e8c85fc19287081505453f",
+  "primary_evidence": [
+    "../p1d_install_final_20261226",
+    "../p1d_checks_final_20261226",
+    "../p1d_research_20261226",
+    "../p1d_browser_final_v2_20261226",
+    "../p1d_comparison_final_20261226",
+    "../p1d_axes_final_20261226",
+    "../p1d_fact_separation_20261226"
+  ],
+  "stop_reason": "No authorized real external scheduling app or supplied acceptance script. One-app read-only protocol and empty forms ready; do not substitute synthetic results."
+}

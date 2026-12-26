@@ -1,0 +1,16 @@
+{
+  "new_model_calls": 0,
+  "planned_fixture_cases": 14,
+  "scope": "Independent synthetic host/unit and rendered-field checks, not a human trial or real calendar write. Browser verification belongs to parent acceptance.",
+  "source_sha256": {
+    "examples/appointment_assistant/README.md": "2059b878367ce22c194a07fc5e24ff8db6aa8ac102709ce99fd7e0057aaa143b",
+    "examples/appointment_assistant/app.py": "9f1f17dfd9d030d7e2758822cd8c050d357eceb3f731ba6119a222d47a104aa7",
+    "examples/appointment_assistant/host.py": "269a699182a3a05ae1b2b2e7fcadd4d04d76c197138cb872c9ea02073c7d7b04",
+    "examples/appointment_assistant/integration_example.py": "5a77c445bf0fd4966c90d3aa808d18d33f5b5afe64f54fa6747b2ca04e093568",
+    "examples/appointment_assistant/tests/test_host.py": "366b82e2bfec1aa90fb586c68b94f2cd90bb93621d1c2d4d02e4e4cf09d22b4b",
+    "examples/appointment_assistant/tests/test_p1d.py": "d307facd2a22df0a7ab4921edff2d1169cfb876a55148d1256221276bd07decc",
+    "examples/appointment_assistant/view.html": "19aa2da2d23e8f0c14a015c7184d31d269cdd425fec0b646c15b60e914a706a8"
+  },
+  "stale_recheck_rejected_without_mutation": true,
+  "tests_passed": 18
+}

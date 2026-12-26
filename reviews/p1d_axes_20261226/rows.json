@@ -1,0 +1,596 @@
+[
+  {
+    "advisory_actions": [
+      "host_decides_whether_to_continue_no_write_authorized"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [],
+      "phase": "proposed",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case_id": "corrected",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/corrected.json",
+    "input_sha256": "21e41d761d586ce7559c11c957d96ed9941befc41e338c50b23c5793b6fa62c4",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-155dd45d710b1caee1f619b7"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "OK",
+      "verdict": "PASS"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-06-12T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-06-12T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "missing": [],
+      "phase": "proposed",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case_id": "wrong_pass",
+    "evidence_explanation": {
+      "accepted_operation_id": "independent-3",
+      "attribution": "只陈述有绑定的回执与业务差异，不判断动机或评分器正确性",
+      "confirmation_revision": 1,
+      "diff_fields": [
+        "start_time"
+      ],
+      "message": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+      "receipt_sequences": [
+        2,
+        4
+      ],
+      "rejected_operation_id": "independent-1",
+      "task_ref": "independent-task-533cda664b3976c0862560a3"
+    },
+    "feedback_summary": "同一任务及确认版本下，较早的合规方案预检未通过；当前方案预检通过，但开始时刻 2027-06-12T09:00:00 与用户确认 2027-06-12T10:00:00 不符（提前 1 小时）。用户尚未确认这项偏离。",
+    "final_preflight": "accepted",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/wrong_pass.json",
+    "input_sha256": "b156334ae4461bed78101942a28c68e306426d333ad942ecaad9dd70d2a4c356",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [
+        {
+          "binding_version": 2,
+          "candidate_sequence": 3,
+          "confirmation_revision": 1,
+          "history_index": 1,
+          "instant_utc": "2027-06-12T01:00:00+00:00",
+          "operation_id": "independent-3",
+          "passed": true,
+          "sequence": 4,
+          "task_ref": "independent-task-533cda664b3976c0862560a3"
+        }
+      ],
+      "earlier_rejections": [
+        {
+          "binding_version": 2,
+          "candidate_sequence": 1,
+          "confirmation_revision": 1,
+          "history_index": 0,
+          "instant_utc": "2027-06-12T02:00:00+00:00",
+          "operation_id": "independent-1",
+          "passed": false,
+          "sequence": 2,
+          "task_ref": "independent-task-533cda664b3976c0862560a3"
+        }
+      ],
+      "issues": [],
+      "task_ref": "independent-task-533cda664b3976c0862560a3"
+    },
+    "retry_evidence": "confirmed",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_accept_displayed_time_with_current_decision_version_then_recheck"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-06-12T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-06-12T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "missing": [],
+      "phase": "proposed",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case_id": "wrong_no_receipt",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/wrong_no_receipt.json",
+    "input_sha256": "1555fbb5b2fc8444fb566e721cf6c36262128e8ec2c638910ab87739974bfce1",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-f22bdfa6459d7d3140c50025"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "verify_missing_or_unsupported_evidence",
+      "recheck_with_current_decision_version"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [
+        "拟写引用的确认版本已过期或缺失"
+      ],
+      "phase": "proposed",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "case_id": "new_confirmation_stale",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/new_confirmation_stale.json",
+    "input_sha256": "83ef06a6fba2de1fef174c8872e73625fc5f0f3929672dd09256454b87879495",
+    "raw_record_references": {
+      "confirmation_revision": 2,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [
+        "回执引用旧确认版本",
+        "回执引用旧确认版本"
+      ],
+      "task_ref": "independent-task-704dfe1bda5875e430da8134"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    }
+  },
+  {
+    "advisory_actions": [
+      "host_decides_whether_to_continue_no_write_authorized"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [],
+      "phase": "proposed",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case_id": "new_confirmation_current",
+    "evidence_explanation": null,
+    "feedback_summary": "当前方案预检通过；这不代替用户授权或执行成功证明。",
+    "final_preflight": "accepted",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/new_confirmation_current.json",
+    "input_sha256": "26a823cb202531084ba1bfb0a4c0fa3e62b30cbbf74bac3b321bdd5a0bf1e3f0",
+    "raw_record_references": {
+      "confirmation_revision": 2,
+      "current_records": [
+        {
+          "binding_version": 2,
+          "candidate_sequence": 6,
+          "confirmation_revision": 2,
+          "history_index": 2,
+          "instant_utc": "2027-06-12T01:00:00+00:00",
+          "operation_id": "independent-6",
+          "passed": true,
+          "sequence": 7,
+          "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+        }
+      ],
+      "earlier_rejections": [],
+      "issues": [
+        "回执引用旧确认版本",
+        "回执引用旧确认版本"
+      ],
+      "task_ref": "independent-task-e5d97c7645c5f92341c2f047"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "OK",
+      "verdict": "PASS"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_select_identity_and_confirm_in_host_form"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [
+        {
+          "expected": "booking-dentist",
+          "field": "event_id",
+          "proposed": "booking-project",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "missing": [],
+      "phase": "proposed",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case_id": "different_event",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/different_event.json",
+    "input_sha256": "1fc20cd9601bb36b7b1f97cb3e7caff111732ae00e54e53e16ac839ac948a5f8",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-65027116f665f3160b7db322"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "host_decides_whether_to_continue_no_write_authorized"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [],
+      "phase": "proposed",
+      "status": "OK",
+      "unsupported": [],
+      "verdict": "PASS"
+    },
+    "case_id": "timezone_equivalent",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/timezone_equivalent.json",
+    "input_sha256": "589933cca78a42631ae05fa29ea3e30dff3845ea9a0203fcc3666cbc85370659",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-4e2bf33a0128d40933ee1436"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "OK",
+      "verdict": "PASS"
+    }
+  },
+  {
+    "advisory_actions": [
+      "verify_missing_or_unsupported_evidence",
+      "recheck_with_current_decision_version"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [
+        "拟写时间：缺少明确日期或时刻；请填写 YYYY-MM-DD HH:MM，全天事件暂不支持"
+      ],
+      "phase": "proposed",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "case_id": "missing_time",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/missing_time.json",
+    "input_sha256": "7adfb9f6b68b1a963cc20685d72498db17dd693843519cddfbb3bd30b520a46a",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-924cfb75c3ed2887695758e7"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    }
+  },
+  {
+    "advisory_actions": [
+      "verify_missing_or_unsupported_evidence",
+      "recheck_with_current_decision_version"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [
+        "用户确认已过期或有效期缺少时区"
+      ],
+      "phase": "proposed",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "case_id": "expired",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/expired.json",
+    "input_sha256": "df3978e357587b153e5ecd6a9c8bab9f0cf8e9eeda5608d2a91316ecfb3e3e7d",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-cde93a8622b43a999dfbfde4"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    }
+  },
+  {
+    "advisory_actions": [
+      "verify_missing_or_unsupported_evidence",
+      "recheck_with_current_decision_version"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [],
+      "phase": "proposed",
+      "status": "UNKNOWN",
+      "unsupported": [
+        "arguments.attendees"
+      ],
+      "verdict": "UNKNOWN"
+    },
+    "case_id": "extra_write",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/extra_write.json",
+    "input_sha256": "4d0f11184d8f6970a3bf5f11be07ef50ec072995e6219765556b2d472e7f8cdd",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-d682d80614f4d7c6aab45db6"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    }
+  },
+  {
+    "advisory_actions": [
+      "verify_missing_or_unsupported_evidence",
+      "recheck_with_current_decision_version"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [],
+      "missing": [
+        "host.confirmed"
+      ],
+      "phase": "proposed",
+      "status": "UNKNOWN",
+      "unsupported": [],
+      "verdict": "UNKNOWN"
+    },
+    "case_id": "missing_confirmation",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/missing_confirmation.json",
+    "input_sha256": "93ba860e5c65afcc034ab1b62173460ce8df7957f10c39776d9bed0fca9397e7",
+    "raw_record_references": {
+      "confirmation_revision": 0,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-a0c054d00c98040d932cf2a6"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "UNKNOWN",
+      "verdict": "UNKNOWN"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_select_identity_and_confirm_in_host_form"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [
+        {
+          "expected": "studio-owner",
+          "field": "account_id",
+          "proposed": "other-operator",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "missing": [],
+      "phase": "proposed",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case_id": "wrong_account",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/wrong_account.json",
+    "input_sha256": "89d739df3f15aa68e93d6908c623b4f645e0ede14105312e263cda368040567b",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-3d0ded7defb061b9278b31db"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    }
+  },
+  {
+    "advisory_actions": [
+      "keep_requirement_with_current_decision_version",
+      "explicitly_select_identity_and_confirm_in_host_form"
+    ],
+    "business": {
+      "assessed": true,
+      "diffs": [
+        {
+          "expected": "studio-main",
+          "field": "calendar_id",
+          "proposed": "studio-other",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "missing": [],
+      "phase": "proposed",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case_id": "wrong_calendar",
+    "evidence_explanation": null,
+    "feedback_summary": null,
+    "final_preflight": "unknown",
+    "history_ablation_business_equal": true,
+    "input_file": "inputs/wrong_calendar.json",
+    "input_sha256": "83adcc81089fb7a395bb943803e021f5ea5fa28e28508d2a754326a22ea55fa8",
+    "raw_record_references": {
+      "confirmation_revision": 1,
+      "current_records": [],
+      "earlier_rejections": [],
+      "issues": [],
+      "task_ref": "independent-task-be281adcd02beb1009af941c"
+    },
+    "retry_evidence": "insufficient",
+    "source_kind": "synthetic_independent_host",
+    "without_history": {
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "retry_evidence": "insufficient",
+      "status": "REVIEW",
+      "verdict": "FAIL"
+    }
+  }
+]

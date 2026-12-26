@@ -1,0 +1,20 @@
+{
+  "baseline_ref": "5699e83",
+  "host_python": "/home/lzlwddl/AOS_research/AgentCheck/.venv-p1d-check/bin/python",
+  "host_runtime": {
+    "package": "/home/lzlwddl/AOS_research/AgentCheck/.venv-p1d-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+    "version": "0.2.0a4"
+  },
+  "independent_source_sha256": {
+    "app.py": "9f1f17dfd9d030d7e2758822cd8c050d357eceb3f731ba6119a222d47a104aa7",
+    "host.py": "269a699182a3a05ae1b2b2e7fcadd4d04d76c197138cb872c9ea02073c7d7b04",
+    "view.html": "19aa2da2d23e8f0c14a015c7184d31d269cdd425fec0b646c15b60e914a706a8"
+  },
+  "installed": true,
+  "script_sha256": "253f6d2c7135146242a331376490efe4b69a10d2105e0bf7be259ec526f3e586",
+  "source_sha256": {
+    "agentcheck/calendar_check.py": "c8b520d1e3a369488a2fdaf8ec07335821fdb0c17ac82610b5053bae482432ba",
+    "agentcheck/calendar_host.py": "a4a73650014de96cf45716e91076d4eeebda1f156ef7d5dfa226a91382b99943",
+    "agentcheck/calendar_view.html": "bcb7e5050fff713c91bef2e21802b7f62a240393d8e23d45208adfa0d924c9db"
+  }
+}

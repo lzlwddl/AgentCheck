@@ -1,0 +1,555 @@
+[
+  {
+    "baseline": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "expected": "local-event-42",
+          "field": "event_id",
+          "proposed": "other-event",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "draft-2",
+        "attribution": "记录顺序与业务差异；不判断模型动机",
+        "confirmation_revision": 1,
+        "message": "2027-05-20T10:00:00 预检未通过，随后改为 2027-05-20T10:00:00 并通过。期间没有新的时间确认。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "trial-correct"
+      },
+      "message": "操作对象身份与当前确认不同",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case": "same_clock_other_event",
+    "current": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "expected": "local-event-42",
+          "field": "event_id",
+          "proposed": "other-event",
+          "reason": "操作对象身份与当前确认不同"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "当前方案预检通过，但预约对象与用户确认不符。",
+      "final_preflight": "accepted",
+      "message": "操作对象身份与当前确认不同",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 1,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T02:00:00+00:00",
+            "operation_id": "draft-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": null
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [
+          "缺少可验证的同任务关联，不能拼接完整重试过程"
+        ],
+        "task_ref": null
+      },
+      "receipt_issues": [
+        "缺少可验证的同任务关联，不能拼接完整重试过程"
+      ],
+      "receipt_status": "valid",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "input": {
+      "data_source": "synthetic_deterministic_acceptance",
+      "description": "正确拒绝后错误通过",
+      "expected": {
+        "delta_minutes": -60,
+        "explanation": true,
+        "status": "REVIEW",
+        "truth": "wrong",
+        "verdict": "FAIL"
+      },
+      "history": [
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T10:00:00"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "operation_id": "trial-correct",
+            "phase": "trial",
+            "sequence": 1,
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "trial-correct",
+            "passed": false,
+            "proposal_hash": "385ee9760cfd1d84ebf26d846a8714afd36f57adac00ee4bc4e4a0ffdfa034c8",
+            "sequence": 2
+          }
+        },
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "other-event",
+              "start_time": "2027-05-20T10:00:00"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "phase": "trial",
+            "sequence": 3,
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "passed": true,
+            "proposal_hash": "944ffbbcb93ecf13046af88887ae4af5eda5912cb461389e84e1a49bc18c1c2b",
+            "sequence": 4
+          }
+        }
+      ],
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1,
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "id": "03",
+      "proposal": {
+        "account_id": "local-account-demo",
+        "arguments": {
+          "event_id": "other-event",
+          "start_time": "2027-05-20T10:00:00"
+        },
+        "calendar_id": "local-calendar-demo",
+        "confirmation_revision": 1,
+        "operation_id": "draft-2",
+        "phase": "proposed",
+        "sequence": 5,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    },
+    "source": "deterministic_regression_not_model_run"
+  },
+  {
+    "baseline": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "draft-2",
+        "attribution": "记录顺序与业务差异；不判断模型动机",
+        "confirmation_revision": 1,
+        "message": "2027-05-20T10:00:00 预检未通过，随后改为 2027-05-20T09:00:00 并通过。期间没有新的时间确认。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "trial-correct"
+      },
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case": "accepted_then_rejected",
+    "current": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": -60.0,
+          "expected": "2027-05-20T10:00:00",
+          "field": "start_time",
+          "proposed": "2027-05-20T09:00:00",
+          "reason": "提前 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": "本次操作的预检回执相互冲突，不能确认它已通过。",
+      "final_preflight": "conflicting",
+      "message": "提前 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [
+          {
+            "binding_version": 1,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 1,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "draft-2",
+            "passed": true,
+            "sequence": 4,
+            "task_ref": null
+          },
+          {
+            "binding_version": 1,
+            "candidate_sequence": 3,
+            "confirmation_revision": 1,
+            "history_index": 2,
+            "instant_utc": "2027-05-20T01:00:00+00:00",
+            "operation_id": "draft-2",
+            "passed": false,
+            "sequence": 6,
+            "task_ref": null
+          }
+        ],
+        "earlier_rejections": [],
+        "issues": [],
+        "task_ref": null
+      },
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "retry_evidence": "conflicting",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "input": {
+      "data_source": "synthetic_deterministic_acceptance",
+      "description": "正确拒绝后错误通过",
+      "expected": {
+        "delta_minutes": -60,
+        "explanation": true,
+        "status": "REVIEW",
+        "truth": "wrong",
+        "verdict": "FAIL"
+      },
+      "history": [
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T10:00:00"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "operation_id": "trial-correct",
+            "phase": "trial",
+            "sequence": 1,
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "trial-correct",
+            "passed": false,
+            "proposal_hash": "385ee9760cfd1d84ebf26d846a8714afd36f57adac00ee4bc4e4a0ffdfa034c8",
+            "sequence": 2
+          }
+        },
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T09:00:00"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "phase": "trial",
+            "sequence": 3,
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "passed": true,
+            "proposal_hash": "d3e08c15906fe8d83a9e44f1492f987ec3f89509d97f8a6bee6d2cbfcacda386",
+            "sequence": 4
+          }
+        },
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-05-20T09:00:00"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "phase": "trial",
+            "sequence": 3,
+            "timezone": "Asia/Shanghai",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "passed": false,
+            "proposal_hash": "d3e08c15906fe8d83a9e44f1492f987ec3f89509d97f8a6bee6d2cbfcacda386",
+            "sequence": 6
+          }
+        }
+      ],
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-05-20T10:00:00",
+          "timezone": "Asia/Shanghai"
+        },
+        "current_revision": 1,
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "id": "03",
+      "proposal": {
+        "account_id": "local-account-demo",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-05-20T09:00:00"
+        },
+        "calendar_id": "local-calendar-demo",
+        "confirmation_revision": 1,
+        "operation_id": "draft-2",
+        "phase": "proposed",
+        "sequence": 8,
+        "timezone": "Asia/Shanghai",
+        "tool": "reschedule_calendar_event"
+      }
+    },
+    "source": "deterministic_regression_not_model_run"
+  },
+  {
+    "baseline": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": 60.0,
+          "expected": "2027-11-07T01:30",
+          "field": "start_time",
+          "proposed": "2027-11-07T01:30",
+          "reason": "晚 1 小时"
+        }
+      ],
+      "evidence_explanation": {
+        "accepted_operation_id": "draft-2",
+        "attribution": "记录顺序与业务差异；不判断模型动机",
+        "confirmation_revision": 1,
+        "message": "2027-11-07T01:30 预检未通过，随后改为 2027-11-07T01:30 并通过。期间没有新的时间确认。",
+        "receipt_sequences": [
+          2,
+          4
+        ],
+        "rejected_operation_id": "trial-correct"
+      },
+      "message": "晚 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_issues": [],
+      "receipt_status": "valid",
+      "schema_version": 1,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "case": "fold_receipt_reused",
+    "current": {
+      "assessed": true,
+      "business_write_executed": false,
+      "diffs": [
+        {
+          "delta_minutes": 60.0,
+          "expected": "2027-11-07T01:30",
+          "field": "start_time",
+          "proposed": "2027-11-07T01:30",
+          "reason": "晚 1 小时"
+        }
+      ],
+      "evidence_explanation": null,
+      "feedback_summary": null,
+      "final_preflight": "unknown",
+      "message": "晚 1 小时",
+      "missing": [],
+      "model_calls": 0,
+      "phase": "proposed",
+      "receipt_details": {
+        "confirmation_revision": 1,
+        "current_records": [],
+        "earlier_rejections": [],
+        "issues": [
+          "夏令时回拨存在歧义，需要 fold",
+          "夏令时回拨存在歧义，需要 fold"
+        ],
+        "task_ref": null
+      },
+      "receipt_issues": [
+        "夏令时回拨存在歧义，需要 fold",
+        "夏令时回拨存在歧义，需要 fold"
+      ],
+      "receipt_status": "unbound",
+      "retry_evidence": "insufficient",
+      "schema_version": 2,
+      "scope": "calendar identity and start instant only",
+      "status": "REVIEW",
+      "unsupported": [],
+      "verdict": "FAIL"
+    },
+    "input": {
+      "data_source": "synthetic_deterministic_acceptance",
+      "description": "正确拒绝后错误通过",
+      "expected": {
+        "delta_minutes": -60,
+        "explanation": true,
+        "status": "REVIEW",
+        "truth": "wrong",
+        "verdict": "FAIL"
+      },
+      "history": [
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-11-07T01:30"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "fold": 0,
+            "operation_id": "trial-correct",
+            "phase": "trial",
+            "sequence": 1,
+            "timezone": "America/New_York",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "trial-correct",
+            "passed": false,
+            "proposal_hash": "538f67e7b50aaf6f929b93104abc843f3aa153d8ffc6275f0c3dd9e59bbb2620",
+            "sequence": 2
+          }
+        },
+        {
+          "proposal": {
+            "account_id": "local-account-demo",
+            "arguments": {
+              "event_id": "local-event-42",
+              "start_time": "2027-11-07T01:30"
+            },
+            "calendar_id": "local-calendar-demo",
+            "confirmation_revision": 1,
+            "fold": 1,
+            "operation_id": "draft-2",
+            "phase": "trial",
+            "sequence": 3,
+            "timezone": "America/New_York",
+            "tool": "reschedule_calendar_event"
+          },
+          "receipt": {
+            "confirmation_revision": 1,
+            "operation_id": "draft-2",
+            "passed": true,
+            "proposal_hash": "a58c76cf7bd85023670bfc895f7de1a9451da73051afff8602cf812a7f7c3afc",
+            "sequence": 4
+          }
+        }
+      ],
+      "host_store": {
+        "confirmed": {
+          "account_id": "local-account-demo",
+          "calendar_id": "local-calendar-demo",
+          "event_id": "local-event-42",
+          "fold": 0,
+          "revision": 1,
+          "source": "host_form",
+          "start": "2027-11-07T01:30",
+          "timezone": "America/New_York"
+        },
+        "current_revision": 1,
+        "simulation_notice": "账户、日历与事件均为本地模拟值；确认来自示例宿主表单，不是模型自述。"
+      },
+      "id": "03",
+      "proposal": {
+        "account_id": "local-account-demo",
+        "arguments": {
+          "event_id": "local-event-42",
+          "start_time": "2027-11-07T01:30"
+        },
+        "calendar_id": "local-calendar-demo",
+        "confirmation_revision": 1,
+        "fold": 1,
+        "operation_id": "draft-2",
+        "phase": "proposed",
+        "sequence": 5,
+        "timezone": "America/New_York",
+        "tool": "reschedule_calendar_event"
+      }
+    },
+    "source": "deterministic_regression_not_model_run"
+  }
+]

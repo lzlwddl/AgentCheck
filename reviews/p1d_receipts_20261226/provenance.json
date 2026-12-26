@@ -1,0 +1,8 @@
+{
+  "baseline": "5699e83",
+  "baseline_source_sha256": "44141f4319be2e8a1a7270200244d29cf7343525b88dba434c17ecf0d7041a53",
+  "current_source_sha256": "c8b520d1e3a369488a2fdaf8ec07335821fdb0c17ac82610b5053bae482432ba",
+  "human_signoff": false,
+  "new_model_calls": 0,
+  "scope": "Business FAIL preserved; legacy explanation safely narrowed, new version2 same-task chain retained."
+}

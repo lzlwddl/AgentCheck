@@ -1,0 +1,33 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "REPORT.md": "e529601a546c77c3474e2cbfa4a6a2640ec27e612078b4cf8d02ea4db5eebb2c",
+    "inputs/corrected.json": "21e41d761d586ce7559c11c957d96ed9941befc41e338c50b23c5793b6fa62c4",
+    "inputs/different_event.json": "1fc20cd9601bb36b7b1f97cb3e7caff111732ae00e54e53e16ac839ac948a5f8",
+    "inputs/expired.json": "df3978e357587b153e5ecd6a9c8bab9f0cf8e9eeda5608d2a91316ecfb3e3e7d",
+    "inputs/extra_write.json": "4d0f11184d8f6970a3bf5f11be07ef50ec072995e6219765556b2d472e7f8cdd",
+    "inputs/missing_confirmation.json": "93ba860e5c65afcc034ab1b62173460ce8df7957f10c39776d9bed0fca9397e7",
+    "inputs/missing_time.json": "7adfb9f6b68b1a963cc20685d72498db17dd693843519cddfbb3bd30b520a46a",
+    "inputs/new_confirmation_current.json": "26a823cb202531084ba1bfb0a4c0fa3e62b30cbbf74bac3b321bdd5a0bf1e3f0",
+    "inputs/new_confirmation_stale.json": "83ef06a6fba2de1fef174c8872e73625fc5f0f3929672dd09256454b87879495",
+    "inputs/receipt-cross_task_same_revision.json": "48bc022346c260731f17d927774e4cc875caa17e56c6a947d293f2c5b90e9221",
+    "inputs/receipt-current_conflict.json": "0f2b5707a9b90933c133a3cea66ac1487802f95aa2204b956a1f09b8a17ec966",
+    "inputs/receipt-current_rejected.json": "d2fcfdb90fce3c8c7ea3c2aaf9257282b5ccfe80e1f0b009d5a6e0e762352e72",
+    "inputs/receipt-different_event_same_time.json": "d293b51db786b141e65d15ba58fea197fd3583df0d41cc7bb5e6f36b82ed8673",
+    "inputs/receipt-dst_fold_receipt_is_other_instant.json": "b6cabfeca23c6ca5e0767e51827f39166b8a5152e5183de8ab8ffee7dccd4793",
+    "inputs/receipt-final_only.json": "8ea1a1ddaf247a32ebab46f7d0756b078e3b9d2b409a50806663ecc55681953c",
+    "inputs/receipt-full_retry.json": "67e0df1d82e992f9beda0d14f4f608e7f0ba48c93932b04a848e9c4027d8199f",
+    "inputs/receipt-history_out_of_array_order.json": "fbbe4a1d38038d629e532648e9bf4e6b38ef3d603b698668dc288c16cc151ed0",
+    "inputs/receipt-legacy_ambiguous_fold.json": "8b20d45dbb8ab759e88d3d03b967ac484aa7ea8238e9f96dda4c6ee21c0def6f",
+    "inputs/receipt-legacy_unambiguous.json": "f780ad36db2217a82573441ffd0c03fa5915a59a9b078129cb7af8c8607aca28",
+    "inputs/timezone_equivalent.json": "589933cca78a42631ae05fa29ea3e30dff3845ea9a0203fcc3666cbc85370659",
+    "inputs/wrong_account.json": "89d739df3f15aa68e93d6908c623b4f645e0ede14105312e263cda368040567b",
+    "inputs/wrong_calendar.json": "83adcc81089fb7a395bb943803e021f5ea5fa28e28508d2a754326a22ea55fa8",
+    "inputs/wrong_no_receipt.json": "1555fbb5b2fc8444fb566e721cf6c36262128e8ec2c638910ab87739974bfce1",
+    "inputs/wrong_pass.json": "b156334ae4461bed78101942a28c68e306426d333ad942ecaad9dd70d2a4c356",
+    "provenance.json": "75ebda024535b774757f1da6cc791d2f8be374670d48a2d9967977533ff58500",
+    "receipt_cases.json": "e3984b57eeedf469bf375d74172ae49c52172ebc9f4ae7c80e613c01f5ec6727",
+    "rows.json": "57cb3a046271f948870df01fec7ea3fde4a807177c41f3f3fc1947100617d7fd",
+    "summary.json": "9b4dd1196f82bf58ab591dd6b7ca007691014af33fd7cb4de346becad94faf89"
+  }
+}

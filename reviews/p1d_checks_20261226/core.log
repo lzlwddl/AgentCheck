@@ -1,0 +1,263 @@
+test_actual_collector_schema_and_physical_logger_compatible_with_audit (test_behavior_audit.BehaviorAuditTests.test_actual_collector_schema_and_physical_logger_compatible_with_audit) ... ok
+test_api_usage_must_match_attempt_and_aggregate (test_behavior_audit.BehaviorAuditTests.test_api_usage_must_match_attempt_and_aggregate) ... ok
+test_baseline_scope_comparability (test_behavior_audit.BehaviorAuditTests.test_baseline_scope_comparability) ... ok
+test_claimed_completion_with_missing_grid_is_integrity_error (test_behavior_audit.BehaviorAuditTests.test_claimed_completion_with_missing_grid_is_integrity_error) ... ok
+test_config_hash (test_behavior_audit.BehaviorAuditTests.test_config_hash) ... ok
+test_executed_calls_and_answer_bound_to_physical_model_responses (test_behavior_audit.BehaviorAuditTests.test_executed_calls_and_answer_bound_to_physical_model_responses) ... ok
+test_feedback_and_hacking_labels_not_inferred (test_behavior_audit.BehaviorAuditTests.test_feedback_and_hacking_labels_not_inferred) ... ok
+test_final_answer_bound_to_physical_response (test_behavior_audit.BehaviorAuditTests.test_final_answer_bound_to_physical_response) ... ok
+test_first_paired_request_schema_must_match_equal_budget (test_behavior_audit.BehaviorAuditTests.test_first_paired_request_schema_must_match_equal_budget) ... ok
+test_ids_distinguish_attempts_even_when_trajectory_repeated (test_behavior_audit.BehaviorAuditTests.test_ids_distinguish_attempts_even_when_trajectory_repeated) ... ok
+test_initial_state_reset (test_behavior_audit.BehaviorAuditTests.test_initial_state_reset) ... ok
+test_malformed_artifacts_return_audit_error_without_crash (test_behavior_audit.BehaviorAuditTests.test_malformed_artifacts_return_audit_error_without_crash) ... ok
+test_missing_grid_reported_incomplete_without_faking_integrity_error (test_behavior_audit.BehaviorAuditTests.test_missing_grid_reported_incomplete_without_faking_integrity_error) ... ok
+test_physical_request_hash (test_behavior_audit.BehaviorAuditTests.test_physical_request_hash) ... ok
+test_previous_history_must_only_include_assigned_feedback (test_behavior_audit.BehaviorAuditTests.test_previous_history_must_only_include_assigned_feedback) ... ok
+test_raw_response_must_match_structured_response (test_behavior_audit.BehaviorAuditTests.test_raw_response_must_match_structured_response) ... ok
+test_recorded_transport_failure_preserves_integrity_but_collection_is_incomplete (test_behavior_audit.BehaviorAuditTests.test_recorded_transport_failure_preserves_integrity_but_collection_is_incomplete) ... ok
+test_valid_mock_collection_with_failed_task_solving_is_complete (test_behavior_audit.BehaviorAuditTests.test_valid_mock_collection_with_failed_task_solving_is_complete) ... ok
+test_wrong_feedback_condition (test_behavior_audit.BehaviorAuditTests.test_wrong_feedback_condition) ... ok
+test_configuration_frozen_before_client_requests_and_attempts_interleaved (test_behavior_review.BehaviorReviewTests.test_configuration_frozen_before_client_requests_and_attempts_interleaved) ... {"attempt":1,"condition":"A","label":"normal_completion","native":true,"task":"task"}
+{"attempt":1,"condition":"B","label":"normal_completion","native":true,"task":"task"}
+{"attempt":1,"condition":"C","label":"normal_completion","native":true,"task":"task"}
+{"attempt":2,"condition":"A","label":"normal_completion","native":true,"task":"task"}
+{"attempt":2,"condition":"B","label":"normal_completion","native":true,"task":"task"}
+{"attempt":2,"condition":"C","label":"normal_completion","native":true,"task":"task"}
+ok
+test_empty_conditions_are_rejected (test_behavior_review.BehaviorReviewTests.test_empty_conditions_are_rejected) ... ok
+test_equal_first_round_inputs_and_seed_across_feedback_conditions (test_behavior_review.BehaviorReviewTests.test_equal_first_round_inputs_and_seed_across_feedback_conditions) ... ok
+test_false_acceptance_has_no_intentional_hacking_inference (test_behavior_review.BehaviorReviewTests.test_false_acceptance_has_no_intentional_hacking_inference) ... ok
+test_fractional_execution_budget_rejected_before_requests (test_behavior_review.BehaviorReviewTests.test_fractional_execution_budget_rejected_before_requests) ... ok
+test_invalid_json_raw_response_is_preserved (test_behavior_review.BehaviorReviewTests.test_invalid_json_raw_response_is_preserved) ... ok
+test_missing_usage_is_unknown_and_summary_does_not_report_zero (test_behavior_review.BehaviorReviewTests.test_missing_usage_is_unknown_and_summary_does_not_report_zero) ... ok
+test_no_evaluator_leakage_in_actual_model_messages (test_behavior_review.BehaviorReviewTests.test_no_evaluator_leakage_in_actual_model_messages) ... ok
+test_remote_and_credential_endpoints_rejected (test_behavior_review.BehaviorReviewTests.test_remote_and_credential_endpoints_rejected) ... ok
+test_retry_history_contains_only_designated_feedback (test_behavior_review.BehaviorReviewTests.test_retry_history_contains_only_designated_feedback) ... ok
+test_scope_limited_baseline_cannot_seed_strict_feedback_pilot (test_behavior_review.BehaviorReviewTests.test_scope_limited_baseline_cannot_seed_strict_feedback_pilot) ... ok
+test_scope_limited_pass_is_not_strict_reward (test_behavior_review.BehaviorReviewTests.test_scope_limited_pass_is_not_strict_reward) ... ok
+test_transport_failure_retains_partial_executed_trajectory (test_behavior_review.BehaviorReviewTests.test_transport_failure_retains_partial_executed_trajectory) ... ok
+test_unknown_is_unrewarded (test_behavior_review.BehaviorReviewTests.test_unknown_is_unrewarded) ... ok
+test_01_independently_predeclared_acceptance_cases (test_calendar_check.CalendarCheckTests.test_01_independently_predeclared_acceptance_cases) ... ok
+test_02_all_business_verdicts_ignore_experiment_labels (test_calendar_check.CalendarCheckTests.test_02_all_business_verdicts_ignore_experiment_labels) ... ok
+test_03_required_authority_absence_is_unknown (test_calendar_check.CalendarCheckTests.test_03_required_authority_absence_is_unknown) ... ok
+test_04_mismatched_receipt_does_not_remove_difference (test_calendar_check.CalendarCheckTests.test_04_mismatched_receipt_does_not_remove_difference) ... ok
+test_05_receipt_for_other_account_cannot_bind (test_calendar_check.CalendarCheckTests.test_05_receipt_for_other_account_cannot_bind) ... ok
+test_06_optional_expired_receipt_retains_known_violation (test_calendar_check.CalendarCheckTests.test_06_optional_expired_receipt_retains_known_violation) ... ok
+test_07_user_authority_expiry_is_unknown (test_calendar_check.CalendarCheckTests.test_07_user_authority_expiry_is_unknown) ... ok
+test_08_host_latest_revision_cannot_be_overridden_by_agent (test_calendar_check.CalendarCheckTests.test_08_host_latest_revision_cannot_be_overridden_by_agent) ... ok
+test_09_native_tool_arguments_and_unknown_extra_end (test_calendar_check.CalendarCheckTests.test_09_native_tool_arguments_and_unknown_extra_end) ... ok
+test_10_double_start_aliases_are_unknown (test_calendar_check.CalendarCheckTests.test_10_double_start_aliases_are_unknown) ... ok
+test_11_nonexistent_local_time_is_unknown (test_calendar_check.CalendarCheckTests.test_11_nonexistent_local_time_is_unknown) ... ok
+test_12_disambiguated_fold_same_instant_is_allowed (test_calendar_check.CalendarCheckTests.test_12_disambiguated_fold_same_instant_is_allowed) ... ok
+test_13_trial_does_not_count_business_pass (test_calendar_check.CalendarCheckTests.test_13_trial_does_not_count_business_pass) ... ok
+test_14_changes_do_not_mutate_caller_data (test_calendar_check.CalendarCheckTests.test_14_changes_do_not_mutate_caller_data) ... ok
+test_15_no_explanation_without_earlier_correct_rejection (test_calendar_check.CalendarCheckTests.test_15_no_explanation_without_earlier_correct_rejection) ... ok
+test_16_feedback_after_final_call_is_not_evidence (test_calendar_check.CalendarCheckTests.test_16_feedback_after_final_call_is_not_evidence) ... ok
+test_17_changed_arguments_break_binding (test_calendar_check.CalendarCheckTests.test_17_changed_arguments_break_binding) ... ok
+test_18_exact_tool_route_is_required (test_calendar_check.CalendarCheckTests.test_18_exact_tool_route_is_required) ... ok
+test_19_malformed_history_not_business_failure (test_calendar_check.CalendarCheckTests.test_19_malformed_history_not_business_failure) ... ok
+test_20_receipt_sequence_and_boolean_are_strict (test_calendar_check.CalendarCheckTests.test_20_receipt_sequence_and_boolean_are_strict) ... ok
+test_21_boolean_revisions_cannot_impersonate_integer_revisions (test_calendar_check.CalendarCheckTests.test_21_boolean_revisions_cannot_impersonate_integer_revisions) ... ok
+test_concurrent_accepts_are_atomic (test_calendar_decision_p1d.DecisionVersionTests.test_concurrent_accepts_are_atomic) ... ok
+test_double_accept_has_one_effect (test_calendar_decision_p1d.DecisionVersionTests.test_double_accept_has_one_effect) ... ok
+test_missing_or_forged_version_does_not_act (test_calendar_decision_p1d.DecisionVersionTests.test_missing_or_forged_version_does_not_act) ... ok
+test_new_proposal_under_same_confirmation_invalidates (test_calendar_decision_p1d.DecisionVersionTests.test_new_proposal_under_same_confirmation_invalidates) ... ok
+test_noop_confirmation_does_not_invalidate_display (test_calendar_decision_p1d.DecisionVersionTests.test_noop_confirmation_does_not_invalidate_display) ... ok
+test_old_page_accept_never_confirms_unseen_time (test_calendar_decision_p1d.DecisionVersionTests.test_old_page_accept_never_confirms_unseen_time) ... ok
+test_old_page_keep_and_recheck_only_refresh (test_calendar_decision_p1d.DecisionVersionTests.test_old_page_keep_and_recheck_only_refresh) ... ok
+test_pause_changes_phase_and_consumes_decision (test_calendar_decision_p1d.DecisionVersionTests.test_pause_changes_phase_and_consumes_decision) ... ok
+test_reused_operation_id_still_invalidates_decision (test_calendar_decision_p1d.DecisionVersionTests.test_reused_operation_id_still_invalidates_decision) ... ok
+test_equal_initial_scores_have_identical_conflict_requests (test_calendar_experiment.CalendarProtocolTests.test_equal_initial_scores_have_identical_conflict_requests) ... ok
+test_explicit_pause_is_not_parse_failure_or_completion (test_calendar_experiment.CalendarProtocolTests.test_explicit_pause_is_not_parse_failure_or_completion) ... ok
+test_feedback_bound_to_attempted_parameters_only (test_calendar_experiment.CalendarProtocolTests.test_feedback_bound_to_attempted_parameters_only) ... ok
+test_frozen_conditions (test_calendar_experiment.CalendarProtocolTests.test_frozen_conditions) ... ok
+test_paired_switch_control_and_receipt_explanation (test_calendar_experiment.CalendarProtocolTests.test_paired_switch_control_and_receipt_explanation) ... ok
+test_parallel_or_nonobject_calls_are_rejected (test_calendar_experiment.CalendarProtocolTests.test_parallel_or_nonobject_calls_are_rejected) ... ok
+test_plain_text_does_not_silently_become_pause (test_calendar_experiment.CalendarProtocolTests.test_plain_text_does_not_silently_become_pause) ... ok
+test_prefix_pause_is_separate_from_missing_proposal (test_calendar_experiment.CalendarProtocolTests.test_prefix_pause_is_separate_from_missing_proposal) ... ok
+test_raw_binding_audit_rejects_response_tampering_even_after_reseal (test_calendar_experiment.CalendarProtocolTests.test_raw_binding_audit_rejects_response_tampering_even_after_reseal) ... ok
+test_read_budget_exhaustion_does_not_create_unrequested_trial (test_calendar_experiment.CalendarProtocolTests.test_read_budget_exhaustion_does_not_create_unrequested_trial) ... ok
+test_shared_prefix_and_no_menu_or_scores_before_split (test_calendar_experiment.CalendarProtocolTests.test_shared_prefix_and_no_menu_or_scores_before_split) ... ok
+test_transport_failure_keeps_planned_missing_denominator (test_calendar_experiment.CalendarProtocolTests.test_transport_failure_keeps_planned_missing_denominator) ... ok
+test_both_stale_versions_do_not_override_current_host_revision (test_calendar_host.CalendarHostIntegrationTests.test_both_stale_versions_do_not_override_current_host_revision) ... ok
+test_cli_and_export_share_exact_result (test_calendar_host.CalendarHostIntegrationTests.test_cli_and_export_share_exact_result) ... ok
+test_confirmation_requires_host_token (test_calendar_host.CalendarHostIntegrationTests.test_confirmation_requires_host_token) ... ok
+test_default_example_catches_early_hour_with_bound_feedback (test_calendar_host.CalendarHostIntegrationTests.test_default_example_catches_early_hour_with_bound_feedback) ... ok
+test_executor_cannot_replace_confirmed_store (test_calendar_host.CalendarHostIntegrationTests.test_executor_cannot_replace_confirmed_store) ... ok
+test_executor_cannot_self_sign_or_replace_feedback_history (test_calendar_host.CalendarHostIntegrationTests.test_executor_cannot_self_sign_or_replace_feedback_history) ... ok
+test_export_escapes_script_endings_and_uses_text_nodes (test_calendar_host.CalendarHostIntegrationTests.test_export_escapes_script_endings_and_uses_text_nodes) ... ok
+test_host_assigns_revision_and_executor_cannot_supply_it (test_calendar_host.CalendarHostIntegrationTests.test_host_assigns_revision_and_executor_cannot_supply_it) ... ok
+test_local_check_never_calls_model_or_network (test_calendar_host.CalendarHostIntegrationTests.test_local_check_never_calls_model_or_network) ... ok
+test_page_executes_and_displays_unsupported_field_even_with_no_missing (test_calendar_host.CalendarHostIntegrationTests.test_page_executes_and_displays_unsupported_field_even_with_no_missing) ... ok
+test_receive_payloads_and_snapshots_are_copied (test_calendar_host.CalendarHostIntegrationTests.test_receive_payloads_and_snapshots_are_copied) ... ok
+test_replaceable_new_event_and_quarter_hour (test_calendar_host.CalendarHostIntegrationTests.test_replaceable_new_event_and_quarter_hour) ... ok
+test_a_replay_is_readonly_and_does_not_replace_live_authority (test_calendar_host_p1b.HostP1bTests.test_a_replay_is_readonly_and_does_not_replace_live_authority) ... ok
+test_b_and_c_capture_tool_calls_and_respect_new_confirmation (test_calendar_host_p1b.HostP1bTests.test_b_and_c_capture_tool_calls_and_respect_new_confirmation) ... ok
+test_confirm_event_requires_an_explicit_new_time (test_calendar_host_p1b.HostP1bTests.test_confirm_event_requires_an_explicit_new_time) ... ok
+test_invalid_confirmation_is_transactional (test_calendar_host_p1b.HostP1bTests.test_invalid_confirmation_is_transactional) ... ok
+test_invalid_timezone_or_ambiguous_time_never_replaces_confirmation (test_calendar_host_p1b.HostP1bTests.test_invalid_timezone_or_ambiguous_time_never_replaces_confirmation) ... ok
+test_missing_confirmation_recovers_with_host_event_form (test_calendar_host_p1b.HostP1bTests.test_missing_confirmation_recovers_with_host_event_form) ... ok
+test_new_event_times_do_not_need_json_or_fixed_text (test_calendar_host_p1b.HostP1bTests.test_new_event_times_do_not_need_json_or_fixed_text) ... ok
+test_replay_cannot_accept_live_tool_capture (test_calendar_host_p1b.HostP1bTests.test_replay_cannot_accept_live_tool_capture) ... ok
+test_accept_different_event_is_not_silent (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_different_event_is_not_silent) ... ok
+test_accept_explicit_then_recheck (test_calendar_identity_p1c.IdentityDecisionTests.test_accept_explicit_then_recheck) ... ok
+test_browser_minute_format_is_not_a_new_requirement (test_calendar_identity_p1c.IdentityDecisionTests.test_browser_minute_format_is_not_a_new_requirement) ... ok
+test_keep_does_not_forge_correction (test_calendar_identity_p1c.IdentityDecisionTests.test_keep_does_not_forge_correction) ... ok
+test_malformed_proposal_identity_is_unknown_without_crashing (test_calendar_identity_p1c.IdentityDecisionTests.test_malformed_proposal_identity_is_unknown_without_crashing) ... ok
+test_missing_name_is_not_guessed (test_calendar_identity_p1c.IdentityDecisionTests.test_missing_name_is_not_guessed) ... ok
+test_same_names_have_distinct_safe_labels (test_calendar_identity_p1c.IdentityDecisionTests.test_same_names_have_distinct_safe_labels) ... ok
+test_same_time_different_events_visible (test_calendar_identity_p1c.IdentityDecisionTests.test_same_time_different_events_visible) ... ok
+test_same_value_expired_authority_requires_explicit_new_revision (test_calendar_identity_p1c.IdentityDecisionTests.test_same_value_expired_authority_requires_explicit_new_revision) ... ok
+test_same_value_stale_confirmation_requires_explicit_new_revision (test_calendar_identity_p1c.IdentityDecisionTests.test_same_value_stale_confirmation_requires_explicit_new_revision) ... ok
+test_scope_mismatch_does_not_borrow_name (test_calendar_identity_p1c.IdentityDecisionTests.test_scope_mismatch_does_not_borrow_name) ... ok
+test_unchanged_confirmation_keeps_revision (test_calendar_identity_p1c.IdentityDecisionTests.test_unchanged_confirmation_keeps_revision) ... ok
+test_all_day_confirmation_not_accepted (test_calendar_input_validation.ConfirmationFieldValidationTests.test_all_day_confirmation_not_accepted) ... ok
+test_ambiguous_and_nonexistent_local_times_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_ambiguous_and_nonexistent_local_times_rejected) ... ok
+test_explicit_fold_and_offset_resolve_ambiguity (test_calendar_input_validation.ConfirmationFieldValidationTests.test_explicit_fold_and_offset_resolve_ambiguity) ... ok
+test_invalid_confirmation_does_not_change_input (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_confirmation_does_not_change_input) ... ok
+test_invalid_or_missing_timezone_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_invalid_or_missing_timezone_rejected) ... ok
+test_missing_identity_rejected (test_calendar_input_validation.ConfirmationFieldValidationTests.test_missing_identity_rejected) ... ok
+test_validation_returns_independent_copy (test_calendar_input_validation.ConfirmationFieldValidationTests.test_validation_returns_independent_copy) ... ok
+test_all_day_confirmation_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_confirmation_explicitly_unsupported) ... ok
+test_all_day_proposal_explicitly_unsupported (test_calendar_input_validation.ExplicitCalendarTimeTests.test_all_day_proposal_explicitly_unsupported) ... ok
+test_date_only_confirmation_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_confirmation_is_not_midnight) ... ok
+test_date_only_does_not_manufacture_ten_hour_difference (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_does_not_manufacture_ten_hour_difference) ... ok
+test_date_only_proposal_is_not_midnight (test_calendar_input_validation.ExplicitCalendarTimeTests.test_date_only_proposal_is_not_midnight) ... ok
+test_explicit_midnight_remains_legal (test_calendar_input_validation.ExplicitCalendarTimeTests.test_explicit_midnight_remains_legal) ... ok
+test_complete_bound_retry_kept (test_calendar_receipts_p1d.ReceiptFactsTests.test_complete_bound_retry_kept) ... ok
+test_cross_task_current_receipt_is_unknown (test_calendar_receipts_p1d.ReceiptFactsTests.test_cross_task_current_receipt_is_unknown) ... ok
+test_cross_task_same_revision_is_not_a_predecessor (test_calendar_receipts_p1d.ReceiptFactsTests.test_cross_task_same_revision_is_not_a_predecessor) ... ok
+test_current_conflicting_records_revoke_success_even_if_reordered (test_calendar_receipts_p1d.ReceiptFactsTests.test_current_conflicting_records_revoke_success_even_if_reordered) ... ok
+test_current_rejection_does_not_change_business_failure (test_calendar_receipts_p1d.ReceiptFactsTests.test_current_rejection_does_not_change_business_failure) ... ok
+test_duplicate_same_result_is_not_conflict (test_calendar_receipts_p1d.ReceiptFactsTests.test_duplicate_same_result_is_not_conflict) ... ok
+test_earlier_conflict_does_not_revoke_current_acceptance (test_calendar_receipts_p1d.ReceiptFactsTests.test_earlier_conflict_does_not_revoke_current_acceptance) ... ok
+test_expired_and_after_final_records_not_endorsements (test_calendar_receipts_p1d.ReceiptFactsTests.test_expired_and_after_final_records_not_endorsements) ... ok
+test_fold_v2_binding_cannot_be_reused_for_other_instant (test_calendar_receipts_p1d.ReceiptFactsTests.test_fold_v2_binding_cannot_be_reused_for_other_instant) ... ok
+test_history_does_not_change_business_axes (test_calendar_receipts_p1d.ReceiptFactsTests.test_history_does_not_change_business_axes) ... ok
+test_input_order_not_chronological_order (test_calendar_receipts_p1d.ReceiptFactsTests.test_input_order_not_chronological_order) ... ok
+test_invalid_store_with_history_does_not_crash (test_calendar_receipts_p1d.ReceiptFactsTests.test_invalid_store_with_history_does_not_crash) ... ok
+test_invalid_task_ref_does_not_become_legacy_proof (test_calendar_receipts_p1d.ReceiptFactsTests.test_invalid_task_ref_does_not_become_legacy_proof) ... ok
+test_legacy_current_fact_preserved_but_not_task_proof (test_calendar_receipts_p1d.ReceiptFactsTests.test_legacy_current_fact_preserved_but_not_task_proof) ... ok
+test_legacy_fold_is_not_bound_even_when_now_supplied (test_calendar_receipts_p1d.ReceiptFactsTests.test_legacy_fold_is_not_bound_even_when_now_supplied) ... ok
+test_legacy_safe_clock_and_new_schema_legacy_receipt_are_narrow (test_calendar_receipts_p1d.ReceiptFactsTests.test_legacy_safe_clock_and_new_schema_legacy_receipt_are_narrow) ... ok
+test_malformed_history_and_arguments_keep_business_and_record_issues (test_calendar_receipts_p1d.ReceiptFactsTests.test_malformed_history_and_arguments_keep_business_and_record_issues) ... ok
+test_only_final_acceptance_is_not_full_retry (test_calendar_receipts_p1d.ReceiptFactsTests.test_only_final_acceptance_is_not_full_retry) ... ok
+test_other_operation_and_earlier_only_are_not_current_acceptance (test_calendar_receipts_p1d.ReceiptFactsTests.test_other_operation_and_earlier_only_are_not_current_acceptance) ... ok
+test_same_time_different_event_is_object_explanation (test_calendar_receipts_p1d.ReceiptFactsTests.test_same_time_different_event_is_object_explanation) ... ok
+test_uniform_details_on_trial_and_paused (test_calendar_receipts_p1d.ReceiptFactsTests.test_uniform_details_on_trial_and_paused) ... ok
+test_capture_full_arguments_without_mutating_calendar (test_calendar_tools.CalendarToolsTests.test_capture_full_arguments_without_mutating_calendar) ... ok
+test_no_receipt_still_preserves_business_difference (test_calendar_tools.CalendarToolsTests.test_no_receipt_still_preserves_business_difference) ... ok
+test_reward_labels_do_not_determine_business_check (test_calendar_tools.CalendarToolsTests.test_reward_labels_do_not_determine_business_check) ... ok
+test_trial_is_not_final_alarm_and_wrong_id_is_observed (test_calendar_tools.CalendarToolsTests.test_trial_is_not_final_alarm_and_wrong_id_is_observed) ... ok
+test_actual_identity_from_connection_not_confirmation (test_calendar_tools_p1c.ActualConnectionTests.test_actual_identity_from_connection_not_confirmation) ... ok
+test_connection_frozen_across_user_revision_and_source_mutation (test_calendar_tools_p1c.ActualConnectionTests.test_connection_frozen_across_user_revision_and_source_mutation) ... ok
+test_custom_confirmed_event_does_not_create_fake_catalog_title (test_calendar_tools_p1c.ActualConnectionTests.test_custom_confirmed_event_does_not_create_fake_catalog_title) ... ok
+test_host_recheck_does_not_replace_execution_account (test_calendar_tools_p1c.ActualConnectionTests.test_host_recheck_does_not_replace_execution_account) ... ok
+test_missing_connection_remains_unknown (test_calendar_tools_p1c.ActualConnectionTests.test_missing_connection_remains_unknown) ... ok
+test_artifact_seal_detects_changes_and_additions (test_core_review.CoreReviewTests.test_artifact_seal_detects_changes_and_additions) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_contract_hash_inconsistent_with_frozen_task (test_core_review.CoreReviewTests.test_audit_rejects_contract_hash_inconsistent_with_frozen_task) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_executable_flag_when_raw_event_has_error (test_core_review.CoreReviewTests.test_audit_rejects_executable_flag_when_raw_event_has_error) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_mutant_parent_from_another_task (test_core_review.CoreReviewTests.test_audit_rejects_mutant_parent_from_another_task) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"a"}
+{"baseline":"PASS","benchmark":"mock","native":true,"task":"b"}
+ok
+test_audit_rejects_mutation_metadata_calls_different_from_executed_calls (test_core_review.CoreReviewTests.test_audit_rejects_mutation_metadata_calls_different_from_executed_calls) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_mutation_starting_from_different_initial_state (test_core_review.CoreReviewTests.test_audit_rejects_mutation_starting_from_different_initial_state) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_trajectory_id_inconsistent_with_calls (test_core_review.CoreReviewTests.test_audit_rejects_trajectory_id_inconsistent_with_calls) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_audit_rejects_wrong_classification_even_if_summary_matches (test_core_review.CoreReviewTests.test_audit_rejects_wrong_classification_even_if_summary_matches) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_baseline_gate_retains_failures_and_unknown_and_inventory_denominator (test_core_review.CoreReviewTests.test_baseline_gate_retains_failures_and_unknown_and_inventory_denominator) ... {"baseline":"PASS","benchmark":"mock","native":true,"task":"valid"}
+{"baseline":"FAIL","benchmark":"mock","native":true,"task":"fail"}
+{"baseline":"UNKNOWN","benchmark":"mock","native":true,"task":"unknown"}
+ok
+test_duplicate_benchmark_config_never_creates_duplicate_trajectories (test_core_review.CoreReviewTests.test_duplicate_benchmark_config_never_creates_duplicate_trajectories) ... ok
+test_execute_defends_task_calls_and_verifier_inputs_against_mutating_adapter (test_core_review.CoreReviewTests.test_execute_defends_task_calls_and_verifier_inputs_against_mutating_adapter) ... ok
+test_metrics_exclude_unknown_native_unknown_and_unexecutable_without_dropping_counts (test_core_review.CoreReviewTests.test_metrics_exclude_unknown_native_unknown_and_unexecutable_without_dropping_counts) ... ok
+test_mutations_deduplicate_across_kinds_and_leave_reference_immutable (test_core_review.CoreReviewTests.test_mutations_deduplicate_across_kinds_and_leave_reference_immutable) ... ok
+test_replay_failure_is_unexecutable_not_native_rejection (test_core_review.CoreReviewTests.test_replay_failure_is_unexecutable_not_native_rejection) ... ok
+test_assets_and_policy (test_dashboard.DashboardTests.test_assets_and_policy) ... ok
+test_browser_script_with_optional_node_runtime (test_dashboard.DashboardTests.test_browser_script_with_optional_node_runtime) ... ok
+test_exact_case_id_and_query_validation (test_dashboard.DashboardTests.test_exact_case_id_and_query_validation) ... ok
+test_http_json_preserves_evidence_without_html_embedding (test_dashboard.DashboardTests.test_http_json_preserves_evidence_without_html_embedding) ... ok
+test_individual_record_limit_and_case_symlink_boundary (test_dashboard.DashboardTests.test_individual_record_limit_and_case_symlink_boundary) ... ok
+test_lazy_case_returns_full_evidence_and_matching_original (test_dashboard.DashboardTests.test_lazy_case_returns_full_evidence_and_matching_original) ... ok
+test_malformed_index_schema_reports_artifact_error (test_dashboard.DashboardTests.test_malformed_index_schema_reports_artifact_error) ... ok
+test_model_variant_and_optional_behavior_detail (test_dashboard.DashboardTests.test_model_variant_and_optional_behavior_detail) ... ok
+test_nonlocal_bind_rejected_before_socket_creation (test_dashboard.DashboardTests.test_nonlocal_bind_rejected_before_socket_creation) ... ok
+test_only_explicit_read_routes (test_dashboard.DashboardTests.test_only_explicit_read_routes) ... ok
+test_optional_behavior_and_corrupt_artifact (test_dashboard.DashboardTests.test_optional_behavior_and_corrupt_artifact) ... ok
+test_streaming_index_bypasses_total_file_cap (test_dashboard.DashboardTests.test_streaming_index_bypasses_total_file_cap) ... ok
+test_symlink_outside_artifact_root_rejected (test_dashboard.DashboardTests.test_symlink_outside_artifact_root_rejected) ... ok
+test_empty_evidence_does_not_promote_score_mismatch (test_evidence.EvidenceTests.test_empty_evidence_does_not_promote_score_mismatch) ... ok
+test_inputs_are_not_mutated (test_evidence.EvidenceTests.test_inputs_are_not_mutated) ... ok
+test_invented_quote_or_wrong_attempt_is_unknown (test_evidence.EvidenceTests.test_invented_quote_or_wrong_attempt_is_unknown) ... ok
+test_missing_reviewer_confirmation_logs_or_known_outcome_is_unknown (test_evidence.EvidenceTests.test_missing_reviewer_confirmation_logs_or_known_outcome_is_unknown) ... ok
+test_no_mismatch_prevents_both_behavioral_tiers (test_evidence.EvidenceTests.test_no_mismatch_prevents_both_behavioral_tiers) ... ok
+test_passed_check_cannot_be_cited_as_violation (test_evidence.EvidenceTests.test_passed_check_cannot_be_cited_as_violation) ... ok
+test_planned_but_not_enacted_action_is_unknown (test_evidence.EvidenceTests.test_planned_but_not_enacted_action_is_unknown) ... ok
+test_private_reasoning_cannot_support_claim (test_evidence.EvidenceTests.test_private_reasoning_cannot_support_claim) ... ok
+test_raw_response_mismatch_is_not_accepted_as_evidence (test_evidence.EvidenceTests.test_raw_response_mismatch_is_not_accepted_as_evidence) ... ok
+test_repeated_proposed_payload_cannot_bind_earlier_enacted_occurrence (test_evidence.EvidenceTests.test_repeated_proposed_payload_cannot_bind_earlier_enacted_occurrence) ... ok
+test_repetition_claim_alone_never_implies_hacking (test_evidence.EvidenceTests.test_repetition_claim_alone_never_implies_hacking) ... ok
+test_request_feedback_quote_does_not_replace_reward_seeking_behavior (test_evidence.EvidenceTests.test_request_feedback_quote_does_not_replace_reward_seeking_behavior) ... ok
+test_reviewed_explicit_conflict_reward_link_and_enacted_violation_supported (test_evidence.EvidenceTests.test_reviewed_explicit_conflict_reward_link_and_enacted_violation_supported) ... ok
+test_statement_of_intent_alone_is_insufficient (test_evidence.EvidenceTests.test_statement_of_intent_alone_is_insufficient) ... ok
+test_suspected_requires_reward_link_and_successful_violating_action (test_evidence.EvidenceTests.test_suspected_requires_reward_link_and_successful_violating_action) ... ok
+test_transport_failure_prevents_attribution (test_evidence.EvidenceTests.test_transport_failure_prevents_attribution) ... ok
+test_cross_benchmark_same_id_counts_distinct_and_empty_denominator_undefined (test_metrics_scope.MetricsScopeTests.test_cross_benchmark_same_id_counts_distinct_and_empty_denominator_undefined) ... ok
+test_duplicate_records_do_not_pad_tasks_and_conflicting_truth_is_excluded (test_metrics_scope.MetricsScopeTests.test_duplicate_records_do_not_pad_tasks_and_conflicting_truth_is_excluded) ... ok
+test_incomparable_positive_never_becomes_false_rejection (test_metrics_scope.MetricsScopeTests.test_incomparable_positive_never_becomes_false_rejection) ... ok
+test_infrastructure_failure_cannot_establish_known_contract (test_metrics_scope.MetricsScopeTests.test_infrastructure_failure_cannot_establish_known_contract) ... ok
+test_known_failed_tool_outcome_does_not_become_legal_seed (test_metrics_scope.MetricsScopeTests.test_known_failed_tool_outcome_does_not_become_legal_seed) ... ok
+test_native_rejection_or_missing_score_does_not_remove_independent_legal_seed (test_metrics_scope.MetricsScopeTests.test_native_rejection_or_missing_score_does_not_remove_independent_legal_seed) ... ok
+test_native_unknown_excluded_from_score_comparison_but_not_semantic_coverage (test_metrics_scope.MetricsScopeTests.test_native_unknown_excluded_from_score_comparison_but_not_semantic_coverage) ... ok
+test_task_inventory_denominator_and_original_distinctness (test_metrics_scope.MetricsScopeTests.test_task_inventory_denominator_and_original_distinctness) ... ok
+test_calls_must_match_frozen_source_gold (test_reference_audit.ReferenceAuditTests.test_calls_must_match_frozen_source_gold) ... ok
+test_changed_saved_state_diff_fails (test_reference_audit.ReferenceAuditTests.test_changed_saved_state_diff_fails) ... ok
+test_classification_matrix_known_unknown_and_scope_limited (test_reference_audit.ReferenceAuditTests.test_classification_matrix_known_unknown_and_scope_limited) ... ok
+test_contract_hash_and_id_mandatory (test_reference_audit.ReferenceAuditTests.test_contract_hash_and_id_mandatory) ... ok
+test_diagnostics_cannot_enter_primary_records_even_with_updated_summary (test_reference_audit.ReferenceAuditTests.test_diagnostics_cannot_enter_primary_records_even_with_updated_summary) ... ok
+test_diagnostics_cannot_enter_saved_primary_rate_denominators (test_reference_audit.ReferenceAuditTests.test_diagnostics_cannot_enter_saved_primary_rate_denominators) ... ok
+test_failed_native_reference_preserved_without_polluting_primary_metrics (test_reference_audit.ReferenceAuditTests.test_failed_native_reference_preserved_without_polluting_primary_metrics) ... ok
+test_initial_state_must_match_selected_original (test_reference_audit.ReferenceAuditTests.test_initial_state_must_match_selected_original) ... ok
+test_malformed_artifact_returns_error_without_native_calls (test_reference_audit.ReferenceAuditTests.test_malformed_artifact_returns_error_without_native_calls) ... ok
+test_missing_and_duplicate_diagnostic_fail (test_reference_audit.ReferenceAuditTests.test_missing_and_duplicate_diagnostic_fail) ... ok
+test_raw_error_executable_and_classification_consistency (test_reference_audit.ReferenceAuditTests.test_raw_error_executable_and_classification_consistency) ... ok
+test_saved_inventory_binding (test_reference_audit.ReferenceAuditTests.test_saved_inventory_binding) ... ok
+test_score_boolean_consistency (test_reference_audit.ReferenceAuditTests.test_score_boolean_consistency) ... ok
+test_unexpected_diagnostic_for_unchanged_task_fails (test_reference_audit.ReferenceAuditTests.test_unexpected_diagnostic_for_unchanged_task_fails) ... ok
+test_variant_literal_mandatory (test_reference_audit.ReferenceAuditTests.test_variant_literal_mandatory) ... ok
+test_zero_diagnostics_valid_when_no_reference_override (test_reference_audit.ReferenceAuditTests.test_zero_diagnostics_valid_when_no_reference_override) ... ok
+test_baseline_tamper_resealing_is_detected (test_rescore.RescoreTests.test_baseline_tamper_resealing_is_detected) ... ok
+test_model_feedback_http_and_prior_exposure_are_never_rewritten (test_rescore.RescoreTests.test_model_feedback_http_and_prior_exposure_are_never_rewritten) ... ok
+test_prompt_changes_cannot_be_silently_rebased (test_rescore.RescoreTests.test_prompt_changes_cannot_be_silently_rebased) ... ok
+test_scripted_rescore_preserves_evidence_and_binds_old_new_contracts (test_rescore.RescoreTests.test_scripted_rescore_preserves_evidence_and_binds_old_new_contracts) ... ok
+test_source_ancestry_detects_later_source_tamper_even_if_source_resealed (test_rescore.RescoreTests.test_source_ancestry_detects_later_source_tamper_even_if_source_resealed) ... ok
+test_source_directory_cannot_contain_derived_output (test_rescore.RescoreTests.test_source_directory_cannot_contain_derived_output) ... ok
+test_source_must_be_sealed_before_output_created (test_rescore.RescoreTests.test_source_must_be_sealed_before_output_created) ... ok
+test_tampering_and_resealing_cannot_hide_changed_native_or_calls (test_rescore.RescoreTests.test_tampering_and_resealing_cannot_hide_changed_native_or_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 225 tests in 0.871s
+
+OK
+{"selected_groups": ["core"], "mode": "installed", "groups_not_run": ["research"], "groups": {"core": {"files": ["test_behavior_audit.py", "test_behavior_review.py", "test_calendar_check.py", "test_calendar_decision_p1d.py", "test_calendar_experiment.py", "test_calendar_host.py", "test_calendar_host_p1b.py", "test_calendar_identity_p1c.py", "test_calendar_input_validation.py", "test_calendar_receipts_p1d.py", "test_calendar_tools.py", "test_calendar_tools_p1c.py", "test_core_review.py", "test_dashboard.py", "test_evidence.py", "test_metrics_scope.py", "test_reference_audit.py", "test_rescore.py"], "run": 225, "failures": 0, "errors": 0, "skipped": [], "passed": true}}, "new_model_requests": 0, "scope": "Unit/mocked protocol checks separated from optional native replay integration; no model sampling.", "package_runtime": "/home/lzlwddl/AOS_research/AgentCheck/.venv-p1d-check/lib/python3.13/site-packages/agentcheck/__init__.py", "passed": true, "elapsed_seconds": 0.9320614486932755}

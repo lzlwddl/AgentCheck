@@ -1,0 +1,7 @@
+# P1d 回执事实验证
+
+基线5699e83三项解释缺陷与当前输出保存在before_after.json；业务FAIL均未改变。旧回执缺任务或fold绑定时只降级解释，不改写旧文件。modern_positive.json证明同任务v2完整链仍能确认重试，非移除全部解释。
+
+公开v1 operation_digest不改，新make_receipt新增version2语义绑定。schema2结果分离final_preflight与retry_evidence；feedback_summary可直接供两个页面复用。当前无task_ref的旧无歧义输入可保留当前预检窄事实，不能拼完整重试；任何已声明任务上下文下v1记录不背书新任务。
+
+后续新字段使schema1历史审计仅重算明确业务投影，原解释作为历史捕获判断不重新背书；schema2结果保持严格比较。日志为合成回归/Mock协议检查，不是新模型采样或人工签核。

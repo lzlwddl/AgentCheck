@@ -1,0 +1,6 @@
+{
+  "completed": [],
+  "model_calls": 0,
+  "passed": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/lzlwddl/AOS_research/AgentCheck/scripts/validate_p1d_browser.py\", line 272, in main\n    rows.extend(run_receipts(browser,python,Path(td),out,args.installed,args.independent_dir.resolve()))\n                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/lzlwddl/AOS_research/AgentCheck/scripts/validate_p1d_browser.py\", line 241, in run_receipts\n    assert 'event_id' in summary and not '开始时刻' in summary\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

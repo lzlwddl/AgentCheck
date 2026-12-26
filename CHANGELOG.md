@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0a4 — P1d local alpha — 2026-12-26
+
+**本地工程通过，使用价值待验证。** Local only, not pushed.
+
+- Bind accept/keep/recheck to the exact displayed decision under one lock; stale pages, same-ID resets and double clicks refresh without saving unseen choices. Add the independent host's own guard.
+- Separate current preflight and complete retry evidence; bind v2 receipts to actual UTC instant/fold/task/full operation, detect conflicts, and explain object differences without fictional time changes. Retain conservative legacy compatibility and historical business-only audit projection.
+- Reuse one core explanation in both pages. Record installed core227, independent host18, native57 and baseline4 passing tests; real desktop/mobile Chromium has36 developer records including2legacy expected failures.
+- Preserve13-proposal cheap-baseline tie and history-independent business outcomes; provide traceable per-axis/raw-record tables and separate receipt regressions. No external-app evidence or reviewer Checks.py supplied; do not claim their acceptance.
+- Keep original native scoring/history; no new models, actual writes or new domains. Prepare one-app authorized read-only protocol with empty metrics, then stop pending a real host.
+
 ## v0.2.0a3 — P1c alpha — 2026-12-25
 
 Engineering delivery completed locally on2026-12-25; the user separately authorized GitHub main publication on2026-12-26. Publication adds no runtime or experiment changes; sealed local evidence remains unchanged. **工程验收已完成，用户价值待验证。**
