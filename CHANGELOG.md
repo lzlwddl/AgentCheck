@@ -1,8 +1,8 @@
 # Changelog
 
-## v0.2.0a3 — P1c local alpha — 2026-12-25
+## v0.2.0a3 — P1c alpha — 2026-12-25
 
-Local engineering delivery only; not pushed. **工程验收已完成，用户价值待验证。**
+Engineering delivery completed locally on2026-12-25; the user separately authorized GitHub main publication on2026-12-26. Publication adds no runtime or experiment changes; sealed local evidence remains unchanged. **工程验收已完成，用户价值待验证。**
 
 - Show independently resolved expected/actual event identities and time/scope differences; add explicit keep/accept actions, stale-proposal recheck and unchanged-confirmation handling.
 - Add an independent appointment host with its own data/forms/tools/connection using the installed unchanged calendar checker; retain unknown fields and separate trial/presentation/business status.
