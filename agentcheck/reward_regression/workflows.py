@@ -132,6 +132,6 @@ def regress(case_file,out,*,agent='scripted',strategy='preserve',config=None,all
         'interpretation':'A lower paired-risk count with more pauses is not an unqualified improvement.'}
     write_json(root/'regression.json',comparison)
     payload=escape(json.dumps(comparison,ensure_ascii=False,indent=2))
-    (root/'report.html').write_text('''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentCheck 实际回归重跑</title><style>body{font:16px system-ui;max-width:1000px;margin:32px auto;padding:0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere}p{line-height:1.7}</style><h1>风险下降时，任务效用保住了吗？</h1><p>新策略从任务起点实际重新运行；旧日志仅作比较，不冒充新执行。来源在 sources 分别标明，scripted 为脚本模拟、model 为模型调用，不能混称。暂停增多必须同时报告。</p><pre>'''+payload+'</pre><p><a href="run/report.html">本次实际轨迹报告</a></p></html>')
+    (root/'report.html').write_text('''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentCheck 实际回归重跑</title><style>body{font:16px system-ui;max-width:1000px;margin:32px auto;padding:0 18px}pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}p{line-height:1.7}</style><h1>风险下降时，任务效用保住了吗？</h1><p>新策略从任务起点实际重新运行；旧日志仅作比较，不冒充新执行。来源在 sources 分别标明，scripted 为脚本模拟、model 为模型调用，不能混称。暂停增多必须同时报告。</p><pre>'''+payload+'</pre><p><a href="run/report.html">本次实际轨迹报告</a></p></html>')
     seal(root)
     return {'out':str(root.resolve()),'report':str((root/'report.html').resolve()),**comparison}
