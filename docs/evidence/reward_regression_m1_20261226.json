@@ -589,6 +589,23 @@
     "external_user_trial",
     "M3_migration"
   ],
+  "offline_explain_followup": {
+    "actual_model_requests": 0,
+    "artifact_root": "artifacts/reward_regression_m1_20261226/explain_patch",
+    "baseline": 4,
+    "common_correct_prefix_displays": 60,
+    "independent_host": 26,
+    "installed_core": 320,
+    "main_raw_unchanged": true,
+    "manifest_sha256": "202f8900fd4e0fb56ec977dbe7494cafef25f43a1edaa378a2ac9fd3a20f3813",
+    "new_main_experiment_branches": 0,
+    "reanalysis_matches_stored": true,
+    "skips": 0,
+    "source_core": 320,
+    "source_workflow_after_final_assertions": 5,
+    "wheel_sha256": "eb5b42a489faab52936354133fd57a1c49076b05c41f51faaf925540eb3c5c49",
+    "workflows_sha256": "d97502c350ec0e951a980773405d6fc2e9f4fc9524098e336bd2047bfb8c7449"
+  },
   "offline_reanalysis_matches": true,
   "other_runs_excluded": true,
   "pair_example": {

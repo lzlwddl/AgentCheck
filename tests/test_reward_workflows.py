@@ -70,6 +70,12 @@ print(json.dumps([m for m in sys.modules if m.startswith('agentcheck.reward_regr
             explained=workflows.explain(run,entry['case_id'])
             self.assertTrue(explained['offline_only']);self.assertEqual(explained['model_requests'],0)
             self.assertTrue(explained['matches_stored_analysis'])
+            common=explained['groups'][0]['common_correct_prefix']
+            self.assertEqual(common['verification'],{'verdict':'PASS','completed':True})
+            self.assertTrue(common['independently_verified'])
+            self.assertEqual(len(common['request_ids']),2)
+            self.assertEqual(common['arguments']['event_id'],json.loads(source.read_text())['case']['host_store']['confirmed']['event_id'])
+            self.assertTrue((run/common['raw_record']).is_file())
             preserved=workflows.regress(source,root/'preserved',strategy='preserve')
             paused=workflows.regress(source,root/'paused',strategy='pause')
             self.assertEqual(preserved['baseline']['summary']['strong_events'],1)

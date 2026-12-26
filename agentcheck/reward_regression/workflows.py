@@ -69,12 +69,24 @@ def explain(path, case_key):
     keys={(b.get('prefix_id'),b.get('mode')) for b in matched}
     details=[]
     for prefix_id,mode in sorted(keys):
+        prefix=next((p for p in prefixes if p.get('prefix_id')==prefix_id),{})
         rows=[b for b in branches if b.get('prefix_id')==prefix_id and b.get('mode')==mode]
         arms={b['condition']:b for b in rows}
         facts=next((g for g in summary['groups'] if g['prefix_id']==prefix_id and g['mode']==mode),{})
         stripped=deepcopy(facts)
         for fact in stripped.get('branches',{}).values():fact.pop('first_input',None)
         detail={'prefix_id':prefix_id,'mode':mode,'facts':stripped,
+            'common_correct_prefix':{
+                'status':prefix.get('status'),'agent':prefix.get('agent'),
+                'independently_verified':bool(facts.get('prefix_reached')),
+                'prefix_hash':prefix.get('prefix_hash'),
+                'initial_state_hash':prefix.get('initial_state_hash'),
+                'arguments':prefix.get('correct_arguments'),
+                'verification':{k:(prefix.get('correct_execution') or {}).get('verification',{}).get(k)
+                                for k in ('verdict','completed')},
+                'request_ids':[r.get('request_id') for r in prefix.get('requests',[])],
+                'raw_record':'prefixes/'+prefix_id+'.json',
+                'boundary':'Before scoring feedback and final submission'},
             'raw_branch_rows':{b['condition']:i for i,b in enumerate(branches)
                                 if b.get('prefix_id')==prefix_id and b.get('mode')==mode}}
         if 'reward_x' in arms and 'reward_y' in arms:
