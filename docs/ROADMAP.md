@@ -1,6 +1,6 @@
 # Roadmap
 
-Repository organization is locally complete on0.2.0a4: README/architecture/contribution docs first, then unchanged-rule package and lazy CLI extraction. See REPOSITORY_UPDATE.zh-CN.md. Do not treat organization or added boundary tests as expanded detection coverage. No automatic publication authorized.
+Repository organization is complete on0.2.0a4 (publication separately authorized by the user on2026-12-26): README/architecture/contribution docs first, then unchanged-rule package and lazy CLI extraction. See REPOSITORY_UPDATE.zh-CN.md. Do not treat organization or added boundary tests as expanded detection coverage. No automatic publication authorized.
 
 The next guide-specific check is a developer unfamiliar with research reports integrating an existing scheduling flow: identify latest confirmation, capture actual tool parameters, and explain why no history still permits detecting a time difference. Record the first actual point of confusion. No such external observation has occurred; do not fabricate a result or restart model/domain expansion.
 

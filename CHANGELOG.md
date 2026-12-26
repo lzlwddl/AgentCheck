@@ -2,12 +2,12 @@
 
 ## v0.2.0a4 — repository organization follow-up — 2026-12-26
 
-Local only; version and business behavior unchanged. P1d publication below remains intact.
+Completed locally, then separately authorized by the user for GitHub main publication on2026-12-26. Version and business behavior unchanged; sealed evidence retains its original local status. P1d publication below remains intact.
 
 - Apply Repository Kit documentation first: one-hour difference, runnable Python example, architecture and contribution routes.
 - Extract unchanged calendar rules/receipts and separate lazy calendar/research command dispatch; retain public imports, flags and source-root startup.
 - Extend future source snapshots/provenance to new modules, preserving historical evidence.
-- Verify source/installed core231 each, independent host18, native57, baseline4; fixed full outputs unchanged and actual browser flows pass. No new model/user evidence, real writes or push.
+- Verify source/installed core231 each, independent host18, native57, baseline4; fixed full outputs unchanged and actual browser flows pass. No new model/user evidence or real writes; publication adds only status documentation.
 
 ## v0.2.0a4 — P1d alpha — 2026-12-26
 

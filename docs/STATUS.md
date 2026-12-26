@@ -1,8 +1,8 @@
 # Status — 2026-12-26
 
-## Repository organization follow-up — local, version0.2.0a4
+## Repository organization follow-up — version0.2.0a4
 
-已依用户选择，先提交文档929fd3e，再独立审阅并应用结构补丁a0529fd。[架构](ARCHITECTURE.md)、[贡献指南](../CONTRIBUTING.md)和[采用/复现记录](REPOSITORY_UPDATE.zh-CN.md)为当前入口。版本与业务协议不变，本轮未推送。
+已依用户选择，先提交文档929fd3e，再独立审阅并应用结构补丁a0529fd。[架构](ARCHITECTURE.md)、[贡献指南](../CONTRIBUTING.md)和[采用/复现记录](REPOSITORY_UPDATE.zh-CN.md)为当前入口。版本与业务协议不变。用户随后于2026-12-26明确授权将本次仓库整理推送至GitHub main；发布只补充状态记录，不改运行时、实验结论或已封存的本地验证证据。
 
 公开核对入口保留；规则、回执、日历与研究命令按职责分开，日历命令不提前加载研究执行器。补丁目标827文件逐字节一致，13函数AST一致；固定41个既有工程输入完整结果相同，不新增任务或实验样本。源码/安装包核心各231项通过（互相重叠），独立宿主18、原生研究57、规则4通过；真实浏览器36既有记录与2个README正常动作符合预期。远端CI/Python3.11与3.12矩阵、真实外部试用未运行。
 
