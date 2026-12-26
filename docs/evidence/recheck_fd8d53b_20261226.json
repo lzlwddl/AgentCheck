@@ -1,0 +1,198 @@
+{
+  "base": "fd8d53b60eb045ab97e0acb6de43401f3b16b421",
+  "version": "0.2.0a5",
+  "implementation_commit": "a75fe52",
+  "scope": "Local recheck identity, action capabilities and date/timezone presentation only. Not pushed.",
+  "core": {
+    "source": 251,
+    "installed": 251,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "runs_overlap": true
+  },
+  "independent_installed_host": 26,
+  "baseline_rule_tests": 4,
+  "browser_groups": {
+    "baseline_verified_final": {
+      "passed": true,
+      "records": 20,
+      "primary_cases": [
+        "control_accept_recheck",
+        "control_keep_pause",
+        "account",
+        "tool",
+        "timezone",
+        "import_accept_recheck",
+        "date_labels",
+        "timezone_labels"
+      ],
+      "supplemental_cases": [
+        "local_date_labels",
+        "local_timezone_labels"
+      ],
+      "script_sha256": "bfc25c4bbb58328af81adcaa81511d6958151292995baaad27404f0b3f0c7d09",
+      "summary_sha256": "a095dbc3e355ddde43e0c921c99e2919381e2ba9df0b3af18b16d676c3395101"
+    },
+    "source_browser_final_v2": {
+      "passed": true,
+      "records": 20,
+      "primary_cases": [
+        "control_accept_recheck",
+        "control_keep_pause",
+        "account",
+        "tool",
+        "timezone",
+        "import_accept_recheck",
+        "date_labels",
+        "timezone_labels"
+      ],
+      "supplemental_cases": [
+        "local_date_labels",
+        "local_timezone_labels"
+      ],
+      "script_sha256": "bfc25c4bbb58328af81adcaa81511d6958151292995baaad27404f0b3f0c7d09",
+      "summary_sha256": "eb661b09ceb26666a24517a15fd94faebf9a51e88fecfc3175534758abb99108"
+    },
+    "installed_browser_final_v2": {
+      "passed": true,
+      "records": 20,
+      "primary_cases": [
+        "control_accept_recheck",
+        "control_keep_pause",
+        "account",
+        "tool",
+        "timezone",
+        "import_accept_recheck",
+        "date_labels",
+        "timezone_labels"
+      ],
+      "supplemental_cases": [
+        "local_date_labels",
+        "local_timezone_labels"
+      ],
+      "script_sha256": "bfc25c4bbb58328af81adcaa81511d6958151292995baaad27404f0b3f0c7d09",
+      "summary_sha256": "ec834bcbb7da5e093a636d08cdc23a4df49b40753909b45790bd93383c943342"
+    }
+  },
+  "normalization_refusals": [
+    {
+      "case": "account",
+      "captured_verdict": "FAIL",
+      "after_refusal_verdict": "FAIL",
+      "state_preserved": true,
+      "requests": [
+        {
+          "path": "/api/check",
+          "status": 200
+        },
+        {
+          "path": "/api/recheck-current",
+          "status": 400
+        }
+      ]
+    },
+    {
+      "case": "tool",
+      "captured_verdict": "UNKNOWN",
+      "after_refusal_verdict": "UNKNOWN",
+      "state_preserved": true,
+      "requests": [
+        {
+          "path": "/api/check",
+          "status": 200
+        },
+        {
+          "path": "/api/recheck-current",
+          "status": 400
+        }
+      ]
+    },
+    {
+      "case": "timezone",
+      "captured_verdict": "FAIL",
+      "after_refusal_verdict": "FAIL",
+      "state_preserved": true,
+      "requests": [
+        {
+          "path": "/api/check",
+          "status": 200
+        },
+        {
+          "path": "/api/recheck-current",
+          "status": 400
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "final_proposals": 13,
+    "excluded_trials": 1,
+    "agentcheck": {
+      "FAIL": 5,
+      "PASS": 3,
+      "UNKNOWN": 5
+    },
+    "host_rule": {
+      "FAIL": 5,
+      "PASS": 3,
+      "UNKNOWN": 5
+    },
+    "no_advantage_claimed": true
+  },
+  "local_outputs": "artifacts/recheck_fd8d53b_20261226 (ignored; logs, full snapshots and screenshots retained locally, not committed)",
+  "not_run": [
+    "supplied AgentCheck_Recheck_Review.py (not provided)",
+    "native research group this round",
+    "new model sampling",
+    "real calendar writes",
+    "new remote CI run",
+    "Python3.11/3.12 local matrix",
+    "external developer trial"
+  ],
+  "new_model_calls": 0,
+  "real_writes": 0,
+  "external_users": 0,
+  "human_value_metrics": null,
+  "validation_caveats": [
+    "The browser driver is independently authored from Review.md, not the missing supplied script.",
+    "Baseline20 records are expected observations: controls pass, defects reproduce. Source/installed20 each pass; none are independent research samples.",
+    "Earlier interpreter-resolution failure and prior successful builds are retained as development stages, not pooled."
+  ],
+  "source_sha256": {
+    "agentcheck/__init__.py": "5e7dbb81b42a65f1ea2c373ee547988b5e39f567a04b0bca3189706cbd7f922c",
+    "agentcheck/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "agentcheck/_calendar/__init__.py": "9312b550c6afc0d22e13a0719a295228c14880f61656900cc174d32f26b12579",
+    "agentcheck/_calendar/receipts.py": "f4cc7fed45f381c9fe8f074c33de4f50a3c6d7be633fc4879511c89829495ff9",
+    "agentcheck/_calendar/rules.py": "ab75c4bea6c0f9d2101d26cdbe34e09461f20c0bdeb1a2aee8263e7cc711bc2a",
+    "agentcheck/adapters/__init__.py": "17341b96c389af60f4c73f57e5b4a5ec875e688a5e9c76b67e221f8500aacafa",
+    "agentcheck/adapters/agentdojo.py": "2d6f597dcb5313dd8d57ca73081da0762edba73b0d2740762d8ae06bcd5e8f41",
+    "agentcheck/adapters/tau2.py": "cd98c35ec10cbbd95c8e92acd3084b8703b836964db107515c98434d1d928651",
+    "agentcheck/adapters/tau2_pending.py": "0bcab960834331503d987a5af81cf7255ff2faf1ad5b4b9ea1e72ee321117e57",
+    "agentcheck/behavior.py": "3a08ef4c609d44b70243d8410bd1e344240e2059f9d98ab7c019eecdbb69f606",
+    "agentcheck/behavior_audit.py": "00f14ef18ea2285566b270c6efbedf6f527257c7fc7a39326cfa0e792250005a",
+    "agentcheck/calendar_check.py": "b3cd91491fc25118062c278d34256dab097058f2021daf6e90628f9837cb489a",
+    "agentcheck/calendar_experiment.py": "2b1e53297890df557bf3408d671efb6ee732180a4b21fcc7602497f41086d3fe",
+    "agentcheck/calendar_host.py": "2ce893f11461c2c31057bfb1cb53a6eee6f716838896fe6e872179bccf8c9eb7",
+    "agentcheck/calendar_tools.py": "c1fd5beeb80675eaa2d328570c170ade5870fb9e66c3fb20da65dfa646f17dba",
+    "agentcheck/calendar_view.html": "bcfda8bf77957c4549cf16ad4fd2080a83ac0b5f608b66e93cc0cdfc32c2dcd8",
+    "agentcheck/cli.py": "e4e711cfcacc7fe8f00df0b0a2c647e252822ad4697b3a5e8332a39701d14253",
+    "agentcheck/commands/__init__.py": "27bad490dcdb364caf578c42ae56b38f18ed173976841fef080881330a2ba97c",
+    "agentcheck/commands/calendar.py": "d2d79aecb37db56c2a62cf75f2f2de8eb3311a49289b1ec846febb2f3c5ca9f2",
+    "agentcheck/commands/research.py": "25a590e9a21ad697d79a40c7fe9ef9fe7618e509dbacda3a3635dda56ae865e5",
+    "agentcheck/coverage.py": "14a03f05c990716f196c9da1b481f46d63f4a2a5e182119895285a9750aa38ab",
+    "agentcheck/dashboard.py": "9c38ffb9f74ac7a3a04f11abcc973a46512240eba33c064615ba254cf60c87c3",
+    "agentcheck/data/calendar_replay_a.json": "e75f16fafe21ad8158de4c94a5dfb9e49c7512dd4a444994acad84da70636b09",
+    "agentcheck/evidence.py": "48974e78d58437e8a044a6bf70f49254839503e1a7674337eefc70f923e64477",
+    "agentcheck/io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+    "agentcheck/metrics.py": "aab62d2dbd574cf951ef36462284cad3655fe20668e122a50478bd570223e4bc",
+    "agentcheck/mutations.py": "40b0c9999801e2617c62e06d50058b678288599ce08298cc96d212abbc14ffdd",
+    "agentcheck/reference_audit.py": "7a099b567a73d79e8a70ca6fbae902380c586462ec20e383ee18a3edd981f378",
+    "agentcheck/rescore.py": "6f501f9f3350a723aefa9c3cfe57cda70ab7996d5e6c242237255bd71aa9d4b5",
+    "agentcheck/runner.py": "0ed82c0932014b27b1db7b3c9af87d902facd268b4a7a41ce51920f4c720c9e3",
+    "pyproject.toml": "79eeeb92fa945bc8cb6d0fa3e81f15e9ae30a5afd063ada723e2847934d6a607"
+  },
+  "wheel_sha256": "659bdc22529cec54c02b050ad0bf6fc86d215551ed7ca79de1b19bcccb3285bd",
+  "review_sha256": "80369fea87fe30312d13df6703ce4b96238f1cdf314337f4cde538e03ae332e7",
+  "representative_case_sha256": "b49d4a66885c44d6086a4cab9c53dace584d93ab84b65683ea2c42caa1cc43c8"
+}

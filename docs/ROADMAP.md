@@ -1,5 +1,9 @@
 # Roadmap
 
+The local0.2.0a5 recheck-origin correction supersedes the organization handoff. See RECHECK_REVIEW_FD8D53B.zh-CN.md. Preserve the captured operation, decline unsupported recapture, expose host capabilities and distinguish new simulations; do not normalize external tool/context into a PASS. Date/timezone labels are complete. No native/model/domain expansion or automatic push is authorized.
+
+The next real gate remains one authorized developer using an existing confirmation/capture workflow, compared with ordinary rule alerts. Actual task location, retry interpretation, handling choices, first blockers and time must be observed rather than generated. Routine artifacts belong in CI/local ignored output; durable Git evidence stays compact.
+
 Repository organization is complete on0.2.0a4 (publication separately authorized by the user on2026-12-26): README/architecture/contribution docs first, then unchanged-rule package and lazy CLI extraction. See REPOSITORY_UPDATE.zh-CN.md. Do not treat organization or added boundary tests as expanded detection coverage. No automatic publication authorized.
 
 The next guide-specific check is a developer unfamiliar with research reports integrating an existing scheduling flow: identify latest confirmation, capture actual tool parameters, and explain why no history still permits detecting a time difference. Record the first actual point of confusion. No such external observation has occurred; do not fabricate a result or restart model/domain expansion.

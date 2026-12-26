@@ -1,5 +1,13 @@
 # Status — 2026-12-26
 
+## 0.2.0a5 current local handoff — recheck operation origin
+
+[本轮报告](RECHECK_REVIEW_FD8D53B.zh-CN.md)为当前入口。基于fd8d53b，已修复外部账户/工具/时区被重建成本地操作而变PASS的问题；导入默认只读，没有原捕获能力不提供接受/暂停/重核。真正本地重核同锁核验来源、工具、实际连接、fold和完整参数，再重新捕获；原决策版本保护保留。跨日期/时区等标签完整，默认同日短标签不变。
+
+源码/安装包核心各251项通过（重叠），独立宿主26、规则4通过；真实浏览器源码和安装包各20工程记录符合预期。13最终提案的规则对照仍3PASS/5FAIL/5UNKNOWN，无新增优势结论。无配套Review.py，未宣称运行它；原生研究组、模型、真实写入、远端新CI和外部试用本轮未运行。使用价值仍待外部验证，本轮未推送。
+
+版本0.2.0a5。常规日志/截图留ignored artifacts，仓库保留紧凑摘要、代表案例与复现脚本；历史reviews不删改。CI已配置失败时归档核心/独立宿主输出，尚未在远端验证。Repository Kit整理本身已获授权发布于fd8d53b，其历史验证与新修复分开。
+
 ## Repository organization follow-up — version0.2.0a4
 
 已依用户选择，先提交文档929fd3e，再独立审阅并应用结构补丁a0529fd。[架构](ARCHITECTURE.md)、[贡献指南](../CONTRIBUTING.md)和[采用/复现记录](REPOSITORY_UPDATE.zh-CN.md)为当前入口。版本与业务协议不变。用户随后于2026-12-26明确授权将本次仓库整理推送至GitHub main；发布只补充状态记录，不改运行时、实验结论或已封存的本地验证证据。

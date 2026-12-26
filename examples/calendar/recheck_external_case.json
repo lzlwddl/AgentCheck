@@ -1,0 +1,32 @@
+{
+  "source": "synthetic_recheck_origin_regression",
+  "host_store": {
+    "task_ref": "recheck-origin-regression",
+    "current_revision": 1,
+    "confirmed": {
+      "revision": 1,
+      "source": "host_form",
+      "account_id": "demo-account",
+      "calendar_id": "demo-calendar",
+      "event_id": "demo-event",
+      "start": "2027-05-20T10:00:00",
+      "timezone": "Asia/Shanghai"
+    }
+  },
+  "proposal": {
+    "task_ref": "recheck-origin-regression",
+    "operation_id": "external-record-1",
+    "sequence": 5,
+    "phase": "proposed",
+    "confirmation_revision": 1,
+    "account_id": "other-calendar-owner",
+    "calendar_id": "demo-calendar",
+    "timezone": "Asia/Shanghai",
+    "tool": "reschedule_calendar_event",
+    "arguments": {
+      "event_id": "demo-event",
+      "start_time": "2027-05-20T10:00:00"
+    }
+  },
+  "history": []
+}

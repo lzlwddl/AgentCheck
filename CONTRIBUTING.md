@@ -21,7 +21,8 @@ Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。部分前�
 | --- | --- | --- |
 | 时间、身份、确认版本 | [API](docs/CALENDAR_API.md) | `python -m unittest discover -s tests -p "test_calendar_check.py"` |
 | 预检回执及解释 | [回执用例](tests/test_calendar_receipts_p1d.py) | `python -m unittest discover -s tests -p "test_calendar_receipts*.py"` |
-| 页面决定和重新核对 | [宿主](agentcheck/calendar_host.py) | `python -m unittest discover -s tests -p "test_calendar_decision*.py"` |
+| 页面决定与确认版本 | [宿主](agentcheck/calendar_host.py) | `python -m unittest discover -s tests -p "test_calendar_decision*.py"` |
+| 重核来源与执行连接 | [来源回归](tests/test_calendar_recheck_origin.py) | `python -m unittest discover -s tests -p "test_calendar_recheck*.py"` |
 | 适配已有业务应用 | [独立预约应用](examples/appointment_assistant/README.md) | 进入 `examples/appointment_assistant`，执行 `python -m unittest discover -s tests` |
 | 研究任务和原生评分 | [研究指南](docs/RESEARCH_GUIDE.md) · [适配协议](docs/ADAPTER_CONTRACT.md) | 备齐原生环境后执行 `python scripts/run_checks.py --group research` |
 

@@ -73,3 +73,15 @@ python scripts/validate_p1d_browser.py --host-python PATH_TO_INSTALLED_PYTHON --
 ```
 
 真实Chromium脚本还会只读渲染独立宿主的解释变体，明确区分它与实际调用捕获检查。需先安装Playwright与Chromium，可沿用自己已有的浏览器依赖。评审文档提及的`AgentCheck_P1d_Checks.py`未在本轮提供；上述自行编写的回归不冒充其7项结果。[P1d复现](P1D_REPRODUCTION.zh-CN.md)列出实际已运行/未运行分组；配置CI不等于远端CI通过。
+
+## 0.2.0a5 重核回归与日志归档
+
+```bash
+python scripts/run_checks.py --group core
+python scripts/validate_recheck_review.py --repo . --out artifacts/new-recheck-source
+python scripts/validate_recheck_review.py --repo . --installed-python PATH_TO_INSTALLED_PYTHON --out artifacts/new-recheck-installed
+```
+
+浏览器脚本需Playwright/Chromium及回环监听权限。它是按评审另写的开发回归，不是未收到的`AgentCheck_Recheck_Review.py`。`--baseline`在隔离归档中复现fd8d53b；两条正常流程、六个问题场景按桌面/手机分别记录，另两个本地日期/时区按钮场景单列，不当新增研究样本。输出目录必须新建，默认常规日志、快照、截图留在已忽略的`artifacts/`，本轮不再批量写入reviews。
+
+核心CI和独立应用CI配置为即使失败也归档其合成测试日志/JSON报告，保留14天；管道启用pipefail，不因tee掩盖测试失败。使用官方[upload-artifact说明](https://github.com/actions/upload-artifact)的v7入口。当前工作流未触发或验证新的远端运行；配置归档不表示已经上传产物。真实浏览器截图目前由上述本地脚本生成，需要CI运行它时才会有远端截图。长期Git材料只保留代表性案例、复现脚本、紧凑验证摘要与必要研究证据，历史封存不删不改。

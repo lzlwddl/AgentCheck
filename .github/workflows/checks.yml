@@ -17,7 +17,20 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
-      - run: python scripts/run_checks.py --group core --installed --report artifacts/ci-core.json
+      - name: Run installed core checks
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          python scripts/run_checks.py --group core --installed --report artifacts/ci-core.json 2>&1 | tee artifacts/ci-core.log
+      - name: Retain core check output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: core-${{ matrix.python }}-${{ github.run_attempt }}
+          path: artifacts/ci-core.*
+          retention-days: 14
+          if-no-files-found: warn
   independent-host:
     runs-on: ubuntu-latest
     steps:
@@ -27,7 +40,17 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install .
       - name: Run a separate copy against the installed package
+        shell: bash
         run: |
+          set -o pipefail
           cp -R examples/appointment_assistant "$RUNNER_TEMP/appointment-assistant"
           cd "$RUNNER_TEMP/appointment-assistant"
-          python -m unittest discover -s tests -v
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/appointment-tests.log"
+      - name: Retain independent host check output
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: independent-host-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/appointment-tests.log
+          retention-days: 14
+          if-no-files-found: warn

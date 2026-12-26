@@ -60,6 +60,8 @@ print(result["diffs"][0]["reason"])
 - **待提交操作** `proposal` 来自工具调用点，包含实际执行身份与完整参数。
 - **预检历史** `history` 包含每次尝试的参数和日历返回的结果。
 
+`--input` 导入的记录只读；重核须由原宿主重新捕获同一工具、执行身份、时区与完整参数。页面中的“新模拟”会开始另一次本地模拟，不会把外部操作换成本地操作后当作通过。
+
 [完整接入示例](examples/appointment_assistant/README.md) · [字段说明](docs/CALENDAR_API.md) · [同一笔改期，三种回执结果](docs/ARCHITECTURE.md#从一次调用读懂框架)
 
 ## 从哪里开始读代码

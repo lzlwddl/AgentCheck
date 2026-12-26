@@ -54,3 +54,15 @@ result = check_calendar(host_store, captured_proposal, host_captured_history)
 内置宿主snapshot增加不透明`decision_version`。接受、保留与重新核对沿用原URL，但请求须为`{"decision_version": "页面看到的值"}`。Python调用分别为`accept_proposal(user_token, version)`、`keep_requirement(version)`、`recheck_current(version)`。原空对象或无版本调用安全拒绝，不能为兼容继续处理未见操作。显式确认表单仍提交用户实际看到的对象和时间。
 
 宿主在同一把锁内检查版本并执行动作；完整提案、确认、阶段变化及重新开始同名操作都会使旧版本失效。HTTP409带当前snapshot，页面仅刷新差异并提示重新核实，不能自动重发原决定。新确认后旧提案仍须重新核对。独立预约宿主采用自己的版本与锁，复用同一核心判断。这是本地交互完整性修复，不是实际写入时的竞态保护或外部身份认证。
+
+## 0.2.0a5：重核操作来源
+
+`check_calendar`接口和schema2判定不变。来源与动作由各宿主控制，不能从输入JSON的`source`自称本地来获得执行能力。内置宿主snapshot新增`operation_source`及`capabilities`中的`can_confirm`、`can_accept_proposal`、`can_keep_requirement`、`can_recheck_current`、`can_run_simulation`、`can_capture_proposal`、`read_only`与`recheck_unavailable_reason`。页面按显式能力呈现，不从有参数或有用户会话推断可以重核。
+
+`CalendarHost(fixture)`默认只读导入；可信本地宿主可显式使用`local=True`管理自己的确认，但重核、接受与暂停还需要本地工具实际捕获的来源证明。默认无`--input`演示会启动这种捕获。`--input`及`receive_proposal`得到的记录只读；开发者仍可核对另一份外部记录，不能在这里给它换成本地工具或确认版本。原JSON输入和原生历史均不改写。`serve_calendar(fixture_dict)`也默认只读；`serve_calendar()`仍启动正常可操作的演示。旧Python调用若要演示交互，可显式创建`host=CalendarHost(fixture,local=True)`，再`host.run_flow("B")`和`serve_calendar(host)`；这是新的本地模拟，不是对导入记录的重核。
+
+重核仍提交页面`decision_version`；校验在同锁内完成。本地工具验证原记录与当前连接，完整保留tool、account_id、calendar_id、timezone、fold及arguments，再真正重新捕获，产生新的操作ID/序号/当前确认引用。参数比较保留JSON类型，不将true与1或浮点序号与整数混作同一记录。外部记录或来源/连接变化时拒绝且不改业务状态；400的`recheck_unavailable`携带当前snapshot供页面刷新能力，陈旧决定仍为409。
+
+独立预约示例保留自己的`caps`与捕获证明，使用原业务函数和连接；`ExecutionConnection.fold`可选，调用参数中的未知fold字段仍按完整参数保留，不被吞掉。内置本地确认可显式携带fold；普通缺少歧义依据的时间继续拒绝。
+
+页面跨日显示日期、跨年显示年份，跨时区给出两侧时区，offset/fold或秒数不同时不压成两个相同HH:MM。同日同区且无需进一步区分时保持短按钮。仍不执行真实日历写入。

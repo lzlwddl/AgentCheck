@@ -1,5 +1,11 @@
 # Experiments
 
+## fd8d53b recheck review — local0.2.0a5
+
+Reproduced3false improvements: external account FAIL→PASS, unsupported tool UNKNOWN→PASS and Tokyo FAIL→PASS after recapture through demo connection; imported example also accepted then lacked tools. Imported/external records now remain read-only and unchanged on rejection; true local recapture preserves original tool/context/fold/fullargs, not only confirmation revision. No core business/scoring rule changed.
+
+Own scripts/validate_recheck_review.py (supplied review's named script absent) runs same baseline/source/installed cases. Baseline2controls+6defects per viewport, plus2local-label controls; source/installed each20records pass. Final outputs in ignored artifacts/recheck_fd8d53b_20261226/*_final_v2; prior interpreter-path failure and earlier builds retained, never pooled. Core251source/installed overlap, own-host26 and baseline4 pass. Same13final comparison stays3/5/5 for both systems. Compact checked-in summary: docs/evidence/recheck_fd8d53b_20261226.json. No native research, new models, real writes, new remoteCI or human trial this round; old experiments and reviews untouched.
+
 ## Repository Kit organization validation (no new collection)
 
 Based on published26e2c10;01-docs committed929fd3e before02-structure/a0529fd. Version remains0.2.0a4, outputs unchanged. reviews/repository_kit_20261226 records supplied archive/patch hashes,827expected-tree byte equality,13AST-equivalent checker functions, fixed41existing inputs (13final,12receipt,16legacy) with full-result equality and no input mutation. They are regression inputs, not new observations. Source and installed core each231/0skip overlap; independent installed own-host18, native research57/0skip, baseline4 pass.

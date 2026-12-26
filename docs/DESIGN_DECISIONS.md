@@ -1,5 +1,10 @@
 # Design decisions
 
+- 0.2.0a5 treats recheck as a host-owned recapture of the same operation, never reconstruction with demo defaults. Imported JSON and manual external captures are read-only; capabilities are backend facts, not inferred from source text, session presence or available arguments.
+- Keep atomic decision versions, independently verify complete captured records and current execution context, retain fold and unknown kwargs, and compare JSON types exactly. A new operationID/revision must result from the original tool capture; unsupported recapture refuses without changing state. Explicit simulation is separately labeled.
+- User decisions include date/year/timezone/offset/fold/seconds when needed to disambiguate; ordinary same-day/same-zone labels stay short. Public check_calendar/schema2 stays unchanged.
+- Preserve historical evidence, but stop adding routine screenshot/log bundles to Git. Use ignored local output and configured CI artifacts; commit representative fixtures, reproduction drivers, compact verified summaries and necessary long-lived research evidence. Configuration is not evidence that remote CI or external users ran.
+
 - Adopt the supplied Repository Kit in two reviewable steps: document current behavior first, then move unchanged implementation. Keep version0.2.0a4 because no business protocol changed; commits identify the organization change explicitly.
 - Keep calendar_check as public facade; internal rules own time/identity/version and receipts own binding/conflict/retry. CLI entry registers calendar/research handlers without eager research execution imports. Keep source-root python -m agentcheck, old command arguments and actual workspace defaults; help wording/order may improve.
 - Include extracted checker files in future collector/export/browser provenance. Preserve old snapshots and reports. Verify exact fixed outputs, import boundaries, package discovery and full expected-tree equality rather than inferring safety from moving text alone.

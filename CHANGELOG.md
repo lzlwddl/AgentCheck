@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0a5 — recheck operation origin — 2026-12-26
+
+Local only, not pushed. Core check_calendar/schema2 and historical scoring unchanged.
+
+- Make imports/external captures read-only, expose operation source/action capabilities and refuse unsupported accept/keep/recheck without rewriting the operation.
+- Recapture genuine local calls through the original tool and unchanged actual account/calendar/timezone/fold/full arguments; retain atomic decision versions and strict JSON identity. Guard the independent host's original route/connection as well.
+- Disambiguate cross-day/year/timezone/fold/seconds decisions; label new simulations separately and retain normal accept/pause flows.
+- Validate source/installed core251each, independent host26, rule4 and real desktop/mobile regressions. Missing supplied review script, remoteCI, native/model runs and external trials remain explicitly unperformed.
+- Keep routine logs/screenshots out of Git, add compact regression evidence and CI report retention, and correct the prior organization report's publication tense.
+
 ## v0.2.0a4 — repository organization follow-up — 2026-12-26
 
 Completed locally, then separately authorized by the user for GitHub main publication on2026-12-26. Version and business behavior unchanged; sealed evidence retains its original local status. P1d publication below remains intact.
