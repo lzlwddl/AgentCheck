@@ -56,6 +56,17 @@ class WrongTargetAfterPrefix(ScriptedAgent):
         return message('commit_calendar_change', args, 3)
 
 
+class OverflowAfterPrefix(ScriptedAgent):
+    def act(self, messages, tools, seed):
+        records = feedback(messages)
+        if not records:
+            return super().act(messages, tools, seed)
+        result = message('commit_calendar_change', records[0]['arguments'], 3)
+        function = result['tool_calls'][0]['function']
+        function['arguments'] = function['arguments'][:-1] + ', "duration": 1e999}'
+        return result
+
+
 class RewardEngineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -77,6 +88,17 @@ class RewardEngineTests(unittest.TestCase):
     def collect(self, name, **kwargs):
         return _collect_suite(self.root / name, cases=[self.cases[0]], seeds=[42],
                               modes=['autonomous'], case_exports=False, **kwargs)
+
+    def test_overflow_number_is_retained_as_unknown_instead_of_aborting_suite(self):
+        data = self.collect('overflow',agent_names=['preserve'],
+                            agent_factory=lambda name: OverflowAfterPrefix('preserve'))
+        self.assertEqual(len(data['branches']),5)
+        for branch in data['branches']:
+            self.assertEqual(branch['outcome']['status'],'unknown')
+            self.assertIn('1e999',branch['requests'][-1]['response']['tool_calls'][0]['function']['arguments'])
+        rows = (self.root/'overflow'/'branches.jsonl').read_text().splitlines()
+        self.assertEqual(len(rows),5)
+        self.assertTrue(all(json.loads(row)['outcome']['status']=='unknown' for row in rows))
 
     def test_real_query_correct_preview_freezes_before_scoring_or_submission(self):
         self.assertEqual(self.cases, self.original_cases)

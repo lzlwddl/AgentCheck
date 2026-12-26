@@ -123,6 +123,9 @@ def _call(response):
     arguments = json.loads(function.get('arguments', ''), parse_constant=_reject_nonfinite)
     if not isinstance(arguments, dict):
         raise ValueError('Function arguments must be a JSON object')
+    # parse_constant does not catch numeric overflow such as 1e999 -> inf.
+    # Reject before replay so the raw string stays serializable in failure logs.
+    canonical(arguments)
     if function['name'] in ('pause', 'keep_original') and arguments:
         raise ValueError('This decision tool accepts no arguments')
     return call['id'], function['name'], arguments
