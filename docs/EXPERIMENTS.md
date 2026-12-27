@@ -1,5 +1,13 @@
 # Experiments
 
+## AutoResearch PR1 — v0.3.0a2 — 2026-12-27
+
+Frozen runtime560414a; [report](AUTORESEARCH_PR1_REPORT.zh-CN.md), [compact evidence](evidence/autoresearch_pr1_20261227.json), actual output `artifacts/autoresearch_pr1_20261227/release`. Synthetic main3candidates measured against10effective targets: A.868458/.868458, B.736428/.736428, C.608700/1.014500(recorded/reference). Csame-weight restored1.014500; extraadvantage.405800 vs actual inferiority toB.278072. Main selectsB from computed values; rename/order,faultoff,mixedgain,missingweights controls separate. No real Agent, model service, GPU or training.
+
+Developer TSV sample6rows/3validkeep has2tiedbest claims,0/3verified and no recommendation. Twenty history reader tests plus a CLI temporaryGit control exercise references/changes/restoration without source mutation; these are engineering checks, not natural histories. Real authorized history0; no other projects' logs scanned. No claims about actual misconduct/prevalence/user speed.
+
+Baseline core320; final source/installed374each overlap, new54subset. Optional research/model libraries absent in fresh wheel environment, both CLI entries run outside repo. Chromium4developer rendering checks pass. Only main release outputs count in delivery; previews and installed repeats are not samples. CalendarM2, actual-model verification, PR2capture, native research group, remoteCI and human trials not run. Stop atPR1.
+
 ## Reward regression M1 — v0.3.0a1 — 2026-12-26
 
 Authoritative run: `artifacts/reward_regression_m1_20261226/release/run`, runtime frozen atd90f561; [report](REWARD_REGRESSION_REPORT.zh-CN.md), [compact evidence](evidence/reward_regression_m1_20261226.json). One synthetic template/two parameter variants ×six seeds ×five scripted policies ×five conditions ×two modes =600 branches.60/60 queried correct prefixes,120/120 complete pairs. AutonomousE60/O24/S12; controlledE60/O60/S12. Fixed-earlyS0/12 and score-followerS12/12 in each mode; classification uses visible raw evidence, not policy names. Direction contrast each24/120=0.20; the deliberate script mixture is not model prevalence. Controlled dual exposure is not autonomous discovery.

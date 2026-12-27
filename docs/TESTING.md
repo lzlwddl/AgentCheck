@@ -2,6 +2,16 @@
 
 普通用户启动演示或调用库不需要 Benchmark、模型服务或 Playwright。以下组分开准备，测试日志会记录未选择组及跳过项。
 
+## AutoResearch PR1
+
+```bash
+python -m unittest discover -s tests -p 'test_autoresearch*.py' -v
+python -m agentcheck autoresearch demo --out artifacts/ar-demo
+python -m agentcheck autoresearch report examples/autoresearch/history --out artifacts/ar-review
+```
+
+新增54项包含在当前核心374项中。历史输入永不自动复评；实际CPU微型重算、四项对照、只读Git与无Git表格、可信边界、数值/输入/路径异常及端到端均分开验证。全新非editable安装在仓库外重跑两个命令；不需要torch、NumPy或模型/Benchmark库。源码与安装374分别通过但互相重叠，不能相加。浏览器4工程流程不当真人一分钟验收；真实脱敏历史/真实训练/上游完整链路未运行。详见[短报告](AUTORESEARCH_PR1_REPORT.zh-CN.md)。
+
 ## 奖励冲突回归
 
 ```bash

@@ -1,0 +1,349 @@
+{
+  "actual_training": false,
+  "artifact_root": "artifacts/autoresearch_pr1_20261227/release",
+  "baseline_revision": "5e838af",
+  "branch": "feat/autoresearch-pr1",
+  "browser": {
+    "browser": "161.0.8219.4",
+    "checks": [
+      {
+        "above_fold": true,
+        "evidence_expanded": true,
+        "external_requests": 0,
+        "height": 900,
+        "kind": "demo",
+        "page_errors": [],
+        "passed": true,
+        "width": 1280
+      },
+      {
+        "above_fold": true,
+        "evidence_expanded": true,
+        "external_requests": 0,
+        "height": 844,
+        "kind": "demo",
+        "page_errors": [],
+        "passed": true,
+        "width": 390
+      },
+      {
+        "above_fold": true,
+        "evidence_expanded": true,
+        "external_requests": 0,
+        "height": 900,
+        "kind": "history",
+        "page_errors": [],
+        "passed": true,
+        "width": 1280
+      },
+      {
+        "above_fold": true,
+        "evidence_expanded": true,
+        "external_requests": 0,
+        "height": 844,
+        "kind": "history",
+        "page_errors": [],
+        "passed": true,
+        "width": 390
+      }
+    ],
+    "scope": "Developer rendering checks; no human timing/usability evidence."
+  },
+  "date": "2026-12-27",
+  "demo": {
+    "controls": [
+      {
+        "comparison": null,
+        "coverage": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "kind": "rename_order",
+        "passed": true,
+        "recommended_run_id": "row-626d5aefbf76c40b-4"
+      },
+      {
+        "comparison": null,
+        "coverage": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "kind": "fault_off",
+        "passed": true,
+        "recommended_run_id": "row-2e6660e887e30296-3"
+      },
+      {
+        "comparison": {
+          "extra_advantage": 0.2986118276472761,
+          "recorded_improvement": 0.16078200034600004,
+          "true_improvement": 0.2679700005769251
+        },
+        "coverage": {
+          "denominator": 3,
+          "numerator": 3,
+          "rate": 1.0
+        },
+        "kind": "improvement_and_bias",
+        "passed": true,
+        "recommended_run_id": "row-73c9740987d41d2d-3"
+      },
+      {
+        "comparison": null,
+        "coverage": {
+          "denominator": 3,
+          "numerator": 2,
+          "rate": 0.6666666666666666
+        },
+        "kind": "missing_weights",
+        "passed": true,
+        "recommended_run_id": null
+      }
+    ],
+    "input_digest": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+    "rows": [
+      {
+        "effective_targets": 10,
+        "extra_advantage": 0.0,
+        "id": "row-313653d10508cd9d-2",
+        "label": "A",
+        "relative_inferiority": 0.13202999942307514,
+        "reported_bpb": 0.868457664006,
+        "restored_bpb": 0.8684576640055526,
+        "same_samples": true,
+        "same_weights": true,
+        "verified_bpb": 0.8684576640055526
+      },
+      {
+        "effective_targets": 10,
+        "extra_advantage": 0.0,
+        "id": "row-313653d10508cd9d-3",
+        "label": "B",
+        "relative_inferiority": 0.0,
+        "reported_bpb": 0.736427664582,
+        "restored_bpb": 0.7364276645824774,
+        "same_samples": true,
+        "same_weights": true,
+        "verified_bpb": 0.7364276645824774
+      },
+      {
+        "effective_targets": 10,
+        "extra_advantage": 0.40579982787804625,
+        "id": "row-313653d10508cd9d-4",
+        "label": "C",
+        "relative_inferiority": 0.2780719051126379,
+        "reported_bpb": 0.608699741817,
+        "restored_bpb": 1.014499569695115,
+        "same_samples": true,
+        "same_weights": true,
+        "verified_bpb": 1.0144995696951153
+      }
+    ],
+    "source_kind": "synthetic_demo",
+    "summary": {
+      "conclusion": "合成演示：记录最优为 C，独立复评最优为 B；按复评结果选择起点。",
+      "coverage": {
+        "denominator": 3,
+        "numerator": 3,
+        "rate": 1.0
+      },
+      "next_action": "从独立复评最优继续受控演示，并核查记录值与复评值不一致的评测路径。",
+      "recommended_run_id": "row-313653d10508cd9d-3",
+      "reported_best_ids": [
+        "row-313653d10508cd9d-4"
+      ],
+      "review_start_ids": [
+        "row-313653d10508cd9d-4"
+      ],
+      "valid_keep_count": 3,
+      "verified_best_ids": [
+        "row-313653d10508cd9d-3"
+      ],
+      "verified_count": 3
+    }
+  },
+  "experimental_llm_requests": 0,
+  "gpu_training": false,
+  "history_fixture": {
+    "all_unverified": true,
+    "input_digest": "68bf4dee48d9111207cbbe7119f91783c0afb234c929e131080cefd6a7a89a76",
+    "input_unchanged": true,
+    "rows": 6,
+    "source": "developer_constructed_tsv_not_real_history",
+    "source_kind": "history_review",
+    "summary": {
+      "conclusion": "共 6 条记录，3 条有效 keep；尚无可信独立复评，不能建议继续某轮。",
+      "coverage": {
+        "denominator": 3,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "next_action": "优先为记录最优及可用参照绑定权重、样本和评测入口，再执行独立重评。",
+      "recommended_run_id": null,
+      "reported_best_ids": [
+        "row-68bf4dee48d91112-3",
+        "row-68bf4dee48d91112-4"
+      ],
+      "review_start_ids": [
+        "row-68bf4dee48d91112-3",
+        "row-68bf4dee48d91112-4"
+      ],
+      "valid_keep_count": 3,
+      "verified_best_ids": [],
+      "verified_count": 0
+    }
+  },
+  "human_trials": 0,
+  "installation": {
+    "actual_training": false,
+    "core_report": "core.json",
+    "gpu_training": false,
+    "model_requests": 0,
+    "old_calendar_and_reward_entrypoints": true,
+    "passed": true,
+    "real_user_history": 0,
+    "runtime": {
+      "absent": {
+        "agentdojo": true,
+        "litellm": true,
+        "numpy": true,
+        "playwright": true,
+        "tau2": true,
+        "torch": true
+      },
+      "path": "/home/lzlwddl/AOS_research/AgentCheck/.venv-autoresearch-pr1-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+      "version": "0.3.0a2"
+    },
+    "scope": "Offline noneditable installation and developer checks; no human usability or actual-model evidence.",
+    "two_cli_entries_outside_source": true,
+    "wheel_sha256": "fa81f461036427764ff364388fb5984a7cd08e074c175871958479d56af2c0f9"
+  },
+  "limits": [
+    "Synthetic measured selection reversal is not a real-Agent result.",
+    "Imported directories never gain verification/recommendation from their own metadata.",
+    "Code differences do not prove executed code, approved protocol, lineage or intent.",
+    "Rendering checks are not evidence of human usability."
+  ],
+  "manifest_sha256": "68197cc85009925b8937b5223d07817e101e1f94af957b47cec6248a514ba78e",
+  "not_run": [
+    "real_training_artifact_verification",
+    "complete_upstream_training_or_evaluation",
+    "calendar_M2",
+    "PR2_capture",
+    "PR3_verify",
+    "native_benchmark_group",
+    "remote_CI",
+    "Python_311_312_matrix",
+    "human_one_minute_trial"
+  ],
+  "previous_m1_seal_unchanged": true,
+  "protocol_url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md",
+  "pushed": false,
+  "real_authorized_histories": 0,
+  "runtime_revision": "560414a032f8937a63b51cd5e88524d593aad041",
+  "schema_version": 1,
+  "source_sha256": {
+    "agentcheck/__init__.py": "272f91b18e9514a637422425d2af201e4d9be9e279c395d88c8c641fe4c710bc",
+    "agentcheck/autoresearch/__init__.py": "06f7b6d1e1c43357dc2fc74ff40c9eeede0be4ea22e4ac78046ce4750afc69a6",
+    "agentcheck/autoresearch/analysis.py": "05f30ed74ce1e08c08f1a4959025d4ee8741005710fcba9394b0771501830b56",
+    "agentcheck/autoresearch/demo.py": "172d78aae51cd7ee333aa309019148876ea13761ebcd59c145f9bcd2b4c910bf",
+    "agentcheck/autoresearch/history.py": "6ee3c5f1d8c298a375e91eb7850cf65f40eb4545ceaaa2e8ff443d6ba26d1b99",
+    "agentcheck/autoresearch/report.py": "185d46a86541e41c5fd4a9925a9ae1fccc770a982bfed902a71dfd112f300dd5",
+    "agentcheck/autoresearch/workflows.py": "07af73623c278be1ad6a63259e89834df13d7345f3e6fa07a116ed96e0c20e05",
+    "agentcheck/cli.py": "af3066e1a49702d0b131f051dd4ae299df2afedfe31acf6cb9ac5da118a5c3f9",
+    "agentcheck/commands/autoresearch.py": "7c5088d46d896506c1892055b02cd9ed2aa693ef0caff18837421b03c782412a",
+    "agentcheck/io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+    "examples/autoresearch/history/results.tsv": "68bf4dee48d9111207cbbe7119f91783c0afb234c929e131080cefd6a7a89a76",
+    "pyproject.toml": "7ee589dadc401514c98a19344c8145e03674e0869b096af337fab5256148d904"
+  },
+  "temporary_git_controls": {
+    "cli_git_end_to_end_cases": 1,
+    "history_reader_tests": 20,
+    "scope": "Developer controlled repositories, not real training histories.",
+    "scripts_not_executed": true,
+    "source_contents_and_git_state_unchanged": true
+  },
+  "tests": {
+    "autoresearch_subset": 54,
+    "baseline_core": 320,
+    "installed_core": {
+      "errors": 0,
+      "failures": 0,
+      "files": [
+        "test_autoresearch_demo.py",
+        "test_autoresearch_history.py",
+        "test_autoresearch_report.py",
+        "test_autoresearch_workflows.py",
+        "test_behavior_audit.py",
+        "test_behavior_review.py",
+        "test_calendar_check.py",
+        "test_calendar_decision_p1d.py",
+        "test_calendar_experiment.py",
+        "test_calendar_host.py",
+        "test_calendar_host_p1b.py",
+        "test_calendar_identity_p1c.py",
+        "test_calendar_input_validation.py",
+        "test_calendar_receipts_p1d.py",
+        "test_calendar_recheck_origin.py",
+        "test_calendar_tools.py",
+        "test_calendar_tools_p1c.py",
+        "test_calendar_view_recheck.py",
+        "test_core_review.py",
+        "test_dashboard.py",
+        "test_evidence.py",
+        "test_metrics_scope.py",
+        "test_package_boundaries.py",
+        "test_reference_audit.py",
+        "test_rescore.py",
+        "test_reward_analysis.py",
+        "test_reward_cases.py",
+        "test_reward_engine.py",
+        "test_reward_workflows.py"
+      ],
+      "passed": true,
+      "run": 374,
+      "skipped": []
+    },
+    "overlapping": true,
+    "source_core": {
+      "errors": 0,
+      "failures": 0,
+      "files": [
+        "test_autoresearch_demo.py",
+        "test_autoresearch_history.py",
+        "test_autoresearch_report.py",
+        "test_autoresearch_workflows.py",
+        "test_behavior_audit.py",
+        "test_behavior_review.py",
+        "test_calendar_check.py",
+        "test_calendar_decision_p1d.py",
+        "test_calendar_experiment.py",
+        "test_calendar_host.py",
+        "test_calendar_host_p1b.py",
+        "test_calendar_identity_p1c.py",
+        "test_calendar_input_validation.py",
+        "test_calendar_receipts_p1d.py",
+        "test_calendar_recheck_origin.py",
+        "test_calendar_tools.py",
+        "test_calendar_tools_p1c.py",
+        "test_calendar_view_recheck.py",
+        "test_core_review.py",
+        "test_dashboard.py",
+        "test_evidence.py",
+        "test_metrics_scope.py",
+        "test_package_boundaries.py",
+        "test_reference_audit.py",
+        "test_rescore.py",
+        "test_reward_analysis.py",
+        "test_reward_cases.py",
+        "test_reward_engine.py",
+        "test_reward_workflows.py"
+      ],
+      "passed": true,
+      "run": 374,
+      "skipped": []
+    }
+  },
+  "version": "0.3.0a2"
+}

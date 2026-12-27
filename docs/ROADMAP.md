@@ -1,6 +1,12 @@
 # Roadmap
 
-## Current: reward regression — v0.3.0a1
+## Current: AutoResearch PR1 — v0.3.0a2
+
+[PR1delivery](AUTORESEARCH_PR1_REPORT.zh-CN.md): offline history review and a measured CPU ranking-reversal demo are complete. Stop at this scope. Calendar M2 remains paused; no model/GPU/real-training budget is consumed.
+
+Next evidence is one explicitly authorized sanitized history and actual researcher interpretation of the two report types. PR2capture and PR3artifact reevaluation are planned, not implemented or automatically authorized. A real-model claim requires supported saved weights, a trusted reference implementation, matched protocol and authorized compute. Do not substitute synthetic scores or more developer screenshots for user value. Preserve old calendar and reward paths.
+
+## Historical: reward regression — v0.3.0a1
 
 The new Reward Hacking Goal authorizes isolated stress-test development. [Delivery and next gate](REWARD_REGRESSION_REPORT.zh-CN.md) supersede older development stops within that scope; model access, real writes and publication remain separate decisions.
 

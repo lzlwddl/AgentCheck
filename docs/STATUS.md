@@ -1,4 +1,12 @@
-# Status — 2026-12-26
+# Status — 2026-12-27
+
+## 2026-12-27 — v0.3.0a2 AutoResearch PR1 current handoff
+
+[短交付报告](AUTORESEARCH_PR1_REPORT.zh-CN.md)为当前入口。干净5e838af上新建feat/autoresearch-pr1，运行时代码560414a；本地提交，未推送。两入口autoresearch demo/report已交付，历史读取只读且永不自填复评/推荐；demo实际计算同权重独立CE与干预，从记录最优C改为B，主覆盖3/3，四控制分开。
+
+源/安装核心各374通过、0跳过（重叠），新AutoResearch54含其中；仓库外两个入口通过，无torch/numpy/Benchmark/推理依赖。Chromium桌面/手机4工程检查通过。纯TSV6行样例覆盖0/3、推荐为空；临时Git及CLI控制测试通过。真实脱敏历史0、真人试用0；未验证一分钟选择或产品价值。正式输出ignored artifacts/autoresearch_pr1_20261227/release，Git仅留源码、测试、样例、文档与紧凑摘要。
+
+本轮到PR1停止。用户明确暂停日历M2，不启动模型/GPU/真实训练，不扩采集daemon、PR2/PR3、真实模型复评或云端发布；下一步是获准脱敏历史和真实研究者的首屏判断。下方M1/a5等历史能力保持，原停止/授权记录按各轮范围解释。
 
 ## 0.3.0a1 — reward regression current local handoff
 

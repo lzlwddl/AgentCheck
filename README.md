@@ -13,6 +13,8 @@ python -m agentcheck autoresearch report examples/autoresearch/history --out art
 
 两个命令都输出可直接打开的 `report.html` 和同源 `report.json`。演示实际计算微型预测器：C的记录最好，独立重算后B最好；全页标明**合成演示 · 无真实Agent运行**。[历史阅读样例](examples/autoresearch/README.md)则只审查TSV；没有可信权重与复评入口时，复评值和推荐起点均为空，不能凭自报字段升级证据。
 
+[PR1交付报告、数值及限制](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
+
 审查已有项目，先在本包目录执行 `python -m pip install .`，然后：
 
 ```bash
