@@ -1,5 +1,9 @@
 # Status — 2026-12-27
 
+## 2026-12-27 — External review materials
+
+用户要求整理外部 Review 报告。[完整报告](EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送 `27443b1` / v0.3.0a2 为评审对象，PR1 为主体，历史 Benchmark、真实模型零结果、日历规则对照和 M1 脚本证据分别列示。只整理文档和已有证据，不改变运行时代码、不新增实验，也不声称已通过外部评审。重新核对 PR1 的12个源码摘要和release清单内105个文件，均匹配；[核对记录](evidence/external_review_20261227.json)。离线资料包位于ignored `artifacts/external_review_20261227_v1/AgentCheck_External_Review_v0.3.0a2_20261227.zip`，含报告、原PR1封存及历史紧凑资料；不包含早期研究全部原始轨迹。本次报告本地提交，尚未推送。
+
 ## 2026-12-27 — v0.3.0a2 AutoResearch PR1 current handoff
 
 本地交付后，用户于2026-12-27单独明确授权推送本次完成版本至GitHub。授权范围为origin/main的正常快进及feat/autoresearch-pr1分支，包含必要a5/M1祖先；不授权新实验、未来自动推送或版本标签。下述未推送文字是原本地交付状态，封存摘要保留当时状态，不为发布重写数据。

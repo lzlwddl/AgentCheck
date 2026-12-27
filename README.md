@@ -15,6 +15,8 @@ python -m agentcheck autoresearch report examples/autoresearch/history --out art
 
 [PR1交付报告、数值及限制](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
 
+[外部技术评审报告](docs/EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送的 `27443b1` 为基准，集中说明架构、实际证据、历史研究边界、待评审问题和复现步骤。
+
 审查已有项目，先在本包目录执行 `python -m pip install .`，然后：
 
 ```bash
