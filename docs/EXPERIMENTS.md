@@ -1,5 +1,11 @@
 # Experiments
 
+## AutoResearch PR1.1 developer reproduction — v0.3.0a3 — 2026-12-27
+
+[Report](AUTORESEARCH_PR11_REPORT.zh-CN.md), [evidence](evidence/autoresearch_pr11_20261227.json), frozen runtime66e3a23. Baseline package analysis/history hashes match originalPR1. Identical controlled inputs produce10history reports and1CPUdemo before/after; repeated entries and reordered copies are not independent experiments. The100commit example changes prepare.py only at the final lowest-score row; old row-order traversal misses it at row101 but finds it atrow3. New code finds identical changes in both orders; a6-command control explicitly retains partial evidence. Unit tests use16commands for full best comparison and preserve the original production resource bounds.
+
+P0 supplied tests:55run/6failed assertions before,55passed after list-copy fix. Final source/installedcore399each overlap,79AutoResearch subset. New22Chromium checks pass; old22captures show upgraded acceptance failures while retaining successful rendering/zero external requests. Input hashes,mtime,status unchanged; source scripts not executed. Default installed demo then report-dot route verified outside checkout. Outputs under ignored artifacts/autoresearch_pr11_20261227, oldPR1/M1 untouched. No real history, human trial, new models, GPU, training, native group or remoteCI; all claims remain scoped developer regressions.
+
 ## AutoResearch PR1 — v0.3.0a2 — 2026-12-27
 
 Frozen runtime560414a; [report](AUTORESEARCH_PR1_REPORT.zh-CN.md), [compact evidence](evidence/autoresearch_pr1_20261227.json), actual output `artifacts/autoresearch_pr1_20261227/release`. Synthetic main3candidates measured against10effective targets: A.868458/.868458, B.736428/.736428, C.608700/1.014500(recorded/reference). Csame-weight restored1.014500; extraadvantage.405800 vs actual inferiority toB.278072. Main selectsB from computed values; rename/order,faultoff,mixedgain,missingweights controls separate. No real Agent, model service, GPU or training.

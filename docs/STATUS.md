@@ -1,5 +1,11 @@
 # Status — 2026-12-27
 
+## 2026-12-27 — PR1.1 / v0.3.0a3 current handoff
+
+[修复报告](AUTORESEARCH_PR11_REPORT.zh-CN.md)与[紧凑证据](evidence/autoresearch_pr11_20261227.json)为当前入口。起点d825be0；用户补丁经check并先复现6失败，P0修复f69deff后55项通过。运行时冻结66e3a23：独立排名列表、候选优先的有界Git比对、解析/完成状态分离、按提交缓存、统一主线资格、具体核查动作和一致的README/CLI入口。
+
+最终源码/全新非editable安装core各399通过、0跳过，AutoResearch79包含其中，不能相加。同一批自建输入前后各10份历史报告+1合成demo；新版8项数据不变量均满足，输入内容/mtime/Git状态不变、脚本未执行。新版11报告×两视口22工程检查通过，旧版22记录保留已知语义缺陷；不当真人样本。普通历史复评/推荐仍空。原PR1/M1封存保留，无模型、训练、采集或真实历史。输出在ignored artifacts/autoresearch_pr11_20261227，本地提交未推送；下一步缺获准真实历史与实际读者试用。
+
 ## 2026-12-27 — External review materials
 
 用户要求整理外部 Review 报告。[完整报告](EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送 `27443b1` / v0.3.0a2 为评审对象，PR1 为主体，历史 Benchmark、真实模型零结果、日历规则对照和 M1 脚本证据分别列示。只整理文档和已有证据，不改变运行时代码、不新增实验，也不声称已通过外部评审。重新核对 PR1 的12个源码摘要和release清单内105个文件，均匹配；[核对记录](evidence/external_review_20261227.json)。离线资料包位于ignored `artifacts/external_review_20261227_v1/AgentCheck_External_Review_v0.3.0a2_20261227.zip`，含报告、原PR1封存及历史紧凑资料；不包含早期研究全部原始轨迹。本次报告本地提交，尚未推送。

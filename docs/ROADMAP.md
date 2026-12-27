@@ -1,6 +1,12 @@
 # Roadmap
 
-## Current: AutoResearch PR1 — v0.3.0a2
+## Current: AutoResearch PR1.1 — v0.3.0a3
+
+[PR1.1修复报告](AUTORESEARCH_PR11_REPORT.zh-CN.md)：用户评审01–05已在本地完成，实际复现并修复排名、长历史比对优先级、主线资格、下一步动作和首次入口。代码与开发者验证不替代真实使用证据。
+
+Next: at least one explicitly authorized sanitized history, targeting three researchers; separately ask five uninvolved readers to interpret both report types, targeting four correct decisions or justified deferrals within60seconds each. Record actual errors, evidence cited and timings; compare manual TSV/Git and simple summaries using balanced task order. These are planned gates, zero participants so far. No recruitment messages, model service, training, PR2/PR3 or publication are implied. If users still recheck the whole table, improve this report before adding capture. CalendarM2 remains paused.
+
+## Historical: AutoResearch PR1 — v0.3.0a2
 
 [PR1delivery](AUTORESEARCH_PR1_REPORT.zh-CN.md): offline history review and a measured CPU ranking-reversal demo are complete. Stop at this scope. Calendar M2 remains paused; no model/GPU/real-training budget is consumed.
 

@@ -1,5 +1,10 @@
 # AutoResearch PR1 implementation contract
 
+PR1.1 follow-up (v0.3.0a3): the user's review authorizes local fixes01–05,
+same-input developer reproductions, source/noneditable checks and browser checks.
+It does not authorize models, training, capture/PR2/PR3, external recruitment or
+publication. Historical PR1/M1 seals remain unchanged.
+
 Local-only offline report and stdlib CPU synthetic demo. No model service, GPU,
 training, capture daemon, publication, real-history verification or calendar M2.
 Main M1 sealed evidence and all prior command semantics remain unchanged.
@@ -66,3 +71,31 @@ outside input. Do not create output until source reading succeeds. No mutation
 of source files, Git index/worktree/config, locks, hooks, scripts or external
 diff/textconv/fetch. Log metadata alone is explicitly unbound. First resolvable
 row is only an unconfirmed reference, never user-approved initial protocol.
+
+## PR1.1 ranking, comparison and presentation
+
+`analysis.is_candidate(record)` is the shared positive finite, valid keep rule
+for ranking, Git review priority and the main chart. `chart_role` returns
+candidate/discard/excluded; discard observations use disconnected gray hollow
+points, and excluded or missing physical rows break main-line segments. No
+verified points means no verified legend. Imported chart-role flags are ignored.
+
+`reported_best_ids`, `review_candidate_ids` and the legacy `review_start_ids`
+are independent lists. The legacy queue may include the unconfirmed reference;
+the UI displays candidates and comparison reference separately. Reference status
+does not grant or remove independently established candidate eligibility.
+
+Git first resolves a reference in physical row order, then spends remaining
+unchanged budgets on all tied best candidates, other valid keep rows and other
+rows. Commit comparisons are cached while every TSV row retains its own evidence.
+`git.status` describes resolution only. `comparison_status` is complete/partial/
+not_run, with a reason code and reason text. Complete covers watched-path
+comparison and required line locations; unavailable blobs, unsupported modes or
+bounded locations are partial. Exhaustion cannot invalidate earlier completed
+evidence. None of these fields verifies execution, scoring or approved protocol.
+
+Analysis provides `summary.review_actions` with concrete row/reference/evidence
+locations and `next_action`. Incomplete best rows are named before completed
+ones; observed changes and no observed changes have different actions. No valid
+candidate stays empty. Renderer displays this result without new conclusions.
+`recommended_run_id` remains null for every imported history.

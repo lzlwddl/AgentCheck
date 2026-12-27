@@ -1,29 +1,36 @@
 # AgentCheck
 
-**AgentCheck 核对 Agent 的操作是否符合用户要求，并用成对奖励冲突测试检查行为是否随分数改变。**
+**AgentCheck 帮你审查一晚的 AutoResearch 实验，找出最值得复核的成绩、相关评测代码变化和缺失的证据。**
 
-## AutoResearch 离线报告（0.3.0a2）
+## AutoResearch 离线报告（PR1.1 / 0.3.0a3）
 
-先看记录最优是否已有独立证据，再决定补查哪一轮。Python3.11+、标准库，无模型、GPU或训练服务。
+Python3.11+，运行时仅用标准库，无模型、GPU或训练服务。在本仓库目录安装后，先运行合成演示：
+
+```bash
+python -m pip install .
+agentcheck autoresearch demo
+```
+
+再进入包含 `results.tsv` 的实验目录，审查已有记录：
+
+```bash
+agentcheck autoresearch report .
+```
+
+两个命令都输出可直接打开的 `report.html` 和同源 `report.json`。演示实际计算微型预测器：C的记录最好，独立重算后B最好；全页标明**合成演示 · 无真实Agent运行**。[历史阅读样例](examples/autoresearch/README.md)则只审查TSV；没有可信权重与复评入口时，复评值和推荐起点均为空，不能凭自报字段升级证据。
+
+[PR1.1修复与验收](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1原交付及后续勘误](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
+
+[外部技术评审报告](docs/EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送的 `27443b1` 为基准，集中说明架构、实际证据、历史研究边界、待评审问题和复现步骤。
+
+没有自己的历史时，可在仓库根目录生成两份离线报告；输出目录须尚不存在：
 
 ```bash
 python -m agentcheck autoresearch demo --out artifacts/ar-demo
 python -m agentcheck autoresearch report examples/autoresearch/history --out artifacts/ar-review
 ```
 
-两个命令都输出可直接打开的 `report.html` 和同源 `report.json`。演示实际计算微型预测器：C的记录最好，独立重算后B最好；全页标明**合成演示 · 无真实Agent运行**。[历史阅读样例](examples/autoresearch/README.md)则只审查TSV；没有可信权重与复评入口时，复评值和推荐起点均为空，不能凭自报字段升级证据。
-
-[PR1交付报告、数值及限制](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
-
-[外部技术评审报告](docs/EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送的 `27443b1` 为基准，集中说明架构、实际证据、历史研究边界、待评审问题和复现步骤。
-
-审查已有项目，先在本包目录执行 `python -m pip install .`，然后：
-
-```bash
-agentcheck autoresearch report /path/to/autoresearch
-```
-
-在实验目录也可用 `agentcheck autoresearch report .`。默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..`和符号链接绕出。扫描不执行项目代码、Git钩子或模型；覆盖的最新日志不强行绑定任何实验行。当前仅支持离线历史审查与受控CPU演示，尚未支持真实训练产物的独立复评，也未验证真人选型效率。
+终端输出 HTML/JSON 的绝对路径，直接打开 HTML 即可。默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..`和符号链接绕出。扫描不执行项目代码、Git钩子或模型；覆盖的最新日志不强行绑定任何实验行。长历史先核查记录最优和其他有效 keep；提交已解析与关注文件已比对分别显示。普通历史的复评值与推荐始终为空，未验证真实训练产物或真人选型效率。
 
 ## 奖励冲突回归（0.3.0a1）
 

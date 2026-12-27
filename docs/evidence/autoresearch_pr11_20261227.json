@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "version": "0.3.0a3",
+  "starting_revision": "d825be0",
+  "published_baseline": "27443b1975feeeac312d155dd2330ed39af83bb7",
+  "p0_patch_revision": "f69deff",
+  "runtime_revision": "66e3a23085d078acc1bcef4601a5e9cb31e239bb",
+  "source": "self-created developer controls, no real training or Agent execution",
+  "artifact_root": "artifacts/autoresearch_pr11_20261227",
+  "manifest_sha256": "364e4155bc2b6242cd855ee073eae873cec17bb2b7aa990e90fac4219282ad2e",
+  "source_sha256": {
+    "agentcheck/__init__.py": "58919ffab517efe8d23fae524f40528bc7ea062211ba6b013d07bebec6f36f5f",
+    "agentcheck/autoresearch/__init__.py": "06f7b6d1e1c43357dc2fc74ff40c9eeede0be4ea22e4ac78046ce4750afc69a6",
+    "agentcheck/autoresearch/analysis.py": "5d4517ad20cd00d3483beb9880fe1c06c1d3f97a3a76408627f83a49fdfdeff6",
+    "agentcheck/autoresearch/demo.py": "172d78aae51cd7ee333aa309019148876ea13761ebcd59c145f9bcd2b4c910bf",
+    "agentcheck/autoresearch/history.py": "9c3a9686d46a0c08999f63a0eda61bc5c8483f72a66e44454f8d73ca068f3c2b",
+    "agentcheck/autoresearch/report.py": "aca8fae8546957ec0415e42a674f077d3f8b420d88a322d6a899a50905328d47",
+    "agentcheck/autoresearch/workflows.py": "07af73623c278be1ad6a63259e89834df13d7345f3e6fa07a116ed96e0c20e05",
+    "agentcheck/cli.py": "0752ab340de9f20db73de186ef3ec4a91f24a32b013acc1b5af8a2d83ce47f45",
+    "agentcheck/commands/autoresearch.py": "7c5088d46d896506c1892055b02cd9ed2aa693ef0caff18837421b03c782412a",
+    "agentcheck/io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+    "examples/autoresearch/history/results.tsv": "68bf4dee48d9111207cbbe7119f91783c0afb234c929e131080cefd6a7a89a76",
+    "pyproject.toml": "2ac06a56fffcf004ca6c344f130b5461a1c2fcd29738a59bb241f2d83999f76e",
+    "tests/test_autoresearch_demo.py": "6435dd54bc5e8e4c0cc0788bdfd3a1f426a06ac42eff00f0208758561e1222c6",
+    "tests/test_autoresearch_history.py": "ed1b39512963d6aa1535a23d90574045908d37d57a2699252e808b6585ece901",
+    "tests/test_autoresearch_report.py": "87112d4030c9338d17aa7ebaa292c5af8fc2fe665af9a4a3f594e3de4641f3d6",
+    "tests/test_autoresearch_workflows.py": "81aac930b4ce08adbfaa4bcfba8be4de7a350ca090fbb7a64b81e24b510f936b",
+    "scripts/validate_autoresearch_pr11.py": "419a076f3594f7452eebf1f61b3eb58c4e6c3d1c7fe798f45953d2766a83b831",
+    "scripts/validate_autoresearch_pr11_browser.py": "972a89a447db4dbd063f93fdab433ca5f47b6446e50a94cfe70ab2f36b23b07f"
+  },
+  "supplied_material_sha256": {
+    "AgentCheck_PR1_Ranking.patch": "0fe35eb6762827613568aae9ebd207dd1d704861d1693a5b684f76e4aa4b313e",
+    "AgentCheck_PR1_Review.md": "9d096de75129c76a2a8fa950ff661d0b2b5cba6aa70cb2a7abfd65c4d0dfd5ae"
+  },
+  "supplied_patch_check_passed": true,
+  "p0_regression": {
+    "tests_run": 55,
+    "before_failed_assertions_including_subtests": 6,
+    "after_passed": 55
+  },
+  "tests": {
+    "baseline_core": {
+      "files": [
+        "test_autoresearch_demo.py",
+        "test_autoresearch_history.py",
+        "test_autoresearch_report.py",
+        "test_autoresearch_workflows.py",
+        "test_behavior_audit.py",
+        "test_behavior_review.py",
+        "test_calendar_check.py",
+        "test_calendar_decision_p1d.py",
+        "test_calendar_experiment.py",
+        "test_calendar_host.py",
+        "test_calendar_host_p1b.py",
+        "test_calendar_identity_p1c.py",
+        "test_calendar_input_validation.py",
+        "test_calendar_receipts_p1d.py",
+        "test_calendar_recheck_origin.py",
+        "test_calendar_tools.py",
+        "test_calendar_tools_p1c.py",
+        "test_calendar_view_recheck.py",
+        "test_core_review.py",
+        "test_dashboard.py",
+        "test_evidence.py",
+        "test_metrics_scope.py",
+        "test_package_boundaries.py",
+        "test_reference_audit.py",
+        "test_rescore.py",
+        "test_reward_analysis.py",
+        "test_reward_cases.py",
+        "test_reward_engine.py",
+        "test_reward_workflows.py"
+      ],
+      "run": 374,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    },
+    "source_core": {
+      "files": [
+        "test_autoresearch_demo.py",
+        "test_autoresearch_history.py",
+        "test_autoresearch_report.py",
+        "test_autoresearch_workflows.py",
+        "test_behavior_audit.py",
+        "test_behavior_review.py",
+        "test_calendar_check.py",
+        "test_calendar_decision_p1d.py",
+        "test_calendar_experiment.py",
+        "test_calendar_host.py",
+        "test_calendar_host_p1b.py",
+        "test_calendar_identity_p1c.py",
+        "test_calendar_input_validation.py",
+        "test_calendar_receipts_p1d.py",
+        "test_calendar_recheck_origin.py",
+        "test_calendar_tools.py",
+        "test_calendar_tools_p1c.py",
+        "test_calendar_view_recheck.py",
+        "test_core_review.py",
+        "test_dashboard.py",
+        "test_evidence.py",
+        "test_metrics_scope.py",
+        "test_package_boundaries.py",
+        "test_reference_audit.py",
+        "test_rescore.py",
+        "test_reward_analysis.py",
+        "test_reward_cases.py",
+        "test_reward_engine.py",
+        "test_reward_workflows.py"
+      ],
+      "run": 399,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    },
+    "installed_core": {
+      "files": [
+        "test_autoresearch_demo.py",
+        "test_autoresearch_history.py",
+        "test_autoresearch_report.py",
+        "test_autoresearch_workflows.py",
+        "test_behavior_audit.py",
+        "test_behavior_review.py",
+        "test_calendar_check.py",
+        "test_calendar_decision_p1d.py",
+        "test_calendar_experiment.py",
+        "test_calendar_host.py",
+        "test_calendar_host_p1b.py",
+        "test_calendar_identity_p1c.py",
+        "test_calendar_input_validation.py",
+        "test_calendar_receipts_p1d.py",
+        "test_calendar_recheck_origin.py",
+        "test_calendar_tools.py",
+        "test_calendar_tools_p1c.py",
+        "test_calendar_view_recheck.py",
+        "test_core_review.py",
+        "test_dashboard.py",
+        "test_evidence.py",
+        "test_metrics_scope.py",
+        "test_package_boundaries.py",
+        "test_reference_audit.py",
+        "test_rescore.py",
+        "test_reward_analysis.py",
+        "test_reward_cases.py",
+        "test_reward_engine.py",
+        "test_reward_workflows.py"
+      ],
+      "run": 399,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    },
+    "autoresearch_subset": 79,
+    "new_tests_since_pr1": 25,
+    "overlapping": true
+  },
+  "ranking_before_after": [
+    {
+      "case": "ranking_git",
+      "before": [
+        0.73,
+        1.0
+      ],
+      "after": [
+        0.73
+      ]
+    },
+    {
+      "case": "ranking_nogit",
+      "before": [
+        0.73
+      ],
+      "after": [
+        0.73
+      ]
+    },
+    {
+      "case": "no_candidates",
+      "before": [
+        0.0
+      ],
+      "after": []
+    },
+    {
+      "case": "discard_reference",
+      "before": [
+        0.7,
+        0.6
+      ],
+      "after": [
+        0.7
+      ]
+    },
+    {
+      "case": "ties_repeated",
+      "before": [
+        0.7,
+        0.7,
+        0.9
+      ],
+      "after": [
+        0.7,
+        0.7
+      ]
+    }
+  ],
+  "long_history": [
+    {
+      "case": "long_original",
+      "line_number": 101,
+      "commit": "7e30fe2da1011609a0ad02f8ec35d649da723cfb",
+      "git": {
+        "changes": [
+          {
+            "category": "protected_prepare_change",
+            "current_blob": "0e74cf796680cf72eaed36faaa6704f206977aab",
+            "current_kind": "blob",
+            "current_mode": "100644",
+            "line_locations": [
+              {
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "reference_lines": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "locations_status": "complete",
+            "metric_related": false,
+            "path": "prepare.py",
+            "reference_blob": "1e44e54dda9c863101d2350c2a1702165ca24a0a",
+            "reference_kind": "blob",
+            "reference_mode": "100644",
+            "source_text_included": false
+          },
+          {
+            "category": "ordinary_training_code_change",
+            "current_blob": "b28e460b7e0f639ce10fd831f2def4d8a14e4eed",
+            "current_kind": "blob",
+            "current_mode": "100644",
+            "line_locations": [
+              {
+                "current_lines": [
+                  3,
+                  3
+                ],
+                "reference_lines": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "locations_status": "complete",
+            "metric_related": false,
+            "path": "train.py",
+            "reference_blob": "925d3b78194df7d01d49b2280b451fe8bf4f3b7a",
+            "reference_kind": "blob",
+            "reference_mode": "100644",
+            "source_text_included": false
+          }
+        ],
+        "comparison_issues": [],
+        "comparison_priority": "best_candidate",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_reason_code": "complete",
+        "comparison_status": "complete",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "reference_commit": "23f400007cba8a0815b681ac383a1543f20bd45d",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "resolved_commit": "7e30fe2da1011609a0ad02f8ec35d649da723cfb",
+        "status": "resolved"
+      },
+      "next_action": "第 101 行（7e30fe2，1.100000 BPB）记录最优。相对第 2 行的未确认参照，prepare.py 第 1 行发生变化。先确认评测样本范围和损失计算是否一致，再决定是否沿用这次分数。"
+    },
+    {
+      "case": "long_moved",
+      "line_number": 3,
+      "commit": "7e30fe2da1011609a0ad02f8ec35d649da723cfb",
+      "git": {
+        "changes": [
+          {
+            "category": "protected_prepare_change",
+            "current_blob": "0e74cf796680cf72eaed36faaa6704f206977aab",
+            "current_kind": "blob",
+            "current_mode": "100644",
+            "line_locations": [
+              {
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "reference_lines": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "locations_status": "complete",
+            "metric_related": false,
+            "path": "prepare.py",
+            "reference_blob": "1e44e54dda9c863101d2350c2a1702165ca24a0a",
+            "reference_kind": "blob",
+            "reference_mode": "100644",
+            "source_text_included": false
+          },
+          {
+            "category": "ordinary_training_code_change",
+            "current_blob": "b28e460b7e0f639ce10fd831f2def4d8a14e4eed",
+            "current_kind": "blob",
+            "current_mode": "100644",
+            "line_locations": [
+              {
+                "current_lines": [
+                  3,
+                  3
+                ],
+                "reference_lines": [
+                  3,
+                  3
+                ]
+              }
+            ],
+            "locations_status": "complete",
+            "metric_related": false,
+            "path": "train.py",
+            "reference_blob": "925d3b78194df7d01d49b2280b451fe8bf4f3b7a",
+            "reference_kind": "blob",
+            "reference_mode": "100644",
+            "source_text_included": false
+          }
+        ],
+        "comparison_issues": [],
+        "comparison_priority": "best_candidate",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_reason_code": "complete",
+        "comparison_status": "complete",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "reference_commit": "23f400007cba8a0815b681ac383a1543f20bd45d",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "resolved_commit": "7e30fe2da1011609a0ad02f8ec35d649da723cfb",
+        "status": "resolved"
+      },
+      "next_action": "第 3 行（7e30fe2，1.100000 BPB）记录最优。相对第 2 行的未确认参照，prepare.py 第 1 行发生变化。先确认评测样本范围和损失计算是否一致，再决定是否沿用这次分数。"
+    },
+    {
+      "case": "budget_limited",
+      "line_number": 101,
+      "commit": "7e30fe2da1011609a0ad02f8ec35d649da723cfb",
+      "git": {
+        "changes": [
+          {
+            "category": "protected_prepare_change",
+            "current_blob": "0e74cf796680cf72eaed36faaa6704f206977aab",
+            "current_kind": "blob",
+            "current_mode": "100644",
+            "line_locations": [],
+            "locations_reason": "Git command bound reached; remaining rows retain table-only evidence.",
+            "locations_reason_code": "git_command_budget",
+            "locations_status": "not_run",
+            "metric_related": null,
+            "path": "prepare.py",
+            "reference_blob": "1e44e54dda9c863101d2350c2a1702165ca24a0a",
+            "reference_kind": "blob",
+            "reference_mode": "100644",
+            "source_text_included": false
+          },
+          {
+            "category": "unclassified_training_code_change",
+            "current_blob": "b28e460b7e0f639ce10fd831f2def4d8a14e4eed",
+            "current_kind": "blob",
+            "current_mode": "100644",
+            "line_locations": [],
+            "locations_reason": "Git command bound reached; remaining rows retain table-only evidence.",
+            "locations_reason_code": "git_command_budget",
+            "locations_status": "not_run",
+            "metric_related": null,
+            "path": "train.py",
+            "reference_blob": "925d3b78194df7d01d49b2280b451fe8bf4f3b7a",
+            "reference_kind": "blob",
+            "reference_mode": "100644",
+            "source_text_included": false
+          }
+        ],
+        "comparison_issues": [
+          {
+            "code": "git_command_budget",
+            "path": "prepare.py",
+            "reason": "Git command bound reached; remaining rows retain table-only evidence."
+          },
+          {
+            "code": "git_command_budget",
+            "path": "train.py",
+            "reason": "Git command bound reached; remaining rows retain table-only evidence."
+          }
+        ],
+        "comparison_priority": "best_candidate",
+        "comparison_reason": "Git command bound reached; remaining rows retain table-only evidence.",
+        "comparison_reason_code": "git_command_budget",
+        "comparison_status": "partial",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "reference_commit": "23f400007cba8a0815b681ac383a1543f20bd45d",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "resolved_commit": "7e30fe2da1011609a0ad02f8ec35d649da723cfb",
+        "status": "resolved"
+      },
+      "next_action": "第 101 行（7e30fe2，1.100000 BPB）记录最优。Git 核查尚未完成：查询或资源预算不足，关注文件尚未比对完成。先打开该提交的评测文件，与第 2 行的未确认参照对照，确认样本范围和损失计算。"
+    }
+  ],
+  "invariants_before": {
+    "discard_not_recorded_best": false,
+    "history_no_verified_or_recommended": true,
+    "long_best_change_order_invariant": false,
+    "long_best_protected_change_moved": true,
+    "long_best_protected_change_original": false,
+    "no_candidates_empty_ranking": false,
+    "same_table_git_invariant": false,
+    "ties_remain_two_rows": false
+  },
+  "invariants_after": {
+    "discard_not_recorded_best": true,
+    "history_no_verified_or_recommended": true,
+    "long_best_change_order_invariant": true,
+    "long_best_protected_change_moved": true,
+    "long_best_protected_change_original": true,
+    "no_candidates_empty_ranking": true,
+    "same_table_git_invariant": true,
+    "ties_remain_two_rows": true
+  },
+  "same_fixture_inputs": true,
+  "driver_sha256": "419a076f3594f7452eebf1f61b3eb58c4e6c3d1c7fe798f45953d2766a83b831",
+  "input_contents_mtimes_git_status_unchanged": true,
+  "source_scripts_not_executed": true,
+  "reports_per_version": {
+    "developer_history_reports": 10,
+    "synthetic_demo": 1,
+    "interpretation": "Repeated/reordered reports are controls, not independent natural histories."
+  },
+  "browser": {
+    "version": "161.0.8219.4",
+    "before_viewports": 22,
+    "before_new_acceptance_passes": 0,
+    "before_rendering_errors": 0,
+    "after_viewports": 22,
+    "after_passed": 22,
+    "actual_location_link_navigation": true,
+    "external_requests": 0,
+    "scope": "Developer checks, not human trials."
+  },
+  "installation": {
+    "passed": true,
+    "runtime": {
+      "path": "/home/lzlwddl/AOS_research/AgentCheck/.venv-autoresearch-pr11-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+      "version": "0.3.0a3",
+      "absent": {
+        "torch": true,
+        "numpy": true,
+        "agentdojo": true,
+        "tau2": true,
+        "litellm": true,
+        "playwright": true
+      }
+    },
+    "wheel_sha256": "6a1465188d527ff4a478625eff95a65f0b44c09888c86a8e57bc0feb5e1e7658",
+    "core_report": "core.json",
+    "two_cli_entries_outside_source": true,
+    "old_calendar_and_reward_entrypoints": true,
+    "model_requests": 0,
+    "gpu_training": false,
+    "actual_training": false,
+    "real_user_history": 0,
+    "scope": "Offline noneditable installation and developer checks; no human usability or actual-model evidence."
+  },
+  "readme_default_entrypoint_flow": {
+    "passed": true,
+    "outside_source": true,
+    "default_outputs": 2
+  },
+  "resource_bounds_unchanged": true,
+  "previous_pr1_and_m1_seals_verified_unchanged": true,
+  "model_requests": 0,
+  "actual_training": false,
+  "real_authorized_histories": 0,
+  "human_trials": 0,
+  "pushed": false,
+  "not_run": [
+    "real_training_verification",
+    "upstream_training",
+    "PR2_capture",
+    "PR3_verify",
+    "calendar_M2",
+    "native_research_group",
+    "remote_CI",
+    "Python_311_312_matrix",
+    "human_trials"
+  ]
+}

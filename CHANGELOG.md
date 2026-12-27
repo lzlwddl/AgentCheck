@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0a3 — AutoResearch PR1.1 review fixes — 2026-12-27
+
+Local only. Apply the supplied ranking regression patch after reproducing six failures. Keep score winners separate from the unconfirmed Git reference; prioritize best/keep comparisons under the existing bounds and retain partial evidence. Distinguish resolved commits from complete file inspection; share candidate qualification with charts, show concrete row/file actions, and align README/help around demo then report.
+
+Source and fresh noneditable core399each pass (overlapping), AutoResearch79subset. Same controlled histories preserve source contents/mtime/status, rank independently of Git, and locate the same best-commit change after reordering. New22desktop/mobile checks pass; old outputs and seals retained. No real histories, user trials, training, model calls or automatic publication.
+
 ## v0.3.0a2 — AutoResearch offline PR1 — 2026-12-27
 
 Completed locally; the user subsequently explicitly authorized this completed version's GitHub publication on2026-12-27. Frozen evidence retains its original local status; publication adds no new experiment. Add lazy `autoresearch demo` and `autoresearch report`, bounded untrusted TSV parsing, isolated read-only Git evidence, null verification for real/imported directories and an actually computed synthetic BPB ranking reversal. Preserve calendar/reward semantics and sealed M1.

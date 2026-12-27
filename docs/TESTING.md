@@ -2,7 +2,13 @@
 
 普通用户启动演示或调用库不需要 Benchmark、模型服务或 Playwright。以下组分开准备，测试日志会记录未选择组及跳过项。
 
-## AutoResearch PR1
+## AutoResearch PR1.1 — current
+
+[修复报告](AUTORESEARCH_PR11_REPORT.zh-CN.md)列出实际复现。当前core399项，AutoResearch79项包含其中；源码和全新非editable安装各399通过、0跳过。P0补丁在旧实现复现6断言失败，修复后55子集通过；剩余24新增检查与P0合计新增25项。临时100提交用受控命令预算核对行序不变性、并列优先、逐行完成状态与缓存；不固定机器相关的可检查条数。
+
+`scripts/validate_autoresearch_pr11.py --python INSTALLED_PYTHON --out NEW`生成自建夹具和离线报告；`--inputs EXISTING_CASES`复用同输入。只有旧PR1已安装环境使用`--baseline`，该选项核对原封存源码摘要。`scripts/validate_autoresearch_pr11_browser.py --root REPORTS --out NEW`检验两视口首屏与语义；旧版用`--baseline`保留失败结果。当前新版22项通过，旧版22项是缺陷对照，不合计为44个成功案例或用户。所有浏览器依赖均为可选开发依赖，运行时包不增加它们。
+
+## Historical AutoResearch PR1
 
 ```bash
 python -m unittest discover -s tests -p 'test_autoresearch*.py' -v

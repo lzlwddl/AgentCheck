@@ -1,5 +1,7 @@
 # AutoResearch PR1 本地交付 — v0.3.0a2
 
+后续评审勘误：该版本存在 Git 参照污染记录排名、长历史查询顺序导致最佳提交漏查，以及曲线与排名资格不一致的问题。原始封存与下文交付时记录保留；修复及相同输入重核见 [PR1.1报告](AUTORESEARCH_PR11_REPORT.zh-CN.md)。原测试通过不能代替这些新边界的验证。
+
 2026-12-27。起点是干净的 `feat/reward-regression` / `5e838af`，新建 `feat/autoresearch-pr1`，保留v0.3.0a1和封存M1。基线核心320项通过；本轮运行时代码提交 `560414a`。本地交付时未推送、发布或回退用户实验。
 
 用户随后于2026-12-27单独明确授权将本次完成版本推送至GitHub main并保留功能分支。发布只补交接状态，不改运行时或实验结论；封存数据仍保留交付时的未发布状态，不代表未来自动推送授权。
@@ -15,7 +17,7 @@ python -m agentcheck autoresearch demo --out artifacts/ar-demo
 python -m agentcheck autoresearch report examples/autoresearch/history --out artifacts/ar-review
 ```
 
-[实际合成报告](../artifacts/autoresearch_pr1_20261227/release/demo/report.html) · [实际历史阅读报告](../artifacts/autoresearch_pr1_20261227/release/history/report.html) · [紧凑证据](evidence/autoresearch_pr1_20261227.json) · [样例目录](../examples/autoresearch/README.md)。本机原始输出在ignored `artifacts/autoresearch_pr1_20261227/release`；新克隆用上面两条命令重建，预览与重复安装不增加实验样本。
+[紧凑证据](evidence/autoresearch_pr1_20261227.json) · [样例目录](../examples/autoresearch/README.md)。本机原始输出在ignored `artifacts/autoresearch_pr1_20261227/release`，没有随Git发布。新克隆使用上面两条命令生成并打开各自输出目录中的 `report.html`；当前代码包含后续修复，若要复现原版行为，应另用固定提交 `27443b1`。预览与重复安装不增加实验样本。
 
 安装后可从任意目录运行 `agentcheck autoresearch report /path/to/autoresearch`，在实验目录可用 `agentcheck autoresearch report .`。省略输出时，使用XDG用户数据目录或 `~/.local/share/agentcheck/autoresearch` 下的唯一目录；显式输出须位于被分析目录之外。输入缺失/不可读、非法路径、已有输出或写出失败返回非零并给出修复提示；告警、未知、空表等正常完成的审查返回0。
 
