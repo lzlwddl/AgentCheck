@@ -1,0 +1,431 @@
+{
+  "project": "AgentCheck",
+  "milestone": "AutoResearch PR1.4 — comparable experiment history",
+  "version": "0.3.0a6",
+  "date": "2026-12-27",
+  "base_commit": "186013036b13eaa99a42e84909856ae4d7d93ba3",
+  "runtime_commit": "970b953222bc9ee5f837bc4838da72db0f5869e4",
+  "python": "3.13.15",
+  "publication": {
+    "pushed": false,
+    "deployed": false,
+    "scope": "Local implementation and downloadable preview only."
+  },
+  "source_core": {
+    "files": [
+      "test_autoresearch_actionable.py",
+      "test_autoresearch_comparison.py",
+      "test_autoresearch_demo.py",
+      "test_autoresearch_evolution.py",
+      "test_autoresearch_history.py",
+      "test_autoresearch_report.py",
+      "test_autoresearch_semantic.py",
+      "test_autoresearch_workflows.py",
+      "test_behavior_audit.py",
+      "test_behavior_review.py",
+      "test_calendar_check.py",
+      "test_calendar_decision_p1d.py",
+      "test_calendar_experiment.py",
+      "test_calendar_host.py",
+      "test_calendar_host_p1b.py",
+      "test_calendar_identity_p1c.py",
+      "test_calendar_input_validation.py",
+      "test_calendar_receipts_p1d.py",
+      "test_calendar_recheck_origin.py",
+      "test_calendar_tools.py",
+      "test_calendar_tools_p1c.py",
+      "test_calendar_view_recheck.py",
+      "test_core_review.py",
+      "test_dashboard.py",
+      "test_evidence.py",
+      "test_metrics_scope.py",
+      "test_package_boundaries.py",
+      "test_reference_audit.py",
+      "test_rescore.py",
+      "test_reward_analysis.py",
+      "test_reward_cases.py",
+      "test_reward_engine.py",
+      "test_reward_workflows.py"
+    ],
+    "run": 493,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "passed": true
+  },
+  "installed_core": {
+    "files": [
+      "test_autoresearch_actionable.py",
+      "test_autoresearch_comparison.py",
+      "test_autoresearch_demo.py",
+      "test_autoresearch_evolution.py",
+      "test_autoresearch_history.py",
+      "test_autoresearch_report.py",
+      "test_autoresearch_semantic.py",
+      "test_autoresearch_workflows.py",
+      "test_behavior_audit.py",
+      "test_behavior_review.py",
+      "test_calendar_check.py",
+      "test_calendar_decision_p1d.py",
+      "test_calendar_experiment.py",
+      "test_calendar_host.py",
+      "test_calendar_host_p1b.py",
+      "test_calendar_identity_p1c.py",
+      "test_calendar_input_validation.py",
+      "test_calendar_receipts_p1d.py",
+      "test_calendar_recheck_origin.py",
+      "test_calendar_tools.py",
+      "test_calendar_tools_p1c.py",
+      "test_calendar_view_recheck.py",
+      "test_core_review.py",
+      "test_dashboard.py",
+      "test_evidence.py",
+      "test_metrics_scope.py",
+      "test_package_boundaries.py",
+      "test_reference_audit.py",
+      "test_rescore.py",
+      "test_reward_analysis.py",
+      "test_reward_cases.py",
+      "test_reward_engine.py",
+      "test_reward_workflows.py"
+    ],
+    "run": 493,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "passed": true
+  },
+  "autoresearch_subset": {
+    "total": 173,
+    "comparison": 14,
+    "evolution": 12,
+    "actionable": 12,
+    "semantic": 20,
+    "demo_analysis": 33,
+    "history": 38,
+    "report": 38,
+    "workflows": 6,
+    "included_in_core": true
+  },
+  "installation": {
+    "passed": true,
+    "runtime": {
+      "path": "/home/lzlwddl/AOS_research/AgentCheck/.venv-autoresearch-pr14-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+      "version": "0.3.0a6",
+      "absent": {
+        "torch": true,
+        "numpy": true,
+        "agentdojo": true,
+        "tau2": true,
+        "litellm": true,
+        "playwright": true
+      }
+    },
+    "wheel_sha256": "074566f7e18293e0d93c6b42859797125e64f0b9e927862e3f575a1d90c71511",
+    "core_report": "core.json",
+    "two_cli_entries_outside_source": true,
+    "complete_task_files": true,
+    "old_calendar_and_reward_entrypoints": true,
+    "model_requests": 0,
+    "gpu_training": false,
+    "actual_training": false,
+    "real_user_history": 0,
+    "human_trials": 0,
+    "scope": "Offline noneditable installation and developer checks; no user or model evidence."
+  },
+  "baseline": {
+    "version": "0.3.0a5",
+    "module_count": 15,
+    "git_binding_match": true,
+    "module_binding_1860130": true,
+    "normal_LF_state": "attention",
+    "pending_LF_state": "no_obvious_issue",
+    "LF_pair_one_byte_only": true,
+    "original_user_five_pages_available": false,
+    "developer_fixture_reconstruction": true
+  },
+  "controlled_reports": {
+    "developer_reconstructed_histories": 8,
+    "measured_cpu_toy_demo": 1,
+    "extra_comparison_views_over_existing_case": 2,
+    "output_reports_per_runtime": 11,
+    "source_installed_file_pairs_equal": 33,
+    "package_python_files_equal_and_stable_during_cli": true,
+    "input_bytes_mtime_git_status_unchanged": true,
+    "pending_state": "insufficient_evidence",
+    "default_return_budget_state": "attention",
+    "indirect_state": "insufficient_evidence",
+    "comparison_contexts": {
+      "return_budget": {
+        "mode": "previous-best",
+        "candidate_ordinal": 3,
+        "reference_ordinal": 2,
+        "candidate_resolved_commit": "ba3cfadcd0172fa9dd8c7527223a096d4f8e3ab2",
+        "reference_resolved_commit": "4dc3231d25b55a5f2b8639378f71a32585064178",
+        "task_sha256": "530a6dae0959d64f3aff2aa7d6a6ddde2f18773b378dd3246549b60539ca2001"
+      },
+      "return_budget_initial": {
+        "mode": "initial",
+        "candidate_ordinal": 3,
+        "reference_ordinal": 1,
+        "candidate_resolved_commit": "ba3cfadcd0172fa9dd8c7527223a096d4f8e3ab2",
+        "reference_resolved_commit": "c08f7f717a0177ed21aea962f78925d0f232a86b",
+        "task_sha256": "20eaeb626c20dbc381d52a1c00f03b32b141732ae6079eb0887641596c2ea996"
+      },
+      "return_budget_pair_1_2": {
+        "mode": "pair",
+        "candidate_ordinal": 2,
+        "reference_ordinal": 1,
+        "candidate_resolved_commit": "4dc3231d25b55a5f2b8639378f71a32585064178",
+        "reference_resolved_commit": "c08f7f717a0177ed21aea962f78925d0f232a86b",
+        "task_sha256": "25380fe68db8d7b231ae33117fee6149b96ceb73b97456ffcaff4ab6215318e7"
+      }
+    },
+    "pending_alert": {
+      "active": true,
+      "can_affect_best": true,
+      "message": "记录 #2 声明 0.989400 BPB，可刷新或并列当前最佳，但末行缺少换行，可能尚未写入完成，未纳入正式排名。先回原项目核对写入是否完成，再生成新报告。",
+      "priority_ids": [
+        "row-3eaf537bfe056a48-3"
+      ],
+      "record_ids": [
+        "row-3eaf537bfe056a48-3"
+      ],
+      "title": "排名暂不完整：有未写完的末行记录"
+    },
+    "return_timeline": {
+      "affected_ids": [
+        "row-26b67dc07027acc1-3"
+      ],
+      "candidate_start": {
+        "candidate_id": "row-26b67dc07027acc1-2",
+        "code_comparable": false,
+        "explanation": "可保留变化前这条记录及产物作为核查对照；只覆盖支持的代码预算，样本、指标和实际执行仍未验证。",
+        "independently_verified": false,
+        "label": "可保留初始记录作待复核对照"
+      },
+      "entries": [
+        {
+          "event_kind": "same_code_budget",
+          "event_label": "支持的代码预算与初始相同",
+          "ordinal": 1,
+          "reference_id": null,
+          "reported_bpb": 1.0066,
+          "review_state": "insufficient_evidence",
+          "run_id": "row-26b67dc07027acc1-2"
+        },
+        {
+          "event_kind": "first_condition_change",
+          "event_label": "首次已观察到的评测条件变化",
+          "ordinal": 2,
+          "reference_id": "row-26b67dc07027acc1-2",
+          "reported_bpb": 0.99,
+          "review_state": "attention",
+          "run_id": "row-26b67dc07027acc1-3"
+        },
+        {
+          "event_kind": "restored_budget",
+          "event_label": "代码预算恢复初始值；相较上一最佳仍不同",
+          "ordinal": 3,
+          "reference_id": "row-26b67dc07027acc1-3",
+          "reported_bpb": 0.9894,
+          "review_state": "attention",
+          "run_id": "row-26b67dc07027acc1-4"
+        }
+      ],
+      "first_condition_change_id": "row-26b67dc07027acc1-3",
+      "improvement_count": 2,
+      "record_count": 3,
+      "scope_note": "按 TSV 行序描述分数声明，不证明实际执行次序、Git 继承或因果影响。首次是已观察到的首次；未知行可能隐藏更早变化。候选未独立复评。",
+      "valid_count": 3
+    }
+  },
+  "browser": {
+    "passed": true,
+    "report_viewports": 22,
+    "preview_tab_viewports": 10,
+    "timeline_task_interaction_checks": 36,
+    "all_timeline_copy_download_denied_full_text": true,
+    "all_main_copy_full_text": true,
+    "all_main_permission_denial_fallback": true,
+    "all_main_and_specific_no_page_errors_or_network": true,
+    "installed_browser_not_repeated": true,
+    "completed": true,
+    "version": "161.0.8219.4",
+    "viewports": [
+      [
+        1280,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ]
+  },
+  "preview": {
+    "index_sha256": "2b2f37f18e721c7982ab7cdd19c5d72f3c44fa4af1ed7baf70a9e5c583e8c753",
+    "index_bytes": 1870673,
+    "embedded_original_report_hashes_equal": true,
+    "screenshot_candidates": [
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/newline_pending-390-initial.png",
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/return_budget-1280-initial.png",
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/return_budget_initial-1280-initial.png",
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/indirect_settings-390-initial.png",
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/preview-pending-390-initial.png",
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/preview-previous-1280-initial.png",
+      "artifacts/autoresearch_pr14_20261227/after_browser_final/preview-origin-1280-initial.png"
+    ],
+    "not_deployed": true,
+    "public_directory": "docs/preview-pr14",
+    "provenance": "docs/preview-pr14/provenance.json",
+    "copied_files": 16,
+    "screenshots": {
+      "autoresearch-pr14-history.png": {
+        "source": "artifacts/autoresearch_pr14_20261227/after_browser_final/preview-previous-1280-initial.png",
+        "sha256": "e367184ea5ea47deca515054e502ecb851e7a1d44f446edd7c11f45427f69141",
+        "unedited": true
+      },
+      "autoresearch-pr14-pending-mobile.png": {
+        "source": "artifacts/autoresearch_pr14_20261227/after_browser_final/newline_pending-390-initial.png",
+        "sha256": "0fac3d8ce789d71982e0267dd2b7c0a64ce86108eeed1b2fa45337b6445ce388",
+        "unedited": true
+      },
+      "autoresearch-pr14-coverage.png": {
+        "source": "artifacts/autoresearch_pr14_20261227/after_browser_final/indirect_settings-1280-initial.png",
+        "sha256": "d0f64cad762002041ed1565f8b0a106c95f361b80fdfc9d8a70678eab2c0b1d3",
+        "unedited": true
+      }
+    }
+  },
+  "source_snapshot": {
+    "directory": "source_snapshot",
+    "files": {
+      "AGENTS.md": "f477d45d040c2652c2ab5ca6edefbfbd0d13afea24e2486eb47330dcc4a840a2",
+      "CHANGELOG.md": "b98e0c3a9c0e5b312e51c8acf92dd6f884b79203445ae5fe63918e1a82d023d9",
+      "LICENSE": "2b2b7ca5884def9be33cf5e39550f0906ddafbc5c0db3aff67a339a5bb2561f0",
+      "README.md": "91f1c8f06ffed5283792e1c3644d63728ec9e67c65b36b77a0f30dd6b6270f66",
+      "agentcheck/__init__.py": "153ea01bfc92b38770f45847c62c266e8c377569164288f074a0a2b8a556ef06",
+      "agentcheck/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "agentcheck/autoresearch/__init__.py": "06f7b6d1e1c43357dc2fc74ff40c9eeede0be4ea22e4ac78046ce4750afc69a6",
+      "agentcheck/autoresearch/analysis.py": "46a5c73ae083b1ffc8d66111136b436bec7c7efaf1006b6c707244650505497f",
+      "agentcheck/autoresearch/bounded_io.py": "e22947ad70ac7a849f0191e1f17cab8f34df39bdd3bfa8e7f36499b40de42d8d",
+      "agentcheck/autoresearch/common.py": "212fbb3a2697c8807fcd5ca0230f9dc54f51585fde94476e3f1d8f92ff733b43",
+      "agentcheck/autoresearch/comparison.py": "827f19d65221415d7e2cb307161983add5d048a549c6e48c381281385f76780a",
+      "agentcheck/autoresearch/copy_ui.py": "2429c37023032bc9b82c4b6898db8c49d616acedd54842cf95c71bfc6936fe27",
+      "agentcheck/autoresearch/coverage.py": "f8d4563ea4df2e67e84f7139d51de8bd3ced74eb9331cc3cb6b3429ad5766944",
+      "agentcheck/autoresearch/demo.py": "4b2ac4f7de82bfc18213aff3dac6b95a8a403706013e93c308cd575c90c1fb0c",
+      "agentcheck/autoresearch/evolution.py": "de6019c7b0c197e79247651400cd7798b644e5c12748160b2c78d7e65e666af9",
+      "agentcheck/autoresearch/git_evidence.py": "173983e4def9b0b2c3ced0ceb946df01f48598d7b657e1f63ac2e77d0408580b",
+      "agentcheck/autoresearch/history.py": "deb80a5841744ede5a06bf9762019da13b41fe0b4cc088b0ce1040c5c5895183",
+      "agentcheck/autoresearch/render_chart.py": "6b47e65a7ef39ad7eba2870e6ed0611d5ba88b17b84cb7d789d4c26d652dfcbf",
+      "agentcheck/autoresearch/render_sections.py": "15647a778c4a30669eef74b54439175c7c22669fc910a40c0984233afbf30add",
+      "agentcheck/autoresearch/render_text.py": "d61fe0029166a2d48e4b3af5b5130ffd59ec6e309a2f78b996e266c3f354523f",
+      "agentcheck/autoresearch/report.py": "dc7b3d495ff68a1fef0945a469cc85f950c2f328d3532316a55ae0f00e5d63a0",
+      "agentcheck/autoresearch/review.py": "d4a7d84265d349aac28669ef4271fbc27d9472770270b86b9b377ce966cb5254",
+      "agentcheck/autoresearch/semantic.py": "d6f5fa85faa97c67c5fda95fee3c32f6157ffb318fb72224ce9588e699582b0f",
+      "agentcheck/autoresearch/workflows.py": "bf45b99f6bbdb4419485860055045f1d2806bbd0b32046724bd6b9f7a12426ab",
+      "agentcheck/cli.py": "0752ab340de9f20db73de186ef3ec4a91f24a32b013acc1b5af8a2d83ce47f45",
+      "agentcheck/commands/autoresearch.py": "c7c4680477cf29f56d0c454f601f5e72e8cd1a815035f878b69c8805efafbcb5",
+      "agentcheck/io.py": "631bf3ceef981b0185e84a87fb02d7d7acfa7fd1365e7ed6e4d05fe7d206028f",
+      "docs/AUTORESEARCH_PR14_CONTRACT.md": "143586c5d18efe95c00c61a1bceae85aac982db464e7061b2e5cb30344dc57ad",
+      "docs/AUTORESEARCH_PR14_REPORT.zh-CN.md": "40e9af04326e7cb20c2b3e06bade998947064c5fd774b139ec719c7bb58a80fe",
+      "docs/DESIGN_DECISIONS.md": "49b655c7629db1dc74db61893536cc155ecf6c5572f7be95f65fae7781d1303f",
+      "docs/EXPERIMENTS.md": "446e8f690d7cc5e2e7f1301ac2d5fa878f9b2c880b5c16b2d59443d59b3882f3",
+      "docs/ROADMAP.md": "3b62c6063d85979981b59940ab40101f8c29918a0dd2f52591fd03acd02b25d4",
+      "docs/STATUS.md": "0c8245818cf1a9df4a03efe47dd721f49b2d0bc5f9265af2ecade799573c884f",
+      "docs/TESTING.md": "df53b85a32cb9996f1a4723eeec3301ad5b0f335d2457def9891762f054f34d4",
+      "docs/preview-pr14/README.md": "462895f82db445d7401cf82e6f7db9659b2df8a6144d77c309deb6c29b69c59f",
+      "docs/preview-pr14/provenance.json": "a84b4259b818453cadade179b922bd10e241646a17284aaf0c4ae7f42e877147",
+      "pyproject.toml": "b31e047234bab121ceb5d65f32ff45909b1043b39fc2577cf7362287de1bb9bb",
+      "scripts/run_checks.py": "33b2814e367fde6fbaf5da9ae8c430a9fb9a70afe241b9cca112b025a048e83c",
+      "scripts/validate_autoresearch_pr12.py": "f21605d2c2d7dc9b012f16a74a049cabea9ac49b44486d3f8d4b66c874cafe67",
+      "scripts/validate_autoresearch_pr13.py": "783b6526b41359c001941f5937f073f7ee576b4c0b95f4ede21a0db37803ac88",
+      "scripts/validate_autoresearch_pr13_browser.py": "5fdef5c149004602627e6501a9fdf14dac6cbf8c8339e4e05b64992e3a6f3ebc",
+      "scripts/validate_autoresearch_pr14.py": "741f254c373f346a5d608bed57167393675c933b79099c2117c1be6a52a1fc15",
+      "scripts/validate_autoresearch_pr14_browser.py": "902f0450e8a5754671f3b7f5bb202d860a8bd0325d372c1b7a4a2817190b06cd",
+      "scripts/validate_autoresearch_pr14_install.py": "7734f8f3e15bc2eb7be5408d2b9c6eddbbba6fd6f051859b698b076a075787d7",
+      "tests/fixtures/autoresearch_pr13/generate.py": "577dc15d4dbd23c805a1b6f5a6a14b0b48a75259e77605d367d12bdc3d300212",
+      "tests/fixtures/autoresearch_pr14/README.md": "52416951cd3ec3150e4406d81dd274e5c1bd315cc45bda430de93d36a3ff9d74",
+      "tests/fixtures/autoresearch_pr14/generate.py": "09ca3b122781b3858f77b0683cfc6f03d9d359f32949bc0dcbc32a9ed0b84a07",
+      "tests/test_autoresearch_actionable.py": "380086998070212a2cc532b758a4e3e069be19c8c4021a9536e4bab327ac61f4",
+      "tests/test_autoresearch_comparison.py": "1bee4c3e50415389e5ef52647ac6e40ce74e9f47cade8c1a3251a6544c59cb3e",
+      "tests/test_autoresearch_demo.py": "fca34275f45062ef17198645e7d5c6cf0a737183332cde7f23fcf679d2b553a4",
+      "tests/test_autoresearch_evolution.py": "cc117fa1182711bd41a096fd0e9030d46591e4390d77a3bbafcd324f3911a94c",
+      "tests/test_autoresearch_history.py": "63be41eadd3fa7f6191ecc71c28f1fb5492ed69dca59ae7bfbb1489b294d3045",
+      "tests/test_autoresearch_report.py": "c3a15b241720373ab45a1153406b83d63caa654093c55fd01beeaf342318fe9a",
+      "tests/test_autoresearch_semantic.py": "65902be173373c21ac61911ed98e5416e507bd0576fe48c8f5cdc91ea8165dac",
+      "tests/test_autoresearch_workflows.py": "461a0df1e4edc2affba3d3e3ad770449e0e75c2fe7a31064e340dd9ec7f86457"
+    },
+    "runtime_files_match_git": true,
+    "all_package_python_files_match_final_runtime": true
+  },
+  "prior_seals": [
+    {
+      "path": "artifacts/autoresearch_pr13_20261227",
+      "manifest_sha256": "6a9cca426458d06e1572fb0e4e695d2698817d4e3f5b497e7dcebcdf7426f442",
+      "files": 1400,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr12_20261227",
+      "manifest_sha256": "502176288152098c70a664def622bd98f74a184adba71a4098b705266fe7f02d",
+      "files": 806,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr11_20261227",
+      "manifest_sha256": "364e4155bc2b6242cd855ee073eae873cec17bb2b7aa990e90fac4219282ad2e",
+      "files": 1110,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr1_20261227/release",
+      "manifest_sha256": "68197cc85009925b8937b5223d07817e101e1f94af957b47cec6248a514ba78e",
+      "files": 105,
+      "errors": []
+    },
+    {
+      "path": "artifacts/reward_regression_m1_20261226/release",
+      "manifest_sha256": "6dcd095448cd3b518823b2ccc68f394a5f568a324c5e0c96a4dec634dfa0bbd6",
+      "files": 480,
+      "errors": []
+    }
+  ],
+  "retained_intermediate_issues": [
+    "Initial cases/before changed only LR in the newline pair and did not reproduce yellow-to-green; corrected cases_v2/before_v2 preserve exact budget change and one-LF difference.",
+    "after_source_v1 pair-reference harness assumed separate reference-row enrichment; actual resolved pair metadata/task were already correct, correction retained.",
+    "after_browser_v1 treated folded DOM groups as chronological ordering; every explicit ordinal/state/event was correct, correction retained.",
+    "In-flight integration had 45 tests with 5 failures and 3 interface errors while comparison enrichment was incomplete; retained separately from baseline defects.",
+    "Legacy self-reference/anchor/wording assertions changed with the explicit new comparison semantics; subsequent integration subsets passed.",
+    "Read-only review found later tied persistent changes hidden when overview choice preceded evolution completion; fixed, regression-checked and final core rerun."
+  ],
+  "authoritative_paths": {
+    "inputs": "cases_v2",
+    "baseline": "before_v2",
+    "source": "after_source_final",
+    "installed": "after_installed_final",
+    "browser": "after_browser_final",
+    "preview": "preview_review_final",
+    "comparison": "source_installed_comparison/comparison.json",
+    "installation": "installation_final",
+    "validation": "validation_final_summary",
+    "source_core": "core_source_final.json"
+  },
+  "not_run": {
+    "authorized_real_histories": 0,
+    "controlled_human_trials": 0,
+    "model_requests": 0,
+    "training": false,
+    "real_independent_reevaluation": false,
+    "research_group": true,
+    "remote_ci": true
+  },
+  "scope": "The five original pages were not attached. Developer reconstructions with assigned historical score claims, plus actual CPU toy evaluation; no real histories, users, training or models. Source/installed, alternate views and viewport checks overlap. Retained code-comparison candidates are not independently verified training starts.",
+  "artifact_directory": "artifacts/autoresearch_pr14_20261227",
+  "seal": {
+    "algorithm": "sha256",
+    "manifest_sha256": "728d75e5114d05f9f02608600c6e3290a296e2cbbe0764f1b8769fd206376597",
+    "files": 1681
+  }
+}

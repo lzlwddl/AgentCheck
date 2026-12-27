@@ -1,6 +1,20 @@
 # 测试组、依赖与 CI 入口
 
-## AutoResearch PR1.3 — current
+## AutoResearch PR1.4 — current
+
+v0.3.0a6 / 运行时970b953：源码和全新非editable安装core各493通过、0跳过。AutoResearch173项包含于core：14比较、12演进、12状态任务、33演示分析、38历史、20静态解释、38渲染、6工作流。两套安装验证互相重叠，不计为986个独立案例。
+
+```bash
+python -m unittest discover -s tests -p 'test_autoresearch*.py' -v
+python scripts/run_checks.py --group core
+python scripts/validate_autoresearch_pr14_install.py --out /tmp/pr14-install-NEW --venv /tmp/pr14-venv-NEW
+```
+
+[受控夹具](../tests/fixtures/autoresearch_pr14/README.md)生成8份开发者历史；加1CPU演示与同输入2个比较视角，总11份报告。正式原始输入为cases_v2，初版漏设预算差异的夹具已另存。CLI验证脚本还核对包源码在多次调用前后不变。浏览器两视口为1280×900和390×844；五标签单文件样例重用报告，不增加用户或实验数量。[交付报告](AUTORESEARCH_PR14_REPORT.zh-CN.md)和[紧凑证据](evidence/autoresearch_pr14_20261227.json)记录最终结果及失败原因。
+
+最终源码/安装33对JSON、HTML和任务逐字节相同，全部包内Python哈希相同且运行期间稳定。22报告视口及10预览标签视口通过，包含36次逐条任务的实际剪贴板、全文下载和权限拒绝回退检查；主任务另行核对。相同安装包HTML复用此次浏览器证据，未重复计数。
+
+## Historical AutoResearch PR1.3
 
 v0.3.0a5：源码和全新非editable安装 core 各460通过、0跳过，互相重叠。AutoResearch140项是其中子集：12状态/任务、20静态解释、33演示/分析、38历史、31渲染、6工作流。新旧受控历史与实际浏览器结果见[本轮报告](AUTORESEARCH_PR13_REPORT.zh-CN.md)。
 

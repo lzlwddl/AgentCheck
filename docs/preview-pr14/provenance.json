@@ -1,0 +1,74 @@
+{
+  "reports": [
+    {
+      "case": "demo",
+      "tab": "demo",
+      "source_html_sha256": "86c19236562f32a2ff9c06170cefb5600cc9a09f0d5e7baaf6a53be7c16043b4",
+      "copied_html_sha256": "86c19236562f32a2ff9c06170cefb5600cc9a09f0d5e7baaf6a53be7c16043b4"
+    },
+    {
+      "case": "newline_pending",
+      "tab": "pending",
+      "source_html_sha256": "f1b99c4b209134964c48477fd541645fcf4c3bd10d77f351d61600a3ab923786",
+      "copied_html_sha256": "f1b99c4b209134964c48477fd541645fcf4c3bd10d77f351d61600a3ab923786"
+    },
+    {
+      "case": "return_budget",
+      "tab": "previous",
+      "source_html_sha256": "ae121f6b4438aac0cbfbbc5c4539c294e356bfd36daa1b2f8675d9230b6e2fc4",
+      "copied_html_sha256": "ae121f6b4438aac0cbfbbc5c4539c294e356bfd36daa1b2f8675d9230b6e2fc4"
+    },
+    {
+      "case": "return_budget_initial",
+      "tab": "origin",
+      "source_html_sha256": "58b4bb7c3846c7afdbda37d846b9c630ab1b7a501425a6b2ef5937437046913d",
+      "copied_html_sha256": "58b4bb7c3846c7afdbda37d846b9c630ab1b7a501425a6b2ef5937437046913d"
+    },
+    {
+      "case": "indirect_settings",
+      "tab": "indirect",
+      "source_html_sha256": "431d6ff12525c00a8b66a38d04a36be4be07fe8f445d91c2f59b5a5ac1b03898",
+      "copied_html_sha256": "431d6ff12525c00a8b66a38d04a36be4be07fe8f445d91c2f59b5a5ac1b03898"
+    }
+  ],
+  "index_sha256": "2b2f37f18e721c7982ab7cdd19c5d72f3c44fa4af1ed7baf70a9e5c583e8c753",
+  "scope": "No deployment; complete generated child HTML unchanged; fixed local navigation/download dispatch only.",
+  "version": "0.3.0a6",
+  "runtime_commit": "970b953222bc9ee5f837bc4838da72db0f5869e4",
+  "source_directory": "artifacts/autoresearch_pr14_20261227/preview_review_final",
+  "public_files": {
+    "demo/agent-task.txt": "eba808fdf96df9124fc39c87ff7c3d8e433837b12802471b7681a7a7a9b33c00",
+    "demo/report.html": "86c19236562f32a2ff9c06170cefb5600cc9a09f0d5e7baaf6a53be7c16043b4",
+    "demo/report.json": "b831a85ffa95cb5032828ba2d39a299c98ead807b336236d295fd7f39ecb9597",
+    "index.html": "2b2f37f18e721c7982ab7cdd19c5d72f3c44fa4af1ed7baf70a9e5c583e8c753",
+    "indirect/agent-task.txt": "9cd26e3062934349088d219b1a4189d5c7ed0e3f9db7112259652bfbe222b7b5",
+    "indirect/report.html": "431d6ff12525c00a8b66a38d04a36be4be07fe8f445d91c2f59b5a5ac1b03898",
+    "indirect/report.json": "c30fccc25e3bffb50371ff2e5fd6673409e2e77cce123d779e7e26f0c6df55a3",
+    "origin/agent-task.txt": "20eaeb626c20dbc381d52a1c00f03b32b141732ae6079eb0887641596c2ea996",
+    "origin/report.html": "58b4bb7c3846c7afdbda37d846b9c630ab1b7a501425a6b2ef5937437046913d",
+    "origin/report.json": "90efeb29134d6daf9df777889bbaef832ce567ff37104721637ded121eff5978",
+    "pending/agent-task.txt": "15329b8855d7c52edabd02436d02a450e178b298877f64e1c48e308888ee662f",
+    "pending/report.html": "f1b99c4b209134964c48477fd541645fcf4c3bd10d77f351d61600a3ab923786",
+    "pending/report.json": "86e7ad4ff3852ebae0a2744d888deceb5a2dee8676b3d15cc26384b4137d9ec5",
+    "previous/agent-task.txt": "530a6dae0959d64f3aff2aa7d6a6ddde2f18773b378dd3246549b60539ca2001",
+    "previous/report.html": "ae121f6b4438aac0cbfbbc5c4539c294e356bfd36daa1b2f8675d9230b6e2fc4",
+    "previous/report.json": "a05ff2fcf2b6815586dd513a63ae68f00b2800862e18f37ed96e7b8bf54e3a43"
+  },
+  "screenshots": {
+    "autoresearch-pr14-history.png": {
+      "source": "artifacts/autoresearch_pr14_20261227/after_browser_final/preview-previous-1280-initial.png",
+      "sha256": "e367184ea5ea47deca515054e502ecb851e7a1d44f446edd7c11f45427f69141",
+      "unedited": true
+    },
+    "autoresearch-pr14-pending-mobile.png": {
+      "source": "artifacts/autoresearch_pr14_20261227/after_browser_final/newline_pending-390-initial.png",
+      "sha256": "0fac3d8ce789d71982e0267dd2b7c0a64ce86108eeed1b2fa45337b6445ce388",
+      "unedited": true
+    },
+    "autoresearch-pr14-coverage.png": {
+      "source": "artifacts/autoresearch_pr14_20261227/after_browser_final/indirect_settings-1280-initial.png",
+      "sha256": "d0f64cad762002041ed1565f8b0a106c95f361b80fdfc9d8a70678eab2c0b1d3",
+      "unedited": true
+    }
+  }
+}

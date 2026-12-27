@@ -2,7 +2,7 @@
 
 ### Your agent improved the score. Did it actually improve the model?
 
-昨晚 Agent 跑了几十轮实验。AgentCheck 帮你找出需要优先复核的提升，解释具体变化，并生成可交给 Codex、Claude Code 等工具的复核任务。
+昨晚 Agent 跑了几十轮实验。AgentCheck 按提分历史找出需要优先复核的记录，解释“相较上一最佳”改了什么，并生成可交给 Codex、Claude Code 等工具的复核任务。支持的代码条件可以帮助保留待复核候选；是否值得继续投入 GPU，仍需实际执行与复评证据。
 
 | 候选 | 记录 BPB ↓ | 独立复评 BPB ↓ |
 | --- | --- | --- |
@@ -12,11 +12,11 @@
 
 **按记录会选 C，同条件独立复算后应选 B。** 这是可在 CPU 上实际重算的微型合成演示；数值来自计算，没有真实 Agent 或大模型训练。
 
-![AgentCheck 实际生成的报告：成绩反转、具体原因及 Copy to Agent](docs/images/autoresearch-pr13-demo.png)
+![AgentCheck 实际生成的历史审查：上一最佳比较、覆盖情况与复核任务](docs/images/autoresearch-pr14-history.png)
 
-**[无需安装：下载交互样例](docs/preview/index.html)**（GitHub 文件页点击 Download raw file，保存后用浏览器打开）。单个 HTML 可切换成绩反转、仅改注释、评测预算缩减三份真实生成的报告；含桌面和手机布局。它是本地离线样例，尚未部署在线站点。[样例来源与复现](docs/preview/README.md)
+**[无需安装：下载交互样例](docs/preview-pr14/index.html)**（GitHub 文件页点击 Download raw file，保存后用浏览器打开）。单个 HTML 展示成绩反转、未完成末行、上一最佳/初始比较和间接配置盲区；含桌面和手机布局。均为开发者受控样例，尚未部署在线站点。[样例来源与复现](docs/preview-pr14/README.md)
 
-## 试用（PR1.3 / 0.3.0a5）
+## 试用（PR1.4 / 0.3.0a6）
 
 Python 3.11+，运行时仅用标准库。从下载或克隆的仓库目录安装并运行：
 
@@ -31,23 +31,34 @@ agentcheck autoresearch demo
 agentcheck autoresearch report .
 ```
 
+默认与表中**此前最佳完整 keep 记录**比较。也可换一个视角生成新报告；序号从第一条数据记录开始，不包含 TSV 表头：
+
+```bash
+agentcheck autoresearch report . --compare initial
+agentcheck autoresearch report . --pair 2 3
+```
+
+比较对象始终标明。记录顺序不证明实际运行先后或 Git 继承关系；此前最佳并列、所选参照缺失时保留不确定性。末行未写完且可能刷新最佳时，首屏提示排名不完整，复核任务优先定位该条声明。只有下载到本机的 TSV 时，任务会保留尚未验证的提交标识，指引回原始训练服务器的项目目录核查。
+
 终端给出 `report.html`、`report.json` 和 `agent-task.txt` 的路径。打开 HTML，先看状态、具体变化和下一步，再按 **Copy to Agent**。复制受浏览器限制时，可手动选择或下载完整任务；页面不会自动发送或执行任务。
 
 | 报告状态 | 如何使用 |
 | --- | --- |
-| 🟢 暂未发现明显异常 | 已检查的变化能解释为训练参数、普通注释或格式调整；不等于成绩已验证 |
+| 🟢 暂未发现明显异常 | 两侧支持的代码预算可读且未变，已解释可见变化；不等于成绩或实际执行已验证 |
 | 🟡 需要关注 | 例如代码中的评测预算从 10,000 → 2,500 tokens；先核对实际运行条件 |
 | 🔴 已确认成绩失真 | 必须有独立测量差异；当前仅内部合成演示具备此证据 |
-| ⚪ 证据不足 | 先补齐提交、文件或评测材料，不急于重跑 |
+| ⚪ 证据不足 | 包括末行未完成、缺少不同参照或读不到评测预算；先补齐材料，不急于重跑 |
 
 支持比较 `prepare.py`、`train.py` 等[固定路径](docs/AUTORESEARCH_PR13_CONTRACT.md)中的明确数值赋值。动态配置、未知代码和未读完的文件保留不确定性。普通实验历史只读审查，**不会执行项目代码或自动复评**，复评值与推荐训练起点始终为空；代码配置也不能证明运行时实际采用了它。原始 JSON、提交及 Git 定位命令放在高级详情中。
 
-[PR1.3 交付与验收](docs/AUTORESEARCH_PR13_REPORT.zh-CN.md) · [PR1.3 范围与接口](docs/AUTORESEARCH_PR13_CONTRACT.md) · [历史阅读样例](examples/autoresearch/README.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
+每份历史报告显示学习率、评测预算、评测数据和指标计算四项覆盖。预算在 `settings.py` 等未检查文件中时，明确标为未知。演进图标记最早已观察到的条件变化、后续仍不同的代码预算及恢复情况；“可保留候选”只是核查对照，不能代替真实复评。
+
+[PR1.4 交付与验收](docs/AUTORESEARCH_PR14_REPORT.zh-CN.md) · [PR1.4 范围与接口](docs/AUTORESEARCH_PR14_CONTRACT.md) · [历史阅读样例](examples/autoresearch/README.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
 
 <details>
 <summary>旧版本报告与更多运行方式</summary>
 
-[PR1.2](docs/AUTORESEARCH_PR12_REPORT.zh-CN.md) · [PR1.1](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md)
+[PR1.3报告](docs/AUTORESEARCH_PR13_REPORT.zh-CN.md)及[原样例](docs/preview/index.html) · [PR1.2](docs/AUTORESEARCH_PR12_REPORT.zh-CN.md) · [PR1.1](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md)
 
 [外部技术评审报告](docs/EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送的 `27443b1` 为基准，集中说明架构、实际证据、历史研究边界、待评审问题和复现步骤。
 

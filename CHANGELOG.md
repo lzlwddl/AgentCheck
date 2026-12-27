@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0a6 — AutoResearch PR1.4 comparable experiment history — 2026-12-27
+
+Completed locally from1860130; runtime970b953. Warn prominently when an incomplete final record could change the ranking, target that claim in Copy to Agent, and prevent self-comparisons from establishing unchanged conditions. Compare against the previous best by default; add initial and explicit-pair views with visible candidate/reference bindings, claimed score changes and bounded ambiguity handling.
+
+Show coverage for learning rate, evaluation budget, data and metric calculation. Missing or indirect budget evidence stays unknown. Add experiment evolution, first observed condition changes, persistent budget differences, restoration and scoped retained candidates. Keep unresolved commit claims inert and guide copied-TSV readers back to the original training project. Ordinary histories remain unverified; no recommended training start or automatic reevaluation is introduced.
+
+Source and fresh noneditable core493each pass0skip; AutoResearch173is a subset. Eight developer histories plus one computed toy demo and two alternate views produce11reports;33source/installed file pairs match. Actual Chromium22report viewports and10preview-tab viewports pass, including bound full-text copy/download/fallback. Retain intermediate failures and all old seals. New offline sample and actual screenshots are separate from the unchangeda5preview. See docs/AUTORESEARCH_PR14_REPORT.zh-CN.md. No new models, real histories, human trials, training, push or deployment.
+
 ## v0.3.0a5 — AutoResearch PR1.3 actionable review — 2026-12-27
 
 After local delivery, the user explicitly requested this completed snapshot's GitHub publication on 2026-12-27. Publish runtime29e6f36, delivery9ddec50 and this note to main and the existing feature branch. Frozen evidence retains its pre-publication status; no new experiment, tag or online deployment is included.

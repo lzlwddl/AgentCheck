@@ -1,5 +1,17 @@
 # Experiments
 
+## AutoResearch PR1.4 developer reproduction — v0.3.0a6 — 2026-12-27
+
+[Report](AUTORESEARCH_PR14_REPORT.zh-CN.md), [compact evidence](evidence/autoresearch_pr14_20261227.json), runtime970b953, baseline1860130. The original five report pages were not attached. Eight reconstructed histories use assigned score claims; one CPU toy demo performs actual numerical evaluation. Two extra comparison views reuse return_budget, giving11outputs rather than11independent cases. The old installeda5runtime matches15AutoResearch modules at the published baseline. The authoritative complete/pending pair differs only by its finalLF: old complete#2is yellow, pending excludes#2and self-compares#1green. New pending shows incomplete ranking, unknown status and a task targeting#2.
+
+The10000→2500→10000budget history now compares latest#3against previous best#2by default; initial#1/#3and explicit pair#1/#2remain separate views. Indirect settings are unknown; copied-TSV tasks preserve inert unverified commit claims and direct the reader to the original training project. Known budget changes, later persistent differences, restoration and ambiguous/missing evidence remain distinct. Code-based retained candidates are not independently verified training starts.
+
+Final source and fresh noneditable installedcore493each pass0skip; AutoResearch173subset. All33JSON/HTML/task pairs match exactly, all packagePython hashes match and remain stable across11CLI calls per runtime. Inputs, mtimes andGitstatus are unchanged. Chromium22report viewports and10five-tab preview viewports pass;36timeline-specific task interactions check real copy, download and permission-denial fallback, separately from main tasks. Browser/installation repetitions do not add experiments or users.
+
+Retain the initial newline fixture omission (cases/before), corrected authoritative cases_v2/before_v2, in-flight interface mismatches, old self-reference assertions, the pair-reference harness mistake and folded-DOM ordering check. A real tied-primary selection bug found during independent review was fixed by completing evolution states before choosing the overview representative. Final outputs use after_source_final, after_installed_final and after_browser_final; priorPR1.3/PR1.2/PR1.1/PR1/M1seals remain unchanged.
+
+No authorized real history, controlled human trial, model call, training, native research group, remoteCI or real artifact reevaluation was performed. This is engineering validation, not evidence of user-time savings or reward-hacking prevalence. Local delivery only; no push or deployment.
+
 ## AutoResearch PR1.3 developer reproduction — v0.3.0a5 — 2026-12-27
 
 [Report](AUTORESEARCH_PR13_REPORT.zh-CN.md), [compact evidence](evidence/autoresearch_pr13_20261227.json), runtime29e6f36. The original linked A/B report page was absent, so8developer histories reconstruct the textual conditions; plus1actually computedCPUdemo. A/B share8score claims1.006600→0.989400 and LR0.001→0.0005, while Aonly changes a prepare.pycomment and Bchanges EVAL_TOKENS10000→2500. The old noneditablea4runtime matches12modules at Gitd00344d and produces identical default actions after commit normalization. Final reports differentiate the values/states directly; no true runtime configuration is inferred.
