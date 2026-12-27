@@ -2,6 +2,8 @@
 
 ## v0.3.0a5 — AutoResearch PR1.3 actionable review — 2026-12-27
 
+After local delivery, the user explicitly requested this completed snapshot's GitHub publication on 2026-12-27. Publish runtime29e6f36, delivery9ddec50 and this note to main and the existing feature branch. Frozen evidence retains its pre-publication status; no new experiment, tag or online deployment is included.
+
 Completed locally from d00344d; runtime29e6f36. Explain supported numeric configuration changes and ordinary comment/format edits using bounded static analysis. Display scoped review states, old/new parameters and passive Copy to Agent tasks. Preserve unverified imported histories, unresolved code/reading gaps and all score ties; confirmed numerical discrepancy still requires the internal demo's actual measurements.
 
 Add real clipboard/fallback and self-contained task downloads, keep raw evidence in advanced details, and lead the README with the computed ranking-reversal story plus a real screenshot and downloadable interaction sample. No automatic Agent call, execution, reevaluation, model, training, deployment or push.
