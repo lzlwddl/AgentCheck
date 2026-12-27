@@ -1,5 +1,7 @@
 # AgentCheck development
 
+Publication follow-up 2026-12-27: the user explicitly requested pushing the completed PR1.2 / v0.3.0a4 snapshot to lzlwddl/AgentCheck. This authorizes a normal fast-forward of origin/main and synchronization of feat/autoresearch-pr1, including this publication record. It supersedes the local-only publication boundary below for this snapshot only; no future push, tag, model, training or scope expansion is implied. Preserve sealed pre-publication evidence.
+
 Current scope: PR1.2 / v0.3.0a4, local fixes for AgentCheck_PR11_Review.md and its Cases.py. Base published 20ffb06. Read docs/AUTORESEARCH_PR1_CONTRACT.md and docs/AUTORESEARCH_PR12_REPORT.zh-CN.md. Fix P1-A/B/C and report usability, preserve CLI and JSON compatibility, split minimal modules, and reproduce against the same immutable developer inputs. No model service, GPU, training, cloud, PR2/PR3, new benchmark or publication is authorized by this review. Earlier push permission was for earlier completed snapshots only.
 
 Completed local handoff: runtime ebb28d5; source/noneditable core421each pass0skip, AutoResearch101subset. Same7controlled histories+1demo, final16Chromium checks pass; source/installed JSON and HTML exact. Sealed artifacts/autoresearch_pr12_20261227 and compact docs/evidence/autoresearch_pr12_20261227.json preserve baseline failures and final evidence. Real histories0, human trials0. Stop at the authorized real-history/user-trial gate; this local review does not authorize new collection or publication.

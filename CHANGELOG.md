@@ -2,7 +2,7 @@
 
 ## v0.3.0a4 — AutoResearch PR1.2 coverage and review clarity — 2026-12-27
 
-Local delivery, not pushed. Distinguish actual supported-file hits from Git comparison completion; retain deletions, prioritize relevant changed spans within existing limits, and display known changes alongside per-file gaps. Preserve manual review for indirect effects and physical order for tied candidates. Keep imported histories unverified.
+Completed locally; the user subsequently explicitly requested this snapshot's GitHub publication on 2026-12-27. Frozen evidence retains its pre-publication status. Distinguish actual supported-file hits from Git comparison completion; retain deletions, prioritize relevant changed spans within existing limits, and display known changes alongside per-file gaps. Preserve manual review for indirect effects and physical order for tied candidates. Keep imported histories unverified.
 
 Split shared values, bounded I/O, Git evidence and rendering; use reason-coded gaps and a table-only synthetic demo path. Add precise chart ticks, compact tied winners, grouped Git warnings, natural locations and text-only local inspection commands. Refresh developer navigation and archive old handoffs verbatim.
 
