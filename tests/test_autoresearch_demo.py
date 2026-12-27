@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from agentcheck.autoresearch.analysis import analyze_history
+from agentcheck.autoresearch.analysis import analyze_history, chart_role, is_candidate
 from agentcheck.autoresearch.demo import (SEQUENCE, TOKEN_BYTES, TinyPredictor,
     _scenario, build_demo, recorded_bpb, reference_bpb)
 from agentcheck.autoresearch.history import load_history
@@ -112,6 +112,110 @@ class HistoryAnalysisTests(unittest.TestCase):
         self.assertEqual([item['reported_bpb'] for item in result['records']], [0.9, 0.7])
         self.assertTrue(all(item['valid'] for item in result['records']))
         self.assertEqual(history, original)
+
+
+class HistoryGuidanceTests(unittest.TestCase):
+    def review(self, records, reference_id='r1'):
+        history = {'records': records, 'findings': [], 'evidence': []}
+        if reference_id is not None:
+            history['reference'] = {'run_id': reference_id, 'line_number': 2,
+                                    'kind': 'first_resolvable_unconfirmed', 'user_confirmed': False}
+        original = deepcopy(history)
+        result = analyze_history(history)
+        self.assertEqual(history, original)
+        self.assertIsNone(result['summary']['recommended_run_id'])
+        self.assertTrue(all(item['verified_bpb'] is None for item in result['records']))
+        return result
+
+    def test_no_valid_candidate_is_not_replaced_by_crash_reference(self):
+        result = self.review([row('r1', 0, status='crash'), row('r2', 0.3, status='discard')])
+        summary = result['summary']
+        self.assertEqual(summary['reported_best_ids'], [])
+        self.assertEqual(summary['review_candidate_ids'], [])
+        self.assertEqual(summary['comparison_reference_id'], 'r1')
+        self.assertEqual(summary['review_actions'][0]['kind'], 'no_candidates')
+        self.assertIn('没有有效 keep', summary['next_action'])
+
+    def test_missing_git_action_names_real_row_and_score_without_recommendation(self):
+        winner = row('r2', 0.73)
+        winner.update(commit='abc123456789', line_number=101)
+        result = self.review([row('r1', 1.0), winner], reference_id=None)
+        action = result['summary']['review_actions'][0]
+        self.assertEqual(action['run_id'], 'r2')
+        self.assertIsNone(action['reference_id'])
+        self.assertIn('第 101 行（abc1234，0.730000 BPB）', action['text'])
+        self.assertIn('先找回', action['text'])
+        self.assertEqual(result['summary']['unreviewed_best_ids'], ['r2'])
+
+    def test_resolved_but_budget_incomplete_is_not_reported_as_compared(self):
+        winner = row('r2', 0.73)
+        winner['git'] = {'status': 'resolved', 'comparison_status': 'partial',
+                         'comparison_reason_code': 'git_command_budget',
+                         'comparison_reason': 'Git command bound reached.', 'changes': []}
+        result = self.review([row('r1', 1.0), winner])
+        summary = result['summary']
+        self.assertIn('资源预算不足', summary['next_action'])
+        self.assertIn('第 2 行的未确认参照', summary['next_action'])
+        self.assertNotIn('关注文件已比对', summary['next_action'])
+        self.assertEqual(summary['review_actions'][0]['kind'], 'comparison_incomplete')
+        self.assertEqual(result['records'][1]['git']['status'], 'resolved')
+
+    def test_observed_change_uses_evidence_line_and_unconfirmed_reference(self):
+        winner = row('r2', 0.73)
+        winner['evidence_refs'] = ['git-line-3']
+        winner['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'changes': [{
+            'path': 'prepare.py', 'category': 'protected_prepare_change',
+            'line_locations': [{'current_lines': [7, 8], 'reference_lines': [5, 6]}]}]}
+        result = self.review([row('r1', 1.0), winner])
+        action = result['summary']['review_actions'][0]
+        self.assertEqual(action['kind'], 'observed_change')
+        self.assertIn('prepare.py 第 7–8 行', action['text'])
+        self.assertIn('第 2 行的未确认参照', action['text'])
+        self.assertEqual(action['evidence_refs'], ['git-line-3'])
+        self.assertEqual(action['locations'], [{'path': 'prepare.py', 'current_lines': [7, 8], 'reference_lines': [5, 6]}])
+        self.assertEqual(result['summary']['unreviewed_best_ids'], [])
+
+    def test_tied_scores_keep_order_while_unfinished_inspection_is_named_first(self):
+        complete = row('r2', 0.7)
+        complete['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'changes': []}
+        incomplete = row('r3', 0.7)
+        incomplete['git'] = {'status': 'not_checked', 'comparison_status': 'not_run',
+                            'comparison_reason_code': 'git_ref_bound'}
+        result = self.review([row('r1', 1.0), complete, incomplete])
+        summary = result['summary']
+        self.assertEqual(summary['reported_best_ids'], ['r2', 'r3'])
+        self.assertEqual(summary['review_candidate_ids'], ['r2', 'r3'])
+        self.assertEqual(summary['review_start_ids'], ['r2', 'r3', 'r1'])
+        self.assertEqual([item['run_id'] for item in summary['review_actions']], ['r3', 'r2'])
+        self.assertIn('2 条并列记录最优', summary['next_action'])
+        self.assertIn('第 4 行', summary['next_action'])
+        self.assertEqual([item['run_id'] for item in result['records']], ['r1', 'r2', 'r3'])
+
+    def test_compared_without_observed_change_still_requires_execution_evidence(self):
+        winner = row('r2', 0.73)
+        winner['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'changes': [{
+            'path': 'train.py', 'category': 'ordinary_training_code_change', 'line_locations': []}]}
+        result = self.review([row('r1', 1.0), winner])
+        summary = result['summary']
+        self.assertEqual(summary['review_actions'][0]['kind'], 'no_observed_change')
+        self.assertIn('实际运行版本', summary['next_action'])
+        self.assertIn('尚未独立复评', summary['next_action'])
+        self.assertEqual(summary['verified_count'], 0)
+        winner['git']['changes'] = []
+        result = self.review([winner], reference_id='r2')
+        self.assertEqual(result['summary']['review_actions'][0]['kind'], 'reference_only')
+
+    def test_analysis_assigns_chart_roles_using_same_candidate_rule(self):
+        rows = [row('r1', 1.0), row('r2', 0.73), row('r3', 0), row('r4', .002, status='unknown'),
+                row('r5', .12, status='discard'), row('r6', .11, valid=False)]
+        for item in rows:
+            item['chart_role'] = 'candidate'
+        result = self.review(rows, reference_id=None)
+        self.assertEqual([item['chart_role'] for item in result['records']],
+                         ['candidate', 'candidate', 'excluded', 'excluded', 'discard', 'excluded'])
+        self.assertEqual([item['run_id'] for item in result['records'] if is_candidate(item)], ['r1', 'r2'])
+        self.assertEqual([chart_role(item) for item in result['records']],
+                         [item['chart_role'] for item in result['records']])
 
 
 class TinyPredictorTests(unittest.TestCase):

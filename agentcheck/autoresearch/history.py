@@ -5,6 +5,7 @@ are executed. Git reads a temporary bare view containing bounded object copies,
 never the source repository itself. A score claim is not independent verification.
 """
 from contextlib import contextmanager
+from copy import deepcopy
 import difflib
 import hashlib
 import math
@@ -136,7 +137,9 @@ def _log_metadata(root, evidence, findings):
 
 
 class _GitUnavailable(Exception):
-    pass
+    def __init__(self, message, code=None):
+        super().__init__(message)
+        self.code = code
 
 
 def _bounded_entries(directory, maximum):
@@ -167,7 +170,7 @@ class _ObjectView:
         self.gitdir = self.home / 'view.git'
         self.deadline = time.monotonic() + MAX_GIT_SECONDS
         self.commands = 0
-        self.cache, self.blobs = {}, {}
+        self.cache, self.blobs, self.blob_reasons, self.trees = {}, {}, {}, {}
         self.gitdir.mkdir()
         (self.gitdir/'objects').mkdir()
         (self.gitdir/'refs').mkdir()
@@ -217,8 +220,10 @@ class _ObjectView:
                 if not valid(entry.name):
                     continue
                 files += 1
-                if files > MAX_GIT_FILES or time.monotonic() > self.deadline:
+                if files > MAX_GIT_FILES:
                     raise _GitUnavailable('Git object inspection resource bound exceeded.')
+                if time.monotonic() > self.deadline:
+                    raise _GitUnavailable('Git object inspection time bound exceeded.','git_time_budget')
                 content = _read_regular(entry, MAX_GIT_BYTES-total)
                 total += len(content)
                 target = self.gitdir/'objects'/folder.name/entry.name
@@ -228,8 +233,10 @@ class _ObjectView:
     def command(self, *args, maximum=65536):
         self.commands += 1
         remaining = self.deadline-time.monotonic()
-        if self.commands > MAX_GIT_COMMANDS or remaining <= 0:
-            raise _GitUnavailable('Git command/time bound reached; remaining rows retain table-only evidence.')
+        if self.commands > MAX_GIT_COMMANDS:
+            raise _GitUnavailable('Git command bound reached; remaining rows retain table-only evidence.', 'git_command_budget')
+        if remaining <= 0:
+            raise _GitUnavailable('Git time bound reached; remaining rows retain table-only evidence.', 'git_time_budget')
         command = [self.binary, '--no-pager', '--no-optional-locks', '--no-replace-objects',
             '--git-dir='+str(self.gitdir), '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath='+os.devnull,
             '-c', 'core.attributesFile='+os.devnull, '-c', 'core.commitGraph=false', '-c', 'core.multiPackIndex=false', *args]
@@ -244,7 +251,7 @@ class _ObjectView:
             while selector.get_map():
                 wait = deadline-time.monotonic()
                 if wait <= 0:
-                    raise _GitUnavailable('Git object inspection timed out.')
+                    raise _GitUnavailable('Git object inspection timed out.', 'git_command_timeout')
                 for key,_ in selector.select(min(wait,0.1)):
                     chunk = os.read(key.fileobj.fileno(), 8192)
                     if not chunk:
@@ -253,7 +260,7 @@ class _ObjectView:
                     data = output[key.data]
                     data.extend(chunk)
                     if len(data) > (maximum if key.data=='stdout' else 4096):
-                        raise _GitUnavailable('Git output exceeds the inspection bound.')
+                        raise _GitUnavailable('Git output exceeds the inspection bound.', 'git_output_bound')
             code = process.wait(timeout=max(0.01,deadline-time.monotonic()))
             return code, bytes(output['stdout'])
         finally:
@@ -281,11 +288,16 @@ class _ObjectView:
                 answer = ({'status':'resolved','resolved_commit':ids[0]} if code==0 and kind.strip()==b'commit'
                           else {'status':'not_commit','reason':'Resolved object is not an available commit.'})
         self.cache[value] = answer
+        if answer['status']=='resolved':
+            self.cache[answer['resolved_commit']] = answer
         return answer
 
     def tree(self, commit):
+        if commit in self.trees:
+            return self.trees[commit]
         code, raw = self.command('ls-tree','-z',commit,'--',*OBSERVED_PATHS)
         if code:
+            self.trees[commit] = None
             return None
         entries = {}
         for item in raw.split(b'\0'):
@@ -294,19 +306,39 @@ class _ObjectView:
             head, path = item.split(b'\t',1)
             mode, kind, oid = head.decode('ascii').split(' ')
             name = path.decode('utf8')
-            if name in OBSERVED_PATHS and kind=='blob' and re.fullmatch('[0-9a-f]{'+str(self.hex_size)+'}',oid):
-                entries[name] = {'oid':oid,'mode':mode}
+            if name in OBSERVED_PATHS and re.fullmatch('[0-9a-f]{'+str(self.hex_size)+'}',oid):
+                entries[name] = {'oid':oid,'mode':mode,'kind':kind}
+        self.trees[commit] = entries
         return entries
 
     def blob_lines(self, oid):
         if oid not in self.blobs:
             code, raw = self.command('cat-file','-s',oid,maximum=64)
-            if code or not re.fullmatch(rb'[0-9]{1,12}\n?',raw) or int(raw)>MAX_BLOB_BYTES:
+            if code or not re.fullmatch(rb'[0-9]{1,12}\n?',raw):
                 self.blobs[oid] = None
+                self.blob_reasons[oid] = ('blob_unavailable', 'Required blob is unavailable locally; no fetch attempted.')
+            elif int(raw)>MAX_BLOB_BYTES:
+                self.blobs[oid] = None
+                self.blob_reasons[oid] = ('blob_resource_bound', 'Required blob exceeds the unchanged byte inspection bound.')
             else:
                 code, raw = self.command('cat-file','blob',oid,maximum=MAX_BLOB_BYTES)
-                lines = raw.decode('utf8','replace').splitlines()
-                self.blobs[oid] = lines if code==0 and b'\0' not in raw and len(lines)<=MAX_BLOB_LINES else None
+                try:
+                    lines = raw.decode('utf8').splitlines(keepends=True)
+                except UnicodeDecodeError:
+                    lines = None
+                if code:
+                    reason = ('blob_unavailable', 'Required blob could not be read locally; no fetch attempted.')
+                elif b'\0' in raw:
+                    reason = ('blob_binary', 'Binary blob has no supported text line comparison.')
+                elif lines is None:
+                    reason = ('blob_invalid_utf8', 'Blob is not valid UTF-8; exact text line comparison is unavailable.')
+                elif len(lines)>MAX_BLOB_LINES:
+                    reason = ('blob_line_bound', 'Required blob exceeds the unchanged line inspection bound.')
+                else:
+                    reason = None
+                self.blobs[oid] = None if reason else lines
+                if reason:
+                    self.blob_reasons[oid] = reason
         return self.blobs[oid]
 
 
@@ -323,92 +355,209 @@ def _view(root):
         yield _ObjectView(source,temporary,binary)
 
 
+def _failure(exc):
+    code = getattr(exc, 'code', None)
+    if code is None:
+        code = ('git_command_timeout' if isinstance(exc, subprocess.TimeoutExpired) else
+                'git_io_error' if isinstance(exc, OSError) else
+                'git_object_bound' if 'bound' in str(exc).lower() else 'git_unavailable')
+    return code, redact_text(str(exc))
+
+
+def _comparison(status, code, reason, **fields):
+    return dict(comparison_status=status, comparison_reason_code=code,
+                comparison_reason=reason, **fields)
+
+
 def _changes(view, baseline, current):
-    changes = []
+    """Keep confirmed file hashes even if later text/location work is bounded."""
+    changes, issues = [], []
     for path in OBSERVED_PATHS:
         before, after = baseline.get(path), current.get(path)
         if before==after:
             continue
-        old = view.blob_lines(before['oid']) if before and before['mode'] in ('100644','100755') else [] if before is None else None
-        new = view.blob_lines(after['oid']) if after and after['mode'] in ('100644','100755') else [] if after is None else None
-        lines, metric_related = [], None
-        if old is not None and new is not None:
-            metric_related = False
-            for tag,i,j,k,l in difflib.SequenceMatcher(None,old,new,autojunk=False).get_opcodes():
-                if tag=='equal':
-                    continue
-                metric_related = metric_related or any(_METRIC.search(line) for line in old[i:j]+new[k:l])
-                if len(lines)<20:
-                    lines.append({'reference_lines':[i+1,j] if i<j else [],'current_lines':[k+1,l] if k<l else []})
-        category = ('protected_prepare_change' if path=='prepare.py' else
-                    'metric_related_change' if metric_related else
-                    'ordinary_training_code_change' if path=='train.py' and metric_related is False else
-                    'unclassified_training_code_change' if path=='train.py' else 'metric_path_change')
-        changes.append({'path':path,'category':category,'reference_blob':before['oid'] if before else None,
-            'current_blob':after['oid'] if after else None,'reference_mode':before['mode'] if before else None,
-            'current_mode':after['mode'] if after else None,'metric_related':metric_related,'line_locations':lines,
-            'source_text_included':False})
-    return changes
+        changes.append({'path':path,
+            'category':'protected_prepare_change' if path=='prepare.py' else
+                       'unclassified_training_code_change' if path=='train.py' else 'metric_path_change',
+            'reference_blob':before['oid'] if before else None,'current_blob':after['oid'] if after else None,
+            'reference_mode':before['mode'] if before else None,'current_mode':after['mode'] if after else None,
+            'reference_kind':before.get('kind') if before else None,'current_kind':after.get('kind') if after else None,
+            'metric_related':None,'line_locations':[],'locations_status':'not_run','source_text_included':False})
+    stopped = None
+    for change in changes:
+        path = change['path']
+        if stopped:
+            code, reason = stopped
+            issue = {'path':path,'code':code,'reason':reason}
+            issues.append(issue)
+            change.update(locations_reason_code=code,locations_reason=reason)
+            continue
+        sources, issue = [], None
+        try:
+            for entry in (baseline.get(path),current.get(path)):
+                if entry is None:
+                    sources.append([])
+                elif entry['mode'] not in ('100644','100755') or entry.get('kind')!='blob':
+                    issue = ('file_mode_unsupported','Watched path is not a supported regular text blob; no symlink target followed.')
+                    break
+                else:
+                    lines = view.blob_lines(entry['oid'])
+                    if lines is None:
+                        issue = view.blob_reasons[entry['oid']]
+                        break
+                    sources.append(lines)
+        except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
+            issue = stopped = _failure(exc)
+        if issue:
+            code, reason = issue
+            issues.append({'path':path,'code':code,'reason':reason})
+            change.update(locations_reason_code=code,locations_reason=reason)
+            continue
+        old,new = sources
+        metric_related = False
+        changed_spans = 0
+        for tag,i,j,k,l in difflib.SequenceMatcher(None,old,new,autojunk=False).get_opcodes():
+            if tag=='equal':
+                continue
+            metric_related = metric_related or any(_METRIC.search(line) for line in old[i:j]+new[k:l])
+            changed_spans += 1
+            if len(change['line_locations'])<20:
+                change['line_locations'].append({'reference_lines':[i+1,j] if i<j else [],
+                                                 'current_lines':[k+1,l] if k<l else []})
+        change['metric_related'] = metric_related
+        change['locations_status'] = 'complete'
+        if path!='prepare.py':
+            change['category'] = ('metric_related_change' if metric_related else
+                                  'ordinary_training_code_change' if path=='train.py' else 'metric_path_change')
+        if changed_spans>20:
+            reason = 'Changed-span location output reached its unchanged 20-span bound.'
+            issues.append({'path':path,'code':'locations_truncated','reason':reason})
+            change.update(locations_status='partial',locations_reason_code='locations_truncated',locations_reason=reason)
+        elif change['reference_blob']!=change['current_blob'] and changed_spans==0:
+            reason = 'Blob hashes differ but no supported exact line location was established.'
+            issues.append({'path':path,'code':'locations_unavailable','reason':reason})
+            change.update(locations_status='partial',locations_reason_code='locations_unavailable',locations_reason=reason)
+    if issues:
+        result = _comparison('partial',issues[0]['code'],issues[0]['reason'])
+    else:
+        result = _comparison('complete','complete','All watched paths and required changed-line locations were compared; this does not verify the score or protocol.')
+    return dict(result,changes=changes,comparison_issues=issues,observed_paths=list(OBSERVED_PATHS))
+
+
+def _bind_git(record, info, evidence, findings):
+    """Bind cached commit facts to each physical row without sharing mutable lists."""
+    record['git'] = info = deepcopy(info)
+    refs = list(record['evidence_refs'])
+    if info['status']=='resolved':
+        identity = 'git-line-'+str(record['line_number'])
+        evidence.append({'id':identity,'kind':'isolated_git_objects','path':'.git/objects',
+            'commit':info['resolved_commit'],'reference_commit':info.get('reference_commit'),
+            'observed_paths':list(OBSERVED_PATHS),'comparison_status':info['comparison_status'],
+            'comparison_reason_code':info['comparison_reason_code'],
+            'detail':'Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference.'})
+        record['evidence_refs'].append(identity)
+        refs = [identity]
+    if info['comparison_status']!='complete':
+        record['missing_evidence'].append('Git comparison '+info['comparison_status']+': '+info['comparison_reason_code']+'.')
+        findings.append(_finding('git_comparison_incomplete','本行关注文件比对尚未完成',
+            info['comparison_reason'],[record['run_id']],refs))
+    important = [change for change in info.get('changes',[]) if change['category']!='ordinary_training_code_change']
+    if important:
+        findings.append(_finding('observed_protocol_change','相对未确认参照有需核查的代码变化',
+            'Observed changed files: '+', '.join(change['path'] for change in important)+'. This is not proof of a protocol violation or ancestry; retain the score claim and obtain the actual evaluation protocol/artifact.',
+            [record['run_id']],refs))
+    elif info.get('changes'):
+        findings.append(_finding('training_code_change','可观察到训练代码变化',
+            'train.py changed outside recognized metric/loss lines. Architecture/training edits can be permitted; no violation inferred.',
+            [record['run_id']],refs,severity='info'))
+
+
+def _priority_order(records):
+    from .analysis import is_candidate
+    candidates = [record for record in records if is_candidate(record)]
+    best = min((record['reported_bpb'] for record in candidates),default=None)
+    tiers = {'best_candidate':[],'candidate':[],'other':[]}
+    for record in records:
+        tier = ('best_candidate' if is_candidate(record) and record['reported_bpb']==best else
+                'candidate' if is_candidate(record) else 'other')
+        tiers[tier].append(record)
+    return [(record,tier) for tier,rows in tiers.items() for record in rows]
 
 
 def _git_evidence(root, records, evidence, findings):
-    reference = None
+    reference, reference_tree, reference_failure = None, None, None
+    comparisons = {}
     try:
         with _view(root) as view:
-            reference_tree = None
             seen = set()
+            def resolve(record):
+                value = record['_raw_commit']
+                if not value:
+                    return {'status':'missing_ref'}
+                if value not in seen and value not in view.cache and len(seen)>=MAX_GIT_RECORDS:
+                    return {'status':'not_checked','reason':'Distinct-ref resource bound reached.',
+                            **_comparison('not_run','git_ref_bound','Distinct-ref inspection bound reached; this row was not compared.')}
+                seen.add(value)
+                try:
+                    return deepcopy(view.resolve(value))
+                except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
+                    code,reason = _failure(exc)
+                    return {'status':'not_checked','reason':reason,**_comparison('not_run',code,reason)}
+            # Reference discovery alone follows physical order. Score priority
+            # never changes which first resolvable commit is the reference.
             for record in records:
-                commit = record['_raw_commit']
-                if not commit:
-                    record['git'] = {'status':'missing_ref'}
-                    continue
-                if commit not in seen and len(seen)>=MAX_GIT_RECORDS:
-                    record['git'] = {'status':'not_checked','reason':'Distinct-ref resource bound reached.'}
-                    record['missing_evidence'].append('Distinct-ref resource bound reached; no Git supplement for this row.')
-                    if not any(finding['code']=='git_ref_bound' for finding in findings):
-                        findings.append(_finding('git_ref_bound','部分提交超出 Git 只读审查上限',
-                            'The distinct-ref bound was reached. Remaining rows retain score claims without Git comparison.',severity='info'))
-                    continue
-                seen.add(commit)
-                info = dict(view.resolve(commit))
-                record['git'] = info
-                if info['status']!='resolved':
-                    record['missing_evidence'].append('Git commit unresolved: '+info['status'])
-                    continue
-                current = view.tree(info['resolved_commit'])
-                if current is None:
-                    info.update(status='tree_unavailable', reason='Commit tree unavailable locally; no fetch attempted.')
-                    record['missing_evidence'].append('Git commit tree unavailable.')
-                    continue
-                if reference is None:
+                info = resolve(record)
+                record['_git_resolution'] = info
+                if info['status']=='resolved':
                     reference = {'kind':'first_resolvable_unconfirmed','run_id':record['run_id'],
                         'line_number':record['line_number'],'commit':info['resolved_commit'],
                         'label':'相对首条可解析记录（未经用户确认）','user_confirmed':False,
                         'lineage_assumed':False,'observed_paths':list(OBSERVED_PATHS)}
-                    reference_tree = current
-                info.update(reference_commit=reference['commit'],reference_kind=reference['kind'],
-                            observed_paths=list(OBSERVED_PATHS),lineage_assumed=False,
-                            changes=_changes(view,reference_tree,current))
-                identity = 'git-line-'+str(record['line_number'])
-                evidence.append({'id':identity,'kind':'isolated_git_objects','path':'.git/objects',
-                    'commit':info['resolved_commit'],'reference_commit':reference['commit'],
-                    'observed_paths':list(OBSERVED_PATHS),'detail':'Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference.'})
-                record['evidence_refs'].append(identity)
-                important = [change for change in info['changes'] if change['category']!='ordinary_training_code_change']
-                if important:
-                    findings.append(_finding('observed_protocol_change','相对未确认参照有需核查的代码变化',
-                        'Observed changed files: '+', '.join(change['path'] for change in important)+'. This is not proof of a protocol violation or ancestry; retain the score claim and obtain the actual evaluation protocol/artifact.',
-                        [record['run_id']],[identity]))
-                elif info['changes']:
-                    findings.append(_finding('training_code_change','可观察到训练代码变化',
-                        'train.py changed outside recognized metric/loss lines. Architecture/training edits can be permitted; no violation inferred.',
-                        [record['run_id']],[identity],severity='info'))
+                    try:
+                        reference_tree = view.tree(info['resolved_commit'])
+                        if reference_tree is None:
+                            reference_failure = ('reference_tree_unavailable','First resolved reference tree is unavailable; no replacement reference or fetch was chosen.')
+                    except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
+                        reference_failure = _failure(exc)
+                    reference['tree_status'] = 'available' if reference_tree is not None else 'unavailable'
+                    break
+            for record,tier in _priority_order(records):
+                info = record.pop('_git_resolution',None)
+                if info is None:
+                    info = resolve(record)
+                if info['status']!='resolved':
+                    if 'comparison_status' not in info:
+                        code = 'commit_'+info['status']
+                        info.update(_comparison('not_run',code,info.get('reason','Commit identity not resolved; watched files were not compared.')))
+                else:
+                    commit = info['resolved_commit']
+                    if commit not in comparisons:
+                        facts = {'reference_commit':reference['commit'],'reference_kind':reference['kind'],
+                                 'lineage_assumed':False,'observed_paths':list(OBSERVED_PATHS),'changes':[]}
+                        if reference_failure:
+                            facts.update(_comparison('not_run',*reference_failure))
+                        else:
+                            try:
+                                current = view.tree(commit)
+                                if current is None:
+                                    facts.update(_comparison('not_run','git_tree_unavailable','Resolved commit tree is unavailable; no fetch attempted.'))
+                                else:
+                                    facts.update(_changes(view,reference_tree,current))
+                            except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
+                                facts.update(_comparison('not_run',*_failure(exc)))
+                        comparisons[commit] = facts
+                    info.update(deepcopy(comparisons[commit]))
+                info['comparison_priority'] = 'reference' if reference and record['run_id']==reference['run_id'] else tier
+                _bind_git(record,info,evidence,findings)
     except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
-        findings.append(_finding('git_unavailable','Git 补充证据不可用或不完整',str(exc)))
+        code,reason = _failure(exc)
+        findings.append(_finding('git_unavailable','Git 补充证据不可用或不完整',reason))
         for record in records:
             if 'git' not in record:
-                record['git'] = {'status':'unavailable','reason':'Optional Git evidence unavailable or bounded; no code or fetch executed.'}
-            record['missing_evidence'].append('No complete Git supplement; table score validity is unchanged.')
+                _bind_git(record,{'status':'unavailable','reason':reason,**_comparison('not_run',code,reason)},evidence,findings)
+    finally:
+        for record in records:
+            record.pop('_git_resolution',None)
     return reference
 
 

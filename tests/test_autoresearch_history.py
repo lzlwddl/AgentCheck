@@ -273,5 +273,147 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual([r['git']['status'] for r in result['records']],['resolved','resolved'])
         self.assertEqual(result['reference']['commit'],self.first)
 
+    def test_missing_changed_blob_is_resolved_but_explicitly_partial(self):
+        oid=self.git('rev-parse',self.second+':prepare.py')
+        (self.root/'.git/objects'/oid[:2]/oid[2:]).unlink()
+        self.table([self.first,self.second]);before=snapshot(self.root)
+        result=history.load_history(self.root)
+        self.assertEqual(snapshot(self.root),before)
+        git=result['records'][1]['git']
+        self.assertEqual(git['status'],'resolved')
+        self.assertEqual(git['comparison_status'],'partial')
+        self.assertEqual(git['comparison_reason_code'],'blob_unavailable')
+        prepare=next(change for change in git['changes'] if change['path']=='prepare.py')
+        train=next(change for change in git['changes'] if change['path']=='train.py')
+        self.assertEqual(prepare['current_blob'],oid);self.assertEqual(prepare['line_locations'],[])
+        self.assertEqual(train['locations_status'],'complete');self.assertTrue(train['line_locations'])
+        self.assertEqual(result['records'][0]['git']['comparison_status'],'complete')
+
+    def test_blob_line_bound_keeps_hash_changes_without_claiming_complete(self):
+        self.table([self.first,self.second])
+        with patch.object(history,'MAX_BLOB_LINES',1):result=history.load_history(self.root)
+        row=result['records'][1]
+        self.assertEqual(row['git']['status'],'resolved')
+        self.assertEqual(row['git']['comparison_status'],'partial')
+        self.assertEqual(row['git']['comparison_reason_code'],'blob_line_bound')
+        self.assertEqual(len(row['git']['changes']),2)
+        self.assertTrue(any(f['code']=='git_comparison_incomplete' and row['run_id'] in f['record_ids'] for f in result['findings']))
+
+    def test_missing_first_resolved_tree_is_not_replaced_by_a_later_reference(self):
+        raw=('tree '+'f'*40+'\nauthor Test <test@example.invalid> 1 +0000\ncommitter Test <test@example.invalid> 1 +0000\n\nbounded missing tree\n').encode()
+        broken=self.git('hash-object','-t','commit','-w','--stdin',input=raw)
+        self.table([broken,self.first])
+        result=history.load_history(self.root)
+        self.assertEqual(result['reference']['commit'],broken)
+        self.assertEqual(result['reference']['tree_status'],'unavailable')
+        self.assertTrue(all(r['git']['status']=='resolved' for r in result['records']))
+        self.assertTrue(all(r['git']['comparison_status']=='not_run' and
+                            r['git']['comparison_reason_code']=='reference_tree_unavailable' for r in result['records']))
+
+    def test_truncated_line_locations_are_explicit_partial(self):
+        baseline=''.join(f'constant_{i} = {i}\nunchanged_{i} = {i}\n' for i in range(25))
+        (self.root/'prepare.py').write_text(baseline);a=self.commit('location baseline')
+        changed=''.join(f'constant_{i} = {i+1}\nunchanged_{i} = {i}\n' for i in range(25))
+        (self.root/'prepare.py').write_text(changed);b=self.commit('many source locations')
+        self.table([a,b]);result=history.load_history(self.root)
+        git=result['records'][1]['git'];change=git['changes'][0]
+        self.assertEqual(git['comparison_status'],'partial')
+        self.assertEqual(git['comparison_reason_code'],'locations_truncated')
+        self.assertEqual(change['locations_status'],'partial');self.assertEqual(len(change['line_locations']),20)
+
+
+@unittest.skipUnless(shutil.which('git',path='/usr/bin:/bin'),'Git is unavailable')
+class HistoryPriorityBudgetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporary=tempfile.TemporaryDirectory();cls.base=Path(cls.temporary.name)
+        cls.root=cls.base/'source';cls.root.mkdir();(cls.base/'templates').mkdir()
+        cls.env={'PATH':'/usr/bin:/bin','HOME':str(cls.base),'LANG':'C','GIT_CONFIG_NOSYSTEM':'1',
+                 'GIT_CONFIG_GLOBAL':os.devnull,'GIT_CONFIG_SYSTEM':os.devnull,'GIT_CONFIG_COUNT':'0'}
+        cls.git('init','--template='+str(cls.base/'templates'))
+        cls.commits=[]
+        for number in range(1,101):
+            (cls.root/'prepare.py').write_text('EVAL_TOKENS = '+('500' if number==100 else '1000')+'\n')
+            (cls.root/'train.py').write_text(f'width = {number}\nloss = cross_entropy(logits, targets)\n')
+            cls.git('add','--all');cls.git('commit','-m',f'parameter {number}')
+            cls.commits.append(cls.git('rev-parse','HEAD'))
+
+    @classmethod
+    def tearDownClass(cls):cls.temporary.cleanup()
+
+    @classmethod
+    def git(cls,*args):
+        return subprocess.check_output(['/usr/bin/git','-c','user.name=Test','-c','user.email=test@example.invalid',*args],
+            cwd=cls.root,env=cls.env,stderr=subprocess.DEVNULL).decode().strip()
+
+    def rows(self):
+        return [(self.commits[i-1],2.1-i/100,'keep' if i==1 or i%10==0 else 'discard') for i in range(1,101)]
+
+    def load(self,rows,budget):
+        (self.root/'results.tsv').write_text(HEADER+''.join(f'{commit}\t{bpb:.6f}\t2\t{status}\tclaim\n' for commit,bpb,status in rows))
+        before=snapshot(self.root)
+        with patch.object(history,'MAX_GIT_COMMANDS',budget):result=history.load_history(self.root)
+        self.assertEqual(snapshot(self.root),before)
+        return result
+
+    def test_original_and_moved_best_share_reference_and_complete_diff_under_same_budget(self):
+        original=self.rows();moved=[original[0],original[-1],*original[1:-1]]
+        a=self.load(original,16);b=self.load(moved,16)
+        self.assertEqual(a['reference']['commit'],self.commits[0]);self.assertEqual(b['reference']['commit'],self.commits[0])
+        best_a=next(r for r in a['records'] if r['commit']==self.commits[-1])
+        best_b=next(r for r in b['records'] if r['commit']==self.commits[-1])
+        self.assertEqual((best_a['line_number'],best_b['line_number']),(101,3))
+        for row in (best_a,best_b):
+            self.assertEqual(row['git']['status'],'resolved');self.assertEqual(row['git']['comparison_status'],'complete')
+            self.assertEqual(row['git']['comparison_priority'],'best_candidate')
+            change=next(c for c in row['git']['changes'] if c['path']=='prepare.py')
+            self.assertEqual(change['line_locations'][0]['current_lines'],[1,1])
+        self.assertEqual(best_a['git']['changes'],best_b['git']['changes'])
+        self.assertEqual(len(a['records']),100);self.assertEqual(len(b['records']),100)
+
+    def test_all_tied_best_precede_other_keep_and_low_discard(self):
+        rows=self.rows();rows[89]=(rows[89][0],rows[-1][1],'keep');rows[1]=(rows[1][0],0.0001,'discard')
+        result=self.load(rows,20)
+        tied=[row for row in result['records'] if row['commit'] in (self.commits[89],self.commits[99])]
+        self.assertTrue(all(row['git']['comparison_priority']=='best_candidate' for row in tied))
+        self.assertTrue(all(row['git']['comparison_status']=='complete' for row in tied))
+        self.assertEqual(result['records'][1]['git']['comparison_priority'],'other')
+        self.assertNotEqual(result['records'][1]['git']['comparison_status'],'complete')
+
+    def test_tiny_command_budget_marks_best_partial_and_preserves_reference(self):
+        result=self.load(self.rows(),6)
+        first,best=result['records'][0],result['records'][-1]
+        self.assertEqual(first['git']['comparison_status'],'complete')
+        self.assertTrue(all(not reason.startswith('Git comparison') for reason in first['missing_evidence']))
+        self.assertEqual(best['git']['status'],'resolved');self.assertEqual(best['git']['comparison_status'],'partial')
+        self.assertEqual(best['git']['comparison_reason_code'],'git_command_budget')
+        self.assertEqual(len(best['git']['changes']),2)
+        self.assertTrue(any(best['run_id'] in f['record_ids'] and f['code']=='git_comparison_incomplete' for f in result['findings']))
+
+    def test_exhaustion_retains_already_completed_location_evidence(self):
+        result=self.load(self.rows(),10);best=result['records'][-1]
+        self.assertEqual(best['git']['comparison_status'],'partial')
+        prepare=next(c for c in best['git']['changes'] if c['path']=='prepare.py')
+        train=next(c for c in best['git']['changes'] if c['path']=='train.py')
+        self.assertEqual(prepare['locations_status'],'complete');self.assertEqual(prepare['line_locations'][0]['current_lines'],[1,1])
+        self.assertEqual(train['locations_reason_code'],'git_command_budget')
+        self.assertEqual(result['records'][0]['git']['comparison_status'],'complete')
+
+    def test_same_commit_aliases_reuse_diff_and_keep_per_row_evidence(self):
+        rows=[(self.commits[0],2.0,'keep'),(self.commits[-1],1.0,'keep'),
+              (self.commits[-1],1.0,'keep'),(self.commits[-1][:12],1.0,'keep')]
+        calls=[];original=history._ObjectView.command
+        def count(view,*args,**kwargs):
+            calls.append(args)
+            return original(view,*args,**kwargs)
+        with patch.object(history._ObjectView,'command',count):result=self.load(rows,16)
+        self.assertTrue(all(r['git']['comparison_status']=='complete' for r in result['records']))
+        self.assertEqual(sum(args[:3]==('ls-tree','-z',self.commits[-1]) for args in calls),1)
+        self.assertEqual(len({r['run_id'] for r in result['records']}),4)
+        self.assertEqual(len({r['evidence_refs'][-1] for r in result['records']}),4)
+        a,b=result['records'][1:3]
+        self.assertEqual(a['git']['changes'],b['git']['changes'])
+        a['git']['changes'].clear();self.assertTrue(b['git']['changes'])
+
 
 if __name__=='__main__':unittest.main()
