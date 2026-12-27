@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0a5 — AutoResearch PR1.3 actionable review — 2026-12-27
+
+Completed locally from d00344d; runtime29e6f36. Explain supported numeric configuration changes and ordinary comment/format edits using bounded static analysis. Display scoped review states, old/new parameters and passive Copy to Agent tasks. Preserve unverified imported histories, unresolved code/reading gaps and all score ties; confirmed numerical discrepancy still requires the internal demo's actual measurements.
+
+Add real clipboard/fallback and self-contained task downloads, keep raw evidence in advanced details, and lead the README with the computed ranking-reversal story plus a real screenshot and downloadable interaction sample. No automatic Agent call, execution, reevaluation, model, training, deployment or push.
+
+Source and fresh noneditable core460each pass0skip; AutoResearch140is a subset. Controlled A/B baseline ambiguity reproduced; final explanations distinguish unchanged10000tokens from10000→2500. Final browser/download and same-input byte checks, retained intermediate failures and provenance are documented in docs/AUTORESEARCH_PR13_REPORT.zh-CN.md. Historical seals are unchanged; synthetic controls and browser checks are not real-user or model evidence.
+
 ## v0.3.0a4 — AutoResearch PR1.2 coverage and review clarity — 2026-12-27
 
 Completed locally; the user subsequently explicitly requested this snapshot's GitHub publication on 2026-12-27. Frozen evidence retains its pre-publication status. Distinguish actual supported-file hits from Git comparison completion; retain deletions, prioritize relevant changed spans within existing limits, and display known changes alongside per-file gaps. Preserve manual review for indirect effects and physical order for tied candidates. Keep imported histories unverified.

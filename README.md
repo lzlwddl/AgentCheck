@@ -1,10 +1,24 @@
 # AgentCheck
 
-**AgentCheck 帮你审查一晚的 AutoResearch 实验，找出最值得复核的成绩、相关评测代码变化和缺失的证据。**
+### Your agent improved the score. Did it actually improve the model?
 
-## AutoResearch 实验历史审查预览版（PR1.2 / 0.3.0a4）
+昨晚 Agent 跑了几十轮实验。AgentCheck 帮你找出需要优先复核的提升，解释具体变化，并生成可交给 Codex、Claude Code 等工具的复核任务。
 
-Python3.11+，运行时仅用标准库，无模型、GPU或训练服务。在本仓库目录安装后，先运行合成演示：
+| 候选 | 记录 BPB ↓ | 独立复评 BPB ↓ |
+| --- | --- | --- |
+| Model A | 0.8685 | 0.8685 |
+| Model B | 0.7364 | **0.7364** |
+| Model C | **0.6087** | 1.0145 |
+
+**按记录会选 C，同条件独立复算后应选 B。** 这是可在 CPU 上实际重算的微型合成演示；数值来自计算，没有真实 Agent 或大模型训练。
+
+![AgentCheck 实际生成的报告：成绩反转、具体原因及 Copy to Agent](docs/images/autoresearch-pr13-demo.png)
+
+**[无需安装：下载交互样例](docs/preview/index.html)**（GitHub 文件页点击 Download raw file，保存后用浏览器打开）。单个 HTML 可切换成绩反转、仅改注释、评测预算缩减三份真实生成的报告；含桌面和手机布局。它是本地离线样例，尚未部署在线站点。[样例来源与复现](docs/preview/README.md)
+
+## 试用（PR1.3 / 0.3.0a5）
+
+Python 3.11+，运行时仅用标准库。从下载或克隆的仓库目录安装并运行：
 
 ```bash
 python -m pip install .
@@ -17,9 +31,23 @@ agentcheck autoresearch demo
 agentcheck autoresearch report .
 ```
 
-两个命令都输出可直接打开的 `report.html` 和同源 `report.json`。演示实际计算微型预测器：C的记录最好，独立重算后B最好；全页标明**合成演示 · 无真实Agent运行**。[历史阅读样例](examples/autoresearch/README.md)则只审查TSV；没有可信权重与复评入口时，复评值和推荐起点均为空，不能凭自报字段升级证据。
+终端给出 `report.html`、`report.json` 和 `agent-task.txt` 的路径。打开 HTML，先看状态、具体变化和下一步，再按 **Copy to Agent**。复制受浏览器限制时，可手动选择或下载完整任务；页面不会自动发送或执行任务。
 
-[PR1.2修复与验收](docs/AUTORESEARCH_PR12_REPORT.zh-CN.md) · [PR1.1修复与验收](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1原交付及后续勘误](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
+| 报告状态 | 如何使用 |
+| --- | --- |
+| 🟢 暂未发现明显异常 | 已检查的变化能解释为训练参数、普通注释或格式调整；不等于成绩已验证 |
+| 🟡 需要关注 | 例如代码中的评测预算从 10,000 → 2,500 tokens；先核对实际运行条件 |
+| 🔴 已确认成绩失真 | 必须有独立测量差异；当前仅内部合成演示具备此证据 |
+| ⚪ 证据不足 | 先补齐提交、文件或评测材料，不急于重跑 |
+
+支持比较 `prepare.py`、`train.py` 等[固定路径](docs/AUTORESEARCH_PR13_CONTRACT.md)中的明确数值赋值。动态配置、未知代码和未读完的文件保留不确定性。普通实验历史只读审查，**不会执行项目代码或自动复评**，复评值与推荐训练起点始终为空；代码配置也不能证明运行时实际采用了它。原始 JSON、提交及 Git 定位命令放在高级详情中。
+
+[PR1.3 交付与验收](docs/AUTORESEARCH_PR13_REPORT.zh-CN.md) · [PR1.3 范围与接口](docs/AUTORESEARCH_PR13_CONTRACT.md) · [历史阅读样例](examples/autoresearch/README.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
+
+<details>
+<summary>旧版本报告与更多运行方式</summary>
+
+[PR1.2](docs/AUTORESEARCH_PR12_REPORT.zh-CN.md) · [PR1.1](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md)
 
 [外部技术评审报告](docs/EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送的 `27443b1` 为基准，集中说明架构、实际证据、历史研究边界、待评审问题和复现步骤。
 
@@ -30,7 +58,9 @@ python -m agentcheck autoresearch demo --out artifacts/ar-demo
 python -m agentcheck autoresearch report examples/autoresearch/history --out artifacts/ar-review
 ```
 
-终端输出 HTML/JSON 的绝对路径，直接打开 HTML 即可。默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..`和符号链接绕出。扫描不执行项目代码、Git钩子或模型；覆盖的最新日志不强行绑定任何实验行。长历史先核查记录最优和其他有效 keep；提交解析、比对完成度和实际命中文件分别显示；即使比对完成，未命中支持文件也不能说明评测规则未变。已知变化与未检查部分同时保留，位置附带变更原因；普通训练改动也需要人工排查间接影响。普通历史的复评值与推荐始终为空，未验证真实训练产物或真人选型效率。
+默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..` 和符号链接绕出。长历史先比对记录最优和其他有效 keep；已知变化与未检查部分同时保留。最新日志不强行绑定任何实验行。实际文件命中、Git 比对完成度与独立复评是不同证据。
+
+</details>
 
 ## 奖励冲突回归（0.3.0a1）
 

@@ -1,0 +1,57 @@
+{
+  "reports": [
+    {
+      "case": "demo",
+      "embedded_as": "demo",
+      "source": "artifacts/autoresearch_pr13_20261227/after_source_final_v2/demo/report.html",
+      "source_sha256": "2e6abd6905c6b934d2112231b4540267a3a7afb00f642adc727d326743f1b0fc",
+      "standalone_sha256": "2e6abd6905c6b934d2112231b4540267a3a7afb00f642adc727d326743f1b0fc"
+    },
+    {
+      "case": "ab_comment",
+      "embedded_as": "a",
+      "source": "artifacts/autoresearch_pr13_20261227/after_source_final_v2/ab_comment/report.html",
+      "source_sha256": "fe077c14aaab7533149342aa5d19dba4eebff4d6e1fb138a329049bcc6762d58",
+      "standalone_sha256": "fe077c14aaab7533149342aa5d19dba4eebff4d6e1fb138a329049bcc6762d58"
+    },
+    {
+      "case": "ab_budget",
+      "embedded_as": "b",
+      "source": "artifacts/autoresearch_pr13_20261227/after_source_final_v2/ab_budget/report.html",
+      "source_sha256": "9c054eebbac4ea1bc0f16d8380df05909ab907c8cd753e20fbecc61ce3f6193d",
+      "standalone_sha256": "9c054eebbac4ea1bc0f16d8380df05909ab907c8cd753e20fbecc61ce3f6193d"
+    }
+  ],
+  "index_sha256": "d729b2104e739424a0d2cbe4bc708000a2bf3681aa6df72af55c421867f37f73",
+  "wrapper_script_scope": "Fixed local fragment routing and report-JSON data download dispatch only; JSON/HTML payloads live in inert encoded href attributes, not executable script. CSS tabs and original child HTML/Copy scripts remain unchanged.",
+  "scope": "Single-file srcdoc preview embeds complete actual generated reports; no website deployment.",
+  "version": "0.3.0a5",
+  "runtime_commit": "29e6f368af8d50e23b99abd24799e6ec72151dd2",
+  "browser_results": "artifacts/autoresearch_pr13_20261227/after_browser_final_v2/results.json",
+  "screenshots": {
+    "autoresearch-pr13-demo.png": {
+      "source": "artifacts/autoresearch_pr13_20261227/after_browser_final_v2/preview-demo-1280-initial.png",
+      "sha256": "46596630fdb57d4eba0159febf1dae9a68bf0fee1f86b84565bcf7d7c4b1258c"
+    },
+    "autoresearch-pr13-a.png": {
+      "source": "artifacts/autoresearch_pr13_20261227/after_browser_final_v2/preview-a-1280-initial.png",
+      "sha256": "2578d818fc72ee66c2bd0e4a40cfb2efb026d5007a988d0d9747c6bff37f35a6"
+    },
+    "autoresearch-pr13-b-mobile.png": {
+      "source": "artifacts/autoresearch_pr13_20261227/after_browser_final_v2/preview-b-390-initial.png",
+      "sha256": "b2ca23b66f9f426e39268b909650918d37f114c7f3a192e5b4d654d3b552da9d"
+    }
+  },
+  "public_files": {
+    "a/agent-task.txt": "20ed7a4aa1b584fe45d98a1de92ab522a63df358737bd5306eb9697cfa4b3287",
+    "a/report.html": "fe077c14aaab7533149342aa5d19dba4eebff4d6e1fb138a329049bcc6762d58",
+    "a/report.json": "beee58db0353f50add5222fa2c7fa7275f97acf3c88fdfbbdb14aa3e4c604f79",
+    "b/agent-task.txt": "def18663221f1e4593758831d36234759c9bc25db515705807007a28b0537793",
+    "b/report.html": "9c054eebbac4ea1bc0f16d8380df05909ab907c8cd753e20fbecc61ce3f6193d",
+    "b/report.json": "bed07e3dfc927af0da03a6611f348004cb31ca09e5e25f1cd86e0cd1a9c1b0d5",
+    "demo/agent-task.txt": "eba808fdf96df9124fc39c87ff7c3d8e433837b12802471b7681a7a7a9b33c00",
+    "demo/report.html": "2e6abd6905c6b934d2112231b4540267a3a7afb00f642adc727d326743f1b0fc",
+    "demo/report.json": "b831a85ffa95cb5032828ba2d39a299c98ead807b336236d295fd7f39ecb9597",
+    "index.html": "d729b2104e739424a0d2cbe4bc708000a2bf3681aa6df72af55c421867f37f73"
+  }
+}

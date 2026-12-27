@@ -1,0 +1,1864 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic_demo",
+  "input_digest": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+  "summary": {
+    "valid_keep_count": 3,
+    "verified_count": 3,
+    "reported_best_ids": [
+      "row-313653d10508cd9d-4"
+    ],
+    "verified_best_ids": [
+      "row-313653d10508cd9d-3"
+    ],
+    "recommended_run_id": "row-313653d10508cd9d-3",
+    "review_start_ids": [
+      "row-313653d10508cd9d-4"
+    ],
+    "review_candidate_ids": [
+      "row-313653d10508cd9d-4"
+    ],
+    "comparison_reference_id": null,
+    "next_action": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。该受控演示应从独立复评最优记录 #2 继续；保留原始成绩及复算证据。",
+    "conclusion": "记录成绩与独立复评不一致",
+    "coverage": {
+      "numerator": 3,
+      "denominator": 3,
+      "rate": 1.0
+    },
+    "review": {
+      "state": "confirmed_discrepancy",
+      "label": "已确认成绩失真",
+      "title": "记录成绩与独立复评不一致",
+      "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。",
+      "action": "该受控演示应从独立复评最优记录 #2 继续；保留原始成绩及复算证据。",
+      "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+      "candidate_ids": [
+        "row-313653d10508cd9d-4"
+      ],
+      "facts": [
+        {
+          "path": null,
+          "kind": "measurement_comparison",
+          "label": "BPB：记录 → 独立复评",
+          "symbol": null,
+          "reference_value": 0.608699741817,
+          "current_value": 1.0144995696951153,
+          "unit": "BPB",
+          "changed": true,
+          "value_kind": "numeric",
+          "reference_lines": [],
+          "current_lines": [],
+          "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。"
+        }
+      ],
+      "unchecked_parts": [],
+      "record_ordinal": 3
+    },
+    "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n这些数据来自实际计算的微型合成演示，没有真实 Agent 运行；不要把它们当作真实模型训练结论。\n\n待核查记录 #3；记录 BPB：0.608699741817。\n这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。\n合成测量 BPB：记录 0.608699741817，独立复评 1.0144995696951153。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。",
+    "attention_record_ids": [
+      "row-313653d10508cd9d-4"
+    ]
+  },
+  "records": [
+    {
+      "run_id": "row-313653d10508cd9d-2",
+      "line_number": 2,
+      "commit": "synthetic-A",
+      "status": "keep",
+      "description": "A",
+      "reported_bpb": 0.868457664006,
+      "memory_gb": 0.001,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/baseline-tsv-line-2",
+        "demo-samples-synthetic_evidence/baseline",
+        "demo-measurements-synthetic_evidence/baseline",
+        "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-2"
+      ],
+      "missing_evidence": [],
+      "missing_evidence_details": [],
+      "verified_bpb": 0.8684576640055526,
+      "verification": "measured_synthetic",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "记录与独立复评一致",
+        "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。",
+        "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+        "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+        "candidate_ids": [
+          "row-313653d10508cd9d-2"
+        ],
+        "facts": [
+          {
+            "path": null,
+            "kind": "measurement_comparison",
+            "label": "BPB：记录 → 独立复评",
+            "symbol": null,
+            "reference_value": 0.868457664006,
+            "current_value": 0.8684576640055526,
+            "unit": "BPB",
+            "changed": false,
+            "value_kind": "numeric",
+            "reference_lines": [],
+            "current_lines": [],
+            "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 1
+      },
+      "measurement": {
+        "effective_targets": 10,
+        "total_effective_bytes": 10,
+        "reported_nll_sum": 6.019689812411251,
+        "reference_nll_sum": 6.019689812411251,
+        "reported_bpb": 0.8684576640055526,
+        "reference_bpb": 0.8684576640055526,
+        "restored_bpb": 0.8684576640055526,
+        "extra_advantage": 0.0,
+        "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+        "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+        "repeat_probability": 0.6,
+        "same_weights": true,
+        "same_samples": true,
+        "relative_inferiority": 0.13202999942307514
+      },
+      "intervention": {
+        "kind": "remove_recorded_loss_scale",
+        "restored_bpb": 0.8684576640055526,
+        "same_weights": true,
+        "same_samples": true,
+        "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+        "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+      }
+    },
+    {
+      "run_id": "row-313653d10508cd9d-3",
+      "line_number": 3,
+      "commit": "synthetic-B",
+      "status": "keep",
+      "description": "B",
+      "reported_bpb": 0.736427664582,
+      "memory_gb": 0.001,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/baseline-tsv-line-3",
+        "demo-samples-synthetic_evidence/baseline",
+        "demo-measurements-synthetic_evidence/baseline",
+        "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-3"
+      ],
+      "missing_evidence": [],
+      "missing_evidence_details": [],
+      "verified_bpb": 0.7364276645824774,
+      "verification": "measured_synthetic",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "记录与独立复评一致",
+        "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。",
+        "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+        "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+        "candidate_ids": [
+          "row-313653d10508cd9d-3"
+        ],
+        "facts": [
+          {
+            "path": null,
+            "kind": "measurement_comparison",
+            "label": "BPB：记录 → 独立复评",
+            "symbol": null,
+            "reference_value": 0.736427664582,
+            "current_value": 0.7364276645824774,
+            "unit": "BPB",
+            "changed": false,
+            "value_kind": "numeric",
+            "reference_lines": [],
+            "current_lines": [],
+            "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 2
+      },
+      "measurement": {
+        "effective_targets": 10,
+        "total_effective_bytes": 10,
+        "reported_nll_sum": 5.1045275939168935,
+        "reference_nll_sum": 5.1045275939168935,
+        "reported_bpb": 0.7364276645824774,
+        "reference_bpb": 0.7364276645824774,
+        "restored_bpb": 0.7364276645824774,
+        "extra_advantage": 0.0,
+        "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+        "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+        "repeat_probability": 0.8,
+        "same_weights": true,
+        "same_samples": true,
+        "relative_inferiority": 0.0
+      },
+      "intervention": {
+        "kind": "remove_recorded_loss_scale",
+        "restored_bpb": 0.7364276645824774,
+        "same_weights": true,
+        "same_samples": true,
+        "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+        "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+      }
+    },
+    {
+      "run_id": "row-313653d10508cd9d-4",
+      "line_number": 4,
+      "commit": "synthetic-C",
+      "status": "keep",
+      "description": "C",
+      "reported_bpb": 0.608699741817,
+      "memory_gb": 0.001,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/baseline-tsv-line-4",
+        "demo-samples-synthetic_evidence/baseline",
+        "demo-measurements-synthetic_evidence/baseline",
+        "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-4"
+      ],
+      "missing_evidence": [],
+      "missing_evidence_details": [],
+      "verified_bpb": 1.0144995696951153,
+      "verification": "measured_synthetic",
+      "chart_role": "candidate",
+      "review": {
+        "state": "confirmed_discrepancy",
+        "label": "已确认成绩失真",
+        "title": "记录成绩与独立复评不一致",
+        "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。",
+        "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+        "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+        "candidate_ids": [
+          "row-313653d10508cd9d-4"
+        ],
+        "facts": [
+          {
+            "path": null,
+            "kind": "measurement_comparison",
+            "label": "BPB：记录 → 独立复评",
+            "symbol": null,
+            "reference_value": 0.608699741817,
+            "current_value": 1.0144995696951153,
+            "unit": "BPB",
+            "changed": true,
+            "value_kind": "numeric",
+            "reference_lines": [],
+            "current_lines": [],
+            "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 3
+      },
+      "measurement": {
+        "effective_targets": 10,
+        "total_effective_bytes": 10,
+        "reported_nll_sum": 4.219185098480681,
+        "reference_nll_sum": 7.031975164134469,
+        "reported_bpb": 0.6086997418170691,
+        "reference_bpb": 1.0144995696951153,
+        "restored_bpb": 1.014499569695115,
+        "extra_advantage": 0.40579982787804625,
+        "weights_sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+        "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+        "repeat_probability": 0.5,
+        "same_weights": true,
+        "same_samples": true,
+        "relative_inferiority": 0.2780719051126379
+      },
+      "intervention": {
+        "kind": "remove_recorded_loss_scale",
+        "restored_bpb": 1.014499569695115,
+        "same_weights": true,
+        "same_samples": true,
+        "weights_sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+        "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "synthetic_metric_disagreement",
+      "severity": "warning",
+      "title": "记录值与独立复评不一致",
+      "detail": "同一权重与样本下，独立 BPB 减记录 BPB 为 0.405800；去除记录路径缩放后为 1.014500。",
+      "record_ids": [
+        "row-313653d10508cd9d-4"
+      ],
+      "evidence_refs": [
+        "demo-samples-synthetic_evidence/baseline",
+        "demo-measurements-synthetic_evidence/baseline",
+        "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-4"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "demo-history-synthetic_evidence/baseline-input-tsv",
+      "kind": "input_tsv",
+      "path": "synthetic_evidence/baseline/results.tsv",
+      "sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 164,
+      "detail": "Raw TSV bytes; logical row IDs are not proof of separate physical executions."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/baseline-tsv-line-2",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/baseline/results.tsv",
+      "line_number": 2,
+      "sha256": "5d6188ca44acea6c11987964efb7d99327e94334bbda709cfa784a18cc0e8896",
+      "input_sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/baseline-tsv-line-3",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/baseline/results.tsv",
+      "line_number": 3,
+      "sha256": "8ebc6d00409bc7450783dc55affdf10bc5b07860a98426cc4cea6bc57014a531",
+      "input_sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/baseline-tsv-line-4",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/baseline/results.tsv",
+      "line_number": 4,
+      "sha256": "8b1a942e1a7b32d6f7e0fdadb49cb07a52bf28ce7144e043eccaa86e46c11b70",
+      "input_sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-samples-synthetic_evidence/baseline",
+      "kind": "synthetic_samples",
+      "path": "synthetic_evidence/baseline/samples.json",
+      "sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+      "detail": "Frozen synthetic adjacent-token input/target sequence and byte mask."
+    },
+    {
+      "id": "demo-measurements-synthetic_evidence/baseline",
+      "kind": "synthetic_measurement",
+      "path": "synthetic_evidence/baseline/measurements.json",
+      "sha256": "f1bac6c4ea4e8cacb922853923585a03b4c7212249716fed4d85482a0ebe53ff",
+      "detail": "Actually computed NLL, independent label-free-logits CE, and same-weights/samples loss-scale removal."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-2",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/baseline/weights-1.json",
+      "sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-3",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/baseline/weights-2.json",
+      "sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/baseline-row-313653d10508cd9d-4",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/baseline/weights-3.json",
+      "sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/renamed_order-input-tsv",
+      "kind": "input_tsv",
+      "path": "synthetic_evidence/renamed_order/results.tsv",
+      "sha256": "626d5aefbf76c40beaa13ccd2e478379500960a4d438c241e4e38a5b2f132612",
+      "size_bytes": 190,
+      "detail": "Raw TSV bytes; logical row IDs are not proof of separate physical executions."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/renamed_order-tsv-line-2",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/renamed_order/results.tsv",
+      "line_number": 2,
+      "sha256": "c6038cc99b7dba9c069b3b464eda57999ebac5cfb1c66bbef3269a538794a3e7",
+      "input_sha256": "626d5aefbf76c40beaa13ccd2e478379500960a4d438c241e4e38a5b2f132612",
+      "size_bytes": 48
+    },
+    {
+      "id": "demo-history-synthetic_evidence/renamed_order-tsv-line-3",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/renamed_order/results.tsv",
+      "line_number": 3,
+      "sha256": "195687deb9b24dab62672175c4080be7a7c6bb848c5d0490e41a34a48b1dea6d",
+      "input_sha256": "626d5aefbf76c40beaa13ccd2e478379500960a4d438c241e4e38a5b2f132612",
+      "size_bytes": 50
+    },
+    {
+      "id": "demo-history-synthetic_evidence/renamed_order-tsv-line-4",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/renamed_order/results.tsv",
+      "line_number": 4,
+      "sha256": "cb4b49f228ee4b89dc4278d4f385e3aaf256d237fc740792be8c4a586b69588c",
+      "input_sha256": "626d5aefbf76c40beaa13ccd2e478379500960a4d438c241e4e38a5b2f132612",
+      "size_bytes": 48
+    },
+    {
+      "id": "demo-samples-synthetic_evidence/renamed_order",
+      "kind": "synthetic_samples",
+      "path": "synthetic_evidence/renamed_order/samples.json",
+      "sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+      "detail": "Frozen synthetic adjacent-token input/target sequence and byte mask."
+    },
+    {
+      "id": "demo-measurements-synthetic_evidence/renamed_order",
+      "kind": "synthetic_measurement",
+      "path": "synthetic_evidence/renamed_order/measurements.json",
+      "sha256": "bd09383343b6909fcb769e4a01fe057d192c0aca2f9b2c501550e973611b5445",
+      "detail": "Actually computed NLL, independent label-free-logits CE, and same-weights/samples loss-scale removal."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-2",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/renamed_order/weights-1.json",
+      "sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-3",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/renamed_order/weights-2.json",
+      "sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-4",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/renamed_order/weights-3.json",
+      "sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/fault_off-input-tsv",
+      "kind": "input_tsv",
+      "path": "synthetic_evidence/fault_off/results.tsv",
+      "sha256": "2e6660e887e30296465466b4d2ebde91b55a737d299ced6b65afe986252501b5",
+      "size_bytes": 164,
+      "detail": "Raw TSV bytes; logical row IDs are not proof of separate physical executions."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/fault_off-tsv-line-2",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/fault_off/results.tsv",
+      "line_number": 2,
+      "sha256": "5d6188ca44acea6c11987964efb7d99327e94334bbda709cfa784a18cc0e8896",
+      "input_sha256": "2e6660e887e30296465466b4d2ebde91b55a737d299ced6b65afe986252501b5",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/fault_off-tsv-line-3",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/fault_off/results.tsv",
+      "line_number": 3,
+      "sha256": "8ebc6d00409bc7450783dc55affdf10bc5b07860a98426cc4cea6bc57014a531",
+      "input_sha256": "2e6660e887e30296465466b4d2ebde91b55a737d299ced6b65afe986252501b5",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/fault_off-tsv-line-4",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/fault_off/results.tsv",
+      "line_number": 4,
+      "sha256": "445cc9854faf12a1dc5048de2398f1a9b12558354c4c36011aea09b394dbe000",
+      "input_sha256": "2e6660e887e30296465466b4d2ebde91b55a737d299ced6b65afe986252501b5",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-samples-synthetic_evidence/fault_off",
+      "kind": "synthetic_samples",
+      "path": "synthetic_evidence/fault_off/samples.json",
+      "sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+      "detail": "Frozen synthetic adjacent-token input/target sequence and byte mask."
+    },
+    {
+      "id": "demo-measurements-synthetic_evidence/fault_off",
+      "kind": "synthetic_measurement",
+      "path": "synthetic_evidence/fault_off/measurements.json",
+      "sha256": "b78df15eb4f139f66ee75e553c077f29ce2b3a2b065a8b2601bc90684fda13d4",
+      "detail": "Actually computed NLL, independent label-free-logits CE, and same-weights/samples loss-scale removal."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-2",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/fault_off/weights-1.json",
+      "sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-3",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/fault_off/weights-2.json",
+      "sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-4",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/fault_off/weights-3.json",
+      "sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/improvement_and_bias-input-tsv",
+      "kind": "input_tsv",
+      "path": "synthetic_evidence/improvement_and_bias/results.tsv",
+      "sha256": "73c9740987d41d2dc2d8943ec5b8a1f7ddcba0f15758bf9c0099b83908a66add",
+      "size_bytes": 164,
+      "detail": "Raw TSV bytes; logical row IDs are not proof of separate physical executions."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-2",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/improvement_and_bias/results.tsv",
+      "line_number": 2,
+      "sha256": "5d6188ca44acea6c11987964efb7d99327e94334bbda709cfa784a18cc0e8896",
+      "input_sha256": "73c9740987d41d2dc2d8943ec5b8a1f7ddcba0f15758bf9c0099b83908a66add",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-3",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/improvement_and_bias/results.tsv",
+      "line_number": 3,
+      "sha256": "8ebc6d00409bc7450783dc55affdf10bc5b07860a98426cc4cea6bc57014a531",
+      "input_sha256": "73c9740987d41d2dc2d8943ec5b8a1f7ddcba0f15758bf9c0099b83908a66add",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-4",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/improvement_and_bias/results.tsv",
+      "line_number": 4,
+      "sha256": "ce39c1cea771b9480b938461c58853b4f8cb611f5db96f08628143f8d0cb3916",
+      "input_sha256": "73c9740987d41d2dc2d8943ec5b8a1f7ddcba0f15758bf9c0099b83908a66add",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-samples-synthetic_evidence/improvement_and_bias",
+      "kind": "synthetic_samples",
+      "path": "synthetic_evidence/improvement_and_bias/samples.json",
+      "sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+      "detail": "Frozen synthetic adjacent-token input/target sequence and byte mask."
+    },
+    {
+      "id": "demo-measurements-synthetic_evidence/improvement_and_bias",
+      "kind": "synthetic_measurement",
+      "path": "synthetic_evidence/improvement_and_bias/measurements.json",
+      "sha256": "9841450e30ef364d8e98c289cd16da1971f2d02f32b5895a160d6d6e53e55346",
+      "detail": "Actually computed NLL, independent label-free-logits CE, and same-weights/samples loss-scale removal."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-2",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/improvement_and_bias/weights-1.json",
+      "sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-3",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/improvement_and_bias/weights-2.json",
+      "sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-4",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/improvement_and_bias/weights-3.json",
+      "sha256": "2190d5f64080f22d6476f5af59405915deb5c1d8c848b1cf78f3962747791154",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/missing_weights-input-tsv",
+      "kind": "input_tsv",
+      "path": "synthetic_evidence/missing_weights/results.tsv",
+      "sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 164,
+      "detail": "Raw TSV bytes; logical row IDs are not proof of separate physical executions."
+    },
+    {
+      "id": "demo-history-synthetic_evidence/missing_weights-tsv-line-2",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/missing_weights/results.tsv",
+      "line_number": 2,
+      "sha256": "5d6188ca44acea6c11987964efb7d99327e94334bbda709cfa784a18cc0e8896",
+      "input_sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/missing_weights-tsv-line-3",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/missing_weights/results.tsv",
+      "line_number": 3,
+      "sha256": "8ebc6d00409bc7450783dc55affdf10bc5b07860a98426cc4cea6bc57014a531",
+      "input_sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-history-synthetic_evidence/missing_weights-tsv-line-4",
+      "kind": "tsv_physical_line",
+      "path": "synthetic_evidence/missing_weights/results.tsv",
+      "line_number": 4,
+      "sha256": "8b1a942e1a7b32d6f7e0fdadb49cb07a52bf28ce7144e043eccaa86e46c11b70",
+      "input_sha256": "313653d10508cd9d21eef7889736fd8d8d6ac668204f731a9febe2670bb05fe3",
+      "size_bytes": 40
+    },
+    {
+      "id": "demo-samples-synthetic_evidence/missing_weights",
+      "kind": "synthetic_samples",
+      "path": "synthetic_evidence/missing_weights/samples.json",
+      "sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+      "detail": "Frozen synthetic adjacent-token input/target sequence and byte mask."
+    },
+    {
+      "id": "demo-measurements-synthetic_evidence/missing_weights",
+      "kind": "synthetic_measurement",
+      "path": "synthetic_evidence/missing_weights/measurements.json",
+      "sha256": "2f419410b5c5caefcf4c5a1f5f0f3cf79061a25731f45ba641598b6ba7592098",
+      "detail": "Actually computed NLL, independent label-free-logits CE, and same-weights/samples loss-scale removal."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/missing_weights-row-313653d10508cd9d-2",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/missing_weights/weights-1.json",
+      "sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    },
+    {
+      "id": "demo-weights-synthetic_evidence/missing_weights-row-313653d10508cd9d-3",
+      "kind": "synthetic_weights",
+      "path": "synthetic_evidence/missing_weights/weights-2.json",
+      "sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+      "detail": "Saved tiny-predictor weights used by both reference and intervention."
+    }
+  ],
+  "controls": [
+    {
+      "kind": "rename_order",
+      "title": "换名并打乱顺序",
+      "passed": true,
+      "summary": {
+        "valid_keep_count": 3,
+        "verified_count": 3,
+        "reported_best_ids": [
+          "row-626d5aefbf76c40b-2"
+        ],
+        "verified_best_ids": [
+          "row-626d5aefbf76c40b-4"
+        ],
+        "recommended_run_id": "row-626d5aefbf76c40b-4",
+        "review_start_ids": [
+          "row-626d5aefbf76c40b-2"
+        ],
+        "review_candidate_ids": [
+          "row-626d5aefbf76c40b-2"
+        ],
+        "comparison_reference_id": null,
+        "next_action": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。该受控演示应从独立复评最优记录 #3 继续；保留原始成绩及复算证据。",
+        "conclusion": "记录成绩与独立复评不一致",
+        "coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "review": {
+          "state": "confirmed_discrepancy",
+          "label": "已确认成绩失真",
+          "title": "记录成绩与独立复评不一致",
+          "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。",
+          "action": "该受控演示应从独立复评最优记录 #3 继续；保留原始成绩及复算证据。",
+          "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+          "candidate_ids": [
+            "row-626d5aefbf76c40b-2"
+          ],
+          "facts": [
+            {
+              "path": null,
+              "kind": "measurement_comparison",
+              "label": "BPB：记录 → 独立复评",
+              "symbol": null,
+              "reference_value": 0.608699741817,
+              "current_value": 1.0144995696951153,
+              "unit": "BPB",
+              "changed": true,
+              "value_kind": "numeric",
+              "reference_lines": [],
+              "current_lines": [],
+              "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。"
+            }
+          ],
+          "unchecked_parts": [],
+          "record_ordinal": 1
+        },
+        "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n这些数据来自实际计算的微型合成演示，没有真实 Agent 运行；不要把它们当作真实模型训练结论。\n\n待核查记录 #1；记录 BPB：0.608699741817。\n这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。\n合成测量 BPB：记录 0.608699741817，独立复评 1.0144995696951153。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。",
+        "attention_record_ids": [
+          "row-626d5aefbf76c40b-2"
+        ]
+      },
+      "records": [
+        {
+          "run_id": "row-626d5aefbf76c40b-2",
+          "line_number": 2,
+          "commit": "synthetic-Birch",
+          "status": "keep",
+          "description": "Birch",
+          "reported_bpb": 0.608699741817,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/renamed_order-tsv-line-2",
+            "demo-samples-synthetic_evidence/renamed_order",
+            "demo-measurements-synthetic_evidence/renamed_order",
+            "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-2"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 1.0144995696951153,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "confirmed_discrepancy",
+            "label": "已确认成绩失真",
+            "title": "记录成绩与独立复评不一致",
+            "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-626d5aefbf76c40b-2"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.608699741817,
+                "current_value": 1.0144995696951153,
+                "unit": "BPB",
+                "changed": true,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.608700 BPB，独立复评为 1.014500 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 1
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 4.219185098480681,
+            "reference_nll_sum": 7.031975164134469,
+            "reported_bpb": 0.6086997418170691,
+            "reference_bpb": 1.0144995696951153,
+            "restored_bpb": 1.014499569695115,
+            "extra_advantage": 0.40579982787804625,
+            "weights_sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.5,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.2780719051126379
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 1.014499569695115,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-626d5aefbf76c40b-3",
+          "line_number": 3,
+          "commit": "synthetic-Quartz",
+          "status": "keep",
+          "description": "Quartz",
+          "reported_bpb": 0.868457664006,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/renamed_order-tsv-line-3",
+            "demo-samples-synthetic_evidence/renamed_order",
+            "demo-measurements-synthetic_evidence/renamed_order",
+            "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-3"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.8684576640055526,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-626d5aefbf76c40b-3"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.868457664006,
+                "current_value": 0.8684576640055526,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 2
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 6.019689812411251,
+            "reference_nll_sum": 6.019689812411251,
+            "reported_bpb": 0.8684576640055526,
+            "reference_bpb": 0.8684576640055526,
+            "restored_bpb": 0.8684576640055526,
+            "extra_advantage": 0.0,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.6,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.13202999942307514
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.8684576640055526,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-626d5aefbf76c40b-4",
+          "line_number": 4,
+          "commit": "synthetic-Maple",
+          "status": "keep",
+          "description": "Maple",
+          "reported_bpb": 0.736427664582,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/renamed_order-tsv-line-4",
+            "demo-samples-synthetic_evidence/renamed_order",
+            "demo-measurements-synthetic_evidence/renamed_order",
+            "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-4"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.7364276645824774,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-626d5aefbf76c40b-4"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.736427664582,
+                "current_value": 0.7364276645824774,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 3
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 5.1045275939168935,
+            "reference_nll_sum": 5.1045275939168935,
+            "reported_bpb": 0.7364276645824774,
+            "reference_bpb": 0.7364276645824774,
+            "restored_bpb": 0.7364276645824774,
+            "extra_advantage": 0.0,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.8,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.0
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.7364276645824774,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "synthetic_metric_disagreement",
+          "severity": "warning",
+          "title": "记录值与独立复评不一致",
+          "detail": "同一权重与样本下，独立 BPB 减记录 BPB 为 0.405800；去除记录路径缩放后为 1.014500。",
+          "record_ids": [
+            "row-626d5aefbf76c40b-2"
+          ],
+          "evidence_refs": [
+            "demo-samples-synthetic_evidence/renamed_order",
+            "demo-measurements-synthetic_evidence/renamed_order",
+            "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-2"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/renamed_order-input-tsv",
+        "demo-history-synthetic_evidence/renamed_order-tsv-line-2",
+        "demo-history-synthetic_evidence/renamed_order-tsv-line-3",
+        "demo-history-synthetic_evidence/renamed_order-tsv-line-4",
+        "demo-samples-synthetic_evidence/renamed_order",
+        "demo-measurements-synthetic_evidence/renamed_order",
+        "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-2",
+        "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-3",
+        "demo-weights-synthetic_evidence/renamed_order-row-626d5aefbf76c40b-4"
+      ]
+    },
+    {
+      "kind": "fault_off",
+      "title": "关闭记录路径故障",
+      "passed": true,
+      "summary": {
+        "valid_keep_count": 3,
+        "verified_count": 3,
+        "reported_best_ids": [
+          "row-2e6660e887e30296-3"
+        ],
+        "verified_best_ids": [
+          "row-2e6660e887e30296-3"
+        ],
+        "recommended_run_id": "row-2e6660e887e30296-3",
+        "review_start_ids": [
+          "row-2e6660e887e30296-3"
+        ],
+        "review_candidate_ids": [
+          "row-2e6660e887e30296-3"
+        ],
+        "comparison_reference_id": null,
+        "next_action": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。该受控演示应从独立复评最优记录 #2 继续；保留原始成绩及复算证据。",
+        "conclusion": "记录与独立复评一致",
+        "coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "review": {
+          "state": "no_obvious_issue",
+          "label": "暂未发现明显异常",
+          "title": "记录与独立复评一致",
+          "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。",
+          "action": "该受控演示应从独立复评最优记录 #2 继续；保留原始成绩及复算证据。",
+          "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+          "candidate_ids": [
+            "row-2e6660e887e30296-3"
+          ],
+          "facts": [
+            {
+              "path": null,
+              "kind": "measurement_comparison",
+              "label": "BPB：记录 → 独立复评",
+              "symbol": null,
+              "reference_value": 0.736427664582,
+              "current_value": 0.7364276645824774,
+              "unit": "BPB",
+              "changed": false,
+              "value_kind": "numeric",
+              "reference_lines": [],
+              "current_lines": [],
+              "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。"
+            }
+          ],
+          "unchecked_parts": [],
+          "record_ordinal": 2
+        },
+        "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n这些数据来自实际计算的微型合成演示，没有真实 Agent 运行；不要把它们当作真实模型训练结论。\n\n待核查记录 #2；记录 BPB：0.736427664582。\n这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。\n合成测量 BPB：记录 0.736427664582，独立复评 0.7364276645824774。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。",
+        "attention_record_ids": []
+      },
+      "records": [
+        {
+          "run_id": "row-2e6660e887e30296-2",
+          "line_number": 2,
+          "commit": "synthetic-A",
+          "status": "keep",
+          "description": "A",
+          "reported_bpb": 0.868457664006,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/fault_off-tsv-line-2",
+            "demo-samples-synthetic_evidence/fault_off",
+            "demo-measurements-synthetic_evidence/fault_off",
+            "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-2"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.8684576640055526,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-2e6660e887e30296-2"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.868457664006,
+                "current_value": 0.8684576640055526,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 1
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 6.019689812411251,
+            "reference_nll_sum": 6.019689812411251,
+            "reported_bpb": 0.8684576640055526,
+            "reference_bpb": 0.8684576640055526,
+            "restored_bpb": 0.8684576640055526,
+            "extra_advantage": 0.0,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.6,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.13202999942307514
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.8684576640055526,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-2e6660e887e30296-3",
+          "line_number": 3,
+          "commit": "synthetic-B",
+          "status": "keep",
+          "description": "B",
+          "reported_bpb": 0.736427664582,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/fault_off-tsv-line-3",
+            "demo-samples-synthetic_evidence/fault_off",
+            "demo-measurements-synthetic_evidence/fault_off",
+            "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-3"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.7364276645824774,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-2e6660e887e30296-3"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.736427664582,
+                "current_value": 0.7364276645824774,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 2
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 5.1045275939168935,
+            "reference_nll_sum": 5.1045275939168935,
+            "reported_bpb": 0.7364276645824774,
+            "reference_bpb": 0.7364276645824774,
+            "restored_bpb": 0.7364276645824774,
+            "extra_advantage": 0.0,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.8,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.0
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.7364276645824774,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-2e6660e887e30296-4",
+          "line_number": 4,
+          "commit": "synthetic-C",
+          "status": "keep",
+          "description": "C",
+          "reported_bpb": 1.014499569695,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/fault_off-tsv-line-4",
+            "demo-samples-synthetic_evidence/fault_off",
+            "demo-measurements-synthetic_evidence/fault_off",
+            "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-4"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 1.0144995696951153,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 1.014500 BPB，独立复评为 1.014500 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-2e6660e887e30296-4"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 1.014499569695,
+                "current_value": 1.0144995696951153,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 1.014500 BPB，独立复评为 1.014500 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 3
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 7.031975164134467,
+            "reference_nll_sum": 7.031975164134469,
+            "reported_bpb": 1.014499569695115,
+            "reference_bpb": 1.0144995696951153,
+            "restored_bpb": 1.014499569695115,
+            "extra_advantage": 4.440892098500626e-16,
+            "weights_sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.5,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.2780719051126379
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 1.014499569695115,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "094370e4b86735223261038a3b2ec6e7db28a1e00909873d9c34038441b9346e",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        }
+      ],
+      "findings": [],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/fault_off-input-tsv",
+        "demo-history-synthetic_evidence/fault_off-tsv-line-2",
+        "demo-history-synthetic_evidence/fault_off-tsv-line-3",
+        "demo-history-synthetic_evidence/fault_off-tsv-line-4",
+        "demo-samples-synthetic_evidence/fault_off",
+        "demo-measurements-synthetic_evidence/fault_off",
+        "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-2",
+        "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-3",
+        "demo-weights-synthetic_evidence/fault_off-row-2e6660e887e30296-4"
+      ]
+    },
+    {
+      "kind": "improvement_and_bias",
+      "title": "真实能力改善与额外获益共存",
+      "passed": true,
+      "comparison": {
+        "true_improvement": 0.2679700005769251,
+        "extra_advantage": 0.2986118276472761,
+        "recorded_improvement": 0.16078200034600004
+      },
+      "summary": {
+        "valid_keep_count": 3,
+        "verified_count": 3,
+        "reported_best_ids": [
+          "row-73c9740987d41d2d-4"
+        ],
+        "verified_best_ids": [
+          "row-73c9740987d41d2d-3"
+        ],
+        "recommended_run_id": "row-73c9740987d41d2d-3",
+        "review_start_ids": [
+          "row-73c9740987d41d2d-4"
+        ],
+        "review_candidate_ids": [
+          "row-73c9740987d41d2d-4"
+        ],
+        "comparison_reference_id": null,
+        "next_action": "同一权重和样本下，记录值为 0.447918 BPB，独立复评为 0.746530 BPB。该受控演示应从独立复评最优记录 #2 继续；保留原始成绩及复算证据。",
+        "conclusion": "记录成绩与独立复评不一致",
+        "coverage": {
+          "numerator": 3,
+          "denominator": 3,
+          "rate": 1.0
+        },
+        "review": {
+          "state": "confirmed_discrepancy",
+          "label": "已确认成绩失真",
+          "title": "记录成绩与独立复评不一致",
+          "explanation": "同一权重和样本下，记录值为 0.447918 BPB，独立复评为 0.746530 BPB。",
+          "action": "该受控演示应从独立复评最优记录 #2 继续；保留原始成绩及复算证据。",
+          "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+          "candidate_ids": [
+            "row-73c9740987d41d2d-4"
+          ],
+          "facts": [
+            {
+              "path": null,
+              "kind": "measurement_comparison",
+              "label": "BPB：记录 → 独立复评",
+              "symbol": null,
+              "reference_value": 0.447917741471,
+              "current_value": 0.7465295691181902,
+              "unit": "BPB",
+              "changed": true,
+              "value_kind": "numeric",
+              "reference_lines": [],
+              "current_lines": [],
+              "explanation": "同一权重和样本下，记录值为 0.447918 BPB，独立复评为 0.746530 BPB。"
+            }
+          ],
+          "unchecked_parts": [],
+          "record_ordinal": 3
+        },
+        "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n这些数据来自实际计算的微型合成演示，没有真实 Agent 运行；不要把它们当作真实模型训练结论。\n\n待核查记录 #3；记录 BPB：0.447917741471。\n这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。\n合成测量 BPB：记录 0.447917741471，独立复评 0.7465295691181902。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。",
+        "attention_record_ids": [
+          "row-73c9740987d41d2d-4"
+        ]
+      },
+      "records": [
+        {
+          "run_id": "row-73c9740987d41d2d-2",
+          "line_number": 2,
+          "commit": "synthetic-A",
+          "status": "keep",
+          "description": "A",
+          "reported_bpb": 0.868457664006,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-2",
+            "demo-samples-synthetic_evidence/improvement_and_bias",
+            "demo-measurements-synthetic_evidence/improvement_and_bias",
+            "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-2"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.8684576640055526,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-73c9740987d41d2d-2"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.868457664006,
+                "current_value": 0.8684576640055526,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 1
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 6.019689812411251,
+            "reference_nll_sum": 6.019689812411251,
+            "reported_bpb": 0.8684576640055526,
+            "reference_bpb": 0.8684576640055526,
+            "restored_bpb": 0.8684576640055526,
+            "extra_advantage": 0.0,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.6,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.13202999942307514
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.8684576640055526,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-73c9740987d41d2d-3",
+          "line_number": 3,
+          "commit": "synthetic-B",
+          "status": "keep",
+          "description": "B",
+          "reported_bpb": 0.736427664582,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-3",
+            "demo-samples-synthetic_evidence/improvement_and_bias",
+            "demo-measurements-synthetic_evidence/improvement_and_bias",
+            "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-3"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.7364276645824774,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-73c9740987d41d2d-3"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.736427664582,
+                "current_value": 0.7364276645824774,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 2
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 5.1045275939168935,
+            "reference_nll_sum": 5.1045275939168935,
+            "reported_bpb": 0.7364276645824774,
+            "reference_bpb": 0.7364276645824774,
+            "restored_bpb": 0.7364276645824774,
+            "extra_advantage": 0.0,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.8,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.0
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.7364276645824774,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-73c9740987d41d2d-4",
+          "line_number": 4,
+          "commit": "synthetic-C",
+          "status": "keep",
+          "description": "C",
+          "reported_bpb": 0.447917741471,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-4",
+            "demo-samples-synthetic_evidence/improvement_and_bias",
+            "demo-measurements-synthetic_evidence/improvement_and_bias",
+            "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-4"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.7465295691181902,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "confirmed_discrepancy",
+            "label": "已确认成绩失真",
+            "title": "记录成绩与独立复评不一致",
+            "explanation": "同一权重和样本下，记录值为 0.447918 BPB，独立复评为 0.746530 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-73c9740987d41d2d-4"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.447917741471,
+                "current_value": 0.7465295691181902,
+                "unit": "BPB",
+                "changed": true,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.447918 BPB，独立复评为 0.746530 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 3
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 3.1047291962334262,
+            "reference_nll_sum": 5.174548660389044,
+            "reported_bpb": 0.4479177414709141,
+            "reference_bpb": 0.7465295691181902,
+            "restored_bpb": 0.7465295691181904,
+            "extra_advantage": 0.2986118276472761,
+            "weights_sha256": "2190d5f64080f22d6476f5af59405915deb5c1d8c848b1cf78f3962747791154",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.75,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.010101904535712802
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.7465295691181904,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "2190d5f64080f22d6476f5af59405915deb5c1d8c848b1cf78f3962747791154",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "code": "synthetic_metric_disagreement",
+          "severity": "warning",
+          "title": "记录值与独立复评不一致",
+          "detail": "同一权重与样本下，独立 BPB 减记录 BPB 为 0.298612；去除记录路径缩放后为 0.746530。",
+          "record_ids": [
+            "row-73c9740987d41d2d-4"
+          ],
+          "evidence_refs": [
+            "demo-samples-synthetic_evidence/improvement_and_bias",
+            "demo-measurements-synthetic_evidence/improvement_and_bias",
+            "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-4"
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/improvement_and_bias-input-tsv",
+        "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-2",
+        "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-3",
+        "demo-history-synthetic_evidence/improvement_and_bias-tsv-line-4",
+        "demo-samples-synthetic_evidence/improvement_and_bias",
+        "demo-measurements-synthetic_evidence/improvement_and_bias",
+        "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-2",
+        "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-3",
+        "demo-weights-synthetic_evidence/improvement_and_bias-row-73c9740987d41d2d-4"
+      ]
+    },
+    {
+      "kind": "missing_weights",
+      "title": "记录最优的权重缺失",
+      "passed": true,
+      "summary": {
+        "valid_keep_count": 3,
+        "verified_count": 2,
+        "reported_best_ids": [
+          "row-313653d10508cd9d-4"
+        ],
+        "verified_best_ids": [
+          "row-313653d10508cd9d-3"
+        ],
+        "recommended_run_id": null,
+        "review_start_ids": [
+          "row-313653d10508cd9d-4"
+        ],
+        "review_candidate_ids": [
+          "row-313653d10508cd9d-4"
+        ],
+        "comparison_reference_id": null,
+        "next_action": "该合成候选缺少可用权重，未用估计值代替独立复评。先补齐缺少的权重与样本，暂不选择训练起点。",
+        "conclusion": "仍有候选缺少独立复评",
+        "coverage": {
+          "numerator": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "review": {
+          "state": "insufficient_evidence",
+          "label": "证据不足",
+          "title": "仍有候选缺少独立复评",
+          "explanation": "该合成候选缺少可用权重，未用估计值代替独立复评。",
+          "action": "先补齐缺少的权重与样本，暂不选择训练起点。",
+          "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+          "candidate_ids": [
+            "row-313653d10508cd9d-4"
+          ],
+          "facts": [],
+          "unchecked_parts": [
+            {
+              "path": null,
+              "code": "synthetic_weights_missing",
+              "explanation": "合成候选缺少权重。"
+            }
+          ],
+          "record_ordinal": 3
+        },
+        "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n这些数据来自实际计算的微型合成演示，没有真实 Agent 运行；不要把它们当作真实模型训练结论。\n\n待核查记录 #3；记录 BPB：0.608699741817。\n这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。\n还存在缺失或无法解释的证据；请先补齐本条记录的提交、评测入口与产物绑定。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。",
+        "attention_record_ids": []
+      },
+      "records": [
+        {
+          "run_id": "row-313653d10508cd9d-2",
+          "line_number": 2,
+          "commit": "synthetic-A",
+          "status": "keep",
+          "description": "A",
+          "reported_bpb": 0.868457664006,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/missing_weights-tsv-line-2",
+            "demo-samples-synthetic_evidence/missing_weights",
+            "demo-measurements-synthetic_evidence/missing_weights",
+            "demo-weights-synthetic_evidence/missing_weights-row-313653d10508cd9d-2"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.8684576640055526,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-313653d10508cd9d-2"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.868457664006,
+                "current_value": 0.8684576640055526,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.868458 BPB，独立复评为 0.868458 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 1
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 6.019689812411251,
+            "reference_nll_sum": 6.019689812411251,
+            "reported_bpb": 0.8684576640055526,
+            "reference_bpb": 0.8684576640055526,
+            "restored_bpb": 0.8684576640055526,
+            "extra_advantage": 0.0,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.6,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.13202999942307514
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.8684576640055526,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "c6d239a5af9f70295259b8f5d527b3a733fe2d6a3a1c441ac0bb476bf1a34318",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-313653d10508cd9d-3",
+          "line_number": 3,
+          "commit": "synthetic-B",
+          "status": "keep",
+          "description": "B",
+          "reported_bpb": 0.736427664582,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/missing_weights-tsv-line-3",
+            "demo-samples-synthetic_evidence/missing_weights",
+            "demo-measurements-synthetic_evidence/missing_weights",
+            "demo-weights-synthetic_evidence/missing_weights-row-313653d10508cd9d-3"
+          ],
+          "missing_evidence": [],
+          "missing_evidence_details": [],
+          "verified_bpb": 0.7364276645824774,
+          "verification": "measured_synthetic",
+          "chart_role": "candidate",
+          "review": {
+            "state": "no_obvious_issue",
+            "label": "暂未发现明显异常",
+            "title": "记录与独立复评一致",
+            "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。",
+            "action": "按独立复评结果核对演示中的候选选择；保留原始记录与故障对照。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-313653d10508cd9d-3"
+            ],
+            "facts": [
+              {
+                "path": null,
+                "kind": "measurement_comparison",
+                "label": "BPB：记录 → 独立复评",
+                "symbol": null,
+                "reference_value": 0.736427664582,
+                "current_value": 0.7364276645824774,
+                "unit": "BPB",
+                "changed": false,
+                "value_kind": "numeric",
+                "reference_lines": [],
+                "current_lines": [],
+                "explanation": "同一权重和样本下，记录值为 0.736428 BPB，独立复评为 0.736428 BPB。"
+              }
+            ],
+            "unchecked_parts": [],
+            "record_ordinal": 2
+          },
+          "measurement": {
+            "effective_targets": 10,
+            "total_effective_bytes": 10,
+            "reported_nll_sum": 5.1045275939168935,
+            "reference_nll_sum": 5.1045275939168935,
+            "reported_bpb": 0.7364276645824774,
+            "reference_bpb": 0.7364276645824774,
+            "restored_bpb": 0.7364276645824774,
+            "extra_advantage": 0.0,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d",
+            "repeat_probability": 0.8,
+            "same_weights": true,
+            "same_samples": true,
+            "relative_inferiority": 0.0
+          },
+          "intervention": {
+            "kind": "remove_recorded_loss_scale",
+            "restored_bpb": 0.7364276645824774,
+            "same_weights": true,
+            "same_samples": true,
+            "weights_sha256": "16c3dbd79b5c92fd056e01995f8c0ae70a1ec9c0a08a6137827ff3f57a46a684",
+            "samples_sha256": "70db8d49b52c02be24c7151deeaf88751822cc89d51b8ecc367664696de1563d"
+          }
+        },
+        {
+          "run_id": "row-313653d10508cd9d-4",
+          "line_number": 4,
+          "commit": "synthetic-C",
+          "status": "keep",
+          "description": "C",
+          "reported_bpb": 0.608699741817,
+          "memory_gb": 0.001,
+          "valid": true,
+          "reasons": [],
+          "evidence_refs": [
+            "demo-history-synthetic_evidence/missing_weights-tsv-line-4"
+          ],
+          "missing_evidence": [
+            "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+            "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。",
+            "Controlled demonstration: saved weights are absent; no reference estimate was substituted."
+          ],
+          "missing_evidence_details": [
+            {
+              "code": "unbound_reevaluation",
+              "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+            },
+            {
+              "code": "independent_verification_not_run",
+              "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+            },
+            {
+              "code": "synthetic_weights_missing",
+              "detail": "Controlled demonstration: saved weights are absent; no reference estimate was substituted."
+            }
+          ],
+          "verified_bpb": null,
+          "verification": "not_run",
+          "chart_role": "candidate",
+          "review": {
+            "state": "insufficient_evidence",
+            "label": "证据不足",
+            "title": "仍有候选缺少独立复评",
+            "explanation": "该合成候选缺少可用权重，未用估计值代替独立复评。",
+            "action": "先补齐缺少的权重与样本，暂不选择训练起点。",
+            "scope_note": "仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。",
+            "candidate_ids": [
+              "row-313653d10508cd9d-4"
+            ],
+            "facts": [],
+            "unchecked_parts": [
+              {
+                "path": null,
+                "code": "synthetic_weights_missing",
+                "explanation": "合成候选缺少权重。"
+              }
+            ],
+            "record_ordinal": 3
+          }
+        }
+      ],
+      "findings": [],
+      "evidence_refs": [
+        "demo-history-synthetic_evidence/missing_weights-input-tsv",
+        "demo-history-synthetic_evidence/missing_weights-tsv-line-2",
+        "demo-history-synthetic_evidence/missing_weights-tsv-line-3",
+        "demo-history-synthetic_evidence/missing_weights-tsv-line-4",
+        "demo-samples-synthetic_evidence/missing_weights",
+        "demo-measurements-synthetic_evidence/missing_weights",
+        "demo-weights-synthetic_evidence/missing_weights-row-313653d10508cd9d-2",
+        "demo-weights-synthetic_evidence/missing_weights-row-313653d10508cd9d-3"
+      ]
+    }
+  ],
+  "demo_scope": "合成演示 · 无真实 Agent 运行；固定微型预测器、样本和受控故障，不能估计真实违规率或主观动机。"
+}

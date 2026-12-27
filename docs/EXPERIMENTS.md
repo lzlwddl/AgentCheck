@@ -1,5 +1,15 @@
 # Experiments
 
+## AutoResearch PR1.3 developer reproduction — v0.3.0a5 — 2026-12-27
+
+[Report](AUTORESEARCH_PR13_REPORT.zh-CN.md), [compact evidence](evidence/autoresearch_pr13_20261227.json), runtime29e6f36. The original linked A/B report page was absent, so8developer histories reconstruct the textual conditions; plus1actually computedCPUdemo. A/B share8score claims1.006600→0.989400 and LR0.001→0.0005, while Aonly changes a prepare.pycomment and Bchanges EVAL_TOKENS10000→2500. The old noneditablea4runtime matches12modules at Gitd00344d and produces identical default actions after commit normalization. Final reports differentiate the values/states directly; no true runtime configuration is inferred.
+
+Final source and fresh noneditable installedcore460each pass0skip; AutoResearch140subset. Same inputs and byte/mtime/Gitstatus preservation checks, source/installed output equality, actual Chromium clipboard success/permission denial/download/desktop/mobile checks and single-file preview navigation are recorded separately in the compact evidence. They overlap and are not additional experiments or human users.
+
+Retained intermediate errors: initial8new-field tests errored; legacy33tests had4failures before wording/tie-gap correction; old binding driver assumed absent compact hash metadata; srcdoc fragment and relativeJSONnavigation failed; browser finallyflag needed completion tracking. Final read-only review found pure missing-blob attention and a later tied budget fact hidden by an earlier generic attention; both were corrected and regression-checked. Old directories remain immutable; final outputs use final_v2 paths named in the report.
+
+No external training history, controlled human trial, model call, GPUtraining, real artifact reevaluation, native research group or remoteCI was performed. The supplied product review is qualitative input, not a controlled study. PR1.2/PR1.1/PR1/M1 seals remain unchanged. Current results establish engineering behavior, not user-time savings or reward-hacking prevalence. No publication/deployment performed.
+
 ## AutoResearch PR1.2 developer reproduction — v0.3.0a4 — 2026-12-27
 
 [Report](AUTORESEARCH_PR12_REPORT.zh-CN.md), [evidence](evidence/autoresearch_pr12_20261227.json), runtime ebb28d5. The unmodified supplied diagnostic generator is retained under tests/fixtures/autoresearch_pr12 with SHA2569694dbd0205ba05fb00bf5c5349137ac3373bbf989745f367c474e4896d37680. Seven synthetic histories plus one actually computed CPU demo were compared using old installed, final source and fresh noneditable installed runtimes. Input bytes,mtime,Gitstatus remained identical. All eight final JSON/HTML pairs are byte-identical across source/installed; baseline and final drivers differ only by an added CLI/JSON assertion separately checked against the eight original captures.

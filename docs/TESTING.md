@@ -1,6 +1,22 @@
 # 测试组、依赖与 CI 入口
 
-## AutoResearch PR1.2 — current
+## AutoResearch PR1.3 — current
+
+v0.3.0a5：源码和全新非editable安装 core 各460通过、0跳过，互相重叠。AutoResearch140项是其中子集：12状态/任务、20静态解释、33演示/分析、38历史、31渲染、6工作流。新旧受控历史与实际浏览器结果见[本轮报告](AUTORESEARCH_PR13_REPORT.zh-CN.md)。
+
+```bash
+python -m unittest discover -s tests -p 'test_autoresearch*.py' -v
+python scripts/run_checks.py --group core
+python scripts/validate_autoresearch_pr13_install.py --out /tmp/pr13-install-NEW --venv /tmp/pr13-venv-NEW
+```
+
+安装验证脚本使用已有 pip/setuptools 离线构建 wheel，在仓库外执行全套核心测试和 CLI；`--out`、`--venv` 必须不存在。可选 Node 的缺失会明确记为跳过；本轮使用本机 Node，未跳过。原生 research 组和远端 CI 本轮未运行。
+
+[自建输入及复现](../tests/fixtures/autoresearch_pr13/README.md)包含8份历史；加1个实际计算的 CPU 演示，共9份报告。复用同一输入分别运行源码和已安装解释器，不添加样本。浏览器脚本接受 `--preview-out NEW`，生成并检查可单文件下载的交互样例。Playwright/Chromium 仅是可选开发依赖，不进入运行时包；两视口为1280×900和390×844。
+
+最终18报告视口与6样例标签视口均通过；后者复用前者。实际剪贴板成功/拒绝回退各18次，单文件HTML/JSON下载各6份字节完全匹配，完整任务最长1264字符。源码/安装9×3输出文件逐字节一致，因此未另称安装包浏览器样本；旧版18记录均保留对新版功能要求的预期失败。
+
+## Historical AutoResearch PR1.2
 
 运行时ebb28d5/v0.3.0a4：源码与独立非editable安装core各421通过、0跳过；AutoResearch101为其中子集（33分析/演示、38历史、24渲染、6工作流）。完整证据在[修复报告](AUTORESEARCH_PR12_REPORT.zh-CN.md)。旧版本计数保留在下方历史章节。
 

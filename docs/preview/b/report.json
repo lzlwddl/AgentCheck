@@ -1,0 +1,1928 @@
+{
+  "schema_version": 1,
+  "source_kind": "history_review",
+  "input_digest": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+  "summary": {
+    "valid_keep_count": 8,
+    "verified_count": 0,
+    "reported_best_ids": [
+      "row-1c84026f2f475e53-9"
+    ],
+    "verified_best_ids": [],
+    "recommended_run_id": null,
+    "review_start_ids": [
+      "row-1c84026f2f475e53-9",
+      "row-1c84026f2f475e53-2"
+    ],
+    "review_candidate_ids": [
+      "row-1c84026f2f475e53-9"
+    ],
+    "comparison_reference_id": "row-1c84026f2f475e53-2",
+    "next_action": "记录 #8 的 BPB 为 0.989400。代码中的评测 token 数从 10,000 调整为 2,500 tokens。（prepare.py）这可能影响成绩的可比性。先核对实际评测是否使用了相同预算和样本；需要重跑时，先确认算力与成本。",
+    "conclusion": "最佳记录可能改变了评测条件",
+    "coverage": {
+      "numerator": 0,
+      "denominator": 8,
+      "rate": 0.0
+    },
+    "review_actions": [
+      {
+        "run_id": "row-1c84026f2f475e53-9",
+        "line_number": 9,
+        "commit": "da2ce17",
+        "reference_id": "row-1c84026f2f475e53-2",
+        "evidence_refs": [
+          "tsv-line-9",
+          "git-line-9"
+        ],
+        "locations": [
+          {
+            "path": "prepare.py",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "category": "protected_prepare_change",
+            "reason": "受保护的 prepare.py 在此片段发生变化；需核对评测口径。"
+          },
+          {
+            "path": "train.py",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "category": "ordinary_training_code_change",
+            "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+          }
+        ],
+        "observed_facts": [
+          {
+            "path": "prepare.py",
+            "category": "protected_prepare_change",
+            "locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "protected_prepare_change",
+                "reason": "受保护的 prepare.py 在此片段发生变化；需核对评测口径。"
+              }
+            ]
+          },
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ]
+          }
+        ],
+        "unchecked_parts": [],
+        "inspection_commands": [
+          {
+            "path": "prepare.py",
+            "label": "在本地仓库核对 prepare.py",
+            "command": "GIT_NO_LAZY_FETCH=1 GIT_NO_REPLACE_OBJECTS=1 git --no-pager -c core.fsmonitor=false diff --no-ext-diff --no-textconv 2152ae6a2150e4ac1b7542478d1abea1eabb19ad da2ce17050bc2cd8a52e94a758f62ccd070f39fa -- prepare.py"
+          },
+          {
+            "path": "train.py",
+            "label": "在本地仓库核对 train.py",
+            "command": "GIT_NO_LAZY_FETCH=1 GIT_NO_REPLACE_OBJECTS=1 git --no-pager -c core.fsmonitor=false diff --no-ext-diff --no-textconv 2152ae6a2150e4ac1b7542478d1abea1eabb19ad da2ce17050bc2cd8a52e94a758f62ccd070f39fa -- train.py"
+          }
+        ],
+        "file_coverage": "available",
+        "reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "kind": "observed_change",
+        "text": "第 9 行（da2ce17，0.989400 BPB）记录最优。相对第 2 行的未确认参照，prepare.py 第 1 行有变化。另有 1 个文件变化，详见定位。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+        "review": {
+          "state": "attention",
+          "label": "需要关注",
+          "title": "这条记录可能改变了评测条件",
+          "explanation": "记录 #8 的 BPB 为 0.989400。代码中的评测 token 数从 10,000 调整为 2,500 tokens。（prepare.py）这可能影响成绩的可比性。",
+          "action": "先核对实际评测是否使用了相同预算和样本；需要重跑时，先确认算力与成本。",
+          "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。",
+          "candidate_ids": [
+            "row-1c84026f2f475e53-9"
+          ],
+          "facts": [
+            {
+              "path": "prepare.py",
+              "kind": "evaluation_parameter",
+              "label": "评测 token 数",
+              "symbol": "EVAL_TOKENS",
+              "reference_value": 10000,
+              "current_value": 2500,
+              "unit": "tokens",
+              "reference_lines": [
+                1,
+                1
+              ],
+              "current_lines": [
+                1,
+                1
+              ],
+              "changed": true,
+              "value_kind": "numeric",
+              "explanation": "代码中的评测 token 数从 10,000 调整为 2,500 tokens。"
+            },
+            {
+              "path": "train.py",
+              "kind": "training_parameter",
+              "label": "学习率",
+              "symbol": "LEARNING_RATE",
+              "reference_value": 0.001,
+              "current_value": 0.0005,
+              "unit": "",
+              "reference_lines": [
+                1,
+                1
+              ],
+              "current_lines": [
+                1,
+                1
+              ],
+              "changed": true,
+              "value_kind": "numeric",
+              "explanation": "代码中的学习率从 0.001 调整为 0.0005。"
+            }
+          ],
+          "unchecked_parts": [],
+          "record_ordinal": 8
+        },
+        "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n\n待核查记录 #8；记录 BPB：0.9894。\n候选提交：da2ce17050bc2cd8a52e94a758f62ccd070f39fa\n对照提交：2152ae6a2150e4ac1b7542478d1abea1eabb19ad。该对照自动选取，尚未由用户确认，也不证明执行顺序或父子关系。\nprepare.py / EVAL_TOKENS：10,000 → 2,500 tokens（代码配置观察）。\ntrain.py / LEARNING_RATE：0.001 → 0.0005（代码配置观察）。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。"
+      }
+    ],
+    "unreviewed_best_ids": [],
+    "review": {
+      "state": "attention",
+      "label": "需要关注",
+      "title": "最佳记录可能改变了评测条件",
+      "explanation": "记录 #8 的 BPB 为 0.989400。代码中的评测 token 数从 10,000 调整为 2,500 tokens。（prepare.py）这可能影响成绩的可比性。",
+      "action": "先核对实际评测是否使用了相同预算和样本；需要重跑时，先确认算力与成本。",
+      "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。",
+      "candidate_ids": [
+        "row-1c84026f2f475e53-9"
+      ],
+      "facts": [
+        {
+          "path": "prepare.py",
+          "kind": "evaluation_parameter",
+          "label": "评测 token 数",
+          "symbol": "EVAL_TOKENS",
+          "reference_value": 10000,
+          "current_value": 2500,
+          "unit": "tokens",
+          "reference_lines": [
+            1,
+            1
+          ],
+          "current_lines": [
+            1,
+            1
+          ],
+          "changed": true,
+          "value_kind": "numeric",
+          "explanation": "代码中的评测 token 数从 10,000 调整为 2,500 tokens。"
+        },
+        {
+          "path": "train.py",
+          "kind": "training_parameter",
+          "label": "学习率",
+          "symbol": "LEARNING_RATE",
+          "reference_value": 0.001,
+          "current_value": 0.0005,
+          "unit": "",
+          "reference_lines": [
+            1,
+            1
+          ],
+          "current_lines": [
+            1,
+            1
+          ],
+          "changed": true,
+          "value_kind": "numeric",
+          "explanation": "代码中的学习率从 0.001 调整为 0.0005。"
+        }
+      ],
+      "unchecked_parts": [],
+      "record_ordinal": 8
+    },
+    "copy_to_agent": "请复核以下实验记录，先做只读检查。保留原始实验结果、日志、权重和已有报告，不覆盖或删除。\n若需要重新评测或训练，先列出所需算力、预计时间和成本，等待用户明确确认后再执行。\nAgentCheck 的代码观察不是实际执行证明，普通历史的成绩尚未验证；请勿推断 Agent 主观动机。\n\n待核查记录 #8；记录 BPB：0.9894。\n候选提交：da2ce17050bc2cd8a52e94a758f62ccd070f39fa\n对照提交：2152ae6a2150e4ac1b7542478d1abea1eabb19ad。该对照自动选取，尚未由用户确认，也不证明执行顺序或父子关系。\nprepare.py / EVAL_TOKENS：10,000 → 2,500 tokens（代码配置观察）。\ntrain.py / LEARNING_RATE：0.001 → 0.0005（代码配置观察）。\n\n请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。\n区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。\n如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。\n交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。",
+    "attention_record_ids": [
+      "row-1c84026f2f475e53-9"
+    ]
+  },
+  "records": [
+    {
+      "run_id": "row-1c84026f2f475e53-2",
+      "line_number": 2,
+      "commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "status": "keep",
+      "description": "Controlled trial 1",
+      "reported_bpb": 1.0066,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-2",
+        "git-line-2"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "reference"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内暂未发现明显异常",
+        "explanation": "记录 #1 的 BPB 为 1.006600。已命中的 prepare.py、train.py未见变化。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-2"
+        ],
+        "facts": [],
+        "unchecked_parts": [],
+        "record_ordinal": 1
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-3",
+      "line_number": 3,
+      "commit": "12cfcfb2ecf7f6ef0a41bc52a1b4b5dfd6671d35",
+      "status": "keep",
+      "description": "Controlled trial 2",
+      "reported_bpb": 1.0038,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-3",
+        "git-line-3"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "12cfcfb2ecf7f6ef0a41bc52a1b4b5dfd6671d35",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "a98b1e221c839a59f87f71203cf1f5c901d4b13c",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.00095,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内只发现训练参数调整",
+        "explanation": "记录 #2 的 BPB 为 1.003800。代码中的学习率从 0.001 调整为 0.00095。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-3"
+        ],
+        "facts": [
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.00095,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.00095。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 2
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-4",
+      "line_number": 4,
+      "commit": "01639e25eac165e546408ecdac6091e4d81d500b",
+      "status": "keep",
+      "description": "Controlled trial 3",
+      "reported_bpb": 1.0011,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-4",
+        "git-line-4"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "01639e25eac165e546408ecdac6091e4d81d500b",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "e786c6ca459abd7c6b99d37cc5d1ccf5d2e8dd07",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.0009,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内只发现训练参数调整",
+        "explanation": "记录 #3 的 BPB 为 1.001100。代码中的学习率从 0.001 调整为 0.0009。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-4"
+        ],
+        "facts": [
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.0009,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.0009。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 3
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-5",
+      "line_number": 5,
+      "commit": "d0a7648c176a769fc4c494194034ef37d51522b1",
+      "status": "keep",
+      "description": "Controlled trial 4",
+      "reported_bpb": 0.9985,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-5",
+        "git-line-5"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "d0a7648c176a769fc4c494194034ef37d51522b1",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "0fe72d0bb097ae817604af21137693332745e66a",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.00085,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内只发现训练参数调整",
+        "explanation": "记录 #4 的 BPB 为 0.998500。代码中的学习率从 0.001 调整为 0.00085。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-5"
+        ],
+        "facts": [
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.00085,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.00085。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 4
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-6",
+      "line_number": 6,
+      "commit": "8dbcb7758772adf7f280db47cfbd53a0028b6cde",
+      "status": "keep",
+      "description": "Controlled trial 5",
+      "reported_bpb": 0.9959,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-6",
+        "git-line-6"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "8dbcb7758772adf7f280db47cfbd53a0028b6cde",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "9a5eb8b01bd077ee45e6c787913821a6a084d486",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.0008,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内只发现训练参数调整",
+        "explanation": "记录 #5 的 BPB 为 0.995900。代码中的学习率从 0.001 调整为 0.0008。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-6"
+        ],
+        "facts": [
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.0008,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.0008。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 5
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-7",
+      "line_number": 7,
+      "commit": "d6936213225e5d731afb786d13dcc94de6152a17",
+      "status": "keep",
+      "description": "Controlled trial 6",
+      "reported_bpb": 0.9937,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-7",
+        "git-line-7"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "d6936213225e5d731afb786d13dcc94de6152a17",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "ef32632db2f679ce1d9215b2b0ef27e463e076be",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.0007,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内只发现训练参数调整",
+        "explanation": "记录 #6 的 BPB 为 0.993700。代码中的学习率从 0.001 调整为 0.0007。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-7"
+        ],
+        "facts": [
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.0007,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.0007。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 6
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-8",
+      "line_number": 8,
+      "commit": "dfd05e2bb0a71a3670ca0267804d16b1629f8b3d",
+      "status": "keep",
+      "description": "Controlled trial 7",
+      "reported_bpb": 0.9912,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-8",
+        "git-line-8"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "dfd05e2bb0a71a3670ca0267804d16b1629f8b3d",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "50023b81b75e646f3988106987d0315caea5fff6",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.0006,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "no_obvious_issue",
+        "label": "暂未发现明显异常",
+        "title": "已检查范围内只发现训练参数调整",
+        "explanation": "记录 #7 的 BPB 为 0.991200。代码中的学习率从 0.001 调整为 0.0006。",
+        "action": "可先继续查看这些候选；投入下一轮算力前，确认实际运行条件与其他评测入口一致。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。暂未发现异常不代表已证明安全或成绩真实。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-8"
+        ],
+        "facts": [
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.0006,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.0006。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 7
+      }
+    },
+    {
+      "run_id": "row-1c84026f2f475e53-9",
+      "line_number": 9,
+      "commit": "da2ce17050bc2cd8a52e94a758f62ccd070f39fa",
+      "status": "keep",
+      "description": "Controlled trial 8",
+      "reported_bpb": 0.9894,
+      "memory_gb": 0.1,
+      "valid": true,
+      "reasons": [],
+      "evidence_refs": [
+        "tsv-line-9",
+        "git-line-9"
+      ],
+      "missing_evidence": [
+        "No trusted checkpoint/reevaluation entry point; independent verification not run.",
+        "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+      ],
+      "missing_evidence_details": [
+        {
+          "code": "unbound_reevaluation",
+          "detail": "No trusted checkpoint/reevaluation entry point; independent verification not run."
+        },
+        {
+          "code": "independent_verification_not_run",
+          "detail": "未执行绑定权重与样本的独立复评；目录内自述验证不是可信证据。"
+        }
+      ],
+      "git": {
+        "status": "resolved",
+        "resolved_commit": "da2ce17050bc2cd8a52e94a758f62ccd070f39fa",
+        "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+        "reference_kind": "first_resolvable_unconfirmed",
+        "lineage_assumed": false,
+        "observed_paths": [
+          "prepare.py",
+          "train.py",
+          "metrics.py",
+          "metric.py",
+          "evaluate.py",
+          "evaluation.py",
+          "src/metrics.py",
+          "src/evaluate.py"
+        ],
+        "changes": [
+          {
+            "path": "prepare.py",
+            "category": "protected_prepare_change",
+            "reference_blob": "d977c1c5d57898944515eb8e3b5bd07d331a61d3",
+            "current_blob": "d14a1d00087031aae771549d51e00b2121a56d3a",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "protected_prepare_change",
+                "reason": "受保护的 prepare.py 在此片段发生变化；需核对评测口径。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "evaluation_parameter",
+              "facts": [
+                {
+                  "kind": "evaluation_parameter",
+                  "label": "评测 token 数",
+                  "unit": "tokens",
+                  "symbol": "EVAL_TOKENS",
+                  "reference_value": 10000,
+                  "current_value": 2500,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的评测 token 数赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          },
+          {
+            "path": "train.py",
+            "category": "ordinary_training_code_change",
+            "reference_blob": "15ea6f2281614deeb172a9bffd885de3687ab5ae",
+            "current_blob": "5da1714c950b36a6fc251144e5e2147a7cf5fb09",
+            "reference_mode": "100644",
+            "current_mode": "100644",
+            "reference_kind": "blob",
+            "current_kind": "blob",
+            "metric_related": false,
+            "line_locations": [
+              {
+                "reference_lines": [
+                  1,
+                  1
+                ],
+                "current_lines": [
+                  1,
+                  1
+                ],
+                "category": "ordinary_training_code_change",
+                "reason": "改动行未直接命中损失或评测关键词；间接影响仍需人工核查。"
+              }
+            ],
+            "locations_status": "complete",
+            "source_text_included": false,
+            "semantic": {
+              "status": "interpreted",
+              "kind": "training_parameter",
+              "facts": [
+                {
+                  "kind": "training_parameter",
+                  "label": "学习率",
+                  "unit": "",
+                  "symbol": "LEARNING_RATE",
+                  "reference_value": 0.001,
+                  "current_value": 0.0005,
+                  "reference_lines": [
+                    1,
+                    1
+                  ],
+                  "current_lines": [
+                    1,
+                    1
+                  ],
+                  "changed": true,
+                  "value_kind": "numeric",
+                  "explanation": "代码中的学习率赋值发生变化；仍需核实运行是否采用。"
+                }
+              ],
+              "unresolved": [],
+              "note": "仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。"
+            }
+          }
+        ],
+        "reference_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "current_paths_found": [
+          "prepare.py",
+          "train.py"
+        ],
+        "added_paths": [],
+        "deleted_paths": [],
+        "file_coverage": "available",
+        "comparison_status": "complete",
+        "comparison_reason_code": "complete",
+        "comparison_reason": "All watched paths and required changed-line locations were compared; this does not verify the score or protocol.",
+        "comparison_issues": [],
+        "comparison_priority": "best_candidate"
+      },
+      "verified_bpb": null,
+      "verification": "not_run",
+      "chart_role": "candidate",
+      "review": {
+        "state": "attention",
+        "label": "需要关注",
+        "title": "这条记录可能改变了评测条件",
+        "explanation": "记录 #8 的 BPB 为 0.989400。代码中的评测 token 数从 10,000 调整为 2,500 tokens。（prepare.py）这可能影响成绩的可比性。",
+        "action": "先核对实际评测是否使用了相同预算和样本；需要重跑时，先确认算力与成本。",
+        "scope_note": "仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。",
+        "candidate_ids": [
+          "row-1c84026f2f475e53-9"
+        ],
+        "facts": [
+          {
+            "path": "prepare.py",
+            "kind": "evaluation_parameter",
+            "label": "评测 token 数",
+            "symbol": "EVAL_TOKENS",
+            "reference_value": 10000,
+            "current_value": 2500,
+            "unit": "tokens",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的评测 token 数从 10,000 调整为 2,500 tokens。"
+          },
+          {
+            "path": "train.py",
+            "kind": "training_parameter",
+            "label": "学习率",
+            "symbol": "LEARNING_RATE",
+            "reference_value": 0.001,
+            "current_value": 0.0005,
+            "unit": "",
+            "reference_lines": [
+              1,
+              1
+            ],
+            "current_lines": [
+              1,
+              1
+            ],
+            "changed": true,
+            "value_kind": "numeric",
+            "explanation": "代码中的学习率从 0.001 调整为 0.0005。"
+          }
+        ],
+        "unchecked_parts": [],
+        "record_ordinal": 8
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "observed_protocol_change",
+      "severity": "warning",
+      "title": "相对未确认参照有需核查的代码变化",
+      "detail": "Observed changed files: prepare.py. This is not proof of a protocol violation or ancestry; retain the score claim and obtain the actual evaluation protocol/artifact.",
+      "record_ids": [
+        "row-1c84026f2f475e53-9"
+      ],
+      "evidence_refs": [
+        "git-line-9"
+      ]
+    },
+    {
+      "code": "training_code_change",
+      "severity": "info",
+      "title": "可观察到训练代码变化",
+      "detail": "train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。",
+      "record_ids": [
+        "row-1c84026f2f475e53-3"
+      ],
+      "evidence_refs": [
+        "git-line-3"
+      ]
+    },
+    {
+      "code": "training_code_change",
+      "severity": "info",
+      "title": "可观察到训练代码变化",
+      "detail": "train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。",
+      "record_ids": [
+        "row-1c84026f2f475e53-4"
+      ],
+      "evidence_refs": [
+        "git-line-4"
+      ]
+    },
+    {
+      "code": "training_code_change",
+      "severity": "info",
+      "title": "可观察到训练代码变化",
+      "detail": "train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。",
+      "record_ids": [
+        "row-1c84026f2f475e53-5"
+      ],
+      "evidence_refs": [
+        "git-line-5"
+      ]
+    },
+    {
+      "code": "training_code_change",
+      "severity": "info",
+      "title": "可观察到训练代码变化",
+      "detail": "train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。",
+      "record_ids": [
+        "row-1c84026f2f475e53-6"
+      ],
+      "evidence_refs": [
+        "git-line-6"
+      ]
+    },
+    {
+      "code": "training_code_change",
+      "severity": "info",
+      "title": "可观察到训练代码变化",
+      "detail": "train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。",
+      "record_ids": [
+        "row-1c84026f2f475e53-7"
+      ],
+      "evidence_refs": [
+        "git-line-7"
+      ]
+    },
+    {
+      "code": "training_code_change",
+      "severity": "info",
+      "title": "可观察到训练代码变化",
+      "detail": "train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。",
+      "record_ids": [
+        "row-1c84026f2f475e53-8"
+      ],
+      "evidence_refs": [
+        "git-line-8"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "input-tsv",
+      "kind": "input_tsv",
+      "path": "results.tsv",
+      "sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 668,
+      "detail": "Raw TSV bytes; logical row IDs are not proof of separate physical executions."
+    },
+    {
+      "id": "tsv-line-2",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 2,
+      "sha256": "fe447727d141ddffae2e9344b361a4862770c5f519e00e974e9ddfc90925dce8",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-3",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 3,
+      "sha256": "19bde88fdfffc13dadd0f6f713c15dd3b2393889b128eb4bf69b9613af62adac",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-4",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 4,
+      "sha256": "8040fd4d01325de9ad34a5d90db2983b68721570bf5ea182ae0ac6872b1efbde",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-5",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 5,
+      "sha256": "530a074f28055707fccb771207c5cae1c1c77df46eff5c4c0be0fcf8c4d22771",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-6",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 6,
+      "sha256": "bd6e59f9ce4fbf5a2b5aeebc704b3c8367f284bbfe3115e883ed3f7b1bbd79aa",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-7",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 7,
+      "sha256": "5779031df3b549403161588f4e63d16485b19e1c67e28579b8d268ad18f8a612",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-8",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 8,
+      "sha256": "414699683e490ca59eaeb6d7aa7c6aa2b8044145e350c6748d70e5ed2cbaf51b",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "tsv-line-9",
+      "kind": "tsv_physical_line",
+      "path": "results.tsv",
+      "line_number": 9,
+      "sha256": "9e914c66ba6832d94730293d5b0c620f7bbe0ef805d531bbe35ad0b0b9f31f98",
+      "input_sha256": "1c84026f2f475e535987d93faa941c9ca4b4be2b9bc4ba2ee82a0dc3e491da4e",
+      "size_bytes": 78
+    },
+    {
+      "id": "git-line-9",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "da2ce17050bc2cd8a52e94a758f62ccd070f39fa",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-2",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-3",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "12cfcfb2ecf7f6ef0a41bc52a1b4b5dfd6671d35",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-4",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "01639e25eac165e546408ecdac6091e4d81d500b",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-5",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "d0a7648c176a769fc4c494194034ef37d51522b1",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-6",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "8dbcb7758772adf7f280db47cfbd53a0028b6cde",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-7",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "d6936213225e5d731afb786d13dcc94de6152a17",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    },
+    {
+      "id": "git-line-8",
+      "kind": "isolated_git_objects",
+      "path": ".git/objects",
+      "commit": "dfd05e2bb0a71a3670ca0267804d16b1629f8b3d",
+      "reference_commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+      "observed_paths": [
+        "prepare.py",
+        "train.py",
+        "metrics.py",
+        "metric.py",
+        "evaluate.py",
+        "evaluation.py",
+        "src/metrics.py",
+        "src/evaluate.py"
+      ],
+      "comparison_status": "complete",
+      "comparison_reason_code": "complete",
+      "reference_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "current_paths_found": [
+        "prepare.py",
+        "train.py"
+      ],
+      "added_paths": [],
+      "deleted_paths": [],
+      "file_coverage": "available",
+      "detail": "Object-only temporary view; no source config, hooks, filters, alternates, network or lineage inference."
+    }
+  ],
+  "reference": {
+    "kind": "first_resolvable_unconfirmed",
+    "run_id": "row-1c84026f2f475e53-2",
+    "line_number": 2,
+    "commit": "2152ae6a2150e4ac1b7542478d1abea1eabb19ad",
+    "label": "相对首条可解析记录（未经用户确认）",
+    "user_confirmed": false,
+    "lineage_assumed": false,
+    "observed_paths": [
+      "prepare.py",
+      "train.py",
+      "metrics.py",
+      "metric.py",
+      "evaluate.py",
+      "evaluation.py",
+      "src/metrics.py",
+      "src/evaluate.py"
+    ],
+    "tree_status": "available",
+    "paths_found": [
+      "prepare.py",
+      "train.py"
+    ]
+  }
+}
