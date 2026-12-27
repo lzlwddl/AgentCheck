@@ -9,6 +9,8 @@ import re
 
 from .common import OBSERVED_PATHS, is_candidate
 from .semantic import PARAMETERS
+from .coverage import items as coverage_items, snapshot_facts
+from .evolution import build_timeline, pending_claims
 
 LABELS = {'no_obvious_issue': '暂未发现明显异常', 'attention': '需要关注',
           'confirmed_discrepancy': '已确认成绩失真', 'insufficient_evidence': '证据不足'}
@@ -87,7 +89,8 @@ def _base_review(row, ordinal, action=None):
         return {'state':'insufficient_evidence', 'label':LABELS['insufficient_evidence'],
                 'title':'此记录不参与有效候选比较', 'explanation':f'记录 #{ordinal} 的状态或成绩不满足有效 keep 条件。',
                 'action':'保留原始行，核对状态与成绩是否完整。', 'scope_note':HISTORY_SCOPE,
-                'candidate_ids':[], 'facts':[], 'unchecked_parts':[], 'record_ordinal':ordinal}
+                'candidate_ids':[], 'facts':[], 'unchecked_parts':[], 'record_ordinal':ordinal,
+                'coverage':coverage_items([],row.get('git') or {})}
     action = action or {}
     info = row.get('git') or {}
     changes = info.get('changes') or []
@@ -106,10 +109,19 @@ def _base_review(row, ordinal, action=None):
                 unknown.append(change)
         if semantic.get('status') == 'interpreted' and semantic.get('kind') in ('comment_only', 'format_only'):
             comments.append(change.get('path'))
+    for observed in snapshot_facts(info,_fact):
+        if not any(f['path']==observed['path'] and f['symbol']==observed['symbol'] for f in facts):
+            facts.append(observed)
     facts.sort(key=_fact_order)
+    coverage = coverage_items(facts,info)
     changed_eval = [f for f in facts if f['changed'] and f['kind'] in ('evaluation_parameter', 'metric_expression')]
     changed_training = [f for f in facts if f['changed'] and f['kind'] == 'training_parameter']
     gaps = deepcopy(action.get('unchecked_parts') or [])
+    for issue in info.get('observation_issues') or []:
+        if issue.get('path') in OBSERVED_PATHS and not any(g.get('path')==issue['path'] and
+                g.get('code')==issue.get('code') and g.get('side')==issue.get('side') for g in gaps):
+            gaps.append({'path':issue['path'],'side':issue.get('side'),'code':issue.get('code'),
+                         'explanation':'该侧静态配置尚未完整读取或解释。'})
     if unread and not gaps:
         gaps = [{'path':change.get('path'), 'code':change.get('locations_reason_code') or 'text_unavailable',
                  'explanation':'文件对象发生变化，但文本比对未完成。'} for change in unread]
@@ -132,11 +144,23 @@ def _base_review(row, ordinal, action=None):
         if all(item.get('category') == 'ordinary_training_code_change' for item in unknown):
             explanation += '改动行未直接命中评测关键词，间接影响仍需核查。'
         task = '先确认实际运行版本，再核对这些变化是否影响评测样本、预算或损失计算。'
-    elif gaps or info.get('file_coverage') != 'available':
+    elif (gaps or info.get('file_coverage') != 'available' or info.get('reference_ambiguous')
+          or coverage[1]['state'] == 'unknown'):
         state, title = 'insufficient_evidence', '暂时缺少判断成绩可比性的证据'
         explanation = lead + ('未找到支持的评测文件，无法判断评测口径是否变化。'
                               if info.get('file_coverage') == 'none' else '可用的提交或文件比对证据尚未齐全。')
         task = '先找回该记录对应的代码与评测材料，再核对成绩；此时无需急于重跑。'
+        if info.get('comparison_reason_code') in ('no_previous_candidate','no_distinct_reference'):
+            explanation = lead + '没有另一条可用记录作为比较对象；与自身相同不能说明成绩可比。'
+            task = '保留这条初始记录，先核对未完成记录或补充不同的对照记录。'
+        elif coverage[1]['state'] == 'unknown' and not gaps and info.get('file_coverage') == 'available':
+            explanation = lead + '未能读取两侧可比的评测预算，导入配置或其他文件可能影响评测条件。'
+            paths = [p for p in info.get('current_paths_found') or [] if p in OBSERVED_PATHS]
+            if paths:
+                explanation += '已读取的支持文件：'+'、'.join(paths[:2])+'。'
+            task = '核对实际配置来源、其他评测入口、评测预算及所用代码；未覆盖的内容不能视为没有问题。'
+        if info.get('reference_ambiguous'):
+            explanation += '此前最佳有并列记录，当前只展示一个明确标出的代表，其他对照仍需核查。'
     else:
         state = 'no_obvious_issue'
         title = '已检查范围内只发现训练参数调整' if changed_training else '已检查范围内暂未发现明显异常'
@@ -156,7 +180,7 @@ def _base_review(row, ordinal, action=None):
     scope = HISTORY_SCOPE + ('暂未发现异常不代表已证明安全或成绩真实。' if state == 'no_obvious_issue' else '')
     return {'state':state, 'label':LABELS[state], 'title':title, 'explanation':explanation, 'action':task,
             'scope_note':scope, 'candidate_ids':[row['run_id']], 'facts':facts,
-            'unchecked_parts':gaps, 'record_ordinal':ordinal}
+            'unchecked_parts':gaps, 'record_ordinal':ordinal,'coverage':coverage}
 
 
 def _measured_review(row, ordinal):
@@ -193,8 +217,15 @@ def _task(rows, *, measured=False):
         if not measured:
             current, reference = _object_id(info.get('resolved_commit')), _object_id(info.get('reference_commit'))
             lines.append('候选提交：' + current if current else '候选提交尚未解析；请先定位本条记录对应的可用代码。')
-            if reference:
-                lines.append('对照提交：' + reference + '。该对照自动选取，尚未由用户确认，也不证明执行顺序或父子关系。')
+            claimed = row.get('commit')
+            if not current and isinstance(claimed,str) and re.fullmatch(r'[0-9a-fA-F]{4,64}',claimed):
+                lines.append('表中提交标识：`' + claimed + '`（仅原表声明，尚未验证；不要当作已解析提交执行）。')
+            if not current or info.get('reference_id') is not None and reference is None:
+                lines.append('如果只有从 GPU 服务器下载的 results.tsv，请回到原始训练服务器，在同时包含实验记录和 Git 历史的项目目录中重新检查。不要在个人电脑副本中猜测缺失的提交或配置。')
+            if reference and info.get('reference_id') != row.get('run_id'):
+                lines.append('对照提交：' + reference + '。比较依据为报告标明的表内记录顺序或用户选择，不证明实际执行顺序、Git 父子关系或成绩真实性。')
+            if row.get('pending_claim'):
+                lines.append('本条末行缺少换行，可能尚未写入完成，当前未纳入正式排名。请先核对原始写入状态，不要只补换行使声明自动获得验证。')
         else:
             lines.append('这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。')
         for f in review['facts'][:MAX_TASK_FACTS]:
@@ -209,6 +240,12 @@ def _task(rows, *, measured=False):
                                  ' → ' + _value(f['current_value']) + (' ' + f['unit'] if f['unit'] else '') + '（代码配置观察）。')
         if review['unchecked_parts'] or not review['facts']:
             lines.append('还存在缺失或无法解释的证据；请先补齐本条记录的提交、评测入口与产物绑定。')
+        if any(item['key']=='budget' and item['state']=='unknown' for item in review.get('coverage') or []):
+            lines.append('评测预算未能完整读取，可能位于导入或动态配置中；评测数据及指标实际执行亦尚未核实。')
+        if row.get('evolution_context',{}).get('budget_differs_from_initial'):
+            lines.append('当前支持的代码预算仍不同于初始记录，即使与上一最佳未见新的预算变化，也需核查首次变化及两次实际运行条件；不假定模型继承或因果影响。')
+        if row.get('evolution_context',{}).get('metric_history_unknown'):
+            lines.append('早前记录存在指标表达式变化，本条的指标实现是否恢复尚未核实；请补齐实际指标与执行材料。')
     if len(rows) > MAX_TASK_CANDIDATES:
         lines += ['', f'此任务列出前 {MAX_TASK_CANDIDATES} 条代表，另有 {len(rows)-MAX_TASK_CANDIDATES} 条并列候选。',
                   '其余记录保留在 report.json；请一起整理，不因本任务未展开就排除。']
@@ -224,20 +261,30 @@ def annotate_review(result, *, measured=False):
     summary, records = result['summary'], result['records']
     actions = {a['run_id']:a for a in summary.get('review_actions') or [] if a.get('run_id')}
     for ordinal, row in enumerate(records, 1):
+        if measured:
+            row.pop('evolution_event',None)
+            row.pop('evolution_context',None)
+            row.pop('pending_claim',None)
         row['review'] = (_measured_review(row, ordinal) if measured
                          else _base_review(row, ordinal, actions.get(row['run_id'])))
     lookup = {r['run_id']:r for r in records}
-    selected = [lookup[key] for key in summary['reported_best_ids'] if key in lookup]
+    # Evolution can reveal persistent differences even when a local pair has
+    # no new change. Finish those states before choosing a tied representative.
+    if not measured:
+        pending = pending_claims(records,summary['reported_best_ids'])
+        timeline = build_timeline(records,_fact,pending)
+    selected = [lookup[key] for key in summary.get('review_subject_ids',summary['reported_best_ids']) if key in lookup]
     if selected:
         states = [row['review']['state'] for row in selected]
         state = next(value for value in ('confirmed_discrepancy','attention','insufficient_evidence','no_obvious_issue') if value in states)
         representatives = [row for row in selected if row['review']['state'] == state]
-        primary = next((row for row in representatives if any(f['changed'] and
+        primary = next((row for row in representatives if row.get('evolution_context',{}).get('budget_differs_from_initial') or any(f['changed'] and
                         f['kind'] in ('evaluation_parameter', 'metric_expression')
                         for f in row['review']['facts'])), representatives[0])
         review = deepcopy(primary['review'])
         if review['title'] == '这条记录可能改变了评测条件':
-            review['title'] = '最佳记录可能改变了评测条件'
+            review['title'] = ('所选记录可能改变了评测条件' if
+                               (result.get('comparison') or {}).get('mode') == 'pair' else '最佳记录可能改变了评测条件')
         review['candidate_ids'] = [row['run_id'] for row in selected]
         # Retain per-row views in records/actions; show bounded representative facts in the overview.
         if len(selected) > 1:
@@ -263,8 +310,7 @@ def annotate_review(result, *, measured=False):
     summary['next_action'] = review['explanation'] + review['action']
     # Keep score/ranking order intact, but never omit the overview's known issue
     # when a bounded handoff can only expand some tied candidates.
-    task_rows = ([primary] + [row for row in selected if row is not primary]
-                 if len(selected) > MAX_TASK_CANDIDATES else selected)
+    task_rows = [primary] + [row for row in selected if row is not primary] if selected else []
     summary['copy_to_agent'] = _task(task_rows, measured=measured)
     summary['attention_record_ids'] = [row['run_id'] for row in records if is_candidate(row)
                                        and row['review']['state'] in ('attention','confirmed_discrepancy')]
@@ -273,4 +319,55 @@ def annotate_review(result, *, measured=False):
             row = lookup[action['run_id']]
             action['review'] = deepcopy(row['review'])
             action['copy_to_agent'] = _task([row], measured=measured)
+    if not measured:
+        summary['pending_alert'] = pending
+        if pending['active']:
+            priority = [lookup[key] for key in pending.get('priority_ids',[]) if key in lookup]
+            summary['copy_to_agent'] = _task(priority+task_rows,measured=False)
+            if pending['can_affect_best']:
+                review.update(state='insufficient_evidence',label=LABELS['insufficient_evidence'],
+                              title=pending['title'],explanation=pending['message'],
+                              action='先核对原始末行写入状态，当前不能据不完整排名选择后续训练起点。')
+                summary['conclusion'] = review['title']
+                summary['next_action'] = review['explanation']+review['action']
+        mode = (result.get('comparison') or {}).get('mode','previous-best')
+        focus = lookup.get(review['candidate_ids'][0]) if review.get('candidate_ids') else None
+        if selected and not pending['can_affect_best']:
+            focus = primary
+        info = focus.get('git') or {} if focus else {}
+        ref_id = info.get('reference_id',actions.get(focus['run_id'],{}).get('reference_id')) if focus else None
+        if focus and ref_id == focus['run_id']:
+            ref_id = None
+        ordinal_lookup = {row['run_id']:i for i,row in enumerate(records,1)}
+        summary['comparison'] = {'mode':mode,'label':{'previous-best':'与上一最佳记录比较','initial':'与初始记录比较','pair':'用户指定两条记录比较'}.get(mode,'比较方式待核实'),
+            'candidate_id':focus['run_id'] if focus else None,'reference_id':ref_id,
+            'candidate_ordinal':ordinal_lookup.get(focus['run_id']) if focus else None,
+            'reference_ordinal':ordinal_lookup.get(ref_id),
+            'reference_basis':'按 results.tsv 记录顺序或明确指定选择；不是实际执行顺序或 Git 继承关系。',
+            'reference_ambiguous':bool(info.get('reference_ambiguous'))}
+        summary['comparison_reference_id'] = ref_id
+        current_score = focus.get('reported_bpb') if focus else None
+        reference_score = lookup.get(ref_id,{}).get('reported_bpb')
+        gain = ((1-current_score/reference_score)*100
+                if _numeric(current_score) and _numeric(reference_score) and reference_score > 0 else None)
+        summary['comparison'].update(reported_candidate_bpb=current_score if _numeric(current_score) else None,
+                                     reported_reference_bpb=reference_score if _numeric(reference_score) else None,
+                                     claimed_improvement_percent=gain if _numeric(gain) else None)
+        summary['timeline'] = timeline
+        priority = [lookup[key] for key in pending.get('priority_ids',[]) if key in lookup]
+        summary['copy_to_agent'] = _task(priority+task_rows,measured=False)
+        summary['attention_record_ids'] = [row['run_id'] for row in records if is_candidate(row)
+                                         and row['review']['state'] in ('attention','confirmed_discrepancy')]
+        for action in summary.get('review_actions') or []:
+            row = lookup.get(action.get('run_id'))
+            if row:
+                action['review'] = deepcopy(row['review'])
+                action['copy_to_agent'] = _task([row],measured=False)
+        keys = [timeline['first_condition_change_id'],timeline['candidate_start']['candidate_id']]
+        keys += [focus['run_id']] if focus else []
+        for key in dict.fromkeys(keys):
+            if key in lookup:
+                row = lookup[key]
+                timeline['tasks'].append({'run_id':key,'label':f'复核记录 #{ordinal_lookup[key]}',
+                                          'copy_to_agent':_task([row],measured=False)})
     return result

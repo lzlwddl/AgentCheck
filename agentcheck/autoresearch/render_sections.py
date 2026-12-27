@@ -192,12 +192,113 @@ def render_review_facts(review, identifier='review-facts'):
 def render_copy_task(task):
     if not isinstance(task, str) or not task:
         return ''
-    return ('<div class="copy-task"><div class="copy-controls"><button type="button" id="copy-to-agent">Copy to Agent</button>'
+    return ('<div class="copy-task"><div class="copy-controls"><button type="button" id="copy-to-agent" data-copy-task="agent-task" data-copy-status="copy-status">Copy to Agent</button>'
             '<a id="show-review-facts" href="#review-facts">查看具体变化</a>'
             f'<a id="download-agent-task" download="agentcheck-review-task.txt" href="{task_download_uri(task)}">下载任务文本</a></div>'
             '<p id="copy-status" role="status" aria-live="polite">复制到你选择的 Agent；不会自动发送或执行。</p>'
             f'<details><summary>完整任务文本（可手动选中复制）</summary><textarea id="agent-task" readonly rows="8" aria-label="完整 Agent 任务文本">{_text(task)}</textarea></details>'
             '<noscript><p>自动复制需要 JavaScript；仍可展开并选中完整任务，或下载文本。</p></noscript></div>')
+
+
+def render_pending(view):
+    alert = view.summary.get('pending_alert') or {}
+    if alert.get('active') is not True:
+        return ''
+    return ('<section id="pending-alert" role="alert" class="pending-alert">'
+            f'<h2>{_text(alert.get("title"))}</h2><p>{_text(alert.get("message"))}</p>'
+            '<p>待确认记录：' + view.rows_linked(alert.get('record_ids')) + '</p></section>')
+
+
+def render_comparison(view):
+    comparison = view.summary.get('comparison')
+    if not isinstance(comparison, dict):
+        return ''
+    output = [f'<div id="comparison-context" data-comparison-mode="{_text(comparison.get("mode"))}"><h3>本报告比较什么？</h3>',
+              f'<p>{_text(comparison.get("label"))}：候选 ' + view.rows_linked(comparison.get('candidate_id')) +
+              ' ↔ 参照 ' + view.rows_linked(comparison.get('reference_id')) + '</p>',
+              f'<p class="muted">{_text(comparison.get("reference_basis"))}</p>']
+    scores = []
+    for field, label in (('reported_reference_bpb', '参照声明 BPB'), ('reported_candidate_bpb', '候选声明 BPB')):
+        value = comparison.get(field)
+        if _number(value):
+            scores.append(label + '：' + _bpb(value))
+    change = comparison.get('claimed_improvement_percent')
+    if type(change) in (int, float) and math.isfinite(change):
+        scores.append('声明变化：' + format(change, '+.4g') + '%（正值表示 BPB 下降）')
+    if scores:
+        output.append('<p id="comparison-claims">' + _text('；'.join(scores)) + '。这些是记录声明，未独立复评。</p>')
+    if comparison.get('reference_ambiguous'):
+        output.append('<p class="pending-note">存在多个可用参照；当前对象来自本报告明确记录的选择，不能据此推定实验亲缘。</p>')
+    output += ['<details><summary>用其他比较视角生成新报告（命令仅展示）</summary>',
+               '<p>更换视角需重新进行只读分析；页面不会切换或重新计算判断。NEW_OUTPUT 须为新输出目录。</p>',
+               '<pre><code>python -m agentcheck autoresearch report . --compare previous-best --out NEW_OUTPUT\n'
+               'python -m agentcheck autoresearch report . --compare initial --out NEW_OUTPUT\n'
+               'python -m agentcheck autoresearch report . --pair REF CAND --out NEW_OUTPUT</code></pre></details></div>']
+    return ''.join(output)
+
+
+def render_code_coverage(review, identifier='comparison-coverage'):
+    coverage = review.get('coverage')
+    if not isinstance(coverage, list):
+        return ''
+    output = [f'<div id="{identifier}"><h3>代码可比性：四项检查</h3><div class="coverage-grid">']
+    for item in coverage:
+        key, state = _text(item.get('key')), _text(item.get('state'))
+        labels = {'observed':'已观察', 'changed':'有变化', 'unknown':'未知'}
+        output.append(f'<div class="coverage-axis" data-coverage-key="{key}" data-coverage-state="{state}">'
+                      f'<strong>{_text(item.get("label"))}</strong> · {_text(labels.get(item.get("state"), item.get("state")))}'
+                      f'<p>{_text(item.get("explanation"))}</p></div>')
+    return ''.join(output) + '</div><p class="muted">这是代码检查范围，不是实际执行或独立复评覆盖。</p></div>'
+
+
+def render_timeline(view):
+    timeline = view.summary.get('timeline')
+    if not isinstance(timeline, dict):
+        return ''
+    output = ['<section id="evolution-timeline"><h2>整体实验演进</h2>',
+              f'<p>共 {_text(timeline.get("record_count"))} 次记录；可排名声明 {_text(timeline.get("valid_count"))} 条；'
+              f'声明改进 {_text(timeline.get("improvement_count"))} 次。</p>',
+              f'<p class="scope-note">{_text(timeline.get("scope_note"))}</p>']
+    if timeline.get('first_condition_change_id'):
+        output.append('<p>首次观察到条件变化：' + view.rows_linked(timeline['first_condition_change_id']) + '</p>')
+    start = timeline.get('candidate_start')
+    if isinstance(start, dict):
+        output.append(f'<div id="candidate-start" data-code-comparable="{_text(str(start.get("code_comparable")).lower())}" data-independently-verified="{_text(str(start.get("independently_verified")).lower())}"><h3>{_text(start.get("label"))}</h3><p>' +
+                      view.rows_linked(start.get('candidate_id')) + ' · ' + _text(start.get('explanation')) +
+                      '</p><p class="muted">代码可比性候选不等于成绩已独立验证。</p></div>')
+    output.append('<div class="table-wrap"><table><thead><tr><th>记录序号</th><th>记录 BPB</th><th>审查状态</th><th>条件观察</th></tr></thead><tbody>')
+    entries = timeline.get('entries') or []
+    important = set(timeline.get('affected_ids') or [])
+    if timeline.get('first_condition_change_id'):
+        important.add(timeline['first_condition_change_id'])
+    shown, rest = [], []
+    for i, entry in enumerate(entries):
+        state, kind = _text(entry.get('review_state')), _text(entry.get('event_kind'))
+        label = (view.row_map.get(entry.get('run_id'), {}).get('review') or {}).get('label')
+        label = label or {'no_obvious_issue':'暂未发现明显异常','attention':'需要关注',
+                          'confirmed_discrepancy':'已确认成绩失真','insufficient_evidence':'证据不足'}.get(entry.get('review_state'), entry.get('review_state'))
+        row = (f'<tr id="timeline-record-{i}" data-evolution-kind="{kind}" data-review-state="{state}">'
+               '<td>' + view.row_link(entry.get('run_id')) + '</td><td>' + _bpb(entry.get('reported_bpb')) + '</td>'
+               f'<td>{_text(label)}</td><td>{_text(entry.get("event_label"))}</td></tr>')
+        (shown if i < 3 or entry.get('run_id') in important and len(shown) < 10 else rest).append(row)
+    output += shown + ['</tbody></table></div>']
+    if rest:
+        output += [f'<details><summary>其余 {len(rest)} 次记录的演进</summary><div class="table-wrap"><table><tbody>',
+                   ''.join(rest), '</tbody></table></div></details>']
+    tasks = timeline.get('tasks') or []
+    if tasks:
+        output.append('<div id="timeline-tasks"><h3>把具体核查任务交给 Agent</h3>')
+        for i, task in enumerate(tasks):
+            text = task.get('copy_to_agent')
+            if not isinstance(text, str) or not text:
+                continue
+            output.append(f'<article class="timeline-task"><p>{_text(task.get("label"))} · ' + view.rows_linked(task.get('run_id')) + '</p>'
+                          f'<button type="button" id="timeline-copy-{i}" data-copy-task="timeline-task-{i}" data-copy-status="timeline-copy-status-{i}">复制这项任务</button> '
+                          f'<a id="timeline-download-{i}" download="agentcheck-review-task.txt" href="{task_download_uri(text)}">下载这项任务</a>'
+                          f'<p id="timeline-copy-status-{i}" role="status" aria-live="polite">仅对应上面选定的记录；不会发送或执行。</p>'
+                          f'<details><summary>完整任务文本</summary><textarea id="timeline-task-{i}" readonly rows="8" aria-label="此记录的完整核查任务">{_text(text)}</textarea></details></article>')
+        output.append('</div>')
+    return ''.join(output) + '</section>'
 
 
 def render_summary(view):
@@ -211,11 +312,12 @@ def render_summary(view):
     output += [f'<div id="review-explanation"><p id="next-action"><strong>下一步：</strong>{_text(s.get("next_action"))}</p></div>',
                render_copy_task(s.get('copy_to_agent'))]
     if isinstance(review, dict):
-        output += [f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_review_facts(review)]
+        output += [f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_comparison(view),
+                   render_code_coverage(review), render_review_facts(review)]
     else:
         output.append(f'<p class="conclusion">{_text(s.get("conclusion"))}</p>')
     output += [
-              '<div class="cards"><div class="card"><div class="label">记录成绩最优</div>',
+              '<div class="cards"><div class="card"><div class="label">已纳入排名记录的最优</div>',
               '<div id="reported-best">' + view.rows_linked(s.get('reported_best_ids'), 'reported_bpb', True) + '</div></div>']
     if history:
         output += ['<div class="card" id="verified-best">尚未独立复评，暂不建议据此选择训练起点。</div>']
@@ -238,10 +340,12 @@ def render_chart(view):
         legends.append('<span class="reported">● 有效 keep 候选</span>')
     if any(chart_role(row) == 'discard' for row in view.records):
         legends.append('<span class="discard">○ discard 观察（非候选）</span>')
+    if any(isinstance(row.get('pending_claim'), dict) for row in view.records):
+        legends.append('<span class="discard">○ 未完成声明（不排名）</span>')
     if any(chart_role(row) == 'candidate' and _number(row.get('verified_bpb')) and row['verified_bpb'] > 0 for row in view.records):
         legends.append('<span class="verified">■ 独立复评</span>')
     return ('<section id="chart"><h2>同一 BPB 纵轴：越低越好</h2><p class="legend">' + ''.join(legends) + '</p>' +
-            render_svg(view.records) + '<p class="muted">主线仅含分析器确认的有效 keep 候选，discard 仅作灰色空心观察点。按物理行排序；任何排除或缺失行均断线。点的说明含相邻候选差值。异常、半行与未知状态仅保留在详情。</p></section>')
+            render_svg(view.records) + '<p class="muted">主线仅含分析器确认的有效 keep 候选；空心声明点不排名。点色对应审查状态，圆环标首次观察到条件变化，后续观察与未知见点说明。任何排除或缺失行均断线；记录顺序不是执行次数、亲缘或因果证据。</p></section>')
 
 
 def _finding_html(view, index, finding):
@@ -308,6 +412,8 @@ def _record_html(view, index, row):
     if isinstance(review, dict):
         verification_html = (_text(review.get('label')) + '<details><summary>原始验证与缺失字段</summary><pre>' +
                              _text({'verification':row.get('verification'),'missing_evidence':gaps,'reasons':reasons}) + '</pre></details>')
+        if review.get('coverage'):
+            verification_html += '<details><summary>此记录的四项检查</summary>' + render_code_coverage(review, f'record-coverage-{index}') + '</details>'
     else:
         verification_html = (_text(row.get('verification')) +
                              (f'<details><summary>缺少 {len(gaps)} 项证据</summary><pre>{_text(gaps)}</pre></details>' if gaps else '') +

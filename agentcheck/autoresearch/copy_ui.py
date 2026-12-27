@@ -6,11 +6,11 @@ from urllib.parse import quote
 
 COPY_SCRIPT = """(() => {
   'use strict';
-  const button = document.getElementById('copy-to-agent');
-  const task = document.getElementById('agent-task');
-  const status = document.getElementById('copy-status');
-  if (!button || !task || !status) return;
-  button.addEventListener('click', async () => {
+  for (const button of document.querySelectorAll('[data-copy-task]')) {
+    const task = document.getElementById(button.dataset.copyTask);
+    const status = document.getElementById(button.dataset.copyStatus);
+    if (!task || !status) continue;
+    button.addEventListener('click', async () => {
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('unavailable');
       await navigator.clipboard.writeText(task.value);
@@ -23,7 +23,8 @@ COPY_SCRIPT = """(() => {
       task.setSelectionRange(0, task.value.length);
       status.textContent = '自动复制不可用，已选中完整任务。请手动复制，或下载任务文本。';
     }
-  });
+    });
+  }
 })();"""
 
 

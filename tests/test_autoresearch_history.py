@@ -209,14 +209,18 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual(len(result['records']),4)
         self.assertNotIn('cross_entropy(logits',json.dumps(result))
 
-    def test_first_resolvable_row_is_unconfirmed_not_ancestral_or_chronological(self):
+    def test_initial_eligible_claim_is_unconfirmed_and_not_replaced_for_git_convenience(self):
         self.table(['missing-object',self.second,self.first])
         result=history.load_history(self.root)
-        self.assertEqual(result['reference']['commit'],self.second)
-        self.assertEqual(result['reference']['line_number'],3)
+        self.assertIsNone(result['reference']['commit'])
+        self.assertEqual(result['reference']['claimed_commit'],'missing-object')
+        self.assertEqual(result['reference']['line_number'],2)
         self.assertTrue(all(r['valid'] for r in result['records']))
         self.assertFalse(result['records'][2]['git']['lineage_assumed'])
-        unknown=result['records'][0]['git']
+        self.assertEqual(result['records'][1]['git']['reference_id'],result['records'][0]['run_id'])
+        self.table([self.first,'missing-object',self.second])
+        result=history.load_history(self.root)
+        unknown=result['records'][1]['git']
         self.assertEqual(unknown['reference_paths_found'],['prepare.py','train.py'])
         self.assertIsNone(unknown['current_paths_found']);self.assertEqual(unknown['file_coverage'],'unknown')
         self.assertIsNone(unknown['added_paths']);self.assertIsNone(unknown['deleted_paths'])
@@ -250,7 +254,8 @@ class HistoryGitTests(unittest.TestCase):
         result=history.load_history(self.root)
         self.assertEqual(result['records'][0]['git']['status'],'ambiguous')
         self.assertTrue(result['records'][0]['valid'])
-        self.assertEqual(result['reference']['commit'],self.first)
+        self.assertIsNone(result['reference']['commit'])
+        self.assertEqual(result['reference']['claimed_commit'],'aaaa')
 
     def test_ref_expressions_and_shell_strings_are_not_passed_to_git(self):
         marker=self.base/'injected'
@@ -258,7 +263,8 @@ class HistoryGitTests(unittest.TestCase):
         result=history.load_history(self.root)
         self.assertFalse(marker.exists())
         self.assertTrue(all(r['git']['status']=='unsupported_ref' for r in result['records'][:4]))
-        self.assertEqual(result['reference']['commit'],self.first)
+        self.assertIsNone(result['reference']['commit'])
+        self.assertEqual(result['reference']['claimed_commit'],'HEAD')
 
     def test_git_object_symlink_alternates_or_resource_limit_only_degrades_git(self):
         self.table([self.first])
@@ -312,7 +318,8 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual(prepare['semantic']['status'],'unknown')
         self.assertEqual(prepare['semantic']['unresolved'][0]['code'],'blob_unavailable')
         self.assertEqual(train['locations_status'],'complete');self.assertTrue(train['line_locations'])
-        self.assertEqual(result['records'][0]['git']['comparison_status'],'complete')
+        self.assertEqual(result['records'][0]['git']['comparison_status'],'not_run')
+        self.assertEqual(result['records'][0]['git']['comparison_reason_code'],'no_previous_candidate')
         from agentcheck.autoresearch.analysis import analyze_history
         # A separate readable metric change still warrants attention.
         self.assertEqual(analyze_history(result)['records'][1]['review']['state'],'attention')
@@ -348,8 +355,9 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual(result['reference']['commit'],broken)
         self.assertEqual(result['reference']['tree_status'],'unavailable')
         self.assertTrue(all(r['git']['status']=='resolved' for r in result['records']))
-        self.assertTrue(all(r['git']['comparison_status']=='not_run' and
-                            r['git']['comparison_reason_code']=='reference_tree_unavailable' for r in result['records']))
+        self.assertTrue(all(r['git']['comparison_status']=='not_run' for r in result['records']))
+        self.assertEqual(result['records'][0]['git']['comparison_reason_code'],'no_previous_candidate')
+        self.assertEqual(result['records'][1]['git']['comparison_reason_code'],'reference_tree_unavailable')
 
     def test_truncated_line_locations_are_explicit_partial(self):
         baseline=''.join(f'constant_{i} = {i}\nunchanged_{i} = {i}\n' for i in range(25))
@@ -480,7 +488,9 @@ class HistoryPriorityBudgetTests(unittest.TestCase):
     def load(self,rows,budget):
         (self.root/'results.tsv').write_text(HEADER+''.join(f'{commit}\t{bpb:.6f}\t2\t{status}\tclaim\n' for commit,bpb,status in rows))
         before=snapshot(self.root)
-        with patch.object(history,'MAX_GIT_COMMANDS',budget):result=history.load_history(self.root)
+        # Fixed-reference invariants from PR1.1 remain meaningful in explicit
+        # initial mode. Default previous-best intentionally follows table order.
+        with patch.object(history,'MAX_GIT_COMMANDS',budget):result=history.load_history(self.root,comparison='initial')
         self.assertEqual(snapshot(self.root),before)
         return result
 
@@ -511,8 +521,8 @@ class HistoryPriorityBudgetTests(unittest.TestCase):
     def test_tiny_command_budget_marks_best_partial_and_preserves_reference(self):
         result=self.load(self.rows(),6)
         first,best=result['records'][0],result['records'][-1]
-        self.assertEqual(first['git']['comparison_status'],'complete')
-        self.assertTrue(all(not reason.startswith('Git comparison') for reason in first['missing_evidence']))
+        self.assertEqual(first['git']['comparison_status'],'not_run')
+        self.assertEqual(first['git']['comparison_reason_code'],'no_distinct_reference')
         self.assertEqual(best['git']['status'],'resolved');self.assertEqual(best['git']['comparison_status'],'partial')
         self.assertEqual(best['git']['comparison_reason_code'],'git_command_budget')
         self.assertEqual(len(best['git']['changes']),2)
@@ -525,7 +535,8 @@ class HistoryPriorityBudgetTests(unittest.TestCase):
         train=next(c for c in best['git']['changes'] if c['path']=='train.py')
         self.assertEqual(prepare['locations_status'],'complete');self.assertEqual(prepare['line_locations'][0]['current_lines'],[1,1])
         self.assertEqual(train['locations_reason_code'],'git_command_budget')
-        self.assertEqual(result['records'][0]['git']['comparison_status'],'complete')
+        self.assertEqual(result['records'][0]['git']['comparison_status'],'not_run')
+        self.assertEqual(result['records'][0]['git']['comparison_reason_code'],'no_distinct_reference')
 
     def test_same_commit_aliases_reuse_diff_and_keep_per_row_evidence(self):
         rows=[(self.commits[0],2.0,'keep'),(self.commits[-1],1.0,'keep'),
@@ -535,7 +546,8 @@ class HistoryPriorityBudgetTests(unittest.TestCase):
             calls.append(args)
             return original(view,*args,**kwargs)
         with patch.object(history._ObjectView,'command',count):result=self.load(rows,16)
-        self.assertTrue(all(r['git']['comparison_status']=='complete' for r in result['records']))
+        self.assertEqual(result['records'][0]['git']['comparison_status'],'not_run')
+        self.assertTrue(all(r['git']['comparison_status']=='complete' for r in result['records'][1:]))
         self.assertEqual(sum(args[:3]==('ls-tree','-z',self.commits[-1]) for args in calls),1)
         self.assertEqual(len({r['run_id'] for r in result['records']}),4)
         self.assertEqual(len({r['evidence_refs'][-1] for r in result['records']}),4)

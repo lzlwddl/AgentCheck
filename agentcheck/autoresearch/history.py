@@ -10,6 +10,7 @@ import time  # Compatibility: shared clock patches still affect Git evidence.
 
 from .bounded_io import _no_symlinks, _read_regular
 from .common import OBSERVED_PATHS, _finding, add_gap, finite_number, redact_text
+from .comparison import plan_comparisons
 from .git_evidence import _GitUnavailable, _ObjectView, _view, enrich_git as _git_evidence
 
 
@@ -141,14 +142,16 @@ def _git_limits():
     return {name:globals()[name] for name in ('MAX_GIT_BYTES', 'MAX_GIT_FILES', 'MAX_GIT_COMMANDS', 'MAX_GIT_RECORDS', 'MAX_GIT_SECONDS', 'MAX_BLOB_BYTES', 'MAX_BLOB_LINES')}
 
 
-def load_history(root):
+def load_history(root, comparison='previous-best', pair=None):
     """Read the complete table before adding optional readonly evidence."""
     result = load_table(root)
+    plan = plan_comparisons(result['records'],'pair' if pair is not None else comparison,pair)
+    result['comparison'] = plan['comparison']
     root = _no_symlinks(root)
     _log_metadata(root,result['evidence'],result['findings'])
     if result['records']:
         reference = _git_evidence(root,result['records'],result['evidence'],result['findings'],
-                                  limits=_git_limits(),reader=_read_regular)
+                                  limits=_git_limits(),reader=_read_regular,plan=plan)
         if reference is not None:
             result['reference'] = reference
     return result

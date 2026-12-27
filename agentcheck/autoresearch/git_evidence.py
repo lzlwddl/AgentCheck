@@ -18,6 +18,7 @@ import time
 from .bounded_io import _no_symlinks, _read_regular
 from .common import OBSERVED_PATHS, _finding, add_gap, is_candidate, redact_text
 from .semantic import interpret_change, unknown_semantic
+from .comparison import plan_comparisons, priority_order
 
 
 DEFAULT_LIMITS = {'MAX_GIT_BYTES': 33554432, 'MAX_GIT_FILES': 10000, 'MAX_GIT_COMMANDS': 256, 'MAX_GIT_RECORDS': 64, 'MAX_GIT_SECONDS': 5.0, 'MAX_BLOB_BYTES': 131072, 'MAX_BLOB_LINES': 2000}
@@ -64,7 +65,7 @@ class _ObjectView:
         self.gitdir = self.home / 'view.git'
         self.deadline = time.monotonic() + self.limits['MAX_GIT_SECONDS']
         self.commands = 0
-        self.cache, self.blobs, self.blob_reasons, self.trees = {}, {}, {}, {}
+        self.cache, self.blobs, self.blob_reasons, self.trees, self.snapshots = {}, {}, {}, {}, {}
         self.gitdir.mkdir()
         (self.gitdir/'objects').mkdir()
         (self.gitdir/'refs').mkdir()
@@ -397,6 +398,10 @@ def _bind_git(record, info, evidence, findings):
                 'Git comparison '+info['comparison_status']+': '+info['comparison_reason_code']+'. '+info['comparison_reason'])
         findings.append(_finding('git_comparison_incomplete','本行关注文件比对尚未完成',
             info['comparison_reason'],[record['run_id']],refs))
+    if info.get('reference_ambiguous'):
+        add_gap(record,'reference_ambiguous','Multiple reference claims or a bounded reference list remain ambiguous; one explicit representative does not resolve all alternatives.')
+    for issue in info.get('observation_issues',[]):
+        add_gap(record,'snapshot_'+issue['code'],issue['reason'])
     if info['file_coverage']=='none':
         detail = '未找到支持的评测文件；两侧均无关注路径命中，无法判断其他位置的评测口径是否变化。'
         add_gap(record,'supported_files_not_found',detail)
@@ -412,97 +417,159 @@ def _bind_git(record, info, evidence, findings):
             [record['run_id']],refs,severity='info'))
 
 
+def _snapshot(view, path, entry):
+    if entry is None:
+        return unknown_semantic('path_not_present','本侧未命中该支持路径，不补配置默认值。')
+    key = path,entry['oid'],entry['mode'],entry.get('kind')
+    if key not in view.snapshots:
+        if entry['mode'] not in ('100644','100755') or entry.get('kind')!='blob':
+            result = unknown_semantic('file_mode_unsupported','本侧不是受支持的常规文本文件。')
+        else:
+            lines = view.blob_lines(entry['oid'])
+            if lines is None:
+                result = unknown_semantic(*view.blob_reasons[entry['oid']])
+            else:
+                result = interpret_change(path,lines,lines)
+                if result['status']!='interpreted' or result.get('unresolved'):
+                    result['status'] = 'unknown'
+        result['source'] = 'literal_code_snapshot'
+        result['not_execution'] = True
+        view.snapshots[key] = result
+    return deepcopy(view.snapshots[key])
 
-def _priority_order(records):
-    candidates = [record for record in records if is_candidate(record)]
-    best = min((record['reported_bpb'] for record in candidates),default=None)
-    tiers = {'best_candidate':[],'candidate':[],'other':[]}
-    for record in records:
-        tier = ('best_candidate' if is_candidate(record) and record['reported_bpb']==best else
-                'candidate' if is_candidate(record) else 'other')
-        tiers[tier].append(record)
-    return [(record,tier) for tier,rows in tiers.items() for record in rows]
+
+def _observations(view, reference_tree, current_tree):
+    paths = [path for path in OBSERVED_PATHS if
+             reference_tree is not None and path in reference_tree or current_tree is not None and path in current_tree]
+    observations,issues = [],[]
+    for path in paths:
+        item = {'path':path}
+        for side,tree in (('reference',reference_tree),('current',current_tree)):
+            try:
+                value = (unknown_semantic('tree_unavailable','本侧文件树尚不可用，未推断数值配置。') if tree is None
+                         else _snapshot(view,path,tree.get(path)))
+            except (OSError,ValueError,_GitUnavailable,subprocess.SubprocessError) as exc:
+                value = unknown_semantic(*_failure(exc))
+            item[side+'_semantic'] = value
+            if value['status']!='interpreted':
+                causes = value.get('unresolved') or [{'code':'snapshot_unknown','reason':'本侧配置快照未知。'}]
+                for cause in causes:
+                    issues.append({'path':path,'side':side,'code':cause['code'],'reason':cause['reason']})
+        observations.append(item)
+    return {'observations':observations,'observation_issues':issues,
+            'observations_status':'partial' if issues else 'complete' if observations else 'not_run'}
 
 
+def _tree(view, resolution, side):
+    if resolution.get('status')!='resolved':
+        return None,('reference_'+resolution.get('status','unavailable') if side=='reference' else
+                     'commit_'+resolution.get('status','unavailable'),
+                     'Chosen '+side+' commit is unavailable; no replacement reference or fetch was chosen.')
+    try:
+        tree = view.tree(resolution['resolved_commit'])
+        if tree is None:
+            return None,(side+'_tree_unavailable','Chosen '+side+' tree is unavailable locally; no fetch attempted.')
+        return tree,None
+    except (OSError,ValueError,_GitUnavailable,subprocess.SubprocessError) as exc:
+        return None,_failure(exc)
 
-def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regular):
-    reference, reference_tree, reference_failure = None, None, None
-    comparisons = {}
+
+def _reference_descriptor(records, plan, resolutions, trees):
+    key = plan['comparison'].get('reference_id') or plan['comparison'].get('initial_reference_id')
+    row = next((item for item in records if item['run_id']==key),None)
+    if row is None:
+        return None
+    resolution = resolutions.get(row['run_id'],{})
+    commit = resolution.get('resolved_commit')
+    tree = trees.get(commit)
+    return {'kind':'manual_pair' if plan['comparison']['mode']=='pair' else 'initial_valid_keep',
+        'run_id':row['run_id'],'ordinal':records.index(row)+1,'line_number':row['line_number'],
+        'commit':commit,'claimed_commit':row['commit'],'user_confirmed':False,'lineage_assumed':False,
+        'label':'所选有效 keep 记录（不证明执行顺序或协议有效性）','observed_paths':list(OBSERVED_PATHS),
+        'tree_status':'available' if tree is not None else 'unavailable',
+        'paths_found':_path_coverage(tree,None)['reference_paths_found']}
+
+
+def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regular, plan=None):
+    """Compare chosen logical peers; retain current-only snapshots without self-diff."""
+    plan = plan or plan_comparisons(records)
+    by_id = {row['run_id']:row for row in records}
+    choices = {item['candidate_id']:item for item in plan['rows']}
+    comparisons,resolutions,trees = {},{},{}
     try:
         with _view(root,limits,reader) as view:
+            trees = view.trees
             seen = set()
-            def resolve(record):
-                value = record['commit'].strip()
+            def resolve(row):
+                if row['run_id'] in resolutions:
+                    return deepcopy(resolutions[row['run_id']])
+                value = row['commit'].strip()
                 if not value:
-                    return {'status':'missing_ref'}
-                if value not in seen and value not in view.cache and len(seen)>=view.limits['MAX_GIT_RECORDS']:
-                    return {'status':'not_checked','reason':'Distinct-ref resource bound reached.',
-                            **_comparison('not_run','git_ref_bound','Distinct-ref inspection bound reached; this row was not compared.')}
-                seen.add(value)
-                try:
-                    return deepcopy(view.resolve(value))
-                except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
-                    code,reason = _failure(exc)
-                    return {'status':'not_checked','reason':reason,**_comparison('not_run',code,reason)}
-            # Reference discovery alone follows physical order. Score priority
-            # never changes which first resolvable commit is the reference.
-            for record in records:
-                info = resolve(record)
-                record['_git_resolution'] = info
-                if info['status']=='resolved':
-                    reference = {'kind':'first_resolvable_unconfirmed','run_id':record['run_id'],
-                        'line_number':record['line_number'],'commit':info['resolved_commit'],
-                        'label':'相对首条可解析记录（未经用户确认）','user_confirmed':False,
-                        'lineage_assumed':False,'observed_paths':list(OBSERVED_PATHS)}
-                    try:
-                        reference_tree = view.tree(info['resolved_commit'])
-                        if reference_tree is None:
-                            reference_failure = ('reference_tree_unavailable','First resolved reference tree is unavailable; no replacement reference or fetch was chosen.')
-                    except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
-                        reference_failure = _failure(exc)
-                    reference['tree_status'] = 'available' if reference_tree is not None else 'unavailable'
-                    reference['paths_found'] = _path_coverage(reference_tree,None)['reference_paths_found']
-                    break
-            for record,tier in _priority_order(records):
-                info = record.pop('_git_resolution',None)
-                if info is None:
-                    info = resolve(record)
-                if info['status']!='resolved':
-                    if 'comparison_status' not in info:
-                        code = 'commit_'+info['status']
-                        info.update(_comparison('not_run',code,info.get('reason','Commit identity not resolved; watched files were not compared.')))
+                    result = {'status':'missing_ref'}
+                elif value not in seen and value not in view.cache and len(seen)>=view.limits['MAX_GIT_RECORDS']:
+                    result = {'status':'not_checked','reason':'Distinct-ref bound reached.',
+                              **_comparison('not_run','git_ref_bound','Distinct-ref inspection bound reached.')}
                 else:
-                    commit = info['resolved_commit']
-                    if commit not in comparisons:
-                        facts = {'reference_commit':reference['commit'],'reference_kind':reference['kind'],
-                                 'lineage_assumed':False,'observed_paths':list(OBSERVED_PATHS),'changes':[],
-                                 **_path_coverage(reference_tree,None)}
-                        if reference_failure:
-                            facts.update(_comparison('not_run',*reference_failure))
-                        else:
-                            try:
-                                current = view.tree(commit)
-                                if current is None:
-                                    facts.update(_comparison('not_run','git_tree_unavailable','Resolved commit tree is unavailable; no fetch attempted.'))
-                                else:
-                                    facts.update(_changes(view,reference_tree,current))
-                            except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
-                                facts.update(_comparison('not_run',*_failure(exc)))
-                        comparisons[commit] = facts
-                    info.update(deepcopy(comparisons[commit]))
-                for key,value in _path_coverage(reference_tree,None).items():
-                    info.setdefault(key,deepcopy(value))
-                info['comparison_priority'] = 'reference' if reference and record['run_id']==reference['run_id'] else tier
-                _bind_git(record,info,evidence,findings)
-    except (OSError, ValueError, _GitUnavailable, subprocess.SubprocessError) as exc:
+                    seen.add(value)
+                    try:
+                        result = deepcopy(view.resolve(value))
+                    except (OSError,ValueError,_GitUnavailable,subprocess.SubprocessError) as exc:
+                        code,reason = _failure(exc)
+                        result = {'status':'not_checked','reason':reason,**_comparison('not_run',code,reason)}
+                resolutions[row['run_id']] = result
+                return deepcopy(result)
+            for row,tier in priority_order(records,plan['rows']):
+                choice = choices[row['run_id']]
+                metadata = {key:deepcopy(choice[key]) for key in ('reference_id','reference_ids','reference_count',
+                    'reference_ids_truncated','reference_ordinal','reference_kind','reference_ambiguous')}
+                metadata.update(comparison_mode=plan['comparison']['mode'],order_basis='tsv_order',
+                                comparison_priority=tier,selection_status=choice['selection_status'],
+                                lineage_assumed=False,observed_paths=list(OBSERVED_PATHS))
+                if choice['selection_status'] in ('not_selected','plan_limited'):
+                    info = {'status':'not_checked',**metadata,'reference_status':'not_checked','reference_commit':None,
+                        'changes':[],**_path_coverage(None,None),
+                        **_comparison('not_run',choice['selection_reason_code'],choice['selection_reason']),
+                        'observations':[],'observation_issues':[],'observations_status':'not_run'}
+                    _bind_git(row,info,evidence,findings)
+                    continue
+                reference_row = by_id.get(choice['reference_id'])
+                distinct = choice['selection_status']=='ready'
+                reference = resolve(reference_row) if distinct else {'status':'not_requested'}
+                current = resolve(row)
+                reference_tree,reference_failure = _tree(view,reference,'reference') if distinct else (None,None)
+                current_tree,current_failure = _tree(view,current,'current')
+                key = reference.get('resolved_commit'),current.get('resolved_commit')
+                cacheable = distinct and all(key)
+                if cacheable and key in comparisons:
+                    facts = deepcopy(comparisons[key])
+                else:
+                    facts = {'changes':[],**_path_coverage(reference_tree,current_tree)}
+                    if not distinct:
+                        facts.update(_comparison('not_run',choice['selection_reason_code'],choice['selection_reason']))
+                    elif reference_failure or current_failure:
+                        facts.update(_comparison('not_run',*(reference_failure or current_failure)))
+                    else:
+                        facts.update(_changes(view,reference_tree,current_tree))
+                    facts.update(_observations(view,reference_tree,current_tree))
+                    if cacheable:
+                        comparisons[key] = deepcopy(facts)
+                info = dict(current,**metadata)
+                info.update(reference_status=reference['status'],reference_commit=reference.get('resolved_commit'),**facts)
+                _bind_git(row,info,evidence,findings)
+    except (OSError,ValueError,_GitUnavailable,subprocess.SubprocessError) as exc:
         code,reason = _failure(exc)
         findings.append(_finding('git_unavailable','Git 补充证据不可用或不完整',reason))
-        for record in records:
-            if 'git' not in record:
-                _bind_git(record,{'status':'unavailable','reason':reason,**_comparison('not_run',code,reason),
-                                  **_path_coverage(reference_tree,None)},evidence,findings)
-    finally:
-        for record in records:
-            record.pop('_git_resolution',None)
-    return reference
-
+        for row in records:
+            if 'git' in row:
+                continue
+            choice = choices[row['run_id']]
+            metadata = {key:deepcopy(choice[key]) for key in ('reference_id','reference_ids','reference_count',
+                'reference_ids_truncated','reference_ordinal','reference_kind','reference_ambiguous')}
+            actual_code = choice['selection_reason_code'] if choice['selection_status']!='ready' else code
+            actual_reason = choice['selection_reason'] if choice['selection_status']!='ready' else reason
+            _bind_git(row,{'status':'unavailable','reason':reason,**metadata,
+                'comparison_mode':plan['comparison']['mode'],'order_basis':'tsv_order',
+                'selection_status':choice['selection_status'],
+                'reference_commit':None,'reference_status':'unavailable','changes':[],**_comparison('not_run',actual_code,actual_reason),
+                **_path_coverage(None,None),'observations':[],'observation_issues':[],'observations_status':'not_run'},evidence,findings)
+    return _reference_descriptor(records,plan,resolutions,trees)

@@ -239,7 +239,7 @@ class HistoryGuidanceTests(unittest.TestCase):
         summary = result['summary']
         self.assertEqual(summary['reported_best_ids'], [])
         self.assertEqual(summary['review_candidate_ids'], [])
-        self.assertEqual(summary['comparison_reference_id'], 'r1')
+        self.assertIsNone(summary['comparison_reference_id'])
         self.assertEqual(summary['review_actions'][0]['kind'], 'no_candidates')
         self.assertIn('没有有效 keep', summary['next_action'])
 
@@ -280,7 +280,7 @@ class HistoryGuidanceTests(unittest.TestCase):
         action = result['summary']['review_actions'][0]
         self.assertEqual(action['kind'], 'observed_change')
         self.assertIn('prepare.py 第 7–8 行', action['text'])
-        self.assertIn('第 2 行的未确认参照', action['text'])
+        self.assertIn('记录 #1 的代码参照', action['text'])
         self.assertEqual(action['evidence_refs'], ['git-line-3'])
         self.assertEqual(action['locations'], [{'path': 'prepare.py', 'current_lines': [7, 8], 'reference_lines': [5, 6]}])
         self.assertEqual(result['summary']['unreviewed_best_ids'], [])
@@ -314,7 +314,9 @@ class HistoryGuidanceTests(unittest.TestCase):
         self.assertEqual(summary['verified_count'], 0)
         winner['git']['changes'] = []
         result = self.review([winner], reference_id='r2')
-        self.assertEqual(result['summary']['review_actions'][0]['kind'], 'reference_only')
+        self.assertEqual(result['summary']['review_actions'][0]['kind'], 'no_distinct_reference')
+        self.assertIsNone(result['summary']['comparison_reference_id'])
+        self.assertEqual(result['summary']['review']['state'],'insufficient_evidence')
 
     def test_analysis_assigns_chart_roles_using_same_candidate_rule(self):
         rows = [row('r1', 1.0), row('r2', 0.73), row('r3', 0), row('r4', .002, status='unknown'),

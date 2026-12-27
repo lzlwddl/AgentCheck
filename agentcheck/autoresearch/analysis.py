@@ -163,7 +163,10 @@ def _history_action(row, reference_id, reference_label, tied):
               'file_coverage': coverage, 'reason': info.get('comparison_reason') or info.get('reason')}
     label = _row_label(row) + ('并列记录最优。' if tied else '记录最优。')
     sentences = []
-    if changes:
+    if reference_id is None and not changes and coverage == 'available' and not incomplete:
+        sentences.append('没有不同记录可供比较，不能用自身相同来证明评测条件未变。')
+        kind = 'no_distinct_reference'
+    elif changes:
         change = changes[0]
         sentences.append(f'相对{reference_label or "未确认参照"}，{_location(change)}有变化。')
         if change.get('category') == 'ordinary_training_code_change':
@@ -212,6 +215,7 @@ def _history_actions(result):
     """Keep observed facts and missing evidence together, without a risk ranking."""
     summary = result['summary']
     lookup = {row['run_id']: row for row in result['records']}
+    ordinals = {key:index for index,key in enumerate(lookup,1)}
     reference = result.get('reference') or {}
     reference_id = reference.get('run_id')
     reference_id = reference_id if reference_id in lookup else None
@@ -219,8 +223,19 @@ def _history_actions(result):
     reference_label = (f'第 {reference.get("line_number", lookup[reference_id].get("line_number", "?"))} 行的未确认参照'
                        if reference_id is not None else None)
     best_ids = summary['reported_best_ids']
-    actions = [_history_action(lookup[identifier], reference_id, reference_label, len(best_ids) > 1)
-               for identifier in best_ids]
+    explicit = (result.get('comparison') or {}).get('candidate_id')
+    subject_ids = [explicit] if explicit in lookup else best_ids
+    summary['review_subject_ids'] = subject_ids.copy()
+    actions = []
+    for identifier in subject_ids:
+        row = lookup[identifier]
+        info = row.get('git') or {}
+        own_reference = info.get('reference_id', reference_id)
+        if own_reference == identifier:
+            own_reference = None
+        own_label = (f'记录 #{ordinals[own_reference]} 的代码参照'
+                     if own_reference in lookup else None)
+        actions.append(_history_action(row, own_reference, own_label, len(subject_ids) > 1))
     if not actions:
         actions = [{'kind': 'no_candidates', 'run_id': None, 'line_number': None,
                     'commit': None, 'reference_id': reference_id, 'evidence_refs': [],
@@ -283,6 +298,8 @@ def analyze_history(history):
               'input_digest': history.get('input_digest'), 'summary': _summarize(rows),
               'records': rows, 'findings': _prioritize_findings(deepcopy(history.get('findings', []))),
               'evidence': deepcopy(history.get('evidence', []))}
+    if history.get('comparison') is not None:
+        result['comparison'] = deepcopy(history['comparison'])
     if history.get('reference') is not None:
         result['reference'] = deepcopy(history['reference'])
         reference_id = history['reference'].get('run_id')

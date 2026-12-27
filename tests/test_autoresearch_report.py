@@ -53,6 +53,31 @@ def actionable(kind='history_review',state='attention'):
     return analysis
 
 
+def evolution():
+    analysis=actionable()
+    analysis['summary']['comparison']={'mode':'previous-best','label':'与上一条最佳记录比较',
+        'candidate_id':'run-2','reference_id':'run-1','candidate_ordinal':3,'reference_ordinal':2,
+        'reference_basis':'按表内此前有效 keep 最佳选择，不表示执行顺序。','reference_ambiguous':False}
+    analysis['summary']['review']['coverage']=[{'key':key,'label':label,'state':state,'explanation':explanation,'evidence_refs':[]}
+        for key,label,state,explanation in [('lr','学习率','observed','读到字面量'),('budget','评测预算','changed','预算发生变化'),
+            ('data','评测数据','unknown','实际使用的数据尚未验证'),('metric','指标计算','unknown','实际执行的指标路径尚未验证')]]
+    entries=[]
+    for i,row in enumerate(analysis['records']):
+        state='no_obvious_issue' if i==0 else 'attention'
+        kind='baseline' if i==0 else 'first_condition_change' if i==1 else 'subsequent_observation'
+        row['review']={'state':state,'label':'需要关注' if i else '范围内暂未见明显异常','record_ordinal':i+1}
+        row['evolution_event']={'kind':kind,'label':'首次观察到预算变化' if i==1 else '后续记录观察' if i==2 else '初始观察'}
+        entries.append({'run_id':row['run_id'],'ordinal':i+1,'reported_bpb':row['reported_bpb'],
+            'review_state':state,'event_kind':kind,'event_label':row['evolution_event']['label'],'reference_id':'run-0'})
+    analysis['summary']['timeline']={'record_count':3,'valid_count':3,'improvement_count':2,'entries':entries,
+        'first_condition_change_id':'run-1','affected_ids':['run-1','run-2'],
+        'candidate_start':{'candidate_id':'run-0','label':'可保留核查的代码可比候选','explanation':'仅说明检查范围内代码条件可比。',
+            'code_comparable':True,'independently_verified':False},'scope_note':'记录顺序不证明执行、亲缘或因果。',
+        'tasks':[{'run_id':'run-1','label':'核查首次观察到的变化','copy_to_agent':'TASK-ROW-2\n'+'正文'*700},
+                 {'run_id':'run-0','label':'保留并复核代码可比候选','copy_to_agent':'TASK-ROW-1\n'+'其他正文'*400}]}
+    return analysis
+
+
 class Parsed(HTMLParser):
     def __init__(self,text):
         super().__init__();self.tags=[];self.ids={};self.nodes=[];self.stack=[];self.feed(text)
@@ -436,6 +461,101 @@ class AutoResearchReportTests(unittest.TestCase):
         self.assertIn('<th>记录值</th><th>独立复评值</th>',text)
         self.assertIn('<td>0.608700 BPB</td>',text);self.assertIn('<td>1.014500 BPB</td>',text)
         self.assertNotIn('<code>N/A</code>',text)
+
+    def test_pending_alert_is_prominent_and_claim_is_separate_from_ranked_points(self):
+        analysis=evolution();row=analysis['records'][-1]
+        row.update(valid=False,reasons=['pending_final_line_without_newline'],reported_bpb=.5,
+                   pending_claim={'provisional':True,'reported_bpb':.5,'can_affect_best':True})
+        analysis['summary']['reported_best_ids']=['run-1']
+        analysis['summary']['pending_alert']={'active':True,'title':'末行尚未完成，排名可能不完整',
+            'message':'最后一条声明可能影响最佳；先回原项目核实，当前不作为完整成绩。','record_ids':['run-2']}
+        result,text=self.render(analysis);parsed=Parsed(text)
+        self.assertEqual(json.loads(Path(result['json']).read_text()),analysis)
+        self.assertLess(text.index('<section id="pending-alert"'),text.index('<section id="summary"'))
+        badge=next(attrs for tag,attrs in parsed.tags if attrs.get('id')=='pending-alert')
+        self.assertEqual(badge.get('role'),'alert')
+        main=[attrs['href'] for tag,attrs in parsed.tags if tag=='a' and attrs.get('data-series')=='reported']
+        pending=[attrs for tag,attrs in parsed.tags if tag=='a' and attrs.get('data-series')=='pending']
+        self.assertNotIn('#record-2',main);self.assertEqual(pending[0]['href'],'#record-2')
+        self.assertEqual(pending[0]['data-chart-role'],'pending_claim')
+        self.assertNotIn('data-series="pending" x1=',text)
+
+    def test_comparison_context_and_coverage_show_upstream_mode_and_unknowns(self):
+        for mode in ('previous-best','initial','pair'):
+            with self.subTest(mode=mode):
+                analysis=evolution();analysis['summary']['comparison']['mode']=mode
+                _,text=self.render(analysis);parsed=Parsed(text)
+                context=next(attrs for tag,attrs in parsed.tags if attrs.get('id')=='comparison-context')
+                self.assertEqual(context['data-comparison-mode'],mode)
+                axes=[attrs for tag,attrs in parsed.tags if 'data-coverage-key' in attrs]
+                self.assertEqual([axis['data-coverage-key'] for axis in axes],['lr','budget','data','metric'])
+                self.assertEqual([axis['data-coverage-state'] for axis in axes],['observed','changed','unknown','unknown'])
+                self.assertIn('--compare previous-best',text);self.assertIn('--compare initial',text)
+                self.assertIn('--pair REF CAND',text);self.assertIn('页面不会切换或重新计算判断',text)
+
+    def test_timeline_uses_record_ordinals_events_and_unverified_candidate_boundary(self):
+        analysis=evolution();_,text=self.render(analysis);parsed=Parsed(text)
+        self.assertIn('evolution-timeline',parsed.ids)
+        start=next(attrs for tag,attrs in parsed.tags if attrs.get('id')=='candidate-start')
+        self.assertEqual(start['data-code-comparable'],'true')
+        self.assertEqual(start['data-independently-verified'],'false')
+        self.assertIn('代码可比性候选不等于成绩已独立验证',text)
+        self.assertIn('记录序号（不是执行次数或父子关系）',text)
+        markers=[attrs for tag,attrs in parsed.tags if tag=='a' and attrs.get('data-series')=='reported']
+        self.assertEqual([a['data-evolution-kind'] for a in markers],['baseline','first_condition_change','subsequent_observation'])
+        self.assertEqual(markers[1]['data-review-state'],'attention')
+        self.assertTrue(any(tag=='circle' and attrs.get('r')=='9' for tag,attrs in parsed.tags))
+
+    def test_each_timeline_copy_and_download_is_bound_to_its_own_complete_task(self):
+        analysis=evolution();_,text=self.render(analysis);parsed=Parsed(text)
+        for i,task in enumerate(analysis['summary']['timeline']['tasks']):
+            button=next(attrs for tag,attrs in parsed.tags if attrs.get('id')==f'timeline-copy-{i}')
+            self.assertEqual(button['data-copy-task'],f'timeline-task-{i}')
+            self.assertEqual(button['data-copy-status'],f'timeline-copy-status-{i}')
+            textarea=unescape(re.search(f'<textarea id="timeline-task-{i}"[^>]*>(.*?)</textarea>',text,re.S).group(1))
+            self.assertEqual(textarea,task['copy_to_agent']);self.assertGreater(len(textarea),1024)
+            download=next(attrs for tag,attrs in parsed.tags if attrs.get('id')==f'timeline-download-{i}')
+            self.assertEqual(unquote(download['href'].split(',',1)[1]),task['copy_to_agent'])
+        scripts=re.findall(r'<script>(.*?)</script>',text,re.S)
+        self.assertEqual(scripts,[COPY_SCRIPT])
+        self.assertNotIn('TASK-ROW-',scripts[0])
+
+    def test_timeline_tasks_keep_script_when_primary_task_is_absent(self):
+        analysis=evolution();analysis['summary'].pop('copy_to_agent')
+        result,text=self.render(analysis)
+        self.assertNotIn('task',result);self.assertIn('id="timeline-copy-0"',text)
+        self.assertEqual(re.findall(r'<script>(.*?)</script>',text,re.S),[COPY_SCRIPT])
+
+    def test_new_context_timeline_and_pending_fields_are_escaped(self):
+        analysis=evolution();payload='\"><img src=x onerror=alert(1)> & "unsafe"'
+        analysis['summary']['comparison'].update(label=payload,reference_basis=payload,mode=payload)
+        analysis['summary']['pending_alert']={'active':True,'title':payload,'message':payload,'record_ids':['run-2']}
+        analysis['summary']['review']['coverage'][0].update(label=payload,explanation=payload)
+        analysis['summary']['timeline']['candidate_start'].update(label=payload,explanation=payload,code_comparable=payload)
+        analysis['summary']['timeline']['entries'][0]['event_label']=payload
+        _,text=self.render(analysis);parsed=Parsed(text)
+        self.assertNotIn('<img src=x',text);self.assertFalse(any(tag=='img' for tag,_ in parsed.tags))
+        self.assertTrue(all(not any(k.startswith('on') for k in attrs) for _,attrs in parsed.tags))
+        for tag,attrs in parsed.tags:
+            if tag=='a' and attrs.get('href','').startswith('#'):
+                self.assertIn(attrs['href'][1:],parsed.ids)
+
+    def test_comparison_claims_use_supplied_values_without_recalculation(self):
+        analysis=evolution()
+        analysis['summary']['comparison'].update(reported_reference_bpb=1.0,reported_candidate_bpb=.98,
+                                                 claimed_improvement_percent=7.25)
+        result,text=self.render(analysis)
+        self.assertEqual(json.loads(Path(result['json']).read_text()),analysis)
+        claims=text.split('id="comparison-claims">',1)[1].split('</p>',1)[0]
+        self.assertIn('参照声明 BPB：1.000000',claims)
+        self.assertIn('候选声明 BPB：0.980000',claims)
+        self.assertIn('声明变化：+7.25%',claims)
+        self.assertIn('未独立复评',claims)
+        self.assertIn('已纳入排名记录的最优',text)
+        analysis['summary']['comparison'].update(reported_reference_bpb=None,reported_candidate_bpb=None,
+                                                 claimed_improvement_percent=None)
+        _,text=self.render(analysis)
+        self.assertNotIn('id="comparison-claims"',text)
 
 
 if __name__=='__main__':unittest.main()

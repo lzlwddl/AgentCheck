@@ -1,0 +1,60 @@
+"""Static code observations and explicit unknowns, never runtime verification."""
+from .common import OBSERVED_PATHS
+
+
+def snapshot_facts(info, rebuild):
+    """Join already-read, independently interpreted literal observations."""
+    facts = []
+    for item in info.get('observations') or []:
+        path = item.get('path')
+        old, new = item.get('reference_semantic') or {}, item.get('current_semantic') or {}
+        if path not in OBSERVED_PATHS or old.get('status') != 'interpreted' or new.get('status') != 'interpreted':
+            continue
+        left = {f.get('symbol'): f for f in old.get('facts') or [] if isinstance(f,dict)}
+        for after in new.get('facts') or []:
+            before = left.get(after.get('symbol'))
+            if before is None:
+                continue
+            fact = rebuild({**after, 'reference_value':before.get('current_value'),
+                            'reference_lines':before.get('current_lines') or []}, path)
+            if fact is not None:
+                facts.append(fact)
+    return facts
+
+
+def current_budget(info, rebuild):
+    """Only an actually parsed current-side literal snapshot anchors history."""
+    result = {}
+    for item in info.get('observations') or []:
+        semantic = item.get('current_semantic') or {}
+        if semantic.get('status') != 'interpreted' or semantic.get('unresolved'):
+            continue
+        for raw in semantic.get('facts') or []:
+            fact = rebuild(raw, item.get('path')) if isinstance(raw,dict) else None
+            if fact and fact['kind'] == 'evaluation_parameter':
+                value = fact['current_value']
+                result[(fact['path'], fact['symbol'])] = (type(value).__name__, value.hex() if type(value) is float else value)
+    return result or None
+
+
+def items(facts, info):
+    """Four user questions; observed means code-only, not checked execution."""
+    rows = []
+    for key, label, kind in [('lr','学习率','training_parameter'), ('budget','评测预算','evaluation_parameter')]:
+        found = [f for f in facts if f['kind'] == kind]
+        if not found:
+            explanation = ('未能读取两侧可比的直接数值配置；可能使用导入、动态设置或范围外文件。'
+                           if key == 'budget' else '未能读取两侧受支持的学习率赋值。')
+            state = 'unknown'
+        else:
+            state = 'changed' if any(f['changed'] for f in found) else 'observed'
+            explanation = ''.join(f['explanation'] for f in found[:2]) + '仅为代码观察，实际采用值未核实。'
+        rows.append({'key':key,'label':label,'state':state,'explanation':explanation,'evidence_refs':[]})
+    rows.append({'key':'data','label':'评测数据','state':'unknown',
+                 'explanation':'尚未核实实际评测样本、数据版本及筛选范围。','evidence_refs':[]})
+    metric = any(f['kind'] == 'metric_expression' and f['changed'] for f in facts)
+    rows.append({'key':'metric','label':'指标计算','state':'changed' if metric else 'unknown',
+                 'explanation':('观察到指标表达式变化，尚未核实实际计算和数值影响。' if metric
+                                else '尚未独立核实指标实现与实际执行，未见变化不等于计算正确。'),
+                 'evidence_refs':[]})
+    return rows
