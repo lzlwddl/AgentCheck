@@ -17,6 +17,7 @@ import time
 
 from .bounded_io import _no_symlinks, _read_regular
 from .common import OBSERVED_PATHS, _finding, add_gap, is_candidate, redact_text
+from .semantic import interpret_change, unknown_semantic
 
 
 DEFAULT_LIMITS = {'MAX_GIT_BYTES': 33554432, 'MAX_GIT_FILES': 10000, 'MAX_GIT_COMMANDS': 256, 'MAX_GIT_RECORDS': 64, 'MAX_GIT_SECONDS': 5.0, 'MAX_BLOB_BYTES': 131072, 'MAX_BLOB_LINES': 2000}
@@ -300,7 +301,8 @@ def _changes(view, baseline, current):
             'reference_blob':before['oid'] if before else None,'current_blob':after['oid'] if after else None,
             'reference_mode':before['mode'] if before else None,'current_mode':after['mode'] if after else None,
             'reference_kind':before.get('kind') if before else None,'current_kind':after.get('kind') if after else None,
-            'metric_related':None,'line_locations':[],'locations_status':'not_run','source_text_included':False})
+            'metric_related':None,'line_locations':[],'locations_status':'not_run','source_text_included':False,
+            'semantic':unknown_semantic('semantic_source_unavailable','尚未取得两侧可供解释的受支持文本。')})
     stopped = None
     for change in changes:
         path = change['path']
@@ -309,6 +311,7 @@ def _changes(view, baseline, current):
             issue = {'path':path,'code':code,'reason':reason}
             issues.append(issue)
             change.update(locations_reason_code=code,locations_reason=reason)
+            change['semantic'] = unknown_semantic(code,'文本比对未完成，未解释代码影响。')
             continue
         sources, issue = [], None
         try:
@@ -330,8 +333,11 @@ def _changes(view, baseline, current):
             code, reason = issue
             issues.append({'path':path,'code':code,'reason':reason})
             change.update(locations_reason_code=code,locations_reason=reason)
+            change['semantic'] = unknown_semantic(code,'所需文本不可用或不受支持，未解释代码影响。')
             continue
         old,new = sources
+        change['semantic'] = (unknown_semantic('file_mode_changed','文件类型或执行权限变化未归入注释、格式或数值参数解释。')
+                              if change['reference_mode']!=change['current_mode'] else interpret_change(path,old,new))
         metric_related = False
         changed_spans = 0
         relevant, ordinary = [], []

@@ -3,13 +3,17 @@ from copy import deepcopy
 from html.parser import HTMLParser
 from html import unescape
 import json
+import base64
+import hashlib
 from pathlib import Path
 import re
 import tempfile
 import unittest
+from urllib.parse import unquote
 
 from agentcheck.autoresearch.report import write_report
 from agentcheck.autoresearch.analysis import analyze_history, is_candidate
+from agentcheck.autoresearch.copy_ui import COPY_SCRIPT, script_hash
 
 
 def sample(kind='synthetic_demo'):
@@ -32,6 +36,21 @@ def sample(kind='synthetic_demo'):
             'detail':'报告路径与参考路径存在差异。','record_ids':['run-2'],'evidence_refs':['evidence-1']}],
         'evidence':[{'id':'evidence-1','kind':'measurement','path':'synthetic_evidence/metrics.json','sha256':'b'*64}],
         'controls':[{'kind':'fault_off','title':'关闭故障','passed':True,'summary':{'reported_best_ids':['run-1']}}]}
+
+
+def actionable(kind='history_review',state='attention'):
+    analysis=sample(kind)
+    analysis['summary']['review']={'state':state,'label':'需要核查','title':'先核对第 3 次记录的评测样本范围',
+        'explanation':'评测参数发生变化。','action':'先确认实际执行配置。',
+        'scope_note':'这只是代码配置观察，成绩尚未独立复评。','candidate_ids':['run-2'],
+        'facts':[{'kind':'evaluation_configuration','label':'评测样本数','symbol':'EVAL_TOKENS',
+                  'reference_value':10000,'current_value':2500,'unit':'tokens','path':'prepare.py',
+                  'reference_lines':[5,5],'current_lines':[5,5],'explanation':'核对实际运行版本。'}],
+        'unchecked_parts':[]}
+    analysis['summary']['conclusion']=analysis['summary']['review']['title']
+    analysis['summary']['next_action']='已观察到评测样本参数从 10000 改为 2500；先确认实际执行配置，暂不启动复跑。'
+    analysis['summary']['copy_to_agent']='请只读检查并保留原始结果。\n'+('完整任务与固定数值说明。'*180)+'\n复跑前提供成本计划并等待确认。'
+    return analysis
 
 
 class Parsed(HTMLParser):
@@ -330,6 +349,93 @@ class AutoResearchReportTests(unittest.TestCase):
         self.assertFalse(any(tag in ('script','button','form') for tag,_ in parsed.tags))
         location=next(ancestors for tag,attrs,ancestors in parsed.nodes if attrs.get('id')=='action-location-0-0')
         self.assertTrue(any(tag=='details' for tag,_ in location))
+
+    def test_actionable_review_uses_human_title_fact_values_and_same_decision_text(self):
+        analysis=actionable();result,text=self.render(analysis)
+        self.assertEqual(json.loads(Path(result['json']).read_text()),analysis)
+        self.assertIn('<h1>先核对第 3 次记录的评测样本范围</h1>',text)
+        self.assertEqual(text.count(analysis['summary']['review']['title']),1)
+        self.assertIn('<td>10000 tokens</td>',text);self.assertIn('<td>2500 tokens</td>',text)
+        self.assertIn('EVAL_TOKENS',text);self.assertIn('代码配置观察',text)
+        self.assertIn(analysis['summary']['next_action'],text.split('id="next-action">',1)[1].split('</p>',1)[0])
+        self.assertIn('第 3 次记录',text)
+
+    def test_four_review_states_are_presented_without_renderer_reclassification(self):
+        for state,kind in (('no_obvious_issue','history_review'),('attention','history_review'),
+                           ('confirmed_discrepancy','synthetic_demo'),('insufficient_evidence','history_review')):
+            with self.subTest(state=state):
+                analysis=actionable(kind,state);_,text=self.render(analysis);parsed=Parsed(text)
+                badge=next(attrs for tag,attrs in parsed.tags if attrs.get('id')=='review-status')
+                self.assertEqual(badge['data-review-state'],state)
+                self.assertIn('review-'+state,badge['class'])
+                self.assertIn(analysis['summary']['review']['scope_note'],text)
+
+    def test_complete_copy_task_and_download_work_without_neighbor_files(self):
+        analysis=actionable();task=analysis['summary']['copy_to_agent'];result,text=self.render(analysis)
+        self.assertGreater(len(task),1024)
+        self.assertEqual(Path(result['task']).read_text(),task)
+        textarea=unescape(re.search(r'<textarea id="agent-task"[^>]*>(.*?)</textarea>',text,re.S).group(1))
+        self.assertEqual(textarea,task)
+        parsed=Parsed(text)
+        download=next(attrs for tag,attrs in parsed.tags if attrs.get('id')=='download-agent-task')
+        self.assertTrue(download['href'].startswith('data:text/plain;charset=utf-8,'))
+        self.assertEqual(unquote(download['href'].split(',',1)[1]),task)
+        self.assertNotIn('href="agent-task.txt"',text)
+        self.assertTrue(any(tag=='textarea' and 'readonly' in attrs for tag,attrs in parsed.tags))
+        self.assertIn('noscript',set(tag for tag,_ in parsed.tags))
+        status=next(attrs for tag,attrs in parsed.tags if attrs.get('id')=='copy-status')
+        self.assertEqual(status.get('aria-live'),'polite')
+
+    def test_only_fixed_copy_script_is_authorized_by_exact_csp_hash(self):
+        analysis=actionable();payload='</textarea></script><img src=x onerror=alert(1)> & "恶意文本"'
+        analysis['summary']['copy_to_agent']+=payload
+        analysis['summary']['review']['title']=payload
+        analysis['summary']['review']['facts'][0]['symbol']=payload
+        _,text=self.render(analysis)
+        scripts=re.findall(r'<script>(.*?)</script>',text,re.S)
+        self.assertEqual(scripts,[COPY_SCRIPT])
+        actual='sha256-'+base64.b64encode(hashlib.sha256(scripts[0].encode()).digest()).decode()
+        csp=next(attrs['content'] for tag,attrs in Parsed(text).tags if tag=='meta' and attrs.get('http-equiv')=='Content-Security-Policy')
+        self.assertEqual(actual,script_hash());self.assertIn("script-src '"+actual+"'",csp)
+        self.assertNotIn(payload,scripts[0]);self.assertNotIn('<img src=x',text)
+        self.assertNotIn('unsafe-inline',csp.split('script-src',1)[1])
+        self.assertNotIn('.innerHTML',scripts[0]);self.assertNotIn('fetch(',scripts[0])
+        self.assertNotIn('eval(',scripts[0]);self.assertNotIn('execCommand',scripts[0])
+
+    def test_existing_task_preflight_does_not_partially_write_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'agent-task.txt').write_text('existing task')
+            with self.assertRaises(FileExistsError):write_report(root,actionable())
+            self.assertFalse((root/'report.json').exists());self.assertFalse((root/'report.html').exists())
+            self.assertEqual((root/'agent-task.txt').read_text(),'existing task')
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'agent-task.txt').symlink_to(root/'absent-target')
+            with self.assertRaises(FileExistsError):write_report(root,actionable())
+            self.assertFalse((root/'report.json').exists());self.assertFalse((root/'absent-target').exists())
+
+    def test_legacy_warnings_and_action_json_are_advanced_when_review_exists(self):
+        analysis=actionable(state='no_obvious_issue')
+        analysis['findings'][0].update(title='LEGACY_PROTECTED_FILE_WARNING',detail='Old file-level classification')
+        action={'run_id':'run-2','text':'LEGACY_ACTION_MESSAGE','locations':[],
+            'review':analysis['summary']['review'],'observed_facts':[{'legacy':'LEGACY_RAW_OBSERVATION'}]}
+        analysis['summary']['review_actions']=[action]
+        for row in analysis['records']:row['review']=analysis['summary']['review']
+        _,text=self.render(analysis);parsed=Parsed(text)
+        finding=next(ancestors for tag,attrs,ancestors in parsed.nodes if attrs.get('id')=='finding-0')
+        self.assertTrue(any(tag=='details' and attrs.get('id')=='advanced-diagnostics' for tag,attrs in finding))
+        self.assertIn('高级定位与原始核查记录',text)
+        self.assertIn('LEGACY_ACTION_MESSAGE',text);self.assertIn('LEGACY_RAW_OBSERVATION',text)
+        self.assertIn('原始验证与缺失字段',text)
+        self.assertNotIn('LEGACY_PROTECTED_FILE_WARNING',text.split('<section id="summary"',1)[1].split('</section>',1)[0])
+
+    def test_measured_fact_table_labels_actual_measurement_sources(self):
+        analysis=actionable('synthetic_demo','confirmed_discrepancy')
+        analysis['summary']['review']['facts']=[{'kind':'measurement_comparison','label':'BPB：记录 → 独立复评',
+            'symbol':None,'reference_value':.608699742,'current_value':1.01449957,'unit':'BPB'}]
+        _,text=self.render(analysis)
+        self.assertIn('<th>记录值</th><th>独立复评值</th>',text)
+        self.assertIn('<td>0.608700 BPB</td>',text);self.assertIn('<td>1.014500 BPB</td>',text)
+        self.assertNotIn('<code>N/A</code>',text)
 
 
 if __name__=='__main__':unittest.main()

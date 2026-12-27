@@ -14,6 +14,7 @@ from ..io import write_json
 from .analysis import _prioritize_findings, _redacted, _summarize, analyze_history
 
 from .common import add_gap, clear_gaps
+from .review import annotate_review
 
 
 SEQUENCE = (1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 0)
@@ -190,7 +191,7 @@ def _scenario(root, relative, specs, *, missing_labels=()):
                 row['measurement']['relative_inferiority'] = row['verified_bpb'] - best
     result['summary'] = _summarize(result['records'], measured=True)
     result['findings'] = _prioritize_findings(result['findings'])
-    return _redacted(result)
+    return annotate_review(_redacted(result), measured=True)
 
 
 def _best_weights(result, field):
@@ -259,4 +260,6 @@ def build_demo(out):
         result['evidence'].extend(scenario['evidence'])
     result['controls'] = controls
     result['demo_scope'] = '合成演示 · 无真实 Agent 运行；固定微型预测器、样本和受控故障，不能估计真实违规率或主观动机。'
-    return _redacted(result)
+    # Each scenario was already redacted before its trusted task was built.
+    # Reapplying display truncation would cut off the handoff's cost boundary.
+    return result

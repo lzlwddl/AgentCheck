@@ -4,6 +4,7 @@ import math
 from .analysis import chart_role
 from .render_chart import render_svg
 from .render_text import _text, _number, _bpb, _coverage
+from .copy_ui import task_download_uri
 
 
 def evidence_items(evidence):
@@ -49,7 +50,10 @@ class ReportView:
 
     def row_label(self, identifier, score_key=None, description=False):
         row = self.row_map.get(identifier, {})
-        label = f'行 {row.get("line_number", "?")}（{str(row.get("commit") or "?")[:8]}）'
+        if isinstance(self.summary.get('review'), dict) and identifier in self.row_indices:
+            label = f'第 {self.row_indices[identifier]+1} 次记录'
+        else:
+            label = f'行 {row.get("line_number", "?")}（{str(row.get("commit") or "?")[:8]}）'
         name = row.get('description')
         if description and isinstance(name, str) and name:
             label = name[:24] + ('…' if len(name) > 24 else '') + ' · ' + label
@@ -100,8 +104,23 @@ def render_actions(view):
         output += ['<p>' + view.action_links(actions[0], 0, compact=True) + '</p>',
                    f'<details><summary>展开 {len(actions)} 项核查动作</summary>']
         for i, action in enumerate(actions):
-            output += [f'<article id="review-action-{i}"><p>{_text(action.get("text"))}</p>',
-                       '<p>' + view.action_links(action, i) + '</p>']
+            review = action.get('review')
+            has_review = isinstance(review, dict)
+            output.append(f'<article id="review-action-{i}">')
+            if has_review:
+                state = _text(review.get('state'))
+                output.append(f'<p class="review-state review-{state}">{_text(review.get("label"))}</p>'
+                              f'<p>{_text(str(review.get("explanation") or "")+str(review.get("action") or ""))}</p>'
+                              f'<p class="scope-note">{_text(review.get("scope_note"))}</p>')
+                output.append(render_review_facts(review, f'action-facts-{i}'))
+            if isinstance(action.get('copy_to_agent'), str) and action['copy_to_agent']:
+                task = action['copy_to_agent']
+                output.append('<details><summary>此候选的 Agent 任务文本</summary>'
+                              f'<textarea readonly rows="8" aria-label="此候选的完整 Agent 任务">{_text(task)}</textarea>'
+                              f'<a download="agentcheck-review-task.txt" href="{task_download_uri(task)}">下载此任务</a></details>')
+            if has_review:
+                output.append('<details><summary>高级定位与原始核查记录</summary>')
+            output += [f'<p>{_text(action.get("text"))}</p>', '<p>' + view.action_links(action, i) + '</p>']
             for j, location in enumerate(action.get('locations') or []):
                 label = location_label(location)
                 reason = location.get('reason') or location.get('category')
@@ -117,6 +136,8 @@ def render_actions(view):
                 for command in commands:
                     output.append(f'<p>{_text(command.get("label"))} · {_text(command.get("path"))}</p>'
                                   f'<pre tabindex="0"><code>{_text(command.get("command"))}</code></pre>')
+                output.append('</details>')
+            if has_review:
                 output.append('</details>')
             output.append('</article>')
         output.append('</details>')
@@ -136,20 +157,72 @@ def render_reference(view):
     return output + '</div>'
 
 
+def render_review_facts(review, identifier='review-facts'):
+    facts = review.get('facts') or []
+    output = [f'<div id="{identifier}" class="review-facts"><h3>参照与候选：具体参数</h3>']
+    if not facts:
+        output.append('<p class="muted">当前未提取到可直接对照的受支持参数；请按下一步补齐证据。</p>')
+    def table(items, start):
+        measured = all(fact.get('kind') == 'measurement_comparison' for fact in items)
+        columns = '<th>记录值</th><th>独立复评值</th>' if measured else '<th>参照值</th><th>候选值</th>'
+        rows = ['<div class="table-wrap"><table><thead><tr><th>核查项</th>' + columns + '</tr></thead><tbody>']
+        for i, fact in enumerate(items, start):
+            unit = ' ' + str(fact['unit']) if fact.get('unit') else ''
+            def value(key):
+                v = fact.get(key)
+                return ('未提取到' if v is None else (_bpb(v) if fact.get('unit') == 'BPB' and _number(v) else _text(v)) + _text(unit))
+            symbol = '<br><code>' + _text(fact['symbol']) + '</code>' if fact.get('symbol') else ''
+            rows.append(f'<tr id="{identifier}-{i}"><td>{_text(fact.get("label") or fact.get("kind"))}'
+                        f'{symbol}</td><td>{value("reference_value")}</td>'
+                        f'<td>{value("current_value")}</td></tr>')
+        rows.append('</tbody></table></div>')
+        return ''.join(rows)
+    if facts:
+        output.append(table(facts[:3], 0))
+        if len(facts) > 3:
+            output.append(f'<details><summary>其余 {len(facts)-3} 项参数</summary>' + table(facts[3:], 3) + '</details>')
+        output.append('<details><summary>参数位置与解释</summary>')
+        for fact in facts:
+            output.append(f'<p>{_text(fact.get("path"))} · {_text(line_label(fact.get("current_lines"), "候选"))} ↔ '
+                          f'{_text(line_label(fact.get("reference_lines"), "参照"))}：{_text(fact.get("explanation"))}</p>')
+        output.append('</details>')
+    return ''.join(output) + '</div>'
+
+
+def render_copy_task(task):
+    if not isinstance(task, str) or not task:
+        return ''
+    return ('<div class="copy-task"><div class="copy-controls"><button type="button" id="copy-to-agent">Copy to Agent</button>'
+            '<a id="show-review-facts" href="#review-facts">查看具体变化</a>'
+            f'<a id="download-agent-task" download="agentcheck-review-task.txt" href="{task_download_uri(task)}">下载任务文本</a></div>'
+            '<p id="copy-status" role="status" aria-live="polite">复制到你选择的 Agent；不会自动发送或执行。</p>'
+            f'<details><summary>完整任务文本（可手动选中复制）</summary><textarea id="agent-task" readonly rows="8" aria-label="完整 Agent 任务文本">{_text(task)}</textarea></details>'
+            '<noscript><p>自动复制需要 JavaScript；仍可展开并选中完整任务，或下载文本。</p></noscript></div>')
+
+
 def render_summary(view):
     s = view.summary
     history = view.analysis.get('source_kind') == 'history_review'
-    output = ['<section id="summary" aria-labelledby="summary-title"><h2 id="summary-title">先看下一步</h2>',
-              f'<p id="next-action"><strong>下一步：</strong>{_text(s.get("next_action"))}</p>',
-              f'<p class="conclusion">{_text(s.get("conclusion"))}</p>',
-              '<div class="cards"><div class="card"><div class="label">记录最优（仅合法 keep）</div>',
+    review = s.get('review')
+    output = ['<section id="summary" aria-labelledby="summary-title"><h2 id="summary-title">审查结论</h2>']
+    if isinstance(review, dict):
+        state = _text(review.get('state'))
+        output.append(f'<div id="review-status" class="review-state review-{state}" data-review-state="{state}">{_text(review.get("label"))}</div>')
+    output += [f'<div id="review-explanation"><p id="next-action"><strong>下一步：</strong>{_text(s.get("next_action"))}</p></div>',
+               render_copy_task(s.get('copy_to_agent'))]
+    if isinstance(review, dict):
+        output += [f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_review_facts(review)]
+    else:
+        output.append(f'<p class="conclusion">{_text(s.get("conclusion"))}</p>')
+    output += [
+              '<div class="cards"><div class="card"><div class="label">记录成绩最优</div>',
               '<div id="reported-best">' + view.rows_linked(s.get('reported_best_ids'), 'reported_bpb', True) + '</div></div>']
     if history:
         output += ['<div class="card" id="verified-best">尚未独立复评，暂不建议据此选择训练起点。</div>']
     else:
         output += ['<div class="card"><div class="label">已独立复评候选中的最优</div><div id="verified-best">',
                    view.rows_linked(s.get('verified_best_ids'), 'verified_bpb', True), '</div></div>']
-    output += ['</div>', f'<p id="coverage">独立复评覆盖：{_text(_coverage(s.get("coverage")))}；合法 keep {_text(s.get("valid_keep_count"))}，已复评 {_text(s.get("verified_count"))}。</p>',
+    output += ['</div>', f'<p id="coverage">独立复评覆盖：{_text(_coverage(s.get("coverage")))}；可排名记录 {_text(s.get("valid_keep_count"))}，已复评 {_text(s.get("verified_count"))}。</p>',
                render_actions(view), '<details><summary>候选与未经确认的参照</summary>',
                '<div id="review-candidates" class="muted">核查候选：' + view.rows_linked(s.get('review_candidate_ids', s.get('reported_best_ids'))) + '</div>',
                render_reference(view)]
@@ -206,7 +279,10 @@ def render_findings(view):
             output.append('</details></article>')
     if len(groups) > 3:
         output.append('</details>')
-    return ''.join(output) + '</section>'
+    html = ''.join(output) + '</section>'
+    if isinstance(view.summary.get('review'), dict):
+        html = '<details id="advanced-diagnostics"><summary>高级诊断：文件变化与证据读取</summary>' + html + '</details>'
+    return html
 
 
 TABLE_HEAD = '<div class="table-wrap" tabindex="0" role="region" aria-label="实验记录表，可横向滚动"><table><thead><tr><th>行 / 记录</th><th>提交 / 状态</th><th>记录 BPB</th><th>复评 BPB</th><th>复评状态 / 缺失原因</th><th>说明 / 证据</th></tr></thead><tbody>'
@@ -228,13 +304,19 @@ def _record_html(view, index, row):
                              ' BPB；恢复后：' + metric('restored_bpb') + ' BPB。</p>')
     gaps = row.get('missing_evidence') or []
     reasons = row.get('reasons') or []
+    review = row.get('review')
+    if isinstance(review, dict):
+        verification_html = (_text(review.get('label')) + '<details><summary>原始验证与缺失字段</summary><pre>' +
+                             _text({'verification':row.get('verification'),'missing_evidence':gaps,'reasons':reasons}) + '</pre></details>')
+    else:
+        verification_html = (_text(row.get('verification')) +
+                             (f'<details><summary>缺少 {len(gaps)} 项证据</summary><pre>{_text(gaps)}</pre></details>' if gaps else '') +
+                             (f'<details><summary>记录说明 {len(reasons)} 项</summary><pre>{_text(reasons)}</pre></details>' if reasons else ''))
     return (f'<tr id="record-{index}"><td>行 {_text(row.get("line_number"))}<details><summary>原始标识</summary>'
             f'<p>逻辑记录 ID：{_text(row.get("run_id"))}</p><p>完整提交：{_text(row.get("commit"))}</p></details></td>'
             f'<td>{_text(str(row.get("commit") or "?")[:8])}<br>{_text(row.get("status"))}</td>'
             f'<td>{_bpb(row.get("reported_bpb"))}</td><td>{_bpb(row.get("verified_bpb"))}</td>'
-            f'<td>{_text(row.get("verification"))}' +
-            (f'<details><summary>缺少 {len(gaps)} 项证据</summary><pre>{_text(gaps)}</pre></details>' if gaps else '') +
-            (f'<details><summary>记录说明 {len(reasons)} 项</summary><pre>{_text(reasons)}</pre></details>' if reasons else '') +
+            f'<td>{verification_html}' +
             f'</td><td class="desc">{description_html}<p>{view.evidence_links(row.get("evidence_refs"))}</p>' +
             (f'<details><summary>测量 / 变更证据</summary><pre>{_text(details)}</pre></details>' if details else '') + '</td></tr>')
 

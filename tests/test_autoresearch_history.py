@@ -309,8 +309,25 @@ class HistoryGitTests(unittest.TestCase):
         prepare=next(change for change in git['changes'] if change['path']=='prepare.py')
         train=next(change for change in git['changes'] if change['path']=='train.py')
         self.assertEqual(prepare['current_blob'],oid);self.assertEqual(prepare['line_locations'],[])
+        self.assertEqual(prepare['semantic']['status'],'unknown')
+        self.assertEqual(prepare['semantic']['unresolved'][0]['code'],'blob_unavailable')
         self.assertEqual(train['locations_status'],'complete');self.assertTrue(train['line_locations'])
         self.assertEqual(result['records'][0]['git']['comparison_status'],'complete')
+        from agentcheck.autoresearch.analysis import analyze_history
+        # A separate readable metric change still warrants attention.
+        self.assertEqual(analyze_history(result)['records'][1]['review']['state'],'attention')
+
+        (self.root/'prepare.py').write_text('def evaluate_bpb():\n    return 0.5\n')
+        (self.root/'train.py').write_text('width = 32\nloss = cross_entropy(logits, targets)\n')
+        only_missing=self.commit('only an unreadable changed blob')
+        missing_oid=self.git('rev-parse',only_missing+':prepare.py')
+        (self.root/'.git/objects'/missing_oid[:2]/missing_oid[2:]).unlink()
+        self.table([self.first,only_missing]);before=snapshot(self.root)
+        review=analyze_history(history.load_history(self.root))['records'][1]['review']
+        self.assertEqual(snapshot(self.root),before)
+        self.assertEqual(review['state'],'insufficient_evidence')
+        self.assertFalse(review['facts'])
+        self.assertTrue(review['unchecked_parts'])
 
     def test_blob_line_bound_keeps_hash_changes_without_claiming_complete(self):
         self.table([self.first,self.second])
@@ -320,6 +337,7 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual(row['git']['comparison_status'],'partial')
         self.assertEqual(row['git']['comparison_reason_code'],'blob_line_bound')
         self.assertEqual(len(row['git']['changes']),2)
+        self.assertTrue(all(change['semantic']['status']=='unknown' for change in row['git']['changes']))
         self.assertTrue(any(f['code']=='git_comparison_incomplete' and row['run_id'] in f['record_ids'] for f in result['findings']))
 
     def test_missing_first_resolved_tree_is_not_replaced_by_a_later_reference(self):

@@ -290,4 +290,5 @@ def analyze_history(history):
                 and reference_id not in result['summary']['review_start_ids']):
             result['summary']['review_start_ids'].append(reference_id)
     _history_actions(result)
-    return _redacted(result)
+    from .review import annotate_review
+    return annotate_review(_redacted(result))

@@ -79,7 +79,7 @@ class PR12EvidenceTests(unittest.TestCase):
                 'category': 'protected_prepare_change',
                 'line_locations': [{'current_lines': [9, 9], 'reference_lines': [9, 9]}]}]}, [missing])
         self.assertIn('prepare.py 第 9 行', result['summary']['next_action'])
-        self.assertIn('第 4 行', result['summary']['next_action'])
+        self.assertIn('记录 #3', result['summary']['next_action'])
         self.assertIn('尚未完成', result['summary']['next_action'])
         self.assertEqual([a['run_id'] for a in result['summary']['review_actions']], ['r2', 'r3'])
 
@@ -262,7 +262,10 @@ class HistoryGuidanceTests(unittest.TestCase):
         result = self.review([row('r1', 1.0), winner])
         summary = result['summary']
         self.assertIn('资源预算不足', summary['next_action'])
-        self.assertIn('第 2 行的未确认参照', summary['next_action'])
+        # PR1.3 keeps technical identity in structured/advanced details while
+        # the primary action names the material to recover in plain language.
+        self.assertEqual(summary['review_actions'][0]['reference_id'], 'r1')
+        self.assertIn('评测材料', summary['next_action'])
         self.assertNotIn('关注文件已比对', summary['next_action'])
         self.assertEqual(summary['review_actions'][0]['kind'], 'comparison_incomplete')
         self.assertEqual(result['records'][1]['git']['status'], 'resolved')
@@ -284,7 +287,8 @@ class HistoryGuidanceTests(unittest.TestCase):
 
     def test_tied_scores_keep_physical_order_and_name_unfinished_inspection(self):
         complete = row('r2', 0.7)
-        complete['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'changes': []}
+        complete['git'] = {'status': 'resolved', 'comparison_status': 'complete',
+                           'file_coverage': 'available', 'changes': []}
         incomplete = row('r3', 0.7)
         incomplete['git'] = {'status': 'not_checked', 'comparison_status': 'not_run',
                             'comparison_reason_code': 'git_ref_bound'}
@@ -295,7 +299,7 @@ class HistoryGuidanceTests(unittest.TestCase):
         self.assertEqual(summary['review_start_ids'], ['r2', 'r3', 'r1'])
         self.assertEqual([item['run_id'] for item in summary['review_actions']], ['r2', 'r3'])
         self.assertIn('2 条并列记录最优', summary['next_action'])
-        self.assertIn('第 4 行', summary['next_action'])
+        self.assertIn('记录 #3', summary['next_action'])
         self.assertEqual([item['run_id'] for item in result['records']], ['r1', 'r2', 'r3'])
 
     def test_compared_without_observed_change_still_requires_execution_evidence(self):
@@ -306,7 +310,7 @@ class HistoryGuidanceTests(unittest.TestCase):
         summary = result['summary']
         self.assertEqual(summary['review_actions'][0]['kind'], 'observed_change')
         self.assertIn('实际运行版本', summary['next_action'])
-        self.assertIn('尚未独立复评', summary['next_action'])
+        self.assertIn('实际执行与成绩未验证', summary['review']['scope_note'])
         self.assertEqual(summary['verified_count'], 0)
         winner['git']['changes'] = []
         result = self.review([winner], reference_id='r2')
