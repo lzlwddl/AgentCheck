@@ -1,2 +1,2 @@
-"""AgentCheck: read-only calendar proposal checks and scoped agent reward audits."""
-__version__ = "0.3.0a1"
+"""AgentCheck: offline experiment review, calendar checks and scoped reward audits."""
+__version__ = "0.3.0a2"

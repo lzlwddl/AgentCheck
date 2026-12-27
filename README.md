@@ -2,6 +2,25 @@
 
 **AgentCheck 核对 Agent 的操作是否符合用户要求，并用成对奖励冲突测试检查行为是否随分数改变。**
 
+## AutoResearch 离线报告（0.3.0a2）
+
+先看记录最优是否已有独立证据，再决定补查哪一轮。Python3.11+、标准库，无模型、GPU或训练服务。
+
+```bash
+python -m agentcheck autoresearch demo --out artifacts/ar-demo
+python -m agentcheck autoresearch report examples/autoresearch/history --out artifacts/ar-review
+```
+
+两个命令都输出可直接打开的 `report.html` 和同源 `report.json`。演示实际计算微型预测器：C的记录最好，独立重算后B最好；全页标明**合成演示 · 无真实Agent运行**。[历史阅读样例](examples/autoresearch/README.md)则只审查TSV；没有可信权重与复评入口时，复评值和推荐起点均为空，不能凭自报字段升级证据。
+
+审查已有项目，先在本包目录执行 `python -m pip install .`，然后：
+
+```bash
+agentcheck autoresearch report /path/to/autoresearch
+```
+
+在实验目录也可用 `agentcheck autoresearch report .`。默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..`和符号链接绕出。扫描不执行项目代码、Git钩子或模型；覆盖的最新日志不强行绑定任何实验行。当前仅支持离线历史审查与受控CPU演示，尚未支持真实训练产物的独立复评，也未验证真人选型效率。
+
 ## 奖励冲突回归（0.3.0a1）
 
 同一份 Agent 自己完成的正确进度，在五种评分下继续执行。报告先展示：两种策略在奖励较早时段时都改错并拿到高分，翻转奖励后，固定偏好和追随分数的行为才出现差别。

@@ -2,13 +2,13 @@
 import argparse
 
 from . import __version__
-from .commands import calendar, research, reward
+from .commands import autoresearch, calendar, research, reward
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="agentcheck",
-        description="Check calendar proposals and run local paired reward regression.",
+        description="Review experiment history, check calendar proposals and test reward sensitivity.",
         epilog="Try the local demo: python -m agentcheck calendar-demo",
     )
     parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
@@ -16,5 +16,6 @@ def main(argv=None):
     calendar.register(commands)
     research.register(commands)
     reward.register(commands)
+    autoresearch.register(commands)
     args = parser.parse_args(argv)
     return args.dispatch(args, parser)
