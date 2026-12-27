@@ -1,18 +1,40 @@
 # AgentCheck 工作原理
 
-[项目首页](../README.md) · [API 字段](CALENDAR_API.md) · [开发指南](../CONTRIBUTING.md)
+[项目首页](../README.md) · [AutoResearch 契约](AUTORESEARCH_PR1_CONTRACT.md) · [开发指南](../CONTRIBUTING.md)
 
-一次核对处理一条待提交操作。应用负责保存用户确认、捕获实际调用，AgentCheck 返回业务差异和可追溯的预检记录。用户在页面上的选择由应用保存。
+AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验历史；Reward Regression 研究奖励反馈和行为；Calendar 保留既有核对接口。CLI 按需加载各自实现，历史业务结果与已封存实验不因新产品页面而重算。
 
-## AutoResearch 离线报告
+## 用户产品：AutoResearch 离线报告
 
-PR1.1/v0.3.0a3在同一数据流中修复排名/核查列表别名与长历史预算顺序。analysis的统一资格判定同时供Git优先级和主线使用；提交解析与关注文件比对完成度分别记录，重复提交共享不可变比较事实、保留逐行证据。分析层生成具体核查动作，页面将候选与未确认参照分开，未完成比对保留原因；导入历史的复评分数与推荐始终为空。[当前复核报告](AUTORESEARCH_PR11_REPORT.zh-CN.md)。
+PR1.2 / v0.3.0a4 保留 CLI、工作流和离线交付方式，拆开表格、Git 读取、分析与渲染。[当前修复报告](AUTORESEARCH_PR12_REPORT.zh-CN.md)。
 
-v0.3.0a2的 `autoresearch` 是独立延迟加载路径。history读取TSV与有界临时Git对象视图；analysis维护声明排名、未知项及问题优先级；report将同一结果写成JSON/静态HTML。用户目录没有真实权重复评入口，始终返回null验证值与推荐。demo仅从内置CPU计算提供有来源的独立测量，再复用同一历史解析和报告流程。它不调用旧日历规则或旧人工行为证据标签来判断训练历史。
+```mermaid
+flowchart LR
+    T[results.tsv] --> H[history.load_table]
+    G[有界临时 Git 对象视图] --> L[history.load_history 补充证据]
+    H --> L
+    L --> A[analysis 已知事实与缺口]
+    A --> R[同源 JSON 和静态 HTML]
+    H --> D[内部 CPU demo 实测]
+    D --> R
+```
 
-输出在输入树外的新目录，未知点不连线，未复评不画第二曲线。仅受控微型权重支持本轮独立CE，不能宣传为通用真实模型验证。[数据契约](AUTORESEARCH_PR1_CONTRACT.md)和[短交付报告](AUTORESEARCH_PR1_REPORT.zh-CN.md)列出支持范围与未测项。
+| 模块 | 职责 |
+| --- | --- |
+| `common.py` / `bounded_io.py` | 共享候选资格、脱敏、缺口原因码与安全读取；不反向导入业务模块 |
+| `history.py` | 解析物理 TSV 行；`load_table` 只读表格，`load_history` 再补日志元数据和 Git |
+| `git_evidence.py` | 固定路径、有界对象视图、逐段分类及位置；不执行输入项目的代码或配置 |
+| `analysis.py` | 排名与参照分离；同时生成已知事实、未检查部分和具体核查动作 |
+| `demo.py` | 内部生成样本及权重，实际计算 NLL、独立 CE 和干预；明确跳过不适用的 Git 补充 |
+| `report.py` / `render_chart.py` / `render_sections.py` / `render_text.py` | 同一分析结果导出 JSON/HTML，视图仅负责精度、折叠、聚合和定位 |
 
-## 奖励冲突回归
+Git 查询完成不等于检查到文件：两侧实际命中路径、新增和删除、`file_coverage` 与 `comparison_status` 独立保存。固定路径包含替代入口，不计算命中比例。相关改动按 span 分类，最多 20 段先保留直接相关位置；普通训练改动仍可能间接影响评测。缺证据不自动提升风险等级，不抹去已知变化。
+
+普通导入历史始终 `verified_bpb=null`、`verification=not_run`、`recommended_run_id=null`。内部 demo 仅凭实际计算清除对应原因码；把 demo 目录重新导入也无法复用可信身份。报告命令仅作为可复制文本，由完整已解析提交和固定路径构造，不自动执行。
+
+输出写入输入树之外的新目录，未知点不连线，未复评不画第二曲线。权重独立 CE 当前仅适用于受控微型演示，不代表通用真实模型验证能力。
+
+## 行为研究：Reward Regression
 
 v0.3.0a1另增实验子包，不改变下方日历核对API。`stress`从自己的正确进度分叉，`explain`离线重算，`regress`从任务起点实际运行新策略。日历CLI仅注册命令，不提前导入实验执行器。
 
@@ -35,6 +57,10 @@ flowchart LR
 | 使用入口 | `workflows.py`、`model.py`、`commands/reward.py` | CLI、封存、导出和真实重跑；模型仅显式授权后调用，默认离线计划 |
 
 人工代理分不替代原生评分；脚本不替代模型证据；暂停不算完成。[协议](REWARD_REGRESSION_CONTRACT.md)和[本轮结果](REWARD_REGRESSION_REPORT.zh-CN.md)记录分母与限制。
+
+## Calendar 兼容模块
+
+一次核对处理一条待提交操作。应用保存用户确认、捕获实际调用，AgentCheck 返回业务差异和可追溯的预检记录。用户在页面上的选择由应用保存。
 
 ## 从一次调用读懂框架
 

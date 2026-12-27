@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0a4 — AutoResearch PR1.2 coverage and review clarity — 2026-12-27
+
+Local delivery, not pushed. Distinguish actual supported-file hits from Git comparison completion; retain deletions, prioritize relevant changed spans within existing limits, and display known changes alongside per-file gaps. Preserve manual review for indirect effects and physical order for tied candidates. Keep imported histories unverified.
+
+Split shared values, bounded I/O, Git evidence and rendering; use reason-coded gaps and a table-only synthetic demo path. Add precise chart ticks, compact tied winners, grouped Git warnings, natural locations and text-only local inspection commands. Refresh developer navigation and archive old handoffs verbatim.
+
+Source and fresh noneditable core421each pass0skip; AutoResearch101is a subset. Same7synthetic histories+1CPUdemo remain readonly, with identical source/installed JSON and HTML;16Chromium viewport checks pass. Original supplied diagnostics and failures retained. No new models, training, real histories or human trials; PR1.1/PR1/M1 seals unchanged. See docs/AUTORESEARCH_PR12_REPORT.zh-CN.md.
+
 ## v0.3.0a3 — AutoResearch PR1.1 review fixes — 2026-12-27
 
 Completed locally; the user subsequently explicitly authorized this snapshot's GitHub publication on2026-12-27. Apply the supplied ranking regression patch after reproducing six failures. Keep score winners separate from the unconfirmed Git reference; prioritize best/keep comparisons under the existing bounds and retain partial evidence. Distinguish resolved commits from complete file inspection; share candidate qualification with charts, show concrete row/file actions, and align README/help around demo then report.

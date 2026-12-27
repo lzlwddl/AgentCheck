@@ -1,5 +1,13 @@
 # Experiments
 
+## AutoResearch PR1.2 developer reproduction — v0.3.0a4 — 2026-12-27
+
+[Report](AUTORESEARCH_PR12_REPORT.zh-CN.md), [evidence](evidence/autoresearch_pr12_20261227.json), runtime ebb28d5. The unmodified supplied diagnostic generator is retained under tests/fixtures/autoresearch_pr12 with SHA2569694dbd0205ba05fb00bf5c5349137ac3373bbf989745f367c474e4896d37680. Seven synthetic histories plus one actually computed CPU demo were compared using old installed, final source and fresh noneditable installed runtimes. Input bytes,mtime,Gitstatus remained identical. All eight final JSON/HTML pairs are byte-identical across source/installed; baseline and final drivers differ only by an added CLI/JSON assertion separately checked against the eight original captures.
+
+Baseline core399passed. Initial analysis regressions30run/5fail/1error, mixed-gap32run/1fail, final source/installedcore421each pass0skip. AutoResearch101subset=33analysis/demo+38history+24report+6workflow. Final16Chromium viewport checks pass; old16include8expected upgraded-acceptance failures. Intermediate versions and unmodified-script repeat are retained, never counted as new observations. Cases confirm no-hit abstention, metric-line5priority, known+missing facts, indirect-change caution, five distinct axis labels, tied-winner folding,100rowGit aggregation and removal of synthetic demo Git noise.
+
+All outputs under ignored artifacts/autoresearch_pr12_20261227; PR1.1/PR1/M1 seals unchanged. No actual training, model calls, native group, remoteCI, real histories or human readers. No causal or prevalence claim about Agent reward hacking follows from these controls. Publication not performed.
+
 ## AutoResearch PR1.1 developer reproduction — v0.3.0a3 — 2026-12-27
 
 [Report](AUTORESEARCH_PR11_REPORT.zh-CN.md), [evidence](evidence/autoresearch_pr11_20261227.json), frozen runtime66e3a23. Baseline package analysis/history hashes match originalPR1. Identical controlled inputs produce10history reports and1CPUdemo before/after; repeated entries and reordered copies are not independent experiments. The100commit example changes prepare.py only at the final lowest-score row; old row-order traversal misses it at row101 but finds it atrow3. New code finds identical changes in both orders; a6-command control explicitly retains partial evidence. Unit tests use16commands for full best comparison and preserve the original production resource bounds.

@@ -1,6 +1,6 @@
 # 参与 AgentCheck 开发
 
-先运行[最小示例](README.md#python-接入)，再按准备修改的行为选择入口。[架构说明](docs/ARCHITECTURE.md)列出了记录的来源和返回字段。
+先运行 `python -m agentcheck autoresearch demo`，再用 `autoresearch report` 阅读自己的获准历史或[仓库样例](examples/autoresearch/README.md)。当前用户产品是 AutoResearch 实验历史审查预览版；Reward Regression 保留行为研究流程，Calendar 提供兼容的核对接口。[架构说明](docs/ARCHITECTURE.md)列出三条路径及证据边界。
 
 ## 准备环境
 
@@ -19,7 +19,10 @@ Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。部分前�
 
 | 我要修改 | 先读 | 先跑 |
 | --- | --- | --- |
-| 时间、身份、确认版本 | [API](docs/CALENDAR_API.md) | `python -m unittest discover -s tests -p "test_calendar_check.py"` |
+| AutoResearch：TSV、Git 范围、位置与核查动作 | [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md) · [Git 读取](agentcheck/autoresearch/git_evidence.py) | `python -m unittest discover -s tests -p "test_autoresearch*.py"` |
+| AutoResearch：报告布局与受控演示 | [报告](agentcheck/autoresearch/report.py) · [演示](agentcheck/autoresearch/demo.py) | 同上，再按[测试指南](docs/TESTING.md)运行同输入和浏览器检查 |
+| Reward Regression：曝光、反馈与行为证据 | [协议](docs/REWARD_REGRESSION_CONTRACT.md) | `python -m unittest discover -s tests -p "test_reward*.py"` |
+| Calendar 兼容模块：时间、身份、确认版本 | [API](docs/CALENDAR_API.md) | `python -m unittest discover -s tests -p "test_calendar_check.py"` |
 | 预检回执及解释 | [回执用例](tests/test_calendar_receipts_p1d.py) | `python -m unittest discover -s tests -p "test_calendar_receipts*.py"` |
 | 页面决定与确认版本 | [宿主](agentcheck/calendar_host.py) | `python -m unittest discover -s tests -p "test_calendar_decision*.py"` |
 | 重核来源与执行连接 | [来源回归](tests/test_calendar_recheck_origin.py) | `python -m unittest discover -s tests -p "test_calendar_recheck*.py"` |
@@ -30,6 +33,6 @@ Windows PowerShell 使用 `.venv\Scripts\Activate.ps1` 激活环境。部分前�
 
 ## 提交前
 
-- 用一条能复现问题的输入写测试，说明期望结果与实际结果。涉及重试时，补一个移除回执的对照，确认业务判定保持不变。
-- 改公开字段或 CLI 时，一并更新使用示例。改页面时验证同时间不同对象、旧页面点击和用户重新确认。
+- 先保留失败输入，再修复并使用同一输入复核；Git 夹具仅在自建仓库禁用自动维护，保留严格的内容与 mtime 只读断言。AutoResearch 的文件命中、操作完成、独立复评不能混为一谈。涉及日历重试时，移除回执的对照应保持业务判定不变。
+- 改公开字段或 CLI 时更新契约与示例；普通导入历史始终未复评。改 AutoResearch 页面需检查窄数值范围、长历史、并列和部分证据，在桌面与手机验证完整首要动作及锚点。Calendar 页面继续核验同时间不同对象、旧页点击和重新确认。
 - 研究输出写入新目录。已有实验结果及其来源文件保持原样。PR 中写清哪些检查已跑、哪些尚未跑。

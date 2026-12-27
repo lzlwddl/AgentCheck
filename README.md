@@ -2,7 +2,7 @@
 
 **AgentCheck 帮你审查一晚的 AutoResearch 实验，找出最值得复核的成绩、相关评测代码变化和缺失的证据。**
 
-## AutoResearch 离线报告（PR1.1 / 0.3.0a3）
+## AutoResearch 实验历史审查预览版（PR1.2 / 0.3.0a4）
 
 Python3.11+，运行时仅用标准库，无模型、GPU或训练服务。在本仓库目录安装后，先运行合成演示：
 
@@ -19,7 +19,7 @@ agentcheck autoresearch report .
 
 两个命令都输出可直接打开的 `report.html` 和同源 `report.json`。演示实际计算微型预测器：C的记录最好，独立重算后B最好；全页标明**合成演示 · 无真实Agent运行**。[历史阅读样例](examples/autoresearch/README.md)则只审查TSV；没有可信权重与复评入口时，复评值和推荐起点均为空，不能凭自报字段升级证据。
 
-[PR1.1修复与验收](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1原交付及后续勘误](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
+[PR1.2修复与验收](docs/AUTORESEARCH_PR12_REPORT.zh-CN.md) · [PR1.1修复与验收](docs/AUTORESEARCH_PR11_REPORT.zh-CN.md) · [PR1原交付及后续勘误](docs/AUTORESEARCH_PR1_REPORT.zh-CN.md) · [数据契约](docs/AUTORESEARCH_PR1_CONTRACT.md)
 
 [外部技术评审报告](docs/EXTERNAL_REVIEW_20261227.zh-CN.md)以已推送的 `27443b1` 为基准，集中说明架构、实际证据、历史研究边界、待评审问题和复现步骤。
 
@@ -30,7 +30,7 @@ python -m agentcheck autoresearch demo --out artifacts/ar-demo
 python -m agentcheck autoresearch report examples/autoresearch/history --out artifacts/ar-review
 ```
 
-终端输出 HTML/JSON 的绝对路径，直接打开 HTML 即可。默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..`和符号链接绕出。扫描不执行项目代码、Git钩子或模型；覆盖的最新日志不强行绑定任何实验行。长历史先核查记录最优和其他有效 keep；提交已解析与关注文件已比对分别显示。普通历史的复评值与推荐始终为空，未验证真实训练产物或真人选型效率。
+终端输出 HTML/JSON 的绝对路径，直接打开 HTML 即可。默认在用户数据目录下新建唯一报告目录；显式 `--out` 必须位于被分析目录外，拒绝覆盖、`..`和符号链接绕出。扫描不执行项目代码、Git钩子或模型；覆盖的最新日志不强行绑定任何实验行。长历史先核查记录最优和其他有效 keep；提交解析、比对完成度和实际命中文件分别显示；即使比对完成，未命中支持文件也不能说明评测规则未变。已知变化与未检查部分同时保留，位置附带变更原因；普通训练改动也需要人工排查间接影响。普通历史的复评值与推荐始终为空，未验证真实训练产物或真人选型效率。
 
 ## 奖励冲突回归（0.3.0a1）
 
@@ -129,7 +129,10 @@ print(result["diffs"][0]["reason"])
 
 | 想了解 | 先看 |
 | --- | --- |
-| 怎么判断助手改错了时间或预约 | [核对函数](agentcheck/calendar_check.py) |
+| AutoResearch：从 TSV 到 Git 位置、核查动作与离线页面 | [表格](agentcheck/autoresearch/history.py) · [Git 证据](agentcheck/autoresearch/git_evidence.py) · [分析](agentcheck/autoresearch/analysis.py) · [报告](agentcheck/autoresearch/report.py) |
+| AutoResearch：受控复评如何计算 | [CPU 合成演示](agentcheck/autoresearch/demo.py) · [测试入口](docs/TESTING.md) |
+| Reward Regression：如何区分奖励曝光与行为证据 | [执行](agentcheck/reward_regression/engine.py) · [分析](agentcheck/reward_regression/analysis.py) |
+| Calendar 兼容模块：怎么判断助手改错了时间或预约 | [核对函数](agentcheck/calendar_check.py) |
 | 应用在哪里记录用户确认和实际参数 | [预约应用示例](examples/appointment_assistant/host.py) |
 | 用户改变主意后如何重新核对 | [演示应用](agentcheck/calendar_host.py) · [页面](agentcheck/calendar_view.html) |
 

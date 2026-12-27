@@ -1,8 +1,22 @@
 # 测试组、依赖与 CI 入口
 
+## AutoResearch PR1.2 — current
+
+运行时ebb28d5/v0.3.0a4：源码与独立非editable安装core各421通过、0跳过；AutoResearch101为其中子集（33分析/演示、38历史、24渲染、6工作流）。完整证据在[修复报告](AUTORESEARCH_PR12_REPORT.zh-CN.md)。旧版本计数保留在下方历史章节。
+
+```bash
+python -m unittest discover -s tests -p 'test_autoresearch*.py' -v
+python scripts/run_checks.py --group core
+python scripts/run_checks.py --installed --group core
+```
+
+第三条须使用非editable安装的解释器。新诊断[原样脚本与fresh-checkout步骤](../tests/fixtures/autoresearch_pr12/README.md)创建开发者输入，不调用模型。`scripts/validate_autoresearch_pr12.py --python INSTALLED_PYTHON --inputs EXISTING_INPUTS --out NEW`复用同7history+demo；源码使用显式`--source-root`。`scripts/validate_autoresearch_pr12_browser.py --root REPORTS --out NEW`为可选Playwright/Chromium检查，两视口1280×900与390×844。所有输出目录必须全新，不覆盖旧截图或结果。
+
+最终16视口通过，基线16中8项保留验收失败；源码与安装输出逐字节相同，因此未虚报额外安装包截图。源输入内容、mtime和Gitstatus均核验不变。只在自建Git夹具禁用自动维护，保留严格只读断言。自动浏览器与脚本不能替代真实读者试用。
+
 普通用户启动演示或调用库不需要 Benchmark、模型服务或 Playwright。以下组分开准备，测试日志会记录未选择组及跳过项。
 
-## AutoResearch PR1.1 — current
+## Historical AutoResearch PR1.1
 
 [修复报告](AUTORESEARCH_PR11_REPORT.zh-CN.md)列出实际复现。当前core399项，AutoResearch79项包含其中；源码和全新非editable安装各399通过、0跳过。P0补丁在旧实现复现6断言失败，修复后55子集通过；剩余24新增检查与P0合计新增25项。临时100提交用受控命令预算核对行序不变性、并列优先、逐行完成状态与缓存；不固定机器相关的可检查条数。
 

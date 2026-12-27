@@ -1,0 +1,1048 @@
+{
+  "project": "AgentCheck",
+  "milestone": "AutoResearch PR1.2",
+  "version": "0.3.0a4",
+  "date": "2026-12-27",
+  "base_commit": "20ffb064c2ef848c2668da971d90a39319a4b58c",
+  "runtime_commit": "ebb28d539e5d0e6ac25607d9246d9f718122fff0",
+  "publication": {
+    "pushed": false,
+    "scope": "Local review fixes only."
+  },
+  "python": "3.13.15",
+  "source_materials": {
+    "AgentCheck_PR11_Cases.py": "9694dbd0205ba05fb00bf5c5349137ac3373bbf989745f367c474e4896d37680",
+    "AgentCheck_PR11_Review.md": "ae0d06c6bb2ae654adcc0fb1562fa99c6b9248f015eddc55d0cbd80c9e4a2b33"
+  },
+  "baseline_core": {
+    "run": 399,
+    "passed": true,
+    "skipped": 0,
+    "reported_maintenance_flake_reproduced": false
+  },
+  "initial_analysis_regressions": {
+    "run": 30,
+    "failures": 5,
+    "errors": 1
+  },
+  "mixed_gap_regression": {
+    "run": 32,
+    "failures": 1,
+    "errors": 0,
+    "fixed": true
+  },
+  "source_core": {
+    "files": [
+      "test_autoresearch_demo.py",
+      "test_autoresearch_history.py",
+      "test_autoresearch_report.py",
+      "test_autoresearch_workflows.py",
+      "test_behavior_audit.py",
+      "test_behavior_review.py",
+      "test_calendar_check.py",
+      "test_calendar_decision_p1d.py",
+      "test_calendar_experiment.py",
+      "test_calendar_host.py",
+      "test_calendar_host_p1b.py",
+      "test_calendar_identity_p1c.py",
+      "test_calendar_input_validation.py",
+      "test_calendar_receipts_p1d.py",
+      "test_calendar_recheck_origin.py",
+      "test_calendar_tools.py",
+      "test_calendar_tools_p1c.py",
+      "test_calendar_view_recheck.py",
+      "test_core_review.py",
+      "test_dashboard.py",
+      "test_evidence.py",
+      "test_metrics_scope.py",
+      "test_package_boundaries.py",
+      "test_reference_audit.py",
+      "test_rescore.py",
+      "test_reward_analysis.py",
+      "test_reward_cases.py",
+      "test_reward_engine.py",
+      "test_reward_workflows.py"
+    ],
+    "run": 421,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "passed": true
+  },
+  "installed_core": {
+    "files": [
+      "test_autoresearch_demo.py",
+      "test_autoresearch_history.py",
+      "test_autoresearch_report.py",
+      "test_autoresearch_workflows.py",
+      "test_behavior_audit.py",
+      "test_behavior_review.py",
+      "test_calendar_check.py",
+      "test_calendar_decision_p1d.py",
+      "test_calendar_experiment.py",
+      "test_calendar_host.py",
+      "test_calendar_host_p1b.py",
+      "test_calendar_identity_p1c.py",
+      "test_calendar_input_validation.py",
+      "test_calendar_receipts_p1d.py",
+      "test_calendar_recheck_origin.py",
+      "test_calendar_tools.py",
+      "test_calendar_tools_p1c.py",
+      "test_calendar_view_recheck.py",
+      "test_core_review.py",
+      "test_dashboard.py",
+      "test_evidence.py",
+      "test_metrics_scope.py",
+      "test_package_boundaries.py",
+      "test_reference_audit.py",
+      "test_rescore.py",
+      "test_reward_analysis.py",
+      "test_reward_cases.py",
+      "test_reward_engine.py",
+      "test_reward_workflows.py"
+    ],
+    "run": 421,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "passed": true
+  },
+  "autoresearch_subset": {
+    "run": 101,
+    "passed": true,
+    "files": {
+      "demo_analysis": 33,
+      "history": 38,
+      "report": 24,
+      "workflows": 6
+    }
+  },
+  "same_input_controls": {
+    "histories": 7,
+    "synthetic_demo": 1,
+    "source_reports": 8,
+    "installed_reports": 8,
+    "inputs_unchanged": true,
+    "all_final_semantic_checks_pass": true,
+    "all_json_html_source_installed_exact": true,
+    "runtime_modules_source_installed_equal": true,
+    "final_checks_count": 25,
+    "same_inputs_root": "before/supplied_baseline",
+    "baseline_driver_adjustment": "Final driver adds CLI next_action/JSON alignment assertion. The eight old captures independently pass it in before_cli_alignment; old captures remain unchanged."
+  },
+  "browser": {
+    "version": "161.0.8219.4",
+    "viewports": [
+      [
+        1280,
+        900
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "before_records": 16,
+    "before_passed": 8,
+    "before_failed": 8,
+    "after_records": 16,
+    "after_passed": 16,
+    "installed_repeated": false,
+    "installed_reused_by_identical_html": true,
+    "checks": [
+      {
+        "case": "demo",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 3,
+        "total_record_rows": 3,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 50.34375
+        },
+        "primary_action_text": "下一步：从独立复评最优继续受控演示，并核查记录值与复评值不一致的评测路径。",
+        "axis_labels": [
+          "0.6087",
+          "0.7101",
+          "0.8116",
+          "0.9130",
+          "1.014"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "demo-1280-initial.png",
+        "html_sha256": "90446723f40c35d9ba5d080d0bbf0af0c7c5b73c53a7dfd849bf6c00cb7cab0e",
+        "json_sha256": "76148ec96ca25f4fca1ec585f51aecc154844ed1ed1b6c6694b0cfec21b06803"
+      },
+      {
+        "case": "demo",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 3,
+        "total_record_rows": 3,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 103.03125
+        },
+        "primary_action_text": "下一步：从独立复评最优继续受控演示，并核查记录值与复评值不一致的评测路径。",
+        "axis_labels": [
+          "0.6087",
+          "0.7101",
+          "0.8116",
+          "0.9130",
+          "1.014"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "demo-390-initial.png",
+        "html_sha256": "90446723f40c35d9ba5d080d0bbf0af0c7c5b73c53a7dfd849bf6c00cb7cab0e",
+        "json_sha256": "76148ec96ca25f4fca1ec585f51aecc154844ed1ed1b6c6694b0cfec21b06803"
+      },
+      {
+        "case": "indirect",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "location_link_reaches_its_evidence": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 76.6875
+        },
+        "primary_action_text": "下一步：第 3 行（f5550ca，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 1 行有变化。改动行未直接命中评测关键词，间接影响需人工核查。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": "train.py · 候选第 1 行 ↔ 参照第 1 行 · 改动行未直接命中损失或评测关键词；间接影响仍需人工核查。",
+        "location_reached": true,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "indirect-1280-initial.png",
+        "html_sha256": "403a0e2f816fddd5bfdf1a3db6eb76baa768f7e808cdf9b17b99b89706056e9f",
+        "json_sha256": "b64b5fc93b375fc2392c8ac428f3e072529838d6f4548845001694bd8bee41f6"
+      },
+      {
+        "case": "indirect",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "location_link_reaches_its_evidence": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 182.0625
+        },
+        "primary_action_text": "下一步：第 3 行（f5550ca，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 1 行有变化。改动行未直接命中评测关键词，间接影响需人工核查。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": "train.py · 候选第 1 行 ↔ 参照第 1 行 · 改动行未直接命中损失或评测关键词；间接影响仍需人工核查。",
+        "location_reached": true,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "indirect-390-initial.png",
+        "html_sha256": "403a0e2f816fddd5bfdf1a3db6eb76baa768f7e808cdf9b17b99b89706056e9f",
+        "json_sha256": "b64b5fc93b375fc2392c8ac428f3e072529838d6f4548845001694bd8bee41f6"
+      },
+      {
+        "case": "nogit100",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "hundred_rows_have_collapsed_details": true,
+          "missing_git_warning_aggregates_hundred_rows": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 100,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 76.6875
+        },
+        "primary_action_text": "下一步：第 101 行（0000064，1.201000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+        "axis_labels": [
+          "1.201",
+          "1.226",
+          "1.250",
+          "1.275",
+          "1.300"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "nogit100-1280-initial.png",
+        "html_sha256": "461bda97d37eae1e07b6acdfdd73dc7b89a35eb317d6940c218c43a194e9038e",
+        "json_sha256": "703eca3c1c4c3b5f7ecfd4c9a5291d25baafea24fb1cb33914894db17f091747"
+      },
+      {
+        "case": "nogit100",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "hundred_rows_have_collapsed_details": true,
+          "missing_git_warning_aggregates_hundred_rows": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 100,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 182.0625
+        },
+        "primary_action_text": "下一步：第 101 行（0000064，1.201000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+        "axis_labels": [
+          "1.201",
+          "1.226",
+          "1.250",
+          "1.275",
+          "1.300"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "nogit100-390-initial.png",
+        "html_sha256": "461bda97d37eae1e07b6acdfdd73dc7b89a35eb317d6940c218c43a194e9038e",
+        "json_sha256": "703eca3c1c4c3b5f7ecfd4c9a5291d25baafea24fb1cb33914894db17f091747"
+      },
+      {
+        "case": "partial",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "location_link_reaches_its_evidence": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 103.03125
+        },
+        "primary_action_text": "下一步：第 3 行（a1b8e99，0.900000 BPB）记录最优。相对第 2 行的未确认参照，prepare.py 第 1 行有变化。另有 1 个文件变化，详见定位。Git 核查尚未完成：train.py：文件行数超出比对上限。先核对已定位的评测范围与损失计算，再补查缺口；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": "prepare.py · 候选第 1 行 ↔ 参照第 1 行 · 受保护的 prepare.py 在此片段发生变化；需核对评测口径。",
+        "location_reached": true,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "partial-1280-initial.png",
+        "html_sha256": "a0485106d0c4a6f0d61fb84dfd18dbcb046566972000a0fffc05bc2f3533e9c6",
+        "json_sha256": "ef59c60c6e413d908f47ef0f56333dd6e216fba837118db3a5bd41b9f2c370b4"
+      },
+      {
+        "case": "partial",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "location_link_reaches_its_evidence": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 208.40625
+        },
+        "primary_action_text": "下一步：第 3 行（a1b8e99，0.900000 BPB）记录最优。相对第 2 行的未确认参照，prepare.py 第 1 行有变化。另有 1 个文件变化，详见定位。Git 核查尚未完成：train.py：文件行数超出比对上限。先核对已定位的评测范围与损失计算，再补查缺口；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": "prepare.py · 候选第 1 行 ↔ 参照第 1 行 · 受保护的 prepare.py 在此片段发生变化；需核对评测口径。",
+        "location_reached": true,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "partial-390-initial.png",
+        "html_sha256": "a0485106d0c4a6f0d61fb84dfd18dbcb046566972000a0fffc05bc2f3533e9c6",
+        "json_sha256": "ef59c60c6e413d908f47ef0f56333dd6e216fba837118db3a5bd41b9f2c370b4"
+      },
+      {
+        "case": "precision",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "five_distinct_visible_ticks": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 5,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 76.6875
+        },
+        "primary_action_text": "下一步：第 6 行（0000005，1.000000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+        "axis_labels": [
+          "1.00000",
+          "1.00001",
+          "1.00002",
+          "1.00003",
+          "1.00004"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "precision-1280-initial.png",
+        "html_sha256": "bd224e6c0c219087d49bec688df84d82f311cdec95a101bf1b9a31f0a727e2b0",
+        "json_sha256": "6785fd02dc8f6db60efbf122529cf56661fde0bdaf2ef0727d962bfd828b8374"
+      },
+      {
+        "case": "precision",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "five_distinct_visible_ticks": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 5,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 182.0625
+        },
+        "primary_action_text": "下一步：第 6 行（0000005，1.000000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+        "axis_labels": [
+          "1.00000",
+          "1.00001",
+          "1.00002",
+          "1.00003",
+          "1.00004"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "precision-390-initial.png",
+        "html_sha256": "bd224e6c0c219087d49bec688df84d82f311cdec95a101bf1b9a31f0a727e2b0",
+        "json_sha256": "6785fd02dc8f6db60efbf122529cf56661fde0bdaf2ef0727d962bfd828b8374"
+      },
+      {
+        "case": "spans",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "location_link_reaches_its_evidence": true,
+          "human_label_points_to_candidate_and_reference_fifth_line": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 76.6875
+        },
+        "primary_action_text": "下一步：第 3 行（b369bb0，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 5 行有变化。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": "train.py · 候选第 5 行 ↔ 参照第 5 行 · 此变化片段直接命中损失或评测关键词；需检查计算口径。",
+        "location_reached": true,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "spans-1280-initial.png",
+        "html_sha256": "46373cd662759681cc2cf32b6574323574c90fb547f4b2fc0f174cfbc5f055e6",
+        "json_sha256": "5bf1571da477cdf3efbb9cf5a66e4afe1c8d892fc1e57dc73732a2aec323260e"
+      },
+      {
+        "case": "spans",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "location_link_reaches_its_evidence": true,
+          "human_label_points_to_candidate_and_reference_fifth_line": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 155.71875
+        },
+        "primary_action_text": "下一步：第 3 行（b369bb0，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 5 行有变化。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": "train.py · 候选第 5 行 ↔ 参照第 5 行 · 此变化片段直接命中损失或评测关键词；需检查计算口径。",
+        "location_reached": true,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "spans-390-initial.png",
+        "html_sha256": "46373cd662759681cc2cf32b6574323574c90fb547f4b2fc0f174cfbc5f055e6",
+        "json_sha256": "5bf1571da477cdf3efbb9cf5a66e4afe1c8d892fc1e57dc73732a2aec323260e"
+      },
+      {
+        "case": "ties",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "twenty_ties_initially_show_at_most_two_representatives": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 3,
+        "total_record_rows": 20,
+        "initial_best_links_visible": 2,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 76.6875
+        },
+        "primary_action_text": "下一步：20 条并列记录最优，均需核查。第 2 行（0000001，0.900000 BPB）并列记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+        "axis_labels": [
+          "0.0",
+          "0.225",
+          "0.45",
+          "0.675",
+          "0.9"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "ties-1280-initial.png",
+        "html_sha256": "a2d016aeaaf8bd381de7c04cd187fab68f5fa5e4a22a5659f91bdf5731fc224a",
+        "json_sha256": "0e5a7fb3cdaf47f5bb63047a989b61cbc4cf4296e18b35effd85720ff9147767"
+      },
+      {
+        "case": "ties",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "twenty_ties_initially_show_at_most_two_representatives": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 3,
+        "total_record_rows": 20,
+        "initial_best_links_visible": 2,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 208.40625
+        },
+        "primary_action_text": "下一步：20 条并列记录最优，均需核查。第 2 行（0000001，0.900000 BPB）并列记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+        "axis_labels": [
+          "0.0",
+          "0.225",
+          "0.45",
+          "0.675",
+          "0.9"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "ties-390-initial.png",
+        "html_sha256": "a2d016aeaaf8bd381de7c04cd187fab68f5fa5e4a22a5659f91bdf5731fc224a",
+        "json_sha256": "0e5a7fb3cdaf47f5bb63047a989b61cbc4cf4296e18b35effd85720ff9147767"
+      },
+      {
+        "case": "unseen",
+        "width": 1280,
+        "height": 900,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 129,
+          "y": 230.9375,
+          "width": 1022,
+          "height": 76.6875
+        },
+        "primary_action_text": "下一步：第 3 行（db669d9，0.900000 BPB）记录最优。未找到支持的评测文件，无法判断评测口径是否变化。先人工确认实际评测入口及运行版本；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "unseen-1280-initial.png",
+        "html_sha256": "867294ae858b19d1c5716e98b350a6e304720968682981ad24332bd9060d186f",
+        "json_sha256": "bdc12463fcf4e14fdae2c58c7a457327e12fa302d6c42f3057583e1f4d1a4927"
+      },
+      {
+        "case": "unseen",
+        "width": 390,
+        "height": 844,
+        "checks": {
+          "complete_primary_action_above_fold": true,
+          "primary_action_matches_json": true,
+          "no_horizontal_overflow_initial": true,
+          "all_record_anchors_are_reachable": true,
+          "no_horizontal_overflow_expanded": true,
+          "no_page_errors": true,
+          "no_external_requests": true
+        },
+        "passed": true,
+        "initial_record_rows_visible": 2,
+        "total_record_rows": 2,
+        "initial_best_links_visible": 1,
+        "primary_action_box": {
+          "x": 24,
+          "y": 247.375,
+          "width": 342,
+          "height": 155.71875
+        },
+        "primary_action_text": "下一步：第 3 行（db669d9，0.900000 BPB）记录最优。未找到支持的评测文件，无法判断评测口径是否变化。先人工确认实际评测入口及运行版本；分数尚未独立复评。",
+        "axis_labels": [
+          "0.9",
+          "0.925",
+          "0.95",
+          "0.975",
+          "1.0"
+        ],
+        "first_location_label": null,
+        "location_reached": null,
+        "unreachable_anchors": [],
+        "page_errors": [],
+        "external_requests": [],
+        "initial_screenshot": "unseen-390-initial.png",
+        "html_sha256": "867294ae858b19d1c5716e98b350a6e304720968682981ad24332bd9060d186f",
+        "json_sha256": "bdc12463fcf4e14fdae2c58c7a457327e12fa302d6c42f3057583e1f4d1a4927"
+      }
+    ]
+  },
+  "installation": {
+    "passed": true,
+    "runtime": {
+      "path": "/home/lzlwddl/AOS_research/AgentCheck/.venv-autoresearch-pr12-check/lib/python3.13/site-packages/agentcheck/__init__.py",
+      "version": "0.3.0a4",
+      "absent": {
+        "torch": true,
+        "numpy": true,
+        "agentdojo": true,
+        "tau2": true,
+        "litellm": true,
+        "playwright": true
+      }
+    },
+    "wheel_sha256": "4c97cb4cecc3f178ce6e6ed4a973e39c4957ac5639699f11edac1ea8977144de",
+    "core_report": "core.json",
+    "two_cli_entries_outside_source": true,
+    "old_calendar_and_reward_entrypoints": true,
+    "model_requests": 0,
+    "gpu_training": false,
+    "actual_training": false,
+    "real_user_history": 0,
+    "scope": "Offline noneditable installation and developer checks; no human usability or actual-model evidence."
+  },
+  "cases": [
+    {
+      "case": "demo",
+      "before_next_action": "从独立复评最优继续受控演示，并核查记录值与复评值不一致的评测路径。",
+      "after_next_action": "从独立复评最优继续受控演示，并核查记录值与复评值不一致的评测路径。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "demo_not_dominated_by_inapplicable_git_warnings": true,
+        "history_remains_unverified": true,
+        "measured_demo_still_reverses_ranking": true
+      },
+      "before_failed_observations": [
+        "demo_not_dominated_by_inapplicable_git_warnings"
+      ],
+      "records": 3,
+      "before_findings": {
+        "git_comparison_incomplete": 3,
+        "git_unavailable": 1,
+        "synthetic_metric_disagreement": 1
+      },
+      "after_findings": {
+        "synthetic_metric_disagreement": 1
+      }
+    },
+    {
+      "case": "indirect",
+      "before_next_action": "第 3 行（f5550ca，0.900000 BPB）记录最优。关注文件已比对，未见已识别的评测相关变化。先核对实际运行版本与评测配置；分数尚未独立复评。",
+      "after_next_action": "第 3 行（f5550ca，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 1 行有变化。改动行未直接命中评测关键词，间接影响需人工核查。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "history_remains_unverified": true,
+        "training_change_not_described_as_no_change": true
+      },
+      "before_failed_observations": [
+        "training_change_not_described_as_no_change"
+      ],
+      "records": 2,
+      "before_findings": {
+        "training_code_change": 1
+      },
+      "after_findings": {
+        "training_code_change": 1
+      }
+    },
+    {
+      "case": "nogit100",
+      "before_next_action": "第 101 行（0000064，1.201000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+      "after_next_action": "第 101 行（0000064，1.201000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "history_remains_unverified": true
+      },
+      "before_failed_observations": [],
+      "records": 100,
+      "before_findings": {
+        "git_comparison_incomplete": 100,
+        "git_unavailable": 1
+      },
+      "after_findings": {
+        "git_comparison_incomplete": 100,
+        "git_unavailable": 1
+      }
+    },
+    {
+      "case": "partial",
+      "before_next_action": "第 3 行（a1b8e99，0.900000 BPB）记录最优。Git 核查尚未完成：查询或资源预算不足，关注文件尚未比对完成。先打开该提交的评测文件，与第 2 行的未确认参照对照，确认样本范围和损失计算。",
+      "after_next_action": "第 3 行（a1b8e99，0.900000 BPB）记录最优。相对第 2 行的未确认参照，prepare.py 第 1 行有变化。另有 1 个文件变化，详见定位。Git 核查尚未完成：train.py：文件行数超出比对上限。先核对已定位的评测范围与损失计算，再补查缺口；分数尚未独立复评。",
+      "checks": {
+        "action_mentions_known_file_and_unchecked_file": true,
+        "cli_primary_action_matches_json": true,
+        "history_remains_unverified": true,
+        "known_fact_and_gap_both_retained": true
+      },
+      "before_failed_observations": [
+        "action_mentions_known_file_and_unchecked_file",
+        "known_fact_and_gap_both_retained"
+      ],
+      "records": 2,
+      "before_findings": {
+        "git_comparison_incomplete": 1,
+        "observed_protocol_change": 1
+      },
+      "after_findings": {
+        "git_comparison_incomplete": 1,
+        "observed_protocol_change": 1
+      }
+    },
+    {
+      "case": "precision",
+      "before_next_action": "第 6 行（0000005，1.000000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+      "after_next_action": "第 6 行（0000005，1.000000 BPB）记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "five_distinct_axis_labels": true,
+        "history_remains_unverified": true
+      },
+      "before_failed_observations": [
+        "five_distinct_axis_labels"
+      ],
+      "records": 5,
+      "before_findings": {
+        "git_comparison_incomplete": 5,
+        "git_unavailable": 1
+      },
+      "after_findings": {
+        "git_comparison_incomplete": 5,
+        "git_unavailable": 1
+      }
+    },
+    {
+      "case": "spans",
+      "before_next_action": "第 3 行（b369bb0，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 1 行发生变化。先确认评测样本范围和损失计算是否一致，再决定是否沿用这次分数。",
+      "after_next_action": "第 3 行（b369bb0，0.900000 BPB）记录最优。相对第 2 行的未确认参照，train.py 第 5 行有变化。先核对评测范围、损失计算及实际运行版本；分数尚未独立复评。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "first_metric_location_is_actual_fifth_line": true,
+        "history_remains_unverified": true
+      },
+      "before_failed_observations": [
+        "first_metric_location_is_actual_fifth_line"
+      ],
+      "records": 2,
+      "before_findings": {
+        "observed_protocol_change": 1
+      },
+      "after_findings": {
+        "observed_protocol_change": 1
+      }
+    },
+    {
+      "case": "ties",
+      "before_next_action": "20 条并列记录最优，均需核查。第 2 行（0000001，0.900000 BPB）并列记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+      "after_next_action": "20 条并列记录最优，均需核查。第 2 行（0000001，0.900000 BPB）并列记录最优。Git 核查尚未完成：缺少可用的 Git 提交或对象，尚未完成文件比对。先找回此行对应的提交及可用参照，核对评测文件；当前不能据分数决定继续。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "history_remains_unverified": true
+      },
+      "before_failed_observations": [],
+      "records": 20,
+      "before_findings": {
+        "git_comparison_incomplete": 20,
+        "git_unavailable": 1
+      },
+      "after_findings": {
+        "git_comparison_incomplete": 20,
+        "git_unavailable": 1
+      }
+    },
+    {
+      "case": "unseen",
+      "before_next_action": "第 3 行（db669d9，0.900000 BPB）记录最优。关注文件已比对，未见已识别的评测相关变化。先核对实际运行版本与评测配置；分数尚未独立复评。",
+      "after_next_action": "第 3 行（db669d9，0.900000 BPB）记录最优。未找到支持的评测文件，无法判断评测口径是否变化。先人工确认实际评测入口及运行版本；分数尚未独立复评。",
+      "checks": {
+        "cli_primary_action_matches_json": true,
+        "history_remains_unverified": true,
+        "zero_coverage_action_does_not_claim_no_change": true,
+        "zero_supported_file_coverage_explicit": true
+      },
+      "before_failed_observations": [
+        "zero_coverage_action_does_not_claim_no_change",
+        "zero_supported_file_coverage_explicit"
+      ],
+      "records": 2,
+      "before_findings": {},
+      "after_findings": {
+        "supported_files_not_found": 2
+      }
+    }
+  ],
+  "old_seals": [
+    {
+      "path": "artifacts/autoresearch_pr11_20261227",
+      "manifest_sha256": "364e4155bc2b6242cd855ee073eae873cec17bb2b7aa990e90fac4219282ad2e",
+      "files": 1110,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr1_20261227/release",
+      "manifest_sha256": "68197cc85009925b8937b5223d07817e101e1f94af957b47cec6248a514ba78e",
+      "files": 105,
+      "errors": []
+    },
+    {
+      "path": "artifacts/reward_regression_m1_20261226/release",
+      "manifest_sha256": "6dcd095448cd3b518823b2ccc68f394a5f568a324c5e0c96a4dec634dfa0bbd6",
+      "files": 480,
+      "errors": []
+    }
+  ],
+  "source_snapshot_files": 27,
+  "real_histories": 0,
+  "human_participants": 0,
+  "model_requests": 0,
+  "training_runs": 0,
+  "not_run": [
+    "native benchmark group",
+    "remote CI",
+    "real user trial",
+    "real model evaluation",
+    "PR2/PR3 capture"
+  ],
+  "limits": [
+    "Fixed supported paths only; no transitive dependency analysis.",
+    "Resolved commits and differences do not bind actual execution, artifacts or approved evaluation protocol.",
+    "All imported histories remain unverified with null recommendation.",
+    "Synthetic and browser controls are not human or model behavior evidence."
+  ],
+  "artifact_root": "artifacts/autoresearch_pr12_20261227",
+  "artifact_seal": {
+    "manifest_sha256": "502176288152098c70a664def622bd98f74a184adba71a4098b705266fe7f02d",
+    "files": 806,
+    "errors": []
+  }
+}
