@@ -2,7 +2,7 @@
 
 ## v0.3.0a2 — AutoResearch offline PR1 — 2026-12-27
 
-Local only, no publication. Add lazy `autoresearch demo` and `autoresearch report`, bounded untrusted TSV parsing, isolated read-only Git evidence, null verification for real/imported directories and an actually computed synthetic BPB ranking reversal. Preserve calendar/reward semantics and sealed M1.
+Completed locally; the user subsequently explicitly authorized this completed version's GitHub publication on2026-12-27. Frozen evidence retains its original local status; publication adds no new experiment. Add lazy `autoresearch demo` and `autoresearch report`, bounded untrusted TSV parsing, isolated read-only Git evidence, null verification for real/imported directories and an actually computed synthetic BPB ranking reversal. Preserve calendar/reward semantics and sealed M1.
 
 Output matching JSON/offline HTML with finite values, source labels, gaps, finding priority and safe new destinations. Include same-weight intervention and four controls. Source/installed core374each pass (overlap), both installed CLI entries run outside repo, Chromium4rendering checks pass. Real history/user value, actual training/model verification, PR2capture and calendarM2 remain unperformed.
 

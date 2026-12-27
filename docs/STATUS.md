@@ -2,6 +2,8 @@
 
 ## 2026-12-27 — v0.3.0a2 AutoResearch PR1 current handoff
 
+本地交付后，用户于2026-12-27单独明确授权推送本次完成版本至GitHub。授权范围为origin/main的正常快进及feat/autoresearch-pr1分支，包含必要a5/M1祖先；不授权新实验、未来自动推送或版本标签。下述未推送文字是原本地交付状态，封存摘要保留当时状态，不为发布重写数据。
+
 [短交付报告](AUTORESEARCH_PR1_REPORT.zh-CN.md)为当前入口。干净5e838af上新建feat/autoresearch-pr1，运行时代码560414a；本地提交，未推送。两入口autoresearch demo/report已交付，历史读取只读且永不自填复评/推荐；demo实际计算同权重独立CE与干预，从记录最优C改为B，主覆盖3/3，四控制分开。
 
 源/安装核心各374通过、0跳过（重叠），新AutoResearch54含其中；仓库外两个入口通过，无torch/numpy/Benchmark/推理依赖。Chromium桌面/手机4工程检查通过。纯TSV6行样例覆盖0/3、推荐为空；临时Git及CLI控制测试通过。真实脱敏历史0、真人试用0；未验证一分钟选择或产品价值。正式输出ignored artifacts/autoresearch_pr1_20261227/release，Git仅留源码、测试、样例、文档与紧凑摘要。
