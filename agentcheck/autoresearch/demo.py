@@ -11,7 +11,9 @@ import math
 from pathlib import Path
 
 from ..io import write_json
-from .analysis import NOT_RUN_EVIDENCE, _prioritize_findings, _redacted, _summarize, analyze_history
+from .analysis import _prioritize_findings, _redacted, _summarize, analyze_history
+
+from .common import add_gap, clear_gaps
 
 
 SEQUENCE = (1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 0)
@@ -88,7 +90,7 @@ def _load_json(path):
 
 
 def _scenario(root, relative, specs, *, missing_labels=()):
-    from .history import load_history
+    from .history import load_table
     directory = root / relative
     directory.mkdir(parents=True, exist_ok=False)
     samples = directory / 'samples.json'
@@ -125,7 +127,7 @@ def _scenario(root, relative, specs, *, missing_labels=()):
     (directory / 'results.tsv').write_text(''.join(rows), encoding='utf8')
     write_json(directory / 'recorded_evaluation.json', recorded)
     write_json(directory / 'measurements.json', measured)
-    result = analyze_history(load_history(directory))
+    result = analyze_history(load_table(directory))
     inherited_ids = {item['id']: 'demo-history-' + relative + '-' + item['id']
                      for item in result['evidence']}
     for item in result['evidence']:
@@ -160,7 +162,8 @@ def _scenario(root, relative, specs, *, missing_labels=()):
     for row in result['records']:
         measure = measured.get(row['commit'])
         if measure is None:
-            row['missing_evidence'].append('Controlled demonstration: saved weights are absent; no reference estimate was substituted.')
+            add_gap(row, 'synthetic_weights_missing',
+                    'Controlled demonstration: saved weights are absent; no reference estimate was substituted.')
             continue
         weight_ref = 'demo-weights-' + relative + '-' + row['run_id']
         result['evidence'].append({'id': weight_ref, 'kind': 'synthetic_weights',
@@ -172,9 +175,7 @@ def _scenario(root, relative, specs, *, missing_labels=()):
                 'same_weights': measure['same_weights'], 'same_samples': measure['same_samples'],
                 'weights_sha256': measure['weights_sha256'], 'samples_sha256': measure['samples_sha256']})
         row['evidence_refs'].extend([sample_ref, measurement_ref, weight_ref])
-        unverified_notes = (NOT_RUN_EVIDENCE,
-            'No trusted checkpoint/reevaluation entry point; independent verification not run.')
-        row['missing_evidence'] = [item for item in row['missing_evidence'] if item not in unverified_notes]
+        clear_gaps(row, {'independent_verification_not_run', 'unbound_reevaluation'})
         if abs(measure['extra_advantage']) > 1e-9:
             result['findings'].append({'code': 'synthetic_metric_disagreement', 'severity': 'warning',
                 'title': '记录值与独立复评不一致',

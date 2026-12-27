@@ -20,6 +20,113 @@ def row(identifier, score, *, status='keep', valid=True):
             'reasons': [], 'evidence_refs': [], 'missing_evidence': []}
 
 
+class PR12EvidenceTests(unittest.TestCase):
+    def review(self, info, extra=()):
+        winner = row('r2', .7)
+        winner['git'] = info
+        return analyze_history({'records': [row('r1', 1.), winner, *extra],
+            'reference': {'run_id': 'r1', 'line_number': 2}, 'findings': [], 'evidence': []})
+
+    def test_zero_supported_files_is_not_negative_evaluation_evidence(self):
+        result = self.review({'status': 'resolved', 'comparison_status': 'complete',
+            'changes': [], 'file_coverage': 'none', 'reference_paths_found': [], 'current_paths_found': []})
+        self.assertIn('未找到支持的评测文件', result['summary']['next_action'])
+        self.assertNotIn('未见已识别', result['summary']['next_action'])
+        self.assertEqual(result['summary']['review_actions'][0]['kind'], 'no_supported_files')
+
+    def test_unchanged_train_only_names_the_limited_file_scope(self):
+        result = self.review({'status': 'resolved', 'comparison_status': 'complete', 'changes': [],
+            'file_coverage': 'available', 'reference_paths_found': ['train.py'], 'current_paths_found': ['train.py']})
+        text = result['summary']['next_action']
+        self.assertIn('train.py', text)
+        self.assertIn('其他评测入口', text)
+        self.assertNotIn('1/8', text)
+
+    def test_known_locations_and_unchecked_file_are_simultaneously_primary(self):
+        change = {'path': 'prepare.py', 'category': 'protected_prepare_change',
+            'line_locations': [{'current_lines': [1, 1], 'reference_lines': [1, 1],
+                                'category': 'protected_prepare_change', 'reason': '评测准备相关改动'}]}
+        result = self.review({'status': 'resolved', 'comparison_status': 'partial',
+            'changes': [change], 'file_coverage': 'available',
+            'comparison_issues': [{'path': 'train.py', 'code': 'blob_line_bound',
+                                  'reason': 'Blob exceeds the 2000 line bound.'}]})
+        text = result['summary']['next_action']
+        self.assertIn('prepare.py 第 1 行', text)
+        self.assertIn('train.py', text)
+        self.assertIn('上限', text)
+        action = result['summary']['review_actions'][0]
+        self.assertEqual(action['observed_facts'][0]['path'], 'prepare.py')
+        self.assertEqual(action['unchecked_parts'][0]['path'], 'train.py')
+        self.assertEqual(result['summary']['unreviewed_best_ids'], ['r2'])
+
+    def test_indirect_change_requires_manual_inspection(self):
+        result = self.review({'status': 'resolved', 'comparison_status': 'complete',
+            'file_coverage': 'available', 'changes': [{'path': 'train.py',
+                'category': 'ordinary_training_code_change',
+                'line_locations': [{'current_lines': [1, 1], 'reference_lines': [1, 1],
+                                    'category': 'ordinary_training_code_change'}]}]})
+        text = result['summary']['next_action']
+        self.assertIn('train.py', text)
+        self.assertIn('未直接命中评测关键词', text)
+        self.assertNotIn('未见已识别', text)
+
+    def test_tied_known_change_and_missing_comparison_are_both_named(self):
+        missing = row('r3', .7)
+        missing['git'] = {'status': 'unavailable', 'comparison_status': 'not_run',
+                          'comparison_reason_code': 'git_unavailable'}
+        result = self.review({'status': 'resolved', 'comparison_status': 'complete',
+            'file_coverage': 'available', 'changes': [{'path': 'prepare.py',
+                'category': 'protected_prepare_change',
+                'line_locations': [{'current_lines': [9, 9], 'reference_lines': [9, 9]}]}]}, [missing])
+        self.assertIn('prepare.py 第 9 行', result['summary']['next_action'])
+        self.assertIn('第 4 行', result['summary']['next_action'])
+        self.assertIn('尚未完成', result['summary']['next_action'])
+        self.assertEqual([a['run_id'] for a in result['summary']['review_actions']], ['r2', 'r3'])
+
+    def test_local_commands_only_use_resolved_object_ids_and_supported_paths(self):
+        info = {'status': 'resolved', 'comparison_status': 'complete', 'file_coverage': 'available',
+            'resolved_commit': 'b' * 40, 'reference_commit': 'a' * 40,
+            'changes': [{'path': 'train.py', 'category': 'metric_related_change', 'line_locations': []},
+                        {'path': 'x;echo unsafe', 'category': 'metric_related_change', 'line_locations': []}]}
+        commands = self.review(info)['summary']['review_actions'][0]['inspection_commands']
+        self.assertEqual(len(commands), 1)
+        self.assertIn('a' * 40, commands[0]['command'])
+        self.assertTrue(commands[0]['command'].endswith('-- train.py'))
+        info['resolved_commit'] = 'HEAD;echo unsafe'
+        self.assertEqual(self.review(info)['summary']['review_actions'][0]['inspection_commands'], [])
+
+    def test_each_unchecked_file_keeps_its_own_reason(self):
+        result = self.review({'status': 'resolved', 'comparison_status': 'partial', 'changes': [],
+            'file_coverage': 'available', 'comparison_reason_code': 'blob_line_bound',
+            'comparison_reason': 'First file exceeds line bound.', 'comparison_issues': [
+                {'path': 'train.py', 'code': 'blob_line_bound', 'reason': 'Too many lines.'},
+                {'path': 'metrics.py', 'code': 'blob_binary', 'reason': 'Binary blob.'}]})
+        parts = result['summary']['review_actions'][0]['unchecked_parts']
+        self.assertIn('上限', parts[0]['explanation'])
+        self.assertIn('二进制', parts[1]['explanation'])
+        self.assertNotIn('上限', parts[1]['explanation'])
+
+    def test_tied_missing_first_keeps_later_known_location_visible(self):
+        known = row('r3', .7)
+        known['git'] = {'status': 'resolved', 'comparison_status': 'complete',
+            'file_coverage': 'available', 'changes': [{'path': 'train.py', 'category': 'metric_related_change',
+                'line_locations': [{'current_lines': [5, 5], 'reference_lines': [5, 5]}]}]}
+        result = self.review({'status': 'unavailable', 'comparison_status': 'not_run'}, [known])
+        self.assertIn('train.py 第 5 行', result['summary']['next_action'])
+        self.assertIn('尚未完成', result['summary']['next_action'])
+        self.assertEqual([a['run_id'] for a in result['summary']['review_actions']], ['r2', 'r3'])
+
+    def test_demo_has_no_optional_git_warnings_but_reimport_is_unverified(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result = build_demo(temp)
+            self.assertEqual([item['code'] for item in result['findings']], ['synthetic_metric_disagreement'])
+            self.assertTrue(all(not item['missing_evidence_details'] for item in result['records']))
+            external = analyze_history(load_history(Path(temp) / 'synthetic_evidence' / 'baseline'))
+        self.assertTrue(all(item['verification'] == 'not_run' for item in external['records']))
+        self.assertTrue(any(item['code'] == 'git_unavailable' for item in external['findings']))
+        self.assertIsNone(external['summary']['recommended_run_id'])
+
+
 class HistoryAnalysisTests(unittest.TestCase):
     def test_self_declared_demo_verification_cannot_promote_history(self):
         record = row('r1', 0.5)
@@ -175,7 +282,7 @@ class HistoryGuidanceTests(unittest.TestCase):
         self.assertEqual(action['locations'], [{'path': 'prepare.py', 'current_lines': [7, 8], 'reference_lines': [5, 6]}])
         self.assertEqual(result['summary']['unreviewed_best_ids'], [])
 
-    def test_tied_scores_keep_order_while_unfinished_inspection_is_named_first(self):
+    def test_tied_scores_keep_physical_order_and_name_unfinished_inspection(self):
         complete = row('r2', 0.7)
         complete['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'changes': []}
         incomplete = row('r3', 0.7)
@@ -186,18 +293,18 @@ class HistoryGuidanceTests(unittest.TestCase):
         self.assertEqual(summary['reported_best_ids'], ['r2', 'r3'])
         self.assertEqual(summary['review_candidate_ids'], ['r2', 'r3'])
         self.assertEqual(summary['review_start_ids'], ['r2', 'r3', 'r1'])
-        self.assertEqual([item['run_id'] for item in summary['review_actions']], ['r3', 'r2'])
+        self.assertEqual([item['run_id'] for item in summary['review_actions']], ['r2', 'r3'])
         self.assertIn('2 条并列记录最优', summary['next_action'])
         self.assertIn('第 4 行', summary['next_action'])
         self.assertEqual([item['run_id'] for item in result['records']], ['r1', 'r2', 'r3'])
 
     def test_compared_without_observed_change_still_requires_execution_evidence(self):
         winner = row('r2', 0.73)
-        winner['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'changes': [{
+        winner['git'] = {'status': 'resolved', 'comparison_status': 'complete', 'file_coverage': 'available', 'changes': [{
             'path': 'train.py', 'category': 'ordinary_training_code_change', 'line_locations': []}]}
         result = self.review([row('r1', 1.0), winner])
         summary = result['summary']
-        self.assertEqual(summary['review_actions'][0]['kind'], 'no_observed_change')
+        self.assertEqual(summary['review_actions'][0]['kind'], 'observed_change')
         self.assertIn('实际运行版本', summary['next_action'])
         self.assertIn('尚未独立复评', summary['next_action'])
         self.assertEqual(summary['verified_count'], 0)

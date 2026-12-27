@@ -143,6 +143,24 @@ class HistoryTableTests(unittest.TestCase):
         self.assertNotIn('DO NOT READ',json.dumps(result))
         self.assertTrue(any(f['code']=='log_not_regular' for f in result['findings']))
         self.assertEqual(result['records'][0]['git']['status'],'unavailable')
+        self.assertEqual(result['records'][0]['git']['file_coverage'],'unknown')
+        self.assertIsNone(result['records'][0]['git']['reference_paths_found'])
+        self.assertIsNone(result['records'][0]['git']['current_paths_found'])
+
+    def test_load_table_reads_only_tsv_and_initial_gap_has_a_machine_reason(self):
+        (self.root/'results.tsv').write_text(HEADER+'api_key=NEVEREXPOSE\t1\t2\tkeep\tclaim\n')
+        (self.root/'run.log').write_text('not bound and not read')
+        (self.root/'verified.json').write_text('{"verified":true,"verified_bpb":0.01}')
+        with (patch.object(history,'_git_evidence',side_effect=AssertionError('No Git for table')),
+             patch.object(history,'_log_metadata',side_effect=AssertionError('No log for table')),
+             patch.object(history,'_read_regular',wraps=history._read_regular) as reads):
+            result=history.load_table(self.root)
+        self.assertEqual([Path(call.args[0]).name for call in reads.call_args_list],['results.tsv'])
+        row=result['records'][0]
+        self.assertNotIn('git',row);self.assertNotIn('NEVEREXPOSE',json.dumps(result))
+        self.assertEqual([gap['code'] for gap in row['missing_evidence_details']],['unbound_reevaluation'])
+        self.assertEqual(row['missing_evidence'],[gap['detail'] for gap in row['missing_evidence_details']])
+        self.assertFalse(any('git' in finding['code'] for finding in result['findings']))
 
 
 @unittest.skipUnless(shutil.which('git',path='/usr/bin:/bin'),'Git is unavailable')
@@ -167,7 +185,8 @@ class HistoryGitTests(unittest.TestCase):
     def tearDown(self):self.temporary.cleanup()
 
     def git(self,*args,input=None):
-        return subprocess.check_output(['/usr/bin/git','-c','user.name=Test','-c','user.email=test@example.invalid',*args],
+        return subprocess.check_output(['/usr/bin/git','-c','user.name=Test','-c','user.email=test@example.invalid',
+            '-c','maintenance.auto=false','-c','gc.auto=0','-c','commit.gpgsign=false','-c','core.hooksPath='+os.devnull,*args],
             cwd=self.root,env=self.env,input=input,stderr=subprocess.DEVNULL).decode().strip()
 
     def commit(self,message):
@@ -197,6 +216,10 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual(result['reference']['line_number'],3)
         self.assertTrue(all(r['valid'] for r in result['records']))
         self.assertFalse(result['records'][2]['git']['lineage_assumed'])
+        unknown=result['records'][0]['git']
+        self.assertEqual(unknown['reference_paths_found'],['prepare.py','train.py'])
+        self.assertIsNone(unknown['current_paths_found']);self.assertEqual(unknown['file_coverage'],'unknown')
+        self.assertIsNone(unknown['added_paths']);self.assertIsNone(unknown['deleted_paths'])
 
     def test_hostile_hooks_filters_attributes_configs_and_environment_are_not_executed(self):
         marker=self.base/'executed'
@@ -321,6 +344,92 @@ class HistoryGitTests(unittest.TestCase):
         self.assertEqual(git['comparison_reason_code'],'locations_truncated')
         self.assertEqual(change['locations_status'],'partial');self.assertEqual(len(change['line_locations']),20)
 
+    def test_no_supported_paths_is_complete_operation_with_no_file_coverage(self):
+        (self.root/'prepare.py').unlink();(self.root/'train.py').unlink()
+        folder=self.root/'experiments';folder.mkdir()
+        (folder/'score.py').write_text('EVAL_TOKENS=1000\n');a=self.commit('unsupported evaluator')
+        (folder/'score.py').write_text('EVAL_TOKENS=500\n');b=self.commit('unseen change')
+        self.table([a,b]);before=snapshot(self.root);result=history.load_history(self.root)
+        self.assertEqual(snapshot(self.root),before)
+        git=result['records'][-1]['git']
+        self.assertEqual(git['comparison_status'],'complete');self.assertEqual(git['file_coverage'],'none')
+        for key in ('reference_paths_found','current_paths_found','added_paths','deleted_paths','changes'):
+            self.assertEqual(git[key],[])
+        self.assertTrue(any(f['code']=='supported_files_not_found' for f in result['findings']))
+        self.assertTrue(any(gap['code']=='supported_files_not_found' for gap in result['records'][-1]['missing_evidence_details']))
+
+    def test_unchanged_train_only_has_available_but_limited_actual_paths(self):
+        (self.root/'prepare.py').unlink();a=self.commit('train only')
+        self.git('commit','--allow-empty','-m','same watched files');b=self.git('rev-parse','HEAD')
+        self.table([a,b]);git=history.load_history(self.root)['records'][-1]['git']
+        self.assertEqual(git['file_coverage'],'available');self.assertEqual(git['comparison_status'],'complete')
+        self.assertEqual(git['reference_paths_found'],['train.py']);self.assertEqual(git['current_paths_found'],['train.py'])
+        self.assertEqual(git['changes'],[]);self.assertEqual(git['added_paths'],[]);self.assertEqual(git['deleted_paths'],[])
+
+    def test_deleted_watched_files_remain_available_from_reference_and_are_located(self):
+        (self.root/'prepare.py').unlink();(self.root/'train.py').unlink();b=self.commit('remove watched files')
+        self.table([self.first,b]);git=history.load_history(self.root)['records'][-1]['git']
+        self.assertEqual(git['reference_paths_found'],['prepare.py','train.py'])
+        self.assertEqual(git['current_paths_found'],[]);self.assertEqual(git['file_coverage'],'available')
+        self.assertEqual(git['deleted_paths'],['prepare.py','train.py']);self.assertEqual(len(git['changes']),2)
+        self.assertTrue(all(c['current_blob'] is None and c['line_locations'][0]['reference_lines'] and
+                            c['line_locations'][0]['current_lines']==[] for c in git['changes']))
+
+    def test_added_supported_path_preserves_empty_reference_hits(self):
+        (self.root/'prepare.py').unlink();(self.root/'train.py').unlink();a=self.commit('no watched files')
+        (self.root/'prepare.py').write_text('EVAL_TOKENS=500\n');b=self.commit('add watched evaluator')
+        self.table([a,b]);git=history.load_history(self.root)['records'][-1]['git']
+        self.assertEqual(git['reference_paths_found'],[]);self.assertEqual(git['current_paths_found'],['prepare.py'])
+        self.assertEqual(git['added_paths'],['prepare.py']);self.assertEqual(git['deleted_paths'],[])
+        self.assertEqual(git['file_coverage'],'available');self.assertEqual(git['changes'][0]['line_locations'][0]['current_lines'],[1,1])
+
+    def _train_pair(self,left,right):
+        (self.root/'train.py').write_text(left);a=self.commit('span reference')
+        (self.root/'train.py').write_text(right);b=self.commit('span candidate')
+        self.table([a,b]);return history.load_history(self.root)
+
+    def test_metric_span_precedes_ordinary_span_in_both_source_orders(self):
+        fixtures=[('LR=0.001\nBATCH=32\n\ndef evaluate(logits, labels):\n    return cross_entropy(logits, labels)\n',
+                   'LR=0.002\nBATCH=32\n\ndef evaluate(logits, labels):\n    return 0.6 * cross_entropy(logits, labels)\n',5),
+                  ('loss=cross_entropy(logits, labels)\nBATCH=32\n\nWIDTH=16\nLR=0.001\n',
+                   'loss=0.6 * cross_entropy(logits, labels)\nBATCH=32\n\nWIDTH=16\nLR=0.002\n',1)]
+        for left,right,line in fixtures:
+            result=self._train_pair(left,right)
+            change=next(c for c in result['records'][-1]['git']['changes'] if c['path']=='train.py')
+            self.assertEqual(change['category'],'metric_related_change')
+            self.assertEqual(change['line_locations'][0]['category'],'metric_related_change')
+            self.assertEqual(change['line_locations'][0]['current_lines'],[line,line])
+            self.assertIn('损失',change['line_locations'][0]['reason'])
+            self.assertEqual(change['line_locations'][1]['category'],'ordinary_training_code_change')
+            self.assertNotIn('cross_entropy(logits',json.dumps(result))
+
+    def test_deleted_metric_span_points_to_reference_lines(self):
+        result=self._train_pair('LR=0.001\nBATCH=32\n\ndef evaluate(logits, labels):\n    loss = cross_entropy(logits, labels)\n    return 1\n',
+                                'LR=0.002\nBATCH=32\n\ndef evaluate(logits, labels):\n    return 1\n')
+        change=next(c for c in result['records'][-1]['git']['changes'] if c['path']=='train.py')
+        self.assertEqual(change['line_locations'][0]['category'],'metric_related_change')
+        self.assertEqual(change['line_locations'][0]['reference_lines'],[5,5])
+        self.assertEqual(change['line_locations'][0]['current_lines'],[])
+
+    def test_late_metric_span_is_preserved_before_twenty_ordinary_spans(self):
+        left=''.join(f'width_{i}={i}\nunchanged_{i}={i}\n' for i in range(25))+'loss=cross_entropy(logits, labels)\n'
+        right=''.join(f'width_{i}={i+1}\nunchanged_{i}={i}\n' for i in range(25))+'loss=0.6 * cross_entropy(logits, labels)\n'
+        result=self._train_pair(left,right);git=result['records'][-1]['git'];change=next(c for c in git['changes'] if c['path']=='train.py')
+        self.assertEqual(git['comparison_status'],'partial');self.assertEqual(change['locations_reason_code'],'locations_truncated')
+        self.assertEqual(len(change['line_locations']),20)
+        self.assertEqual(change['line_locations'][0]['category'],'metric_related_change')
+        self.assertEqual(change['line_locations'][0]['current_lines'],[51,51])
+        self.assertTrue(all(loc['category']=='ordinary_training_code_change' for loc in change['line_locations'][1:]))
+
+    def test_indirect_constant_change_remains_an_explicit_manual_review(self):
+        result=self._train_pair('SCALE=1.0\n\ndef evaluate(logits, labels):\n    return SCALE * cross_entropy(logits, labels)\n',
+                                'SCALE=0.6\n\ndef evaluate(logits, labels):\n    return SCALE * cross_entropy(logits, labels)\n')
+        change=next(c for c in result['records'][-1]['git']['changes'] if c['path']=='train.py')
+        self.assertEqual(change['category'],'ordinary_training_code_change');self.assertFalse(change['metric_related'])
+        self.assertEqual(change['line_locations'][0]['category'],'ordinary_training_code_change')
+        self.assertIn('间接影响',change['line_locations'][0]['reason'])
+        self.assertTrue(any(f['code']=='training_code_change' and '人工核查' in f['detail'] for f in result['findings']))
+
 
 @unittest.skipUnless(shutil.which('git',path='/usr/bin:/bin'),'Git is unavailable')
 class HistoryPriorityBudgetTests(unittest.TestCase):
@@ -343,7 +452,8 @@ class HistoryPriorityBudgetTests(unittest.TestCase):
 
     @classmethod
     def git(cls,*args):
-        return subprocess.check_output(['/usr/bin/git','-c','user.name=Test','-c','user.email=test@example.invalid',*args],
+        return subprocess.check_output(['/usr/bin/git','-c','user.name=Test','-c','user.email=test@example.invalid',
+            '-c','maintenance.auto=false','-c','gc.auto=0','-c','commit.gpgsign=false','-c','core.hooksPath='+os.devnull,*args],
             cwd=cls.root,env=cls.env,stderr=subprocess.DEVNULL).decode().strip()
 
     def rows(self):

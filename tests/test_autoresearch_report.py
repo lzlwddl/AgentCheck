@@ -1,8 +1,10 @@
 """Offline rendering checks; these fixtures are not experimental observations."""
 from copy import deepcopy
 from html.parser import HTMLParser
+from html import unescape
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -34,10 +36,17 @@ def sample(kind='synthetic_demo'):
 
 class Parsed(HTMLParser):
     def __init__(self,text):
-        super().__init__();self.tags=[];self.ids={};self.feed(text)
+        super().__init__();self.tags=[];self.ids={};self.nodes=[];self.stack=[];self.feed(text)
     def handle_starttag(self,tag,attrs):
         attrs=dict(attrs);self.tags.append((tag,attrs))
+        self.nodes.append((tag,attrs,list(self.stack)))
         if 'id' in attrs:self.ids[attrs['id']]=tag
+        if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'):
+            self.stack.append((tag,attrs))
+    def handle_endtag(self,tag):
+        for index in range(len(self.stack)-1,-1,-1):
+            if self.stack[index][0]==tag:
+                del self.stack[index:];break
 
 
 class AutoResearchReportTests(unittest.TestCase):
@@ -77,7 +86,7 @@ class AutoResearchReportTests(unittest.TestCase):
         self.assertNotIn('data-series="verified"',chart)
         self.assertNotIn('class="verified"',chart)
         best=text.split('id="verified-best">',1)[1].split('</div>',1)[0]
-        self.assertIn('N/A',best)
+        self.assertIn('尚未独立复评',best)
 
     def test_unknown_verification_breaks_path_no_interpolation(self):
         analysis=sample();analysis['records'][1]['verified_bpb']=None
@@ -222,11 +231,11 @@ class AutoResearchReportTests(unittest.TestCase):
         for key in ('review-actions','review-action-0','action-location-0-0','review-action-1'):
             self.assertIn(key,parsed.ids)
         self.assertEqual(parsed.ids['action-location-0-0'],'div')
-        for anchor in ('#record-2','#record-0','#evidence-0','#action-location-0-0'):
+        for anchor in ('#record-2','#record-0','#evidence-content-0','#action-location-0-0'):
             self.assertTrue(any(attrs.get('href')==anchor for tag,attrs in parsed.tags if tag=='a'))
         next_step=text.split('id="next-action">',1)[1].split('</p>',1)[0]
         self.assertIn(action['text'],next_step)
-        self.assertIn('prepare.py',text);self.assertIn('参照行：[1, 1]',text)
+        self.assertIn('prepare.py',text);self.assertIn('候选第 1–2 行 ↔ 参照第 1 行',text)
         self.assertIn('展开 2 项核查动作',text)
         for tag,attrs in parsed.tags:
             if tag=='a' and attrs.get('href','').startswith('#'):
@@ -260,6 +269,67 @@ class AutoResearchReportTests(unittest.TestCase):
         self.assertIn('href="#record-2"',reference)
         self.assertIn('参照身份不赋予候选资格或继续训练建议',reference)
         self.assertNotIn('不是候选或训练起点',reference)
+
+    def test_precision_chart_has_five_distinct_ticks_and_neighbor_delta(self):
+        analysis=sample('history_review');base=analysis['records'][0]
+        analysis['records']=[dict(base,run_id=f'p-{i}',line_number=i+2,reported_bpb=value)
+            for i,value in enumerate((1.000040,1.000030,1.000020,1.000010,1.000000))]
+        _,text=self.render(analysis)
+        labels=re.findall(r'<text class="axis-label"[^>]*>([^<]+)</text>',text)
+        self.assertEqual(len(labels),5);self.assertEqual(len(set(labels)),5)
+        self.assertEqual(min(map(float,labels)),1);self.assertEqual(max(map(float,labels)),1.00004)
+        self.assertIn('ΔBPB -1e-05',text)
+
+    def test_twenty_ties_show_two_representatives_and_every_record_remains_reachable(self):
+        analysis=sample('history_review');base=analysis['records'][0]
+        analysis['records']=[dict(base,run_id=f'tie-{i}',line_number=i+2,reported_bpb=.9) for i in range(20)]
+        ids=[row['run_id'] for row in analysis['records']]
+        next_step='20 条并列记录最优；prepare.py 已有变化，train.py 尚未检查，请先核对评测范围。'
+        analysis['summary'].update(reported_best_ids=ids,review_candidate_ids=ids,review_start_ids=ids,
+                                  next_action=next_step,valid_keep_count=20)
+        result,text=self.render(analysis);parsed=Parsed(text)
+        self.assertEqual(json.loads(Path(result['json']).read_text()),analysis)
+        best_nodes=[(tag,attrs,ancestors) for tag,attrs,ancestors in parsed.nodes if tag=='a' and
+                    any(a.get('id')=='reported-best' for _,a in ancestors)]
+        visible=[attrs for _,attrs,ancestors in best_nodes if not any(t=='details' and 'open' not in a for t,a in ancestors)]
+        self.assertEqual(len(visible),2);self.assertEqual(len(best_nodes),20)
+        self.assertIn('其余 18 条记录',text)
+        for i in range(20):self.assertIn(f'record-{i}',parsed.ids)
+        self.assertIn('other-records',parsed.ids)
+        self.assertLess(text.index('id="next-action"'),text.index('id="reported-best"'))
+        self.assertIn(next_step,text.split('id="next-action">',1)[1].split('</p>',1)[0])
+
+    def test_hundred_same_git_gaps_are_grouped_without_changing_json(self):
+        history=sample('history_review');base=history['records'][0]
+        history['records']=[dict(base,run_id=f'no-git-{i}',line_number=i+2,reported_bpb=1.3-i/1000,
+            git={'status':'unavailable','comparison_status':'not_run','comparison_reason_code':'git_unavailable'}) for i in range(100)]
+        history['findings']=[{'code':'git_comparison_incomplete','severity':'warning','title':'本行未比对',
+            'detail':'缺少 Git 对象','record_ids':[row['run_id']],'evidence_refs':[]} for row in history['records']]
+        analysis=analyze_history(history);result,text=self.render(analysis);parsed=Parsed(text)
+        self.assertEqual(json.loads(Path(result['json']).read_text()),analysis)
+        self.assertEqual(len(analysis['findings']),100);self.assertIn('100 条记录缺少 Git 比对',text)
+        visible_rows=[attrs for tag,attrs,ancestors in parsed.nodes if tag=='tr' and attrs.get('id','').startswith('record-')
+            and not any(t=='details' and 'open' not in a for t,a in ancestors)]
+        self.assertLessEqual(len(visible_rows),10)
+        self.assertEqual(sum(tag=='tr' and attrs.get('id','').startswith('record-') for tag,attrs in parsed.tags),100)
+
+    def test_natural_location_reason_and_inspection_command_are_text_only(self):
+        analysis=sample('history_review')
+        command='git --no-pager diff '+ 'a'*40+' '+ 'b'*40+" -- 'train.py'"
+        action={'run_id':'run-2','reference_id':'run-0','text':'请先检查损失计算。','evidence_refs':['evidence-1'],
+            'locations':[{'path':'train.py','current_lines':[5,5],'reference_lines':[5,5],
+                          'category':'evaluation_related_change','reason':'损失计算相关改动'}],
+            'observed_facts':[{'path':'train.py','category':'evaluation_related_change'}],
+            'unchecked_parts':[{'path':'prepare.py','code':'line_bound','reason':'超过比对上限'}],
+            'inspection_commands':[{'path':'train.py','label':'核对改动','command':command}]}
+        analysis['summary']['review_actions']=[action]
+        _,text=self.render(analysis);parsed=Parsed(text)
+        self.assertIn('候选第 5 行 ↔ 参照第 5 行',text);self.assertIn('损失计算相关改动',text)
+        self.assertIn('未检查部分',text);self.assertIn('已观察事实',text)
+        self.assertEqual(unescape(re.search(r'<code>(.*?)</code>',text).group(1)),command)
+        self.assertFalse(any(tag in ('script','button','form') for tag,_ in parsed.tags))
+        location=next(ancestors for tag,attrs,ancestors in parsed.nodes if attrs.get('id')=='action-location-0-0')
+        self.assertTrue(any(tag=='details' for tag,_ in location))
 
 
 if __name__=='__main__':unittest.main()

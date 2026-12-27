@@ -126,7 +126,8 @@ print(json.dumps([m for m in sys.modules if m.startswith('agentcheck.autoresearc
             'GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':os.devnull,
             'GIT_CONFIG_SYSTEM':os.devnull,'GIT_OPTIONAL_LOCKS':'0'}
         def git(*args):
-            result=subprocess.run(['git','-c','user.name=Fixture','-c','user.email=fixture@example.invalid',*args],
+            result=subprocess.run(['git','-c','user.name=Fixture','-c','user.email=fixture@example.invalid',
+                '-c','maintenance.auto=false','-c','gc.auto=0',*args],
                 cwd=self.source,env=environment,capture_output=True,text=True,check=True)
             return result.stdout.strip()
         git('init','-q')

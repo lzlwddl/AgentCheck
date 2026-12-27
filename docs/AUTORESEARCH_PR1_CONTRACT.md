@@ -1,6 +1,10 @@
 # AutoResearch PR1 implementation contract
 
-PR1.1 follow-up (v0.3.0a3): the user's review authorizes local fixes01–05,
+PR1.2 follow-up (v0.3.0a4): the PR11 review and cases authorize local P1-A/B/C
+fixes, bounded presentation changes and minimal module extraction. Keep source
+inputs and sealed PR1/PR1.1/M1 evidence immutable. No new push is authorized.
+
+Historical PR1.1 follow-up (v0.3.0a3): the user's review authorizes local fixes01–05,
 same-input developer reproductions, source/noneditable checks and browser checks.
 It does not authorize models, training, capture/PR2/PR3, external recruitment or
 publication. Historical PR1/M1 seals remain unchanged.
@@ -21,6 +25,7 @@ readable tables return a review with findings. No source-code execution/imports.
 Each record: run_id (logical row ID, not proven physical execution), line_number,
 commit, status, description, reported_bpb (finite float or null), memory_gb,
 valid (table/numeric/status validity), reasons, evidence_refs, missing_evidence,
+missing_evidence_details (list of {code,detail}, with compatible readable messages),
 and optional git. Stable IDs derive from input digest/physical line; duplicates
 remain distinct. Normal zero BPB is suspect and excluded; crash zero is a
 placeholder. Missing Git/objects does not hide an otherwise valid score claim.
@@ -34,7 +39,9 @@ Record-best/priority-to-review are allowed, recommendation-to-continue is not.
 
 `demo.build_demo(out)` performs recorded NLL and independent logits CE with the
 specified tiny model, writes its own synthetic evidence into the new output,
-feeds actual TSV through history.load_history and the same shared analysis.
+feeds actual TSV through history.load_table and the same shared analysis.
+load_table reads only the TSV; demo explicitly skips optional Git/log enrichment.
+Measurements discharge named evidence-gap codes, never fixed displayed strings.
 It returns an analysis dict with source_kind=synthetic_demo. Only internal demo
 computation may supply verification measurements; never import them from a user
 directory. Missing weights produce null, not a synthetic estimate. Include four
@@ -50,8 +57,9 @@ record_ids,evidence_refs. Conclusions come from computed facts, not candidate na
 
 `report.write_report(out, analysis)` writes report.json and standalone report.html
 from this same result; no ranking logic in rendering. Above fold: source label,
-one conclusion, recorded best, best among independently reevaluated candidates,
-coverage and next step. Chart follows physical row order with shared BPB axis,
+one conclusion and complete next step, then recorded best and coverage. History
+uses one unverified sentence instead of two empty recommendation cards; synthetic
+demo also shows the best among actually independently reevaluated candidates. Chart follows physical row order with shared BPB axis,
 lower-is-better, gaps at null and no fictitious verification curve. Native details
 show top1–3findings and expandable others, row/commit/evidence anchors. Escape all
 untrusted text, do not expose credentials/log contents or load external assets.
@@ -74,7 +82,7 @@ row is only an unconfirmed reference, never user-approved initial protocol.
 
 ## PR1.1 ranking, comparison and presentation
 
-`analysis.is_candidate(record)` is the shared positive finite, valid keep rule
+`common.is_candidate(record)` (also re-exported by analysis) is the shared positive finite, valid keep rule
 for ranking, Git review priority and the main chart. `chart_role` returns
 candidate/discard/excluded; discard observations use disconnected gray hollow
 points, and excluded or missing physical rows break main-line segments. No
@@ -95,7 +103,46 @@ bounded locations are partial. Exhaustion cannot invalidate earlier completed
 evidence. None of these fields verifies execution, scoring or approved protocol.
 
 Analysis provides `summary.review_actions` with concrete row/reference/evidence
-locations and `next_action`. Incomplete best rows are named before completed
-ones; observed changes and no observed changes have different actions. No valid
+locations and `next_action`. PR1.2 keeps actions in physical winner order; known
+changes and missing evidence coexist and do not imply an ordering of risk. No valid
 candidate stays empty. Renderer displays this result without new conclusions.
 `recommended_run_id` remains null for every imported history.
+
+## PR1.2 file hits, spans, gaps and presentation
+
+`git.reference_paths_found` and `current_paths_found` are supported-path
+lists in fixed observation order when each tree is known, null when it could not be read. `added_paths` and
+`deleted_paths` are lists only when both trees are known. `file_coverage` is
+available (at least one side hit), none (both known and empty), or unknown (a tree
+not read). It is not an evaluation-coverage ratio. The eight fixed paths include
+alternative locations. `comparison_status=complete` can coexist with no file hits;
+the analysis then states that evaluation changes cannot be determined.
+
+Changes preserve blob hashes and deletion facts even when lines cannot be read.
+Each `line_locations` span adds category and reason alongside reference_lines and
+current_lines. Direct metric/prepare/path clues precede ordinary training changes;
+the existing 20-span bound retains related spans first and marks truncation. The
+report does not include private source text. A changed constant without a direct
+keyword match is an observed change requiring manual inspection; no static
+transitive dependency analysis or no-change conclusion is implied.
+
+Each `summary.review_actions` entry adds `observed_facts` ({path,category,locations}),
+`unchecked_parts` ({path,code,reason,explanation}), and `inspection_commands`
+({path,label,command}). The primary next_action names both a known location and a
+specific incomplete file when present; tied candidates retain both kinds of fact.
+Inspection commands are copyable text only, assembled from full resolved object
+IDs and fixed supported paths. Raw TSV refs or arbitrary file paths never enter
+commands. HTML and CLI show the same decision text as JSON.
+
+Native HTML details collapse additional tied representatives (at most two visible),
+ordinary rows outside the winner neighborhood, and repeated findings aggregated
+by cause. All physical records and individual findings remain in JSON and reachable
+through HTML anchors; aggregation is presentation only. Adaptive axis precision
+must distinguish narrow score ranges. Render helpers do not rerank candidates.
+
+Dependency direction: common/bounded_io have no business imports; git_evidence
+uses those shared modules, history loads tables then enriches evidence, analysis
+uses shared values, and demo may add only internally computed measurements.
+History limit constants remain accepted and pass explicitly into the Git reader;
+no production resource bound was raised. Only self-created Git test fixtures
+disable automatic maintenance; source-repository readonly assertions remain strict.
