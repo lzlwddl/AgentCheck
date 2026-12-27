@@ -2,7 +2,7 @@
 
 ## v0.3.0a3 — AutoResearch PR1.1 review fixes — 2026-12-27
 
-Local only. Apply the supplied ranking regression patch after reproducing six failures. Keep score winners separate from the unconfirmed Git reference; prioritize best/keep comparisons under the existing bounds and retain partial evidence. Distinguish resolved commits from complete file inspection; share candidate qualification with charts, show concrete row/file actions, and align README/help around demo then report.
+Completed locally; the user subsequently explicitly authorized this snapshot's GitHub publication on2026-12-27. Apply the supplied ranking regression patch after reproducing six failures. Keep score winners separate from the unconfirmed Git reference; prioritize best/keep comparisons under the existing bounds and retain partial evidence. Distinguish resolved commits from complete file inspection; share candidate qualification with charts, show concrete row/file actions, and align README/help around demo then report.
 
 Source and fresh noneditable core399each pass (overlapping), AutoResearch79subset. Same controlled histories preserve source contents/mtime/status, rank independently of Git, and locate the same best-commit change after reordering. New22desktop/mobile checks pass; old outputs and seals retained. No real histories, user trials, training, model calls or automatic publication.
 
