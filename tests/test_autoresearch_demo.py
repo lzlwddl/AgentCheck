@@ -57,6 +57,24 @@ class HistoryAnalysisTests(unittest.TestCase):
         self.assertEqual(result['summary']['review_start_ids'], ['r2', 'r1'])
         self.assertIsNone(result['summary']['recommended_run_id'])
         self.assertEqual(result['reference']['kind'], 'first_resolvable_unconfirmed')
+        self.assertEqual(result['summary']['reported_best_ids'], ['r2'])
+
+    def test_git_reference_never_changes_reported_winners(self):
+        for status, score in [('crash', 0.0), ('discard', 0.5)]:
+            for has_keeps in (False, True):
+                with self.subTest(status=status, has_keeps=has_keeps):
+                    records = [row('r1', score, status=status)]
+                    if has_keeps:
+                        records.extend([row('r2', 0.7), row('r3', 0.7)])
+                    history = {'records': records, 'evidence': [], 'findings': []}
+                    expected = ['r2', 'r3'] if has_keeps else []
+                    self.assertEqual(analyze_history(history)['summary']['reported_best_ids'], expected)
+                    history['reference'] = {'run_id': 'r1', 'kind': 'first_resolvable_unconfirmed',
+                                            'user_confirmed': False}
+                    summary = analyze_history(history)['summary']
+                    self.assertEqual(summary['reported_best_ids'], expected)
+                    self.assertEqual(summary['review_start_ids'], expected + ['r1'])
+                    self.assertIsNone(summary['recommended_run_id'])
 
     def test_no_denominator_and_nonfinite_numbers_serialize_as_null(self):
         result = analyze_history({'records': [row('r1', float('nan')), row('r2', float('inf'))],

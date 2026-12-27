@@ -152,6 +152,9 @@ print(json.dumps([m for m in sys.modules if m.startswith('agentcheck.autoresearc
         report=json.loads((out/'report.json').read_text())
         self.assertEqual(report['reference']['kind'],'first_resolvable_unconfirmed')
         self.assertFalse(report['reference']['user_confirmed'])
+        baseline, winner, _ = [r['run_id'] for r in report['records']]
+        self.assertEqual(report['summary']['reported_best_ids'], [winner])
+        self.assertEqual(report['summary']['review_start_ids'], [winner, baseline])
         self.assertTrue(any(f['code']=='observed_protocol_change' for f in report['findings']))
         self.assertTrue(all(r['valid'] and r['verified_bpb'] is None for r in report['records']))
         self.assertIsNone(report['summary']['recommended_run_id'])

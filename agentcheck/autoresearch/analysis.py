@@ -69,7 +69,7 @@ def _summarize(records, *, measured=False):
     return {'valid_keep_count': len(candidates), 'verified_count': len(verified),
             'reported_best_ids': reported, 'verified_best_ids': verified_ids,
             'recommended_run_id': recommendation if measured else None,
-            'review_start_ids': reported, 'next_action': next_action, 'conclusion': conclusion,
+            'review_start_ids': reported.copy(), 'next_action': next_action, 'conclusion': conclusion,
             'coverage': {'numerator': len(verified), 'denominator': len(candidates),
                          'rate': len(verified) / len(candidates) if candidates else None}}
 
