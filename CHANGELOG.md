@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0a7 — Workflow-first README and clearer review labels — 2026-12-28
+
+Lead with the researcher's morning review: inspect an existing experiment history, locate a concrete evaluation-budget change and copy a focused task to a Coding Agent. Keep Reward Hacking as the motivation; move synthetic ranking reversal, legacy quickstarts, source navigation and historical delivery records into dedicated documentation. Add a reproducible walkthrough using actual CLI output and browser operations over explicitly constructed records.
+
+Clarify green, attention and unknown labels across the overview and timeline. Missing evidence can be an unread configuration even when records exist. Keep machine-readable states, ranking, comparison and verification semantics unchanged. Source and fresh noneditable core493each pass0skip; see docs/README_WORKFLOW_NOTES.zh-CN.md for media provenance and validation. No real model, training, independent training reevaluation, publication or deployment.
+
 ## v0.3.0a6 — AutoResearch PR1.4 comparable experiment history — 2026-12-27
 
 Completed locally from1860130; runtime970b953. Warn prominently when an incomplete final record could change the ranking, target that claim in Copy to Agent, and prevent self-comparisons from establishing unchanged conditions. Compare against the previous best by default; add initial and explicit-pair views with visible candidate/reference bindings, claimed score changes and bounded ambiguity handling.

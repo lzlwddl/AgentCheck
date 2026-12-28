@@ -1,6 +1,12 @@
-# Status — 2026-12-27
+# Status — 2026-12-28
 
-## 2026-12-27 — PR1.4 / v0.3.0a6 current handoff
+## 2026-12-28 — 用户工作流展示 / v0.3.0a7 current handoff
+
+[调整说明](README_WORKFLOW_NOTES.zh-CN.md) · [用户指南](AUTORESEARCH_GUIDE.zh-CN.md) · [操作样例](walkthrough/README.md) · [验证记录](evidence/readme_workflow_20261228.json)。基线f30d5f8，运行时73fea4f；本地工作，未推送或部署。首页围绕已有项目审查、具体预算变化与Copy to Agent，版本协议及旧工具示例进入独立文档。100次/15%为场景示意，操作素材使用8条可复现的构造历史；不声称发生过这些真实训练。
+
+三种状态文案明确检查范围、可比性改动与必要证据缺口；状态键、判定和真实复评边界不变。源码/全新非editable安装core各493通过、0跳过，互相重叠。浏览器录制和复制/下载的最终记录见上方验证入口。既有六份封存及旧样例保持不变；无模型、训练、真人试用或获准真实历史。本轮聚焦可理解的首次体验，不据README/GIF声称用户收益已获验证。
+
+## 2026-12-27 — PR1.4 / v0.3.0a6 historical handoff
 
 [交付报告](AUTORESEARCH_PR14_REPORT.zh-CN.md) · [紧凑证据](evidence/autoresearch_pr14_20261227.json) · [五视角离线样例](preview-pr14/index.html)。基线1860130，运行时970b953，本地完成，未推送或部署。末行未写完且可能刷新最佳时，首屏提示排名不完整，任务优先核查该声明；不再通过自比给出绿色。默认比较此前最佳，另支持初始和指定两条记录，明确记录序号、声明值及歧义。
 

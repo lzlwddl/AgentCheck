@@ -1,6 +1,6 @@
 # 参与 AgentCheck 开发
 
-先运行 `python -m agentcheck autoresearch demo`，再用 `autoresearch report` 阅读自己的获准历史或[仓库样例](examples/autoresearch/README.md)。当前用户产品是 AutoResearch 实验历史审查预览版；Reward Regression 保留行为研究流程，Calendar 提供兼容的核对接口。[架构说明](docs/ARCHITECTURE.md)列出三条路径及证据边界。
+先按[使用指南](docs/AUTORESEARCH_GUIDE.zh-CN.md)用 `autoresearch report` 审查自己的获准历史，或打开[离线操作样例](docs/walkthrough/report.html)。`autoresearch demo` 另提供CPU合成复算，不代表普通历史的验证能力。Reward Regression 保留行为研究流程，Calendar 提供兼容的核对接口。[架构说明](docs/ARCHITECTURE.md)列出三条路径及证据边界，[文档目录](docs/README.md)集中收录研究与版本记录。
 
 ## 准备环境
 

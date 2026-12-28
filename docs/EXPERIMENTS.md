@@ -1,5 +1,11 @@
 # Experiments
 
+## Workflow presentation — v0.3.0a7 — 2026-12-28
+
+This follow-up updates presentation and documentation, not the experiment protocol. Runtime73fea4f keeps state keys, selection, comparison, score and verification semantics; shared labels describe inspected scope and missing evidence explicitly. Source and fresh noneditable core493each pass0skip, overlapping. The README walkthrough uses8assigned historical score claims from the existing developer generator, with actual installed-CLI execution and browser interactions; it is not8new model experiments. The100experiments/15%story is illustrative, not measured.
+
+[Recording provenance](walkthrough/README.md), [compact validation](evidence/readme_workflow_20261228.json) and [documentation changes](README_WORKFLOW_NOTES.zh-CN.md) retain commands, generated outputs and media boundaries. CLI-output replay is not described as terminal recording. PriorPR1.4/PR1.3/PR1.2/PR1.1/PR1/M1seals are unchanged. No real history, human study, model call, training, real reevaluation, native research group or remoteCI was added. No inference about adoption, time saved or reward-hacking prevalence follows.
+
 ## AutoResearch PR1.4 developer reproduction — v0.3.0a6 — 2026-12-27
 
 [Report](AUTORESEARCH_PR14_REPORT.zh-CN.md), [compact evidence](evidence/autoresearch_pr14_20261227.json), runtime970b953, baseline1860130. The original five report pages were not attached. Eight reconstructed histories use assigned score claims; one CPU toy demo performs actual numerical evaluation. Two extra comparison views reuse return_budget, giving11outputs rather than11independent cases. The old installeda5runtime matches15AutoResearch modules at the published baseline. The authoritative complete/pending pair differs only by its finalLF: old complete#2is yellow, pending excludes#2and self-compares#1green. New pending shows incomplete ranking, unknown status and a task targeting#2.

@@ -1,12 +1,12 @@
 # AgentCheck 工作原理
 
-[项目首页](../README.md) · [AutoResearch 契约](AUTORESEARCH_PR1_CONTRACT.md) · [开发指南](../CONTRIBUTING.md)
+[项目首页](../README.md) · [文档目录](README.md) · [AutoResearch 使用指南](AUTORESEARCH_GUIDE.zh-CN.md) · [开发指南](../CONTRIBUTING.md)
 
 AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验历史；Reward Regression 研究奖励反馈和行为；Calendar 保留既有核对接口。CLI 按需加载各自实现，历史业务结果与已封存实验不因新产品页面而重算。
 
 ## 用户产品：AutoResearch 离线报告
 
-PR1.2 / v0.3.0a4 保留 CLI、工作流和离线交付方式，拆开表格、Git 读取、分析与渲染。[当前修复报告](AUTORESEARCH_PR12_REPORT.zh-CN.md)。
+当前产品从表格记录和有界 Git 读取中生成比较、覆盖说明与复核任务。默认与此前最佳记录比较，也支持初始和指定两条视角；首屏与演进图使用同一份分析结果。[比较与证据边界](AUTORESEARCH_PR14_CONTRACT.md)。README 的操作演示使用这条普通历史审查路径。
 
 ```mermaid
 flowchart LR
@@ -23,10 +23,14 @@ flowchart LR
 | --- | --- |
 | `common.py` / `bounded_io.py` | 共享候选资格、脱敏、缺口原因码与安全读取；不反向导入业务模块 |
 | `history.py` | 解析物理 TSV 行；`load_table` 只读表格，`load_history` 再补日志元数据和 Git |
+| `comparison.py` | 从完整有效记录选择此前最佳、初始或指定参照；保留并列歧义与资源上限 |
 | `git_evidence.py` | 固定路径、有界对象视图、逐段分类及位置；不执行输入项目的代码或配置 |
+| `semantic.py` / `coverage.py` | 解释受支持的静态参数，分别列出学习率、预算、数据和指标的已知项与缺口 |
 | `analysis.py` | 排名与参照分离；同时生成已知事实、未检查部分和具体核查动作 |
+| `review.py` / `evolution.py` | 生成有范围状态、末行告警、历史变化、代码条件候选与完整的 Copy to Agent 任务 |
 | `demo.py` | 内部生成样本及权重，实际计算 NLL、独立 CE 和干预；明确跳过不适用的 Git 补充 |
 | `report.py` / `render_chart.py` / `render_sections.py` / `render_text.py` | 同一分析结果导出 JSON/HTML，视图仅负责精度、折叠、聚合和定位 |
+| `copy_ui.py` | 离线复制及全文下载；不调用 Agent 或执行任务 |
 
 Git 查询完成不等于检查到文件：两侧实际命中路径、新增和删除、`file_coverage` 与 `comparison_status` 独立保存。固定路径包含替代入口，不计算命中比例。相关改动按 span 分类，最多 20 段先保留直接相关位置；普通训练改动仍可能间接影响评测。缺证据不自动提升风险等级，不抹去已知变化。
 

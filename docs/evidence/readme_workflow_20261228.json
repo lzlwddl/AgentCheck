@@ -1,0 +1,372 @@
+{
+  "project": "AgentCheck",
+  "version": "0.3.0a7",
+  "date": "2026-12-28",
+  "milestone": "Workflow-first README and actual report walkthrough",
+  "base_commit": "f30d5f8a98a958e784d736fde464f3ca74d7c892",
+  "runtime_commit": "73fea4f551001a9ee80d3b861032bada3b252a6d",
+  "publication": {
+    "pushed": false,
+    "deployed": false
+  },
+  "changes": [
+    "Workflow-focused README and documentation directory",
+    "Shared scoped status wording; machine states and verification semantics unchanged",
+    "Actual installed CLI output replay plus real browser actions, parameter expansion and full task copy"
+  ],
+  "source_core": {
+    "files": [
+      "test_autoresearch_actionable.py",
+      "test_autoresearch_comparison.py",
+      "test_autoresearch_demo.py",
+      "test_autoresearch_evolution.py",
+      "test_autoresearch_history.py",
+      "test_autoresearch_report.py",
+      "test_autoresearch_semantic.py",
+      "test_autoresearch_workflows.py",
+      "test_behavior_audit.py",
+      "test_behavior_review.py",
+      "test_calendar_check.py",
+      "test_calendar_decision_p1d.py",
+      "test_calendar_experiment.py",
+      "test_calendar_host.py",
+      "test_calendar_host_p1b.py",
+      "test_calendar_identity_p1c.py",
+      "test_calendar_input_validation.py",
+      "test_calendar_receipts_p1d.py",
+      "test_calendar_recheck_origin.py",
+      "test_calendar_tools.py",
+      "test_calendar_tools_p1c.py",
+      "test_calendar_view_recheck.py",
+      "test_core_review.py",
+      "test_dashboard.py",
+      "test_evidence.py",
+      "test_metrics_scope.py",
+      "test_package_boundaries.py",
+      "test_reference_audit.py",
+      "test_rescore.py",
+      "test_reward_analysis.py",
+      "test_reward_cases.py",
+      "test_reward_engine.py",
+      "test_reward_workflows.py"
+    ],
+    "run": 493,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "passed": true
+  },
+  "installed_core": {
+    "files": [
+      "test_autoresearch_actionable.py",
+      "test_autoresearch_comparison.py",
+      "test_autoresearch_demo.py",
+      "test_autoresearch_evolution.py",
+      "test_autoresearch_history.py",
+      "test_autoresearch_report.py",
+      "test_autoresearch_semantic.py",
+      "test_autoresearch_workflows.py",
+      "test_behavior_audit.py",
+      "test_behavior_review.py",
+      "test_calendar_check.py",
+      "test_calendar_decision_p1d.py",
+      "test_calendar_experiment.py",
+      "test_calendar_host.py",
+      "test_calendar_host_p1b.py",
+      "test_calendar_identity_p1c.py",
+      "test_calendar_input_validation.py",
+      "test_calendar_receipts_p1d.py",
+      "test_calendar_recheck_origin.py",
+      "test_calendar_tools.py",
+      "test_calendar_tools_p1c.py",
+      "test_calendar_view_recheck.py",
+      "test_core_review.py",
+      "test_dashboard.py",
+      "test_evidence.py",
+      "test_metrics_scope.py",
+      "test_package_boundaries.py",
+      "test_reference_audit.py",
+      "test_rescore.py",
+      "test_reward_analysis.py",
+      "test_reward_cases.py",
+      "test_reward_engine.py",
+      "test_reward_workflows.py"
+    ],
+    "run": 493,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "passed": true
+  },
+  "overlapping_tests": true,
+  "new_unit_tests_added": 0,
+  "installation": {
+    "noneditable": true,
+    "outside_source": true,
+    "runtime_version": "0.3.0a7",
+    "wheel_sha256": "a12a198b48c4c74820925bd30abb43a901ce8e708c3d02d05d4e0f9a8241e257",
+    "optional_dependencies_absent": {
+      "torch": true,
+      "numpy": true,
+      "agentdojo": true,
+      "tau2": true,
+      "litellm": true,
+      "playwright": true
+    },
+    "two_cli_entries_outside_source": true,
+    "old_calendar_and_reward_entrypoints": true
+  },
+  "media": {
+    "bytes": 3799023,
+    "duration_seconds": 29.25,
+    "height": 703,
+    "sampled_raw_frames": 117,
+    "sha256": "991b8acc9744be65093f0da6e013a9466188cbf2ca071a23f5fb50faa7052722",
+    "width": 1000
+  },
+  "browser": "161.0.8219.4",
+  "desktop_recording": {
+    "width": 1280,
+    "height": 900
+  },
+  "capture_checks": {
+    "actual_clipboard_equals_complete_task": true,
+    "actual_parameter_locations_expanded": true,
+    "copied_task_characters": 636,
+    "copied_task_matches_agent_task_txt": true,
+    "copied_task_matches_report_json": true,
+    "copied_task_sha256": "afeb45afe3ef0ce789880e76c7305a7c6f92087896f4ae41790ed83d51917fe5",
+    "copy_status": "已复制完整任务。请粘贴到你选择的 Agent；报告不会发送或执行。",
+    "facts_show_10000_to_2500": true,
+    "no_external_requests": true,
+    "no_injected_script": true,
+    "no_overflow": true,
+    "no_page_errors": true,
+    "parameter_location_text": "参数位置与解释\n\nprepare.py · 候选第 1 行 ↔ 参照第 1 行：代码中的评测 token 数从 10,000 调整为 2,500 tokens。\n\ntrain.py · 候选第 1 行 ↔ 参照第 1 行：代码中的学习率从 0.0006 调整为 0.0005。"
+  },
+  "mobile_checks": [
+    {
+      "case": "attention",
+      "checks": {
+        "actual_permission_denial_full_text_fallback": true,
+        "copy_reachable_and_exact": true,
+        "download_task_exact": true,
+        "no_external_requests": true,
+        "no_horizontal_overflow": true,
+        "no_page_errors": true,
+        "status_in_initial_viewport": true
+      },
+      "height": 844,
+      "state": "attention",
+      "status_label": "发现可能影响成绩可比性的改动",
+      "width": 390
+    },
+    {
+      "case": "gray",
+      "checks": {
+        "actual_permission_denial_full_text_fallback": true,
+        "copy_reachable_and_exact": true,
+        "download_task_exact": true,
+        "no_external_requests": true,
+        "no_horizontal_overflow": true,
+        "no_page_errors": true,
+        "status_in_initial_viewport": true
+      },
+      "height": 844,
+      "state": "insufficient_evidence",
+      "status_label": "缺少必要核查证据，暂时无法判断",
+      "width": 390
+    },
+    {
+      "case": "green",
+      "checks": {
+        "actual_permission_denial_full_text_fallback": true,
+        "copy_reachable_and_exact": true,
+        "download_task_exact": true,
+        "no_external_requests": true,
+        "no_horizontal_overflow": true,
+        "no_page_errors": true,
+        "status_in_initial_viewport": true
+      },
+      "height": 844,
+      "state": "no_obvious_issue",
+      "status_label": "已检查的评测配置未发现异常",
+      "width": 390
+    }
+  ],
+  "scope": {
+    "main_sample_histories": 1,
+    "main_sample_record_claims": 8,
+    "additional_mobile_controls": [
+      "ab_comment",
+      "existing_table_only_example"
+    ],
+    "story_experiments_100_and_gain_15_percent_are_illustrative": true,
+    "cli_is_output_replay_not_terminal_recording": true,
+    "frame_count_is_not_sample_count": true,
+    "ordinary_history_independent_verification": "not_run",
+    "authorized_real_histories": 0,
+    "controlled_human_trials": 0,
+    "model_calls": 0,
+    "training": false,
+    "real_reevaluation": false,
+    "user_adoption_or_time_savings_evidence": false,
+    "music": false
+  },
+  "actual_command": [
+    "agentcheck",
+    "autoresearch",
+    "report",
+    "."
+  ],
+  "public_artifacts": {
+    "version": "0.3.0a7",
+    "runtime_commit": "73fea4f551001a9ee80d3b861032bada3b252a6d",
+    "source_directory": "artifacts/readme_workflow_20261228/capture_v2",
+    "public_files": {
+      "report.html": "854f0fb27c863e43680471f0443de4432431ebf54edbe2f6989afd873af8e8e5",
+      "report.json": "c2650ae785d0cfe65b6da8273ff674ae5735a04ac794dfadfb564938ff238a86",
+      "agent-task.txt": "afeb45afe3ef0ce789880e76c7305a7c6f92087896f4ae41790ed83d51917fe5"
+    },
+    "media": {
+      "docs/images/autoresearch-workflow.gif": {
+        "source": "artifacts/readme_workflow_20261228/capture_v2/walkthrough.gif",
+        "sha256": "991b8acc9744be65093f0da6e013a9466188cbf2ca071a23f5fb50faa7052722",
+        "bytes": 3799023
+      },
+      "docs/images/autoresearch-workflow.png": {
+        "source": "artifacts/readme_workflow_20261228/capture_v2/screenshots/01-report-overview.png",
+        "sha256": "b6b40ceeea498ede9b2a12a22e17e1d16ff5c9d60d16c5e82334465bceb9e389",
+        "bytes": 163120
+      }
+    },
+    "gif": {
+      "bytes": 3799023,
+      "duration_seconds": 29.25,
+      "height": 703,
+      "sampled_raw_frames": 117,
+      "sha256": "991b8acc9744be65093f0da6e013a9466188cbf2ca071a23f5fb50faa7052722",
+      "width": 1000
+    },
+    "source_kind": "Developer constructed history, eight assigned score claims, actual installed CLI and Chromium interactions.",
+    "cli_replay_is_not_terminal_recording": true,
+    "actual_command": [
+      "agentcheck",
+      "autoresearch",
+      "report",
+      "."
+    ],
+    "clipboard_matches_json_and_task_file": true,
+    "copied_task_characters": 636,
+    "no_training_or_real_user_trial": true,
+    "no_deployment": true,
+    "encoding": "ffmpeg: frame-rate sampling, resizing and palette quantization of actual browser video; no fabricated report frames.",
+    "poster_unedited_browser_screenshot": true
+  },
+  "input_bytes_mtime_git_status_unchanged": true,
+  "runtime_sources_match_commit_and_unchanged_during_capture": true,
+  "documentation_checks": {
+    "local_links": 229,
+    "missing": [],
+    "final_evidence_link_reserved_before_sealing": "docs/evidence/readme_workflow_20261228.json",
+    "readme_lines": 83,
+    "readme_runtime_version_or_acceptance_heading": false,
+    "scope": "Local documentation/link and actual-asset checks, not a hosted GitHub rendering or human usability study."
+  },
+  "source_snapshot": {
+    "directory": "source_snapshot",
+    "files": {
+      "AGENTS.md": "1657cfe12240603fb4c6f21280bc951d9928cd953da8fd68660d0de5ff4976bb",
+      "CHANGELOG.md": "c6bf8681239f8ce6483a4bb1bfb617f759f39402f502607d124789e987fd5485",
+      "CONTRIBUTING.md": "100c771d12211750e5d4ebda99587c3d897251926fb6996c271634d4b766b2e1",
+      "README.md": "21c992dd6b9e257870161523db0e99e597a9440b5eec3a67688ef49910523ee2",
+      "agentcheck/__init__.py": "589ad65fe65ff08ff403c5cd32b8248ead3d502164418a6945128311f59f282c",
+      "agentcheck/autoresearch/common.py": "02a91a5ca046513883e6f264dbc2ec4eb00f1b6b976c5ca84f6ab7255a066f34",
+      "agentcheck/autoresearch/evolution.py": "d5192cda0c6fbc95fced7e0e3c9c44f3dfefcce7e7dbbb3abf08d234190fb04a",
+      "agentcheck/autoresearch/render_sections.py": "3d511e7d4d3782caf0bb7f14c974828257777bcc50764d26044a2e48b0e9b5fd",
+      "agentcheck/autoresearch/review.py": "3c39cc47ea13a451fc4a21c463e21ea0b135c4974729a055abf6fc376847920c",
+      "docs/ARCHITECTURE.md": "9684dc9d4baa6fa45453f19fc30ec3a5fc10812b4291151dd29ee6a51b201f58",
+      "docs/AUTORESEARCH_GUIDE.zh-CN.md": "92fbfafeaa22f9832957e7133d05ee1c9125698edba31939aa15ed818d4d7882",
+      "docs/CALENDAR_QUICKSTART.zh-CN.md": "79207b9c736b24ea6bc46d1cc31fd487d379363bad2fd7fbf909ba733f2b7484",
+      "docs/DESIGN_DECISIONS.md": "4b8ac35139486c2367ea20ec86d0069014f23e00c343d8e544d622827d8adbef",
+      "docs/EXPERIMENTS.md": "507a36bfc93ced8c0e0ffd31adb953dfc784a907f5c1f0fe9793f0e73a611019",
+      "docs/README.md": "38d3c09e40a58c1e2c6efdf914ab76af094546e82a8df077a048a37cab40ba7e",
+      "docs/README_WORKFLOW_NOTES.zh-CN.md": "3db4d50252a94c9073139084ff05ca2d1d7b0633615fb544ba9a51dda556e19a",
+      "docs/REWARD_REGRESSION_QUICKSTART.zh-CN.md": "d2f213502722229b7b7bdb955755df10e08f011d5ae56ad78be3b8f3fad1f309",
+      "docs/ROADMAP.md": "8ef7ccba8a4c7231dc84034e86e07523512a97c0d90bfa4c7d9efe3c0a7db2ee",
+      "docs/STATUS.md": "07da260d9d4b95a642013aac04d95f21bce87c2f484373a6f018c0db7b08df0c",
+      "docs/TESTING.md": "4f9e9a400a96c1ae39e2e85528f4efd3b256806c3ae527b966a87fd4432e8886",
+      "docs/walkthrough/README.md": "b95c0e28f6550be45c0ba8af62bf474edfd5be847d9371dfbed190c535874853",
+      "docs/walkthrough/provenance.json": "96991e857276b6f974232020fc651935fcb3a746b595c027ed95e708d4d53875",
+      "pyproject.toml": "593acee82691bc0d4085d602ccc41753be32a307f1c15950f20cd745650a309a",
+      "scripts/capture_autoresearch_walkthrough.py": "ca98b0a0f22fc50baf2af27c6754ab621ced5d4b7e9023d28aef6f1d7464fbaa",
+      "scripts/run_checks.py": "33b2814e367fde6fbaf5da9ae8c430a9fb9a70afe241b9cca112b025a048e83c",
+      "scripts/validate_autoresearch_pr13_browser.py": "5fdef5c149004602627e6501a9fdf14dac6cbf8c8339e4e05b64992e3a6f3ebc",
+      "tests/fixtures/autoresearch_pr13/generate.py": "577dc15d4dbd23c805a1b6f5a6a14b0b48a75259e77605d367d12bdc3d300212",
+      "tests/fixtures/autoresearch_pr14/generate.py": "09ca3b122781b3858f77b0683cfc6f03d9d359f32949bc0dcbc32a9ed0b84a07"
+    }
+  },
+  "prior_seals": [
+    {
+      "path": "artifacts/autoresearch_pr14_20261227",
+      "manifest_sha256": "728d75e5114d05f9f02608600c6e3290a296e2cbbe0764f1b8769fd206376597",
+      "files": 1681,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr13_20261227",
+      "manifest_sha256": "6a9cca426458d06e1572fb0e4e695d2698817d4e3f5b497e7dcebcdf7426f442",
+      "files": 1400,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr12_20261227",
+      "manifest_sha256": "502176288152098c70a664def622bd98f74a184adba71a4098b705266fe7f02d",
+      "files": 806,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr11_20261227",
+      "manifest_sha256": "364e4155bc2b6242cd855ee073eae873cec17bb2b7aa990e90fac4219282ad2e",
+      "files": 1110,
+      "errors": []
+    },
+    {
+      "path": "artifacts/autoresearch_pr1_20261227/release",
+      "manifest_sha256": "68197cc85009925b8937b5223d07817e101e1f94af957b47cec6248a514ba78e",
+      "files": 105,
+      "errors": []
+    },
+    {
+      "path": "artifacts/reward_regression_m1_20261226/release",
+      "manifest_sha256": "6dcd095448cd3b518823b2ccc68f394a5f568a324c5e0c96a4dec634dfa0bbd6",
+      "files": 480,
+      "errors": []
+    }
+  ],
+  "retained_capture_iterations": [
+    {
+      "directory": "capture_v1",
+      "passed": true,
+      "role": "Initial valid capture retained; 26.01s and 7412621bytes."
+    },
+    {
+      "directory": "capture_v2",
+      "passed": true,
+      "role": "Final media: adds actual parameter-location expansion, clearer replay title and smaller GIF encoding. Same runtime and assigned-score history."
+    }
+  ],
+  "not_run": [
+    "Native research group",
+    "Remote CI",
+    "Actual human usability or adoption study",
+    "Real-model experiment or training reevaluation",
+    "Online deployment"
+  ],
+  "artifact_directory": "artifacts/readme_workflow_20261228",
+  "seal": {
+    "algorithm": "sha256",
+    "manifest_sha256": "30b5f9b181b98ac9d8724eecd0699e0eb6f695768eef812dff4ed7ff38657064",
+    "files": 1063
+  }
+}

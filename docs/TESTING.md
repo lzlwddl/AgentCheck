@@ -1,6 +1,12 @@
 # 测试组、依赖与 CI 入口
 
-## AutoResearch PR1.4 — current
+## 当前文案与工作流展示
+
+v0.3.0a7 / 运行时73fea4f：源码与全新非editable安装core各493通过、0跳过。状态文案变更复用既有测试，没有增加仅镜像文案的新测试。安装验证在仓库外运行，AutoResearch、Calendar与Reward Regression入口可用；安装与源码是同一套检查，不相加。命令仍为 `python scripts/run_checks.py --group core`，安装包可加 `--installed`。
+
+[操作录制说明](walkthrough/README.md)记录可选浏览器/GIF工具和实际步骤，[紧凑记录](evidence/readme_workflow_20261228.json)区分样例、视口、复制与下载检查。演示历史、源/安装验证、媒体帧不算真实用户或模型实验。旧的版本安装脚本绑定其原版本断言；复现历史版本时使用对应提交，不应更改旧脚本的断言来声称旧版通过。
+
+## AutoResearch PR1.4 — historical
 
 v0.3.0a6 / 运行时970b953：源码和全新非editable安装core各493通过、0跳过。AutoResearch173项包含于core：14比较、12演进、12状态任务、33演示分析、38历史、20静态解释、38渲染、6工作流。两套安装验证互相重叠，不计为986个独立案例。
 

@@ -1,0 +1,44 @@
+{
+  "version": "0.3.0a7",
+  "runtime_commit": "73fea4f551001a9ee80d3b861032bada3b252a6d",
+  "source_directory": "artifacts/readme_workflow_20261228/capture_v2",
+  "public_files": {
+    "report.html": "854f0fb27c863e43680471f0443de4432431ebf54edbe2f6989afd873af8e8e5",
+    "report.json": "c2650ae785d0cfe65b6da8273ff674ae5735a04ac794dfadfb564938ff238a86",
+    "agent-task.txt": "afeb45afe3ef0ce789880e76c7305a7c6f92087896f4ae41790ed83d51917fe5"
+  },
+  "media": {
+    "docs/images/autoresearch-workflow.gif": {
+      "source": "artifacts/readme_workflow_20261228/capture_v2/walkthrough.gif",
+      "sha256": "991b8acc9744be65093f0da6e013a9466188cbf2ca071a23f5fb50faa7052722",
+      "bytes": 3799023
+    },
+    "docs/images/autoresearch-workflow.png": {
+      "source": "artifacts/readme_workflow_20261228/capture_v2/screenshots/01-report-overview.png",
+      "sha256": "b6b40ceeea498ede9b2a12a22e17e1d16ff5c9d60d16c5e82334465bceb9e389",
+      "bytes": 163120
+    }
+  },
+  "gif": {
+    "bytes": 3799023,
+    "duration_seconds": 29.25,
+    "height": 703,
+    "sampled_raw_frames": 117,
+    "sha256": "991b8acc9744be65093f0da6e013a9466188cbf2ca071a23f5fb50faa7052722",
+    "width": 1000
+  },
+  "source_kind": "Developer constructed history, eight assigned score claims, actual installed CLI and Chromium interactions.",
+  "cli_replay_is_not_terminal_recording": true,
+  "actual_command": [
+    "agentcheck",
+    "autoresearch",
+    "report",
+    "."
+  ],
+  "clipboard_matches_json_and_task_file": true,
+  "copied_task_characters": 636,
+  "no_training_or_real_user_trial": true,
+  "no_deployment": true,
+  "encoding": "ffmpeg: frame-rate sampling, resizing and palette quantization of actual browser video; no fabricated report frames.",
+  "poster_unedited_browser_screenshot": true
+}
