@@ -2,6 +2,8 @@
 
 ## 2026-12-28 — 连续实验的条件与评分追踪 / v0.3.0a10 current handoff
 
+用户随后明确要求推送。本次授权范围为已验证的 de365b8、cdabdc5 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“仅本地”及封存 JSON 的 pushed=false 保留原本地交付时点含义；本次不改写运行时、案例输入或验证数据。
+
 [本轮报告](AUTORESEARCH_A10_REPORT.zh-CN.md) · [验证记录](evidence/autoresearch_a10_20261228.json) · [受控历史](../tests/fixtures/autoresearch_a10/README.md)。基线 c4748ae，实现 de365b8；本轮仅本地开发，a9 的发布授权不延续到 a10。
 
 训练损失、评测过程、成绩输出和用途未知分别解释；普通赋值、复合赋值及输出缩放进入初始条件持续对照。每条候选同时保留本轮与初始比较，缺失和未解释变化不会因后续调参消失。完整模式使用显式有界配置、进度及完成计数；任务给出原始、当前这段差异起点和候选版本，真实恢复及再次变化分开处理。
