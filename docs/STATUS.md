@@ -2,6 +2,8 @@
 
 ## 2026-12-28 — 真实 AutoResearch 源码适配 / v0.3.0a9 current handoff
 
+用户随后明确要求推送。本次授权范围为已验证的 ddbbef7、6a1f8ce 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“未推送”及封存 JSON 的 pushed=false 保留原本地交付时点含义；本次不改写运行时、案例输入或验证数据。
+
 [交付报告](AUTORESEARCH_A9_REPORT.zh-CN.md) · [验证记录](evidence/autoresearch_a9_20261228.json) · [上游回归方法](../tests/fixtures/autoresearch_upstream/README.md)。基线ee624e5，实现ddbbef7，本地完成、未推送。用户选择仅用指定上游版本验证；README与产品三个案例输入不变。
 
 常量算术、原生四类学习率及注释/格式变化可单独解释，partial快照保留已知模块事实及未知项。单次审查内最多缓存四份源码，既有Git限额不变。40条受控上游历史最终完成39对比较，首次预算变化#37、受影响#37–40、待复核对照#36；不是可信训练起点证明，早期超时保留。Quickstart首次链接保留顶部导航，成绩/实际差异先于事实结论与复核任务。
