@@ -8,11 +8,14 @@ from .common import is_candidate
 MAX_REFERENCE_LINKS = 4096
 
 
-def plan_comparisons(records, mode='previous-best', pair=None):
+def plan_comparisons(records, mode='previous-best', pair=None, *, reference_limit=None):
     if mode not in ('previous-best','initial','pair'):
         raise ValueError('comparison must be previous-best, initial or pair')
     if pair is not None and mode!='pair':
         raise ValueError('A manual pair requires comparison=pair')
+    reference_limit = MAX_REFERENCE_LINKS if reference_limit is None else reference_limit
+    if type(reference_limit) is not int or not 1<=reference_limit<=131072:
+        raise ValueError('Reference-link bound must be an integer from 1 through 131072')
     initial = next((row for row in records if is_candidate(row)),None)
     selected_reference = selected_current = None
     if mode=='pair':
@@ -71,7 +74,7 @@ def plan_comparisons(records, mode='previous-best', pair=None):
     for row,_tier in priority_order(records,plans):
         item = by_id[row['run_id']]
         refs,count = item.pop('_references'),item['reference_count']
-        if links+count>MAX_REFERENCE_LINKS:
+        if links+count>reference_limit:
             item.update(reference_ids_truncated=True,reference_ambiguous=True)
             if item['selection_status']=='ready':
                 item.update(selection_status='plan_limited',selection_reason_code='plan_reference_bound',

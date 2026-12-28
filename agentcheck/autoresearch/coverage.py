@@ -3,6 +3,12 @@ from .common import OBSERVED_PATHS
 from .semantic import PARAMETERS
 
 
+def evaluation_fact(fact):
+    return (fact.get('kind') == 'evaluation_parameter' or
+            fact.get('kind') == 'metric_expression' and
+            fact.get('context') in ('evaluation', 'reporting'))
+
+
 def configuration_gap(issue):
     """Lexically local bindings are outside the module-configuration question."""
     return issue.get('code') != 'local_parameter_binding'
@@ -87,7 +93,7 @@ def items(facts, info):
         rows.append({'key':key,'label':label,'state':state,'explanation':explanation,'evidence_refs':[]})
     rows.append({'key':'data','label':'评测数据','state':'unknown',
                  'explanation':'尚未核实实际评测样本、数据版本及筛选范围。','evidence_refs':[]})
-    metric = any(f['kind'] == 'metric_expression' and f['changed'] for f in facts)
+    metric = any(f['kind'] == 'metric_expression' and evaluation_fact(f) and f['changed'] for f in facts)
     rows.append({'key':'metric','label':'指标计算','state':'changed' if metric else 'unknown',
                  'explanation':('观察到指标表达式变化，尚未核实实际计算和数值影响。' if metric
                                 else '尚未独立核实指标实现与实际执行，未见变化不等于计算正确。'),

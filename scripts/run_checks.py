@@ -9,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = {'test_agentdojo.py', 'test_tau2.py', 'test_tau2_pending.py', 'test_reference_policy.py'}
-UPSTREAM = {'test_autoresearch_upstream.py'}
+UPSTREAM = {'test_autoresearch_upstream.py', 'test_autoresearch_a10.py'}
 
 
 def main():

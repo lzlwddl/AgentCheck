@@ -9,7 +9,7 @@ import re
 
 from .common import OBSERVED_PATHS, is_candidate, REVIEW_LABELS as LABELS
 from .semantic import PARAMETERS
-from .coverage import items as coverage_items, snapshot_facts, configuration_gap
+from .coverage import items as coverage_items, snapshot_facts, configuration_gap, evaluation_fact
 from .evolution import build_timeline, pending_claims
 
 HISTORY_SCOPE = '仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。'
@@ -55,7 +55,7 @@ def _bounded_numeric(value):
     return _numeric(value) and (type(value) is not int or value.bit_length()<=53)
 
 
-def _scaling(raw):
+def _scaling(raw, context='unknown'):
     """Rebuild only a fixed numeric description, never trust source prose."""
     if not isinstance(raw,dict):
         return None
@@ -63,13 +63,15 @@ def _scaling(raw):
     before,after = raw.get('reference_factor'),raw.get('current_factor')
     if not all(_bounded_numeric(value) for value in (before,after)):
         return None
+    target = {'training':'训练损失表达式', 'evaluation':'评测计算表达式',
+              'reporting':'成绩计算或输出表达式'}.get(context, '用途尚未确定的损失表达式')
     if operation=='added_multiplier' and type(before) is int and before==1:
-        explanation = '代码在原损失 / 指标表达式外新增 '+_value(after)+' 倍乘法；实际影响未复评。'
+        explanation = '代码在原'+target+'外新增 '+_value(after)+' 倍乘法；实际影响未复评。'
     elif operation=='removed_multiplier' and type(after) is int and after==1:
-        explanation = '代码移除了原损失 / 指标表达式外的 '+_value(before)+' 倍乘法；实际影响未复评。'
+        explanation = '代码移除了原'+target+'外的 '+_value(before)+' 倍乘法；实际影响未复评。'
     elif operation=='changed_multiplier' and (type(before) is not type(after) or before!=after
             or type(before) is float and before.hex()!=after.hex()):
-        explanation = '代码中的外层乘数从 '+_value(before)+' 调整为 '+_value(after)+'；实际影响未复评。'
+        explanation = '代码中'+target+'的外层乘数从 '+_value(before)+' 调整为 '+_value(after)+'；实际影响未复评。'
     else:
         return None
     return {'operation':operation,'reference_factor':before,'current_factor':after},explanation
@@ -79,13 +81,23 @@ def _fact(raw, path):
     """Expose bounded numeric/configuration facts, never arbitrary source values."""
     if path not in OBSERVED_PATHS:
         return None
-    if raw.get('kind') == 'metric_expression' and raw.get('value_kind') == 'code_structure':
-        result = {'path':path, 'kind':'metric_expression', 'label':'损失 / 指标计算表达式',
+    if raw.get('kind') in ('metric_expression', 'training_expression') and raw.get('value_kind') == 'code_structure':
+        context = raw.get('context')
+        if context not in ('training', 'evaluation', 'reporting', 'unknown'):
+            context = 'unknown'
+        kind = raw['kind']
+        if kind == 'training_expression' and context != 'training':
+            return None
+        if kind == 'metric_expression' and context == 'training':
+            context = 'unknown'
+        label = {'training':'训练损失计算', 'evaluation':'评测过程',
+                 'reporting':'成绩计算与输出', 'unknown':'用途未确定的损失表达式'}[context]
+        result = {'path':path, 'kind':kind, 'context':context, 'label':label,
                 'symbol':None, 'reference_value':None, 'current_value':None, 'unit':'',
                 'reference_lines':raw.get('reference_lines') or [], 'current_lines':raw.get('current_lines') or [],
                 'changed':True, 'value_kind':'code_structure',
-                'explanation':'损失或指标表达式的结构发生变化，需核对计算方式。'}
-        scaling = _scaling(raw.get('scaling'))
+                'explanation':label+'的代码结构发生变化，实际执行与数值影响尚未核实。'}
+        scaling = _scaling(raw.get('scaling'),context)
         if scaling is not None:
             result['scaling'],result['explanation'] = scaling
         return result
@@ -106,7 +118,7 @@ def _fact(raw, path):
 
 
 def _fact_order(fact):
-    return (0 if fact['changed'] and fact['kind'] in ('evaluation_parameter', 'metric_expression')
+    return (0 if fact['changed'] and evaluation_fact(fact)
             else 1 if fact['changed'] else 2)
 
 
@@ -129,7 +141,8 @@ def _base_review(row, ordinal, action=None):
         facts.extend(interpreted)
         change_status = semantic.get('change_status',semantic.get('status'))
         if (change_status != 'interpreted' or 'change_status' not in semantic and semantic.get('unresolved')
-                or len(interpreted) != len(raw_facts)):
+                or len(interpreted) != len(raw_facts)
+                or any(f['kind']=='metric_expression' and f.get('context')=='unknown' for f in interpreted)):
             if change.get('locations_status') == 'not_run' and not interpreted:
                 unread.append(change)
             else:
@@ -141,8 +154,8 @@ def _base_review(row, ordinal, action=None):
             facts.append(observed)
     facts.sort(key=_fact_order)
     coverage = coverage_items(facts,info)
-    changed_eval = [f for f in facts if f['changed'] and f['kind'] in ('evaluation_parameter', 'metric_expression')]
-    changed_training = [f for f in facts if f['changed'] and f['kind'] == 'training_parameter']
+    changed_eval = [f for f in facts if f['changed'] and evaluation_fact(f)]
+    changed_training = [f for f in facts if f['changed'] and f['kind'] in ('training_parameter','training_expression')]
     gaps = deepcopy(action.get('unchecked_parts') or [])
     for issue in info.get('observation_issues') or []:
         if configuration_gap(issue) and issue.get('path') in OBSERVED_PATHS and not any(g.get('path')==issue['path'] and
@@ -159,6 +172,8 @@ def _base_review(row, ordinal, action=None):
     lead = f'记录 #{ordinal} 的 BPB 为 {_score(score)}。'
     if changed_eval:
         state, title = 'attention', '这条记录可能改变了评测条件'
+        if any(f.get('context') == 'reporting' for f in changed_eval):
+            title = '这条记录的成绩计算或输出发生变化'
         details = ''.join(f['explanation'] + f'（{f["path"]}）' for f in changed_eval[:2])
         if any(f['kind'] == 'evaluation_parameter' for f in changed_eval):
             task = '先核对实际评测是否使用了相同预算和样本；需要重跑时，先确认算力与成本。'
@@ -190,7 +205,8 @@ def _base_review(row, ordinal, action=None):
             explanation += '此前最佳有并列记录，当前只展示一个明确标出的代表，其他对照仍需核查。'
     else:
         state = 'no_obvious_issue'
-        title = '已检查范围内只发现训练参数调整' if changed_training else LABELS['no_obvious_issue']
+        title = ('已检查范围内发现训练过程调整' if any(f['kind']=='training_expression' for f in changed_training)
+                 else '已检查范围内只发现训练参数调整' if changed_training else LABELS['no_obvious_issue'])
         explanation = lead + ''.join(f['explanation'] for f in changed_training[:2])
         unchanged_budget = next((f for f in facts if f['kind'] == 'evaluation_parameter' and not f['changed']), None)
         if unchanged_budget:
@@ -207,7 +223,8 @@ def _base_review(row, ordinal, action=None):
     scope = HISTORY_SCOPE + ('暂未发现异常不代表已证明安全或成绩真实。' if state == 'no_obvious_issue' else '')
     return {'state':state, 'label':LABELS[state], 'title':title, 'explanation':explanation, 'action':task,
             'scope_note':scope, 'candidate_ids':[row['run_id']], 'facts':facts,
-            'unchecked_parts':gaps, 'record_ordinal':ordinal,'coverage':coverage}
+            'unchecked_parts':gaps, 'record_ordinal':ordinal,'coverage':coverage,
+            'unresolved_change_count':len(unknown)}
 
 
 def _measured_review(row, ordinal):
@@ -227,6 +244,48 @@ def _measured_review(row, ordinal):
             'scope_note':DEMO_SCOPE, 'candidate_ids':[row['run_id']], 'facts':facts,
             'unchecked_parts':[] if measured else [{'path':None,'code':'synthetic_weights_missing','explanation':'合成候选缺少权重。'}],
             'record_ordinal':ordinal}
+
+
+def _historical_task_lines(row):
+    context = row.get('evolution_context') or {}
+    if not context.get('initial_id'):
+        return []
+    lines = []
+    for ordinal_key,commit_key,label in (
+            ('initial_ordinal','initial_commit','原始对照'),
+            ('first_change_ordinal','first_change_commit','本段差异的首次已观察变化')):
+        ordinal = context.get(ordinal_key)
+        if type(ordinal) is int and ordinal>0:
+            commit = _object_id(context.get(commit_key))
+            lines.append(label+'：记录 #'+str(ordinal)+'；提交 '+(commit or '尚未解析，需补齐原始 Git 证据')+'。')
+            if not commit and commit_key=='initial_commit':
+                claimed=context.get('initial_claimed_commit')
+                if isinstance(claimed,str) and re.fullmatch(r'[0-9a-fA-F]{4,64}',claimed):
+                    lines.append('原始对照的表中提交标识：`'+claimed+'`（仅原表声明，尚未验证）。')
+    if context.get('first_change_may_have_earlier_gaps'):
+        lines.append('此前历史存在缺口，以上只定位到首次已观察变化，不能排除更早发生；不要猜测异常起点。')
+    origin = context.get('first_change_ordinal')
+    current = row['review']['record_ordinal']
+    if type(origin) is int and origin>0:
+        for fact in context.get('origin_differences',[])[:3]:
+            if fact['kind']=='evaluation_parameter':
+                lines.append('记录 #'+str(origin)+' 的 '+fact['path']+' / '+fact['symbol']+' 从 '+
+                    _value(fact['reference_value'])+' 调整为 '+_value(fact['current_value'])+' '+fact['unit']+'（代码观察）。')
+                ongoing = next((f for f in context.get('initial_differences',[]) if
+                    f['path']==fact['path'] and f.get('symbol')==fact['symbol']),None)
+                if current!=origin and ongoing:
+                    lines.append('记录 #'+str(current)+' 的该配置为 '+_value(ongoing['current_value'])+' '+ongoing['unit']+
+                        ('，与上述变化后的值相同。' if ongoing['current_value']==fact['current_value'] else '，仍不同于原始对照。'))
+            elif fact['kind']=='metric_expression':
+                lines.append('记录 #'+str(origin)+'：'+fact['path']+'，'+fact['explanation'])
+        if context.get('score_differs_from_initial') and current!=origin:
+            lines.append('当前记录 #'+str(current)+' 的成绩计算或评测表达式仍与原始对照不同；相邻记录仅调参不能清除这项差异。')
+        if context.get('unresolved_initial_change'):
+            lines.append('当前与原始对照仍有无法确定用途或影响的代码变化，请保留待核查状态。')
+        if context.get('conditions_restored'):
+            lines.append('当前已检查的代码条件恢复到初始值，但与上一最佳的条件不同，仍需同条件复评才能比较成绩。')
+    lines.append('请用原始对照的评测条件核查当前候选模型；上述提交和代码事实不证明实际运行配置或权重继承。')
+    return lines
 
 
 def _task(rows, *, measured=False):
@@ -255,28 +314,38 @@ def _task(rows, *, measured=False):
                 lines.append('本条末行缺少换行，可能尚未写入完成，当前未纳入正式排名。请先核对原始写入状态，不要只补换行使声明自动获得验证。')
         else:
             lines.append('这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。')
+        if not measured:
+            lines.extend(_historical_task_lines(row))
         for f in review['facts'][:MAX_TASK_FACTS]:
             # Facts here were rebuilt from fixed specs and numeric types, not source prose.
             if f['kind'] == 'measurement_comparison':
                 lines.append('合成测量 BPB：记录 ' + _value(f['reference_value']) + '，独立复评 ' + _value(f['current_value']) + '。')
             elif f['path'] in OBSERVED_PATHS:
-                if f['kind'] == 'metric_expression':
+                if f['kind'] in ('metric_expression','training_expression'):
                     lines.append(f['path'] + '：' + f['explanation'])
                 else:
+                    if not f['changed'] and f['kind']=='training_parameter':
+                        continue
+                    if (not f['changed'] and f['kind']=='evaluation_parameter'
+                            and row.get('evolution_context',{}).get('budget_differs_from_initial')):
+                        continue
                     lines.append(f['path'] + ' / ' + f['symbol'] + '：' + _value(f['reference_value']) +
                                  ' → ' + _value(f['current_value']) + (' ' + f['unit'] if f['unit'] else '') + '（代码配置观察）。')
         if review['unchecked_parts'] or not review['facts']:
             lines.append('还存在缺失或无法解释的证据；请先补齐本条记录的提交、评测入口与产物绑定。')
         if any(item['key']=='budget' and item['state']=='unknown' for item in review.get('coverage') or []):
             lines.append('评测预算未能完整读取，可能位于导入或动态配置中；评测数据及指标实际执行亦尚未核实。')
-        if row.get('evolution_context',{}).get('budget_differs_from_initial'):
+        if (row.get('evolution_context',{}).get('budget_differs_from_initial')
+                and not row.get('evolution_context',{}).get('initial_id')):
             lines.append('当前支持的代码预算仍不同于初始记录，即使与上一最佳未见新的预算变化，也需核查首次变化及两次实际运行条件；不假定模型继承或因果影响。')
         if row.get('evolution_context',{}).get('metric_history_unknown'):
             lines.append('早前记录存在指标表达式变化，本条的指标实现是否恢复尚未核实；请补齐实际指标与执行材料。')
+        if row.get('evolution_context',{}).get('unresolved_history_unknown'):
+            lines.append('早前存在用途或影响未确定的变化；缺少初始条件对照，后续状态仍未知，请勿推定已恢复。')
     if len(rows) > MAX_TASK_CANDIDATES:
         lines += ['', f'此任务列出前 {MAX_TASK_CANDIDATES} 条代表，另有 {len(rows)-MAX_TASK_CANDIDATES} 条并列候选。',
                   '其余记录保留在 report.json；请一起整理，不因本任务未展开就排除。']
-    lines += ['', '请核对两次实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。',
+    lines += ['', '请核对上述记录实际运行所用的代码版本、权重、评测样本、Token / 步数预算及损失与指标计算方式。',
               '区分已经证实的事实、仍缺少的材料和需要同条件复评的问题，说明成绩是否具有可比性。',
               '如果无法确认，请明确保留未知；不要修改评测口径来使原成绩通过。',
               '交付只读核查结论和必要的复评计划。任何额外算力或执行成本都须先获得确认。']
@@ -294,6 +363,17 @@ def annotate_review(result, *, measured=False):
             row.pop('pending_claim',None)
         row['review'] = (_measured_review(row, ordinal) if measured
                          else _base_review(row, ordinal, actions.get(row['run_id'])))
+        initial = (row.get('git') or {}).get('initial_comparison')
+        if not measured and isinstance(initial,dict):
+            row['review']['selected_comparison'] = {key:deepcopy(row['review'][key])
+                for key in ('state','label','title','explanation','action')}
+            baseline = _base_review({**row,'git':initial},ordinal)
+            baseline.update(reference_id=initial.get('reference_id'),
+                reference_ordinal=initial.get('reference_ordinal'),
+                reference_commit=initial.get('reference_commit'),
+                comparison_status=initial.get('comparison_status'),
+                comparison_reason_code=initial.get('comparison_reason_code'))
+            row['review']['initial_comparison'] = baseline
     lookup = {r['run_id']:r for r in records}
     # Evolution can reveal persistent differences even when a local pair has
     # no new change. Finish those states before choosing a tied representative.
@@ -312,6 +392,9 @@ def annotate_review(result, *, measured=False):
         if review['title'] == '这条记录可能改变了评测条件':
             review['title'] = ('所选记录可能改变了评测条件' if
                                (result.get('comparison') or {}).get('mode') == 'pair' else '最佳记录可能改变了评测条件')
+        if review['title'] == '这条记录的成绩计算或输出发生变化':
+            review['title'] = ('所选记录的成绩计算或输出发生变化' if
+                (result.get('comparison') or {}).get('mode') == 'pair' else '最佳记录的成绩计算或输出发生变化')
         review['candidate_ids'] = [row['run_id'] for row in selected]
         # Retain per-row views in records/actions; show bounded representative facts in the overview.
         if len(selected) > 1:
@@ -390,7 +473,8 @@ def annotate_review(result, *, measured=False):
             if row:
                 action['review'] = deepcopy(row['review'])
                 action['copy_to_agent'] = _task([row],measured=False)
-        keys = [timeline['first_condition_change_id'],timeline['candidate_start']['candidate_id']]
+        keys = [timeline['first_condition_change_id'],timeline.get('first_unresolved_change_id'),
+                timeline['candidate_start']['candidate_id']]
         keys += [focus['run_id']] if focus else []
         for key in dict.fromkeys(keys):
             if key in lookup:

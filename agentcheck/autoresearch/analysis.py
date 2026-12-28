@@ -300,6 +300,8 @@ def analyze_history(history):
               'evidence': deepcopy(history.get('evidence', []))}
     if history.get('comparison') is not None:
         result['comparison'] = deepcopy(history['comparison'])
+    if isinstance(history.get('inspection'),dict):
+        result['inspection'] = deepcopy(history['inspection'])
     if history.get('reference') is not None:
         result['reference'] = deepcopy(history['reference'])
         reference_id = history['reference'].get('run_id')

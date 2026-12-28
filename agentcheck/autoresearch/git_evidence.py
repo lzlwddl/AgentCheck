@@ -166,6 +166,10 @@ class _ObjectView:
             process.wait()
             process.stdout.close();process.stderr.close()
 
+    def check_deadline(self):
+        if time.monotonic()>self.deadline:
+            raise _GitUnavailable('Git time bound reached; remaining comparisons retain explicit gaps.', 'git_time_budget')
+
     def resolve(self, value):
         if value in self.cache:
             return self.cache[value]
@@ -317,6 +321,7 @@ def _changes(view, baseline, current):
             continue
         sources, issue = [], None
         try:
+            view.check_deadline()
             for entry in (baseline.get(path),current.get(path)):
                 if entry is None:
                     sources.append([])
@@ -417,6 +422,22 @@ def _bind_git(record, info, evidence, findings):
         findings.append(_finding('training_code_change','可观察到训练代码变化',
             'train.py 有变化；改动行未直接命中评测或损失关键词，间接影响仍需人工核查，不能据此排除评测口径变化。',
             [record['run_id']],refs,severity='info'))
+    initial = info.get('initial_comparison') or {}
+    if initial.get('selection_status')=='ready':
+        identity = 'git-initial-line-'+str(record['line_number'])
+        evidence.append({'id':identity,'kind':'initial_condition_comparison','path':'.git/objects',
+            'commit':initial.get('resolved_commit'),'reference_commit':initial.get('reference_commit'),
+            'reference_id':initial.get('reference_id'),'reference_ordinal':initial.get('reference_ordinal'),
+            'comparison_status':initial.get('comparison_status'),
+            'comparison_reason_code':initial.get('comparison_reason_code'),
+            'detail':'Compared with the first eligible table claim in the same bounded object view; no execution or ancestry inferred.'})
+        record['evidence_refs'].append(identity)
+        if initial.get('comparison_status')!='complete':
+            code = initial.get('comparison_reason_code') or 'comparison_unavailable'
+            reason = initial.get('comparison_reason') or 'Initial-condition comparison is unavailable.'
+            add_gap(record,'initial_'+code,reason)
+            findings.append(_finding('git_initial_comparison_incomplete','初始评测条件比对尚未完成',
+                reason,[record['run_id']],[identity]))
 
 
 def _snapshot(view, path, entry):
@@ -462,6 +483,9 @@ def _observations(view, reference_tree, current_tree):
 
 def _tree(view, resolution, side):
     if resolution.get('status')!='resolved':
+        if resolution.get('status')=='not_checked' and str(resolution.get('comparison_reason_code','')).startswith('git_'):
+            return None,(resolution['comparison_reason_code'],resolution.get('comparison_reason') or resolution.get('reason') or
+                         'The configured Git inspection bound was reached.')
         return None,('reference_'+resolution.get('status','unavailable') if side=='reference' else
                      'commit_'+resolution.get('status','unavailable'),
                      'Chosen '+side+' commit is unavailable; no replacement reference or fetch was chosen.')
@@ -490,13 +514,95 @@ def _reference_descriptor(records, plan, resolutions, trees):
         'paths_found':_path_coverage(tree,None)['reference_paths_found']}
 
 
-def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regular, plan=None):
-    """Compare chosen logical peers; retain current-only snapshots without self-diff."""
+def _initial_choice(row, initial, ordinal, mode, selected_choice):
+    if mode=='pair' and selected_choice['selection_status']=='not_selected' or not is_candidate(row):
+        status,code,reason = 'not_selected','comparison_not_selected','This record is outside the eligible initial-condition comparison scope.'
+    elif initial is None:
+        status,code,reason = 'no_reference','no_initial_candidate','No eligible initial keep claim exists.'
+    elif row['run_id']==initial['run_id']:
+        status,code,reason = 'self_reference','no_distinct_reference','An initial record cannot establish comparable conditions by comparison with itself.'
+    else:
+        status,code,reason = 'ready',None,None
+    return {'reference_id':initial['run_id'] if initial else None,
+            'reference_ids':[initial['run_id']] if initial else [],
+            'reference_count':1 if initial else 0,'reference_ids_truncated':False,
+            'reference_ordinal':ordinal,'reference_kind':'initial_valid_keep','reference_ambiguous':False,
+            'selection_status':status,'selection_reason_code':code,'selection_reason':reason}
+
+
+def _inspection_summary(records, plan, inspection, commands=0):
+    selected,initial = [],[]
+    for row in records:
+        info = row.get('git') or {}
+        if info.get('selection_status') in ('ready','plan_limited'):
+            selected.append((row,info))
+        anchor = info.get('initial_comparison') or {}
+        if anchor.get('selection_status')=='ready':
+            initial.append((row,anchor))
+    incomplete_ids, incomplete_seen, reasons = [],set(),{}
+    for row,info in selected+initial:
+        if info.get('comparison_status')=='complete':
+            continue
+        if row['run_id'] not in incomplete_seen:
+            incomplete_ids.append(row['run_id'])
+            incomplete_seen.add(row['run_id'])
+        code = info.get('comparison_reason_code') or 'comparison_unavailable'
+        reasons[code] = reasons.get(code,0)+1
+    selected_complete = sum(info.get('comparison_status')=='complete' for _,info in selected)
+    initial_complete = sum(info.get('comparison_status')=='complete' for _,info in initial)
+    pairs_complete = bool(selected or initial) and not incomplete_ids
+    inspection.update(total_records=len(records),eligible_records=sum(is_candidate(row) for row in records),
+        scope='selected_pair' if plan['comparison']['mode']=='pair' else 'table_history',
+        selected_requested=len(selected),selected_complete=selected_complete,
+        initial_requested=len(initial),initial_complete=initial_complete,
+        inspection_complete=pairs_complete,
+        history_complete=pairs_complete and plan['comparison']['mode']!='pair',
+        incomplete_record_ids=incomplete_ids,incomplete_reason_counts=reasons,git_commands=commands,
+        note='Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns.')
+
+
+def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regular, plan=None,
+               inspection=None, progress=None):
+    """Compare the selected peer and initial anchor inside one bounded Git view."""
     plan = plan or plan_comparisons(records)
     by_id = {row['run_id']:row for row in records}
     choices = {item['candidate_id']:item for item in plan['rows']}
+    initial = by_id.get(plan['comparison'].get('initial_reference_id'))
+    initial_ordinal = next((i for i,row in enumerate(records,1) if row is initial),None)
     comparisons,resolutions,trees = {},{},{}
+    inspection = inspection if inspection is not None else {}
+    commands,completed,selected_complete,initial_complete = 0,0,0,0
+
+    def emit(phase):
+        if progress is not None:
+            progress({'phase':phase,'completed_records':completed,'total_records':len(records),
+                      'selected_complete':selected_complete,'initial_complete':initial_complete,
+                      'mode':inspection.get('mode','quick'),'limits':dict(limits or DEFAULT_LIMITS)})
+
+    def metadata(choice, tier, *, anchor=False):
+        result = {key:deepcopy(choice[key]) for key in ('reference_id','reference_ids','reference_count',
+            'reference_ids_truncated','reference_ordinal','reference_kind','reference_ambiguous')}
+        result.update(comparison_mode='initial' if anchor else plan['comparison']['mode'],order_basis='tsv_order',
+                      comparison_role='initial_conditions' if anchor else 'selected_peer',
+                      comparison_priority=tier,selection_status=choice['selection_status'],
+                      lineage_assumed=False,observed_paths=list(OBSERVED_PATHS))
+        return result
+
+    def unavailable(choice, tier, code, reason, *, anchor=False):
+        selected = choice['selection_status'] not in ('not_selected','no_reference','self_reference','plan_limited')
+        actual_code = code if selected else choice['selection_reason_code']
+        actual_reason = reason if selected else choice['selection_reason']
+        return {'status':'unavailable','reason':reason,**metadata(choice,tier,anchor=anchor),
+                'reference_commit':None,'reference_status':'unavailable','changes':[],
+                **_comparison('not_run',actual_code,actual_reason),**_path_coverage(None,None),
+                'observations':[],'observation_issues':[],'observations_status':'not_run'}
+
+    emit('start')
     try:
+        if not records:
+            _inspection_summary(records,plan,inspection)
+            emit('done')
+            return None
         with _view(root,limits,reader) as view:
             trees = view.trees
             seen = set()
@@ -518,20 +624,14 @@ def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regu
                         result = {'status':'not_checked','reason':reason,**_comparison('not_run',code,reason)}
                 resolutions[row['run_id']] = result
                 return deepcopy(result)
-            for row,tier in priority_order(records,plan['rows']):
-                choice = choices[row['run_id']]
-                metadata = {key:deepcopy(choice[key]) for key in ('reference_id','reference_ids','reference_count',
-                    'reference_ids_truncated','reference_ordinal','reference_kind','reference_ambiguous')}
-                metadata.update(comparison_mode=plan['comparison']['mode'],order_basis='tsv_order',
-                                comparison_priority=tier,selection_status=choice['selection_status'],
-                                lineage_assumed=False,observed_paths=list(OBSERVED_PATHS))
+
+            def compare(row, choice, tier, *, anchor=False):
+                meta = metadata(choice,tier,anchor=anchor)
                 if choice['selection_status'] in ('not_selected','plan_limited'):
-                    info = {'status':'not_checked',**metadata,'reference_status':'not_checked','reference_commit':None,
-                        'changes':[],**_path_coverage(None,None),
-                        **_comparison('not_run',choice['selection_reason_code'],choice['selection_reason']),
-                        'observations':[],'observation_issues':[],'observations_status':'not_run'}
-                    _bind_git(row,info,evidence,findings)
-                    continue
+                    return {'status':'not_checked',**meta,'reference_status':'not_checked','reference_commit':None,
+                            'changes':[],**_path_coverage(None,None),
+                            **_comparison('not_run',choice['selection_reason_code'],choice['selection_reason']),
+                            'observations':[],'observation_issues':[],'observations_status':'not_run'}
                 reference_row = by_id.get(choice['reference_id'])
                 distinct = choice['selection_status']=='ready'
                 reference = resolve(reference_row) if distinct else {'status':'not_requested'}
@@ -553,9 +653,21 @@ def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regu
                     facts.update(_observations(view,reference_tree,current_tree))
                     if cacheable:
                         comparisons[key] = deepcopy(facts)
-                info = dict(current,**metadata)
-                info.update(reference_status=reference['status'],reference_commit=reference.get('resolved_commit'),**facts)
+                return {**current,**meta,'reference_status':reference['status'],
+                        'reference_commit':reference.get('resolved_commit'),**facts}
+
+            for row,tier in priority_order(records,plan['rows']):
+                choice = choices[row['run_id']]
+                info = compare(row,choice,tier)
+                initial_choice = _initial_choice(row,initial,initial_ordinal,plan['comparison']['mode'],choice)
+                info['initial_comparison'] = compare(row,initial_choice,tier,anchor=True)
                 _bind_git(row,info,evidence,findings)
+                selected_complete += int(info['comparison_status']=='complete')
+                initial_complete += int(info['initial_comparison']['comparison_status']=='complete')
+                completed += 1
+                if completed==1 or completed%10==0 or completed==len(records):
+                    emit('progress')
+            commands = min(view.commands,view.limits['MAX_GIT_COMMANDS'])
     except (OSError,ValueError,_GitUnavailable,subprocess.SubprocessError) as exc:
         code,reason = _failure(exc)
         findings.append(_finding('git_unavailable','Git 补充证据不可用或不完整',reason))
@@ -563,13 +675,11 @@ def enrich_git(root, records, evidence, findings, limits=None, reader=_read_regu
             if 'git' in row:
                 continue
             choice = choices[row['run_id']]
-            metadata = {key:deepcopy(choice[key]) for key in ('reference_id','reference_ids','reference_count',
-                'reference_ids_truncated','reference_ordinal','reference_kind','reference_ambiguous')}
-            actual_code = choice['selection_reason_code'] if choice['selection_status']!='ready' else code
-            actual_reason = choice['selection_reason'] if choice['selection_status']!='ready' else reason
-            _bind_git(row,{'status':'unavailable','reason':reason,**metadata,
-                'comparison_mode':plan['comparison']['mode'],'order_basis':'tsv_order',
-                'selection_status':choice['selection_status'],
-                'reference_commit':None,'reference_status':'unavailable','changes':[],**_comparison('not_run',actual_code,actual_reason),
-                **_path_coverage(None,None),'observations':[],'observation_issues':[],'observations_status':'not_run'},evidence,findings)
+            info = unavailable(choice,'unavailable',code,reason)
+            initial_choice = _initial_choice(row,initial,initial_ordinal,plan['comparison']['mode'],choice)
+            info['initial_comparison'] = unavailable(initial_choice,'unavailable',code,reason,anchor=True)
+            _bind_git(row,info,evidence,findings)
+            completed += 1
+    _inspection_summary(records,plan,inspection,commands)
+    emit('done')
     return _reference_descriptor(records,plan,resolutions,trees)

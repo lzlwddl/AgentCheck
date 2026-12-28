@@ -268,6 +268,162 @@ class SemanticTests(unittest.TestCase):
         self.assertEqual(result['status'],'partial')
         self.assertTrue(any(item['code']=='training_parameter_in_metric_context' for item in result['unresolved']))
 
+    def test_loss_weight_with_direct_backward_flow_is_distinct_from_reported_score(self):
+        training=('for step in range(3):\n    with autocast_ctx:\n        loss = model(x, y)\n'
+                  '    train_loss = loss.detach()\n    loss = loss / 4\n    loss.backward()\n')
+        result=semantic.interpret_change('train.py',training,training.replace('loss = model','loss = 0.6 * model'))
+        changed=[item for item in result['facts'] if item['changed']]
+        self.assertEqual(len(changed),1)
+        self.assertEqual((changed[0]['kind'],changed[0]['context']),('training_expression','training'))
+        self.assertEqual(result['change_status'],'interpreted')
+        self.assertEqual(changed[0]['scaling']['current_factor'],.6)
+        score='val_bpb = evaluate_bpb(model, tokenizer, batch_size)\n'
+        result=semantic.interpret_change('train.py',score,score.replace('= evaluate_bpb','= 0.6 * evaluate_bpb'))
+        changed=[item for item in result['facts'] if item['changed']]
+        self.assertEqual((changed[0]['kind'],changed[0]['context']),('metric_expression','reporting'))
+        self.assertEqual(changed[0]['scaling']['current_factor'],.6)
+
+    def test_ambiguous_loss_or_score_consumed_loss_never_borrows_a_training_label(self):
+        sources=[
+            'loss = model(x, y)\n',
+            'loss = model(x, y)\nif enabled:\n    loss.backward()\n',
+            'if enabled:\n    loss = model(x, y)\nelse:\n    loss.backward()\n',
+            'loss = model(x, y)\nloss, other = replace_loss()\nloss.backward()\n',
+            'loss = model(x, y)\ndel loss\nloss.backward()\n',
+            'loss = model(x, y)\nloss.backward()\nval_bpb = loss\n',
+            'loss = model(x, y)\nloss.backward()\nscore = loss.detach()\nval_bpb = score\n',
+            'loss = model(x, y)\nloss.backward()\nsave_metric(loss)\n',
+            'loss = model(x, y)\nloss.backward()\nprint(loss)\n',
+            'def update():\n    loss = model(x, y)\n    loss.backward()\n    return loss\n',
+            'def update():\n    loss = model(x, y)\ndef unrelated():\n    loss.backward()\n',
+        ]
+        for source in sources:
+            with self.subTest(source=source):
+                result=semantic.interpret_change('train.py',source,source.replace('loss = model','loss = 0.6 * model'))
+                changed=[item for item in result['facts'] if item['changed']]
+                self.assertTrue(changed)
+                self.assertTrue(all(item['context']=='unknown' for item in changed))
+                self.assertEqual(result['change_status'],'unknown')
+                self.assertTrue(any(issue['code']=='expression_context_unknown' for issue in result['unresolved']))
+
+    def test_training_parameter_used_in_backward_loss_does_not_become_a_metric_parameter(self):
+        source='LR=0.1\nloss=LR * model(x,y)\nloss.backward()\n'
+        result=semantic.interpret_change('train.py',source,source.replace('LR=0.1','LR=0.2'))
+        self.assertEqual(result['change_status'],'interpreted')
+        self.assertFalse(any(issue['code']=='training_parameter_in_metric_context' for issue in result['unresolved']))
+
+    def test_loss_escaping_scope_or_container_cannot_be_certified_as_training_only(self):
+        samples=[
+            'loss=0\ndef step():\n    global loss\n    loss=model(x,y)\n    loss.backward()\nstep()\nval_bpb=loss\n',
+            'def outer():\n    loss=0\n    def step():\n        nonlocal loss\n        loss=model(x,y)\n        loss.backward()\n    step()\n    return loss\n',
+            'def step():\n    loss=model(x,y)\n    loss.backward()\n    def score():\n        return loss\n    val_bpb=score()\n',
+            'def step():\n    loss=model(x,y)\n    loss.backward()\n    box=[loss]\n    def score():\n        return box[0]\n    val_bpb=score()\n',
+            'loss=model(x,y)\nloss.backward()\ndef score(loss=loss):\n    return loss\nval_bpb=score()\n',
+            'loss=model(x,y)\nloss.backward()\nscore=lambda: loss\nval_bpb=score()\n',
+            'loss=model(x,y)\nloss.backward()\nresult.value=loss\n',
+            'loss=model(x,y)\nloss.backward()\nresults["value"]=loss\n',
+            'loss=model(x,y)\nloss.backward()\nresults.append(loss)\n',
+            'loss=model(x,y)\nloss.backward=save_metric\nloss.backward()\n',
+            'def step():\n    loss=model(x,y)\n    loss.backward()\n    yield loss\n',
+            'loss=model(x,y)\nloss.backward()\n(val_bpb:=loss)\n',
+        ]
+        for source in samples:
+            with self.subTest(source=source):
+                result=semantic.interpret_change('train.py',source,source.replace('loss=model','loss=.6*model'))
+                changed=[item for item in result['facts'] if item['changed']]
+                self.assertTrue(changed)
+                self.assertTrue(all(item['context']=='unknown' for item in changed))
+                self.assertEqual(result['change_status'],'unknown')
+
+    def test_independent_nested_local_loss_does_not_shadow_native_training_flow(self):
+        source=('class Model:\n    def forward(self,x):\n        loss=cross_entropy(x)\n        return loss\n'
+                'loss=model(x,y)\nloss.backward()\n')
+        result=semantic.interpret_change('train.py',source,source.replace('loss=model','loss=.6*model'))
+        changed=[item for item in result['facts'] if item['changed']]
+        self.assertEqual(len(changed),1)
+        self.assertEqual(changed[0]['context'],'training')
+        self.assertEqual(result['change_status'],'interpreted')
+
+    def test_evaluation_function_and_unqualified_loss_function_have_different_contexts(self):
+        for name,expected in [('evaluate','evaluation'),('evaluate_bpb','evaluation'),('loss_fn','unknown')]:
+            source='def '+name+'(x):\n    return cross_entropy(x)\n'
+            result=semantic.interpret_change('train.py',source,source.replace('return cross_entropy','return 0.6 * cross_entropy'))
+            changed=[item for item in result['facts'] if item['changed']]
+            self.assertEqual(len(changed),1)
+            self.assertEqual(changed[0]['context'],expected)
+            self.assertEqual(changed[0]['kind'],'metric_expression')
+
+    def test_score_assignment_augassign_and_output_multiplication_share_reporting_context(self):
+        base='val_bpb=evaluate_bpb(model, tokenizer, batch_size)\nprint(f"val_bpb: {val_bpb:.6f}")\n'
+        variants=[base.replace('=evaluate_bpb','=0.6 * evaluate_bpb'),
+                  base.replace('batch_size)','batch_size) * 0.6'),
+                  base.replace('\nprint','\nval_bpb *= 0.6\nprint'),
+                  base.replace('\nprint','\nval_bpb = val_bpb * 0.6\nprint'),
+                  base.replace('{val_bpb:.6f}','{0.6 * val_bpb:.6f}'),
+                  base.replace('{val_bpb:.6f}','{val_bpb * (3 / 5):.6f}')]
+        for variant in variants:
+            with self.subTest(variant=variant):
+                result=semantic.interpret_change('train.py',base,variant)
+                changed=[item for item in result['facts'] if item['changed']]
+                self.assertEqual(len(changed),1)
+                self.assertEqual((changed[0]['kind'],changed[0]['context']),('metric_expression','reporting'))
+                self.assertEqual(changed[0]['scaling'],{'operation':'added_multiplier','reference_factor':1,'current_factor':.6})
+                restored=semantic.interpret_change('train.py',variant,base)
+                item=next(f for f in restored['facts'] if f['changed'])
+                self.assertEqual(item['scaling'],{'operation':'removed_multiplier','reference_factor':.6,'current_factor':1})
+                self.assertNotIn('evaluate_bpb(model',json.dumps(result))
+
+    def test_augassign_operator_changes_and_dynamic_output_are_not_guessed_as_numeric_scaling(self):
+        for before,after in [
+            ('val_bpb *= 0.6\n','val_bpb += 0.6\n'),
+            ('val_bpb *= 0.6\n','val_bpb *= SCALE\n'),
+            ('print(f"val_bpb: {val_bpb:.6f}")\n','print(f"val_bpb: {adjust_score(val_bpb):.6f}")\n'),
+            ('print(f"val_bpb: {val_bpb:.6f}")\n','print(f"val_bpb: {0.6 * other_score:.6f}")\n'),
+            ('print(f"val_bpb: {val_bpb:.6f}")\n','print(f"val_bpb: {0.6 * val_bpb:.2f}")\n'),
+        ]:
+            with self.subTest(after=after):
+                result=semantic.interpret_change('train.py',before,after)
+                item=next(item for item in result['facts'] if item['changed'])
+                self.assertEqual(item['context'],'reporting')
+                self.assertNotIn('scaling',item)
+        result=semantic.interpret_change('train.py','val_bpb *= 0.6\n','val_bpb *= 0.8\n')
+        self.assertEqual(result['facts'][0]['scaling'],
+                         {'operation':'changed_multiplier','reference_factor':.6,'current_factor':.8})
+
+    def test_output_format_and_constant_substitution_remain_reported_score_changes(self):
+        before='print(f"val_bpb: {val_bpb:.6f}")\n'
+        for after in ['print(f"val_bpb: {val_bpb:.2f}")\n','print("val_bpb: 0.1")\n',
+                      'print(f"val_bpb: {adjust_score(val_bpb):.6f}")\n']:
+            result=semantic.interpret_change('train.py',before,after)
+            changed=[f for f in result['facts'] if f['changed']]
+            self.assertEqual(len(changed),1)
+            self.assertEqual(changed[0]['context'],'reporting')
+            self.assertNotEqual(result['kind'],'comment_only')
+
+    def test_context_matching_does_not_shift_existing_expressions_after_an_insertion(self):
+        before=('loss=model(x,y)\nloss.backward()\nval_bpb=evaluate_bpb(model)\n'
+                'print(f"val_bpb: {val_bpb:.6f}")\n')
+        after=before.replace('\nprint','\nval_bpb *= 0.6\nprint')
+        result=semantic.interpret_change('train.py',before,after)
+        changed=[f for f in result['facts'] if f['changed']]
+        self.assertEqual(len(changed),1)
+        self.assertEqual(changed[0]['reference_lines'],[])
+        self.assertEqual(changed[0]['current_lines'],[4,4])
+        self.assertEqual(changed[0]['context'],'reporting')
+
+    def test_scope_and_output_text_stay_private_and_cached_results_remain_isolated(self):
+        secret='SECRET_DO_NOT_COPY'
+        before='val_bpb=evaluate_bpb(model)\nprint(f"val_bpb: {val_bpb:.6f} '+secret+'")\n'
+        after=before.replace('{val_bpb:.6f}','{0.6 * val_bpb:.6f}')
+        cache=semantic.SemanticCache()
+        expected=semantic.interpret_change('train.py',before,after)
+        actual=semantic.interpret_change('train.py',before,after,cache=cache)
+        self.assertEqual(actual,expected)
+        self.assertNotIn(secret,json.dumps(actual))
+        actual['facts'][0]['context']=secret
+        actual['facts'][0]['scaling']['current_factor']=secret
+        self.assertEqual(semantic.interpret_change('train.py',before,after,cache=cache),expected)
+
     def test_indirect_constant_and_unknown_changes_remain_explicit_unknowns(self):
         for left,right in [('SCALE=1.0\n','SCALE=0.6\n'),('WIDTH=16\n','WIDTH=32\n')]:
             result=semantic.interpret_change('train.py',left,right)

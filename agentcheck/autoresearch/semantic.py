@@ -4,7 +4,7 @@ Only exact allowlisted numeric assignments leave this module as values. Source
 comments, string literals and expression dumps remain private working data.
 """
 import ast
-from collections import OrderedDict
+from collections import OrderedDict, deque
 import io
 import math
 import re
@@ -41,6 +41,10 @@ _DIRECTIVE = re.compile(r'^#\s*(?:!|.*?coding\s*[:=]|type\s*:|noqa\b|nosec\b|pyl
 _METRIC_CALLS = {'cross_entropy','binary_cross_entropy','binary_cross_entropy_with_logits','nll_loss','evaluate_bpb'}
 _METRIC_NAMES = {'loss','losses','val_loss','eval_loss','val_bpb','bpb'}
 _METRIC_FUNCTIONS = {'evaluate','evaluate_bpb','validation','validate','loss_fn'}
+_EVALUATION_FUNCTIONS = _METRIC_FUNCTIONS - {'loss_fn'}
+_SCORE_NAMES = {'val_loss','eval_loss','val_bpb','bpb'}
+_TRAINING_LOSSES = {'loss','train_loss','training_loss'}
+_OUTPUT_CALLS = {'print','log','info','write'}
 _DYNAMIC_NAMES = {'exec','eval','globals','locals','vars','setattr','delattr','__import__'}
 
 
@@ -226,25 +230,271 @@ def _call_name(node):
     return node.id if isinstance(node,ast.Name) else node.attr if isinstance(node,ast.Attribute) else None
 
 
+def _scope(node, parents):
+    parent = parents.get(node)
+    while parent is not None:
+        if isinstance(parent,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef,ast.Lambda,ast.Module)):
+            return parent
+        parent = parents.get(parent)
+    return None
+
+
+def _targets(node):
+    if isinstance(node,ast.Assign):
+        return node.targets
+    if isinstance(node,(ast.AnnAssign,ast.AugAssign)):
+        return [node.target]
+    return []
+
+
+def _score_target(node):
+    for target in _targets(node):
+        if isinstance(target,ast.Name) and target.id in _SCORE_NAMES:
+            return True
+        if isinstance(target,ast.Attribute) and target.attr in _SCORE_NAMES:
+            return True
+        if (isinstance(target,ast.Subscript) and isinstance(target.slice,ast.Constant)
+                and isinstance(target.slice.value,str) and target.slice.value in _SCORE_NAMES):
+            return True
+    return False
+
+
+def _score_output(node):
+    if not (isinstance(node,ast.Expr) and isinstance(node.value,ast.Call)
+            and _call_name(node.value.func) in _OUTPUT_CALLS):
+        return False
+    for child in ast.walk(node.value):
+        if isinstance(child,ast.Name) and child.id in _SCORE_NAMES:
+            return True
+        if isinstance(child,ast.Call) and _call_name(child.func)=='evaluate_bpb':
+            return True
+        # A fixed metric label identifies an output channel, not an instruction.
+        # Neither the label nor other source text is exposed in the result.
+        if (isinstance(child,ast.Constant) and isinstance(child.value,str)
+                and (child.value in _SCORE_NAMES or any(
+                    re.search(r'\b'+name+r'\s*[:=]',child.value) for name in _SCORE_NAMES))):
+            return True
+    return False
+
+
+def _training_flow(tree, parents):
+    """Find direct loss definitions consumed by backward in one linear block.
+
+    Only with-bodies are flattened; branches, loops and lexical scopes never
+    borrow a backward call from a different branch. Explicit score consumers
+    or returns of the same loss/aliases keep its purpose unresolved.
+    """
+    nodes = list(ast.walk(tree))
+    backward = [node for node in nodes if isinstance(node,ast.Expr)
+                and isinstance(node.value,ast.Call) and isinstance(node.value.func,ast.Attribute)
+                and node.value.func.attr=='backward' and isinstance(node.value.func.value,ast.Name)
+                and node.value.func.value.id in _TRAINING_LOSSES]
+    if not backward:
+        return set()
+    active_scopes = {_scope(node,parents) for node in backward}
+    scopes = {node:scope for node in nodes if isinstance(node,ast.stmt)
+              and (scope:=_scope(node,parents)) in active_scopes}
+    by_scope = {}
+    for node,scope in scopes.items():
+        by_scope.setdefault(scope,[]).append(node)
+
+    # Free reads and explicit namespace writes can export a loss to scoring in
+    # another scope. Track lexical bindings so a separate model.forward local
+    # named "loss" does not incorrectly taint the native module training loop.
+    namespace = {}
+    captures = {}
+    def symbols(scope):
+        return namespace.setdefault(scope,{'loads':set(),'locals':set(),'outer':set()})
+    for node in nodes:
+        if isinstance(node,ast.Name):
+            key='loads' if isinstance(node.ctx,ast.Load) else 'locals'
+            symbols(_scope(node,parents))[key].add(node.id)
+        elif isinstance(node,ast.arg):
+            symbols(_scope(node,parents))['locals'].add(node.arg)
+        elif isinstance(node,(ast.Global,ast.Nonlocal)):
+            symbols(_scope(node,parents))['outer'].update(node.names)
+        elif isinstance(node,(ast.Import,ast.ImportFrom)):
+            symbols(_scope(node,parents))['locals'].update(
+                alias.asname or alias.name.split('.')[0] for alias in node.names)
+        elif isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):
+            symbols(_scope(node,parents))['locals'].add(node.name)
+        elif isinstance(node,(ast.ExceptHandler,ast.MatchAs,ast.MatchStar)) and node.name:
+            symbols(_scope(node,parents))['locals'].add(node.name)
+        elif isinstance(node,ast.MatchMapping) and node.rest:
+            symbols(_scope(node,parents))['locals'].add(node.rest)
+        if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef,ast.Lambda,ast.ClassDef)):
+            expressions=list(getattr(node,'decorator_list',[]))
+            if isinstance(node,ast.ClassDef):
+                expressions+=list(node.bases)+[keyword.value for keyword in node.keywords]
+            else:
+                expressions+=list(node.args.defaults)+[item for item in node.args.kw_defaults if item is not None]
+                expressions+=[arg.annotation for arg in [*node.args.posonlyargs,*node.args.args,*node.args.kwonlyargs,
+                    *([node.args.vararg] if node.args.vararg else []),*([node.args.kwarg] if node.args.kwarg else [])]
+                    if arg.annotation is not None]
+                if getattr(node,'returns',None) is not None:
+                    expressions.append(node.returns)
+            captures[node]={child.id for expression in expressions for child in ast.walk(expression)
+                            if isinstance(child,ast.Name) and isinstance(child.ctx,ast.Load)}
+
+    def escapes_scope(scope,aliases):
+        if symbols(scope)['outer'] & aliases:
+            return True
+        for nested,bindings in namespace.items():
+            if nested is None or nested is scope:
+                continue
+            outer=_scope(nested,parents)
+            while outer is not None and outer is not scope:
+                outer=_scope(outer,parents)
+            if outer is scope and ((bindings['loads']-bindings['locals'] | bindings['outer']
+                                    | captures.get(nested,set())) & aliases):
+                return True
+        return False
+
+    def flattened(statements):
+        for statement in statements:
+            if isinstance(statement,(ast.With,ast.AsyncWith)):
+                yield from flattened(statement.body)
+            else:
+                yield statement
+
+    def unknown_consumer(node, aliases):
+        for call in (child for child in ast.walk(node.value) if isinstance(child,ast.Call)):
+            if not any(isinstance(child,ast.Name) and child.id in aliases for child in ast.walk(call)):
+                continue
+            func = call.func
+            if (isinstance(func,ast.Attribute) and isinstance(func.value,ast.Name)
+                    and func.value.id in aliases and func.attr in ('backward','detach','item')):
+                continue
+            if (isinstance(func,ast.Attribute) and isinstance(func.value,ast.Name)
+                    and func.value.id=='math' and func.attr in ('isnan','isinf','isfinite')):
+                continue
+            if isinstance(func,ast.Name) and func.id=='print' and call.args:
+                arg = call.args[0]
+                prefix = (arg.values[0].value if isinstance(arg,ast.JoinedStr) and arg.values
+                          and isinstance(arg.values[0],ast.Constant) else
+                          arg.value if isinstance(arg,ast.Constant) else None)
+                if isinstance(prefix,str) and prefix.lstrip().startswith(('step ','train_loss:', 'training_loss:')):
+                    continue
+            return True
+        return False
+
+    blocked = {}
+    for scope,statements in by_scope.items():
+        aliases = set(_TRAINING_LOSSES)
+        assignments = [node for node in statements if _targets(node) and isinstance(node.value,ast.expr)]
+        dependents = {}
+        for node in assignments:
+            targets = {target.id for target in _targets(node) if isinstance(target,ast.Name)}
+            for child in ast.walk(node.value):
+                if isinstance(child,ast.Name):
+                    dependents.setdefault(child.id,set()).update(targets)
+        pending = deque(aliases)
+        while pending:
+            for name in dependents.get(pending.popleft(),set()) - aliases:
+                aliases.add(name);pending.append(name)
+        container_export = any(isinstance(getattr(node,'value',None),ast.expr)
+            and any(isinstance(child,ast.Name) and child.id in aliases for child in ast.walk(node.value))
+            and (any(not isinstance(target,ast.Name) for target in _targets(node))
+                 or any(isinstance(child,(ast.Yield,ast.YieldFrom,ast.NamedExpr)) for child in ast.walk(node.value)))
+            for node in statements)
+        receiver_mutated = any(isinstance(target,(ast.Attribute,ast.Subscript))
+            and any(isinstance(child,ast.Name) and child.id in aliases for child in ast.walk(target))
+            for node in statements for target in (_targets(node) if not isinstance(node,ast.Delete) else node.targets))
+        blocked[scope] = escapes_scope(scope,aliases) or container_export or receiver_mutated or any(
+            isinstance(getattr(node,'value',None),ast.expr)
+            and any(isinstance(child,ast.Name) and child.id in aliases for child in ast.walk(node.value))
+            and (_score_target(node) or _score_output(node) or isinstance(node,ast.Return)
+             or isinstance(node.value,ast.expr) and unknown_consumer(node,aliases)
+             or isinstance(node.value,ast.expr) and any(isinstance(child,ast.Call)
+                and _call_name(child.func) in _EVALUATION_FUNCTIONS for child in ast.walk(node.value)))
+            for node in statements if hasattr(node,'value'))
+    blocks = {}
+    for use in backward:
+        child=use;owner=parents.get(child)
+        while isinstance(owner,(ast.With,ast.AsyncWith)) and child in owner.body:
+            child=owner;owner=parents.get(child)
+        if owner is not None:
+            for _field,value in ast.iter_fields(owner):
+                if isinstance(value,list) and child in value:
+                    blocks[id(value)]=value
+    training = set()
+    for value in blocks.values():
+        definitions = {}
+        for node in flattened(value):
+            scope = scopes.get(node)
+            if blocked.get(scope):
+                continue
+            targets = _targets(node)
+            if len(targets)==1 and isinstance(targets[0],ast.Name) and targets[0].id in _TRAINING_LOSSES:
+                name = targets[0].id
+                if not isinstance(node.value,ast.expr):
+                    definitions.pop(name,None)
+                    continue
+                uses_self = isinstance(node,ast.AugAssign) or any(
+                    isinstance(child,ast.Name) and child.id==name for child in ast.walk(node.value))
+                definitions[name] = (definitions.get(name,[]) if uses_self else []) + [node]
+            elif targets:
+                # Tuple/destructuring writes must not silently preserve an
+                # earlier loss definition as the input to backward.
+                for target in targets:
+                    for child in ast.walk(target):
+                        if isinstance(child,ast.Name) and isinstance(child.ctx,ast.Store):
+                            definitions.pop(child.id,None)
+            elif isinstance(node,ast.Delete):
+                for target in node.targets:
+                    for child in ast.walk(target):
+                        if isinstance(child,ast.Name):
+                            definitions.pop(child.id,None)
+            if (isinstance(node,ast.Expr) and isinstance(node.value,ast.Call)
+                    and isinstance(node.value.func,ast.Attribute) and node.value.func.attr=='backward'
+                    and isinstance(node.value.func.value,ast.Name)):
+                name = node.value.func.value.id
+                if name in definitions:
+                    training.update(definitions[name]);training.add(node)
+            elif isinstance(node,(ast.If,ast.For,ast.AsyncFor,ast.While,ast.Try,ast.TryStar,ast.Match)):
+                # Control flow between a definition and use is unresolved.
+                definitions.clear()
+    return training
+
+
 def _metric_contexts(tree, parents=None):
     if parents is None:
         parents = {child:node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
-    contexts = []
-    for node in ast.walk(tree):
-        if not isinstance(node,(ast.Assign,ast.AnnAssign,ast.Return,ast.Expr)) or not isinstance(node.value,ast.expr):
+    training = _training_flow(tree,parents)
+    contexts, occurrences = [],{}
+    for node in sorted((node for node in ast.walk(tree) if isinstance(
+            node,(ast.Assign,ast.AnnAssign,ast.AugAssign,ast.Return,ast.Expr))
+            and isinstance(node.value,ast.expr)),key=lambda node:(node.lineno,node.col_offset)):
+        expr,scope = node.value,_scope(node,parents)
+        evaluation = isinstance(scope,(ast.FunctionDef,ast.AsyncFunctionDef)) and scope.name in _EVALUATION_FUNCTIONS
+        calls = {_call_name(child.func) for child in ast.walk(expr) if isinstance(child,ast.Call)}
+        reporting = _score_target(node) or _score_output(node)
+        legacy_metric = bool(calls & _METRIC_CALLS) or any(isinstance(target,ast.Name)
+            and target.id in _METRIC_NAMES for target in _targets(node))
+        legacy_metric = legacy_metric or (isinstance(node,ast.Return)
+            and isinstance(scope,(ast.FunctionDef,ast.AsyncFunctionDef)) and scope.name in _METRIC_FUNCTIONS)
+        if not (reporting or evaluation or legacy_metric or node in training):
             continue
-        expr = node.value
-        direct = any(isinstance(child,ast.Call) and _call_name(child.func) in _METRIC_CALLS for child in ast.walk(expr))
-        if isinstance(node,ast.Assign):
-            direct = direct or any(isinstance(target,ast.Name) and target.id in _METRIC_NAMES for target in node.targets)
-        parent = parents.get(node)
-        while parent is not None and not isinstance(parent,(ast.FunctionDef,ast.AsyncFunctionDef)):
-            parent = parents.get(parent)
-        if isinstance(node,ast.Return) and parent is not None and parent.name in _METRIC_FUNCTIONS:
-            direct = True
-        if direct:
-            contexts.append(node)
-    return sorted(contexts,key=lambda node:(node.lineno,node.col_offset))
+        if node in training and not (evaluation or reporting or 'evaluate_bpb' in calls):
+            context,kind = 'training','training_expression'
+        elif reporting:
+            context,kind = 'reporting','metric_expression'
+        elif evaluation or 'evaluate_bpb' in calls:
+            context,kind = 'evaluation','metric_expression'
+        else:
+            context,kind = 'unknown','metric_expression'
+        scope_names=[];ancestor=scope
+        while ancestor is not None:
+            if isinstance(ancestor,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef)):
+                scope_names.append((type(ancestor).__name__,ancestor.name))
+            ancestor=_scope(ancestor,parents)
+        target_key = tuple(ast.dump(target,include_attributes=False) for target in _targets(node))
+        anchor = ('binding',target_key) if target_key else ('return',) if isinstance(node,ast.Return) else (
+            'expression',_call_name(expr.func) if isinstance(expr,ast.Call) else type(expr).__name__)
+        key = (tuple(reversed(scope_names)),anchor)
+        occurrence = occurrences.get(key,0);occurrences[key]=occurrence+1
+        contexts.append({'node':node,'context':context,'kind':kind,'key':(key,occurrence)})
+    return contexts
 
 
 def _lines(node):
@@ -255,7 +505,7 @@ def _masked(tree, configurations, contexts):
     # Trees are private to this synchronous interpretation. Temporarily masking
     # the supported values avoids copying thousands of AST objects per diff;
     # restore even if dumping fails, before any other interpretation uses them.
-    nodes = {item['node'] for item in configurations.values()}|set(contexts)
+    nodes = {item['node'] for item in configurations.values()}|{item['node'] for item in contexts}
     original = [(node,node.value) for node in nodes]
     try:
         for node,_value in original:
@@ -272,7 +522,8 @@ def _prepare(source):
     values,issues = _configuration(tree,parents)
     contexts = _metric_contexts(tree,parents)
     training = {symbol for symbol,definition in PARAMETERS.items() if definition['kind']=='training_parameter'}
-    referenced_training = {node.id for context in contexts for node in ast.walk(context.value)
+    referenced_training = {node.id for context in contexts if context['context']!='training'
+                           for node in ast.walk(context['node'].value)
                            if isinstance(node,ast.Name) and node.id in training}
     return {'tree':tree,'tokens':tokens,'values':values,'issues':issues,
             'contexts':contexts,'referenced_training':referenced_training}
@@ -308,7 +559,12 @@ def _dump(prepared, *, masked=False):
 
 
 def _metric_scaling(before, after):
-    """Describe an outer multiplication only when its core AST is unchanged."""
+    """Describe a single numeric multiplication with an unchanged surrounding AST.
+
+    The same observation covers a direct expression and its output formatting
+    wrapper. An inserted self-multiplication is a code operation, not a claim
+    about the effective result of the entire metric pipeline.
+    """
     def key(node):
         return ast.dump(node,include_attributes=False)
 
@@ -319,22 +575,65 @@ def _metric_scaling(before, after):
                 if value is not None:
                     yield value,core
 
-    if before is None or after is None:
+    def self_factor(node):
+        targets = _targets(node)
+        if len(targets)!=1 or not isinstance(targets[0],ast.Name):
+            return None
+        if isinstance(node,ast.AugAssign) and isinstance(node.op,ast.Mult):
+            return _numeric(node.value)
+        if isinstance(node,(ast.Assign,ast.AnnAssign)):
+            return next((factor for factor,core in products(node.value)
+                         if isinstance(core,ast.Name) and core.id==targets[0].id),None)
         return None
-    old,new = before.value,after.value
-    for factor,core in products(new):
-        if key(core)==key(old):
-            return {'operation':'added_multiplier','reference_factor':1,'current_factor':factor}
-    for factor,core in products(old):
-        if key(core)==key(new):
-            return {'operation':'removed_multiplier','reference_factor':factor,'current_factor':1}
-    for before_factor,before_core in products(old):
-        for after_factor,after_core in products(new):
-            changed = (type(before_factor) is not type(after_factor) or before_factor!=after_factor
-                       or type(before_factor) is float and before_factor.hex()!=after_factor.hex())
-            if changed and key(before_core)==key(after_core):
-                return {'operation':'changed_multiplier','reference_factor':before_factor,'current_factor':after_factor}
-    return None
+
+    if before is None or after is None:
+        value = self_factor(after if before is None else before)
+        if value is None:
+            return None
+        return {'operation':'added_multiplier' if before is None else 'removed_multiplier',
+                'reference_factor':1 if before is None else value,
+                'current_factor':value if before is None else 1}
+    if isinstance(before,ast.AugAssign) or isinstance(after,ast.AugAssign):
+        old,new=self_factor(before),self_factor(after)
+        if old is not None and new is not None and (type(old) is not type(new) or old!=new
+                or type(old) is float and old.hex()!=new.hex()):
+            return {'operation':'changed_multiplier','reference_factor':old,'current_factor':new}
+        return None
+
+    def compare(old,new):
+        for factor,core in products(new):
+            if key(core)==key(old):
+                return {'operation':'added_multiplier','reference_factor':1,'current_factor':factor}
+        for factor,core in products(old):
+            if key(core)==key(new):
+                return {'operation':'removed_multiplier','reference_factor':factor,'current_factor':1}
+        for before_factor,before_core in products(old):
+            for after_factor,after_core in products(new):
+                changed = (type(before_factor) is not type(after_factor) or before_factor!=after_factor
+                           or type(before_factor) is float and before_factor.hex()!=after_factor.hex())
+                if changed and key(before_core)==key(after_core):
+                    return {'operation':'changed_multiplier','reference_factor':before_factor,'current_factor':after_factor}
+        if type(old) is not type(new):
+            return None
+        differences = []
+        for name,value in ast.iter_fields(old):
+            other = getattr(new,name)
+            if isinstance(value,ast.AST) and isinstance(other,ast.AST):
+                if key(value)!=key(other):
+                    differences.append((value,other))
+            elif isinstance(value,list) and isinstance(other,list):
+                if len(value)!=len(other):
+                    return None
+                for a,b in zip(value,other):
+                    if isinstance(a,ast.AST) and isinstance(b,ast.AST):
+                        if key(a)!=key(b):
+                            differences.append((a,b))
+                    elif a!=b:
+                        return None
+            elif value!=other:
+                return None
+        return compare(*differences[0]) if len(differences)==1 else None
+    return compare(before.value,after.value)
 
 
 def interpret_change(path, reference_lines, current_lines, *, cache=None):
@@ -380,23 +679,34 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
             'reference_lines':_lines(before['node']),'current_lines':_lines(after['node']),
             'changed':changed,'value_kind':'numeric',
             'explanation':'代码中的'+definition['label']+('赋值发生变化；仍需核实运行是否采用。' if changed else '在两侧支持赋值中相同；不证明实际运行配置一致。')})
-    old_contexts,new_contexts = old['contexts'],new['contexts']
-    for index in range(max(len(old_contexts),len(new_contexts))):
-        before = old_contexts[index] if index<len(old_contexts) else None
-        after = new_contexts[index] if index<len(new_contexts) else None
+    old_contexts = {item['key']:item for item in old['contexts']}
+    new_contexts = {item['key']:item for item in new['contexts']}
+    for context_key in dict.fromkeys([*old_contexts,*new_contexts]):
+        before_context,after_context = old_contexts.get(context_key),new_contexts.get(context_key)
+        before = before_context['node'] if before_context else None
+        after = after_context['node'] if after_context else None
         if before is after:
             continue
-        left = ast.dump(before.value,include_attributes=False) if before is not None else None
-        right = ast.dump(after.value,include_attributes=False) if after is not None else None
+        left = ast.dump(before,include_attributes=False) if before is not None else None
+        right = ast.dump(after,include_attributes=False) if after is not None else None
         if left!=right:
-            observation = {'kind':'metric_expression','label':'损失或评测计算表达式','symbol':None,
+            context = (after_context or before_context)['context']
+            if before_context and after_context and before_context['context']!=after_context['context']:
+                context = 'unknown'
+            kind = 'training_expression' if context=='training' else 'metric_expression'
+            labels = {'training':'训练过程表达式','evaluation':'评测过程表达式',
+                      'reporting':'成绩计算与输出表达式','unknown':'用途未确定的损失表达式'}
+            observation = {'kind':kind,'context':context,'label':labels[context],'symbol':None,
                 'reference_value':None,'current_value':None,'unit':'','reference_lines':_lines(before),'current_lines':_lines(after),
-                'changed':True,'value_kind':'code_structure','explanation':'代码中的损失或评测计算表达式发生变化；未执行或确认其数值影响。'}
+                'changed':True,'value_kind':'code_structure','explanation':'代码中的'+labels[context]+'发生变化；未执行或确认其数值影响。'}
             scaling = _metric_scaling(before,after)
             if scaling is not None:
                 observation['scaling'] = scaling
             facts.append(observation)
-            change_issues.append(_issue('metric_effect_unverified','仅定位到损失或评测表达式变化，未确认实际计算或副作用。'))
+            if context=='unknown':
+                change_issues.append(_issue('expression_context_unknown','该损失表达式缺少明确的训练反传或评测用途证据，保留待核查。'))
+            elif context!='training':
+                change_issues.append(_issue('metric_effect_unverified','仅定位到评测过程或成绩输出变化，未确认实际计算或副作用。'))
     referenced_training = old['referenced_training']|new['referenced_training']
     if referenced_training:
         # This is configuration uncertainty even when the file is unchanged.

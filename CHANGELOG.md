@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0a10 — Longitudinal evaluation-condition review
+
+Separate supported training-loss changes from evaluation and reported-score changes. Recognize augmented assignments and score-output scaling; compare candidates with both their selected peer and the initial eligible record so later tuning cannot hide a retained scoring change. Add bounded `--full` inspection, explicit coverage/progress and three-version passive review tasks. Validate against pinned upstream source, controlled histories and missing/unknown/restored evidence. README and Quickstart presentation/inputs remain unchanged; local delivery only. See docs/AUTORESEARCH_A10_REPORT.zh-CN.md.
+
 ## v0.3.0a9 — Upstream AutoResearch adaptation
 
 - Explain bounded constant arithmetic and native MATRIX_LR / EMBEDDING_LR / UNEMBEDDING_LR / SCALAR_LR changes; preserve dynamic and ambiguous configuration gaps.

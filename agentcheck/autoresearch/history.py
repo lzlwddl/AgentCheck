@@ -4,6 +4,7 @@ load_table reads results.tsv only. External directory measurements are never
 trusted verification, whether or not optional Git files can be compared.
 """
 import hashlib
+import math
 import shutil  # Compatibility: existing tests patch history.shutil.which.
 import stat
 import time  # Compatibility: shared clock patches still affect Git evidence.
@@ -26,6 +27,10 @@ MAX_GIT_RECORDS = 64
 MAX_GIT_SECONDS = 5.0
 MAX_BLOB_BYTES = 128 * 1024
 MAX_BLOB_LINES = 2000
+FULL_GIT_SECONDS = 120.0
+FULL_GIT_RECORDS = 512
+FULL_GIT_COMMANDS = 4096
+FULL_REFERENCE_LINKS = 131072
 
 
 def _number(value):
@@ -137,21 +142,47 @@ def load_table(root):
 
 
 
-def _git_limits():
+def _git_limits(full=False, *, git_seconds=None, max_git_records=None, max_git_commands=None):
     """Resolve compatibility constants once and pass them without reverse imports."""
-    return {name:globals()[name] for name in ('MAX_GIT_BYTES', 'MAX_GIT_FILES', 'MAX_GIT_COMMANDS', 'MAX_GIT_RECORDS', 'MAX_GIT_SECONDS', 'MAX_BLOB_BYTES', 'MAX_BLOB_LINES')}
+    if type(full) is not bool:
+        raise ValueError('full must be a boolean')
+    supplied = (git_seconds,max_git_records,max_git_commands)
+    if not full and any(value is not None for value in supplied):
+        raise ValueError('Custom inspection limits require --full')
+    result = {name:globals()[name] for name in ('MAX_GIT_BYTES', 'MAX_GIT_FILES', 'MAX_GIT_COMMANDS', 'MAX_GIT_RECORDS', 'MAX_GIT_SECONDS', 'MAX_BLOB_BYTES', 'MAX_BLOB_LINES')}
+    if full:
+        seconds = FULL_GIT_SECONDS if git_seconds is None else git_seconds
+        records = FULL_GIT_RECORDS if max_git_records is None else max_git_records
+        commands = FULL_GIT_COMMANDS if max_git_commands is None else max_git_commands
+        if type(seconds) not in (int,float) or not 0.1<=seconds<=600 or not math.isfinite(seconds):
+            raise ValueError('--git-seconds must be a finite number from 0.1 through 600')
+        for value,maximum,flag in ((records,4096,'--max-git-records'),(commands,65536,'--max-git-commands')):
+            if type(value) is not int or not 1<=value<=maximum:
+                raise ValueError(flag+' must be an integer from 1 through '+str(maximum))
+        result.update(MAX_GIT_SECONDS=float(seconds),MAX_GIT_RECORDS=records,MAX_GIT_COMMANDS=commands)
+    return result
 
 
-def load_history(root, comparison='previous-best', pair=None):
+def load_history(root, comparison='previous-best', pair=None, *, full=False, git_seconds=None,
+                 max_git_records=None, max_git_commands=None, progress=None):
     """Read the complete table before adding optional readonly evidence."""
+    limits = _git_limits(full,git_seconds=git_seconds,max_git_records=max_git_records,max_git_commands=max_git_commands)
+    if progress is not None and not callable(progress):
+        raise ValueError('progress must be callable')
     result = load_table(root)
-    plan = plan_comparisons(result['records'],'pair' if pair is not None else comparison,pair)
+    plan = plan_comparisons(result['records'],'pair' if pair is not None else comparison,pair,
+                            reference_limit=FULL_REFERENCE_LINKS if full else None)
     result['comparison'] = plan['comparison']
+    result['bounds'].update(git_object_bytes=limits['MAX_GIT_BYTES'],git_seconds=limits['MAX_GIT_SECONDS'],
+                            git_records=limits['MAX_GIT_RECORDS'],git_commands=limits['MAX_GIT_COMMANDS'])
+    inspection = {'mode':'full' if full else 'quick','limits':dict(limits),
+                  'reference_link_limit':FULL_REFERENCE_LINKS if full else None}
+    result['inspection'] = inspection
     root = _no_symlinks(root)
     _log_metadata(root,result['evidence'],result['findings'])
-    if result['records']:
-        reference = _git_evidence(root,result['records'],result['evidence'],result['findings'],
-                                  limits=_git_limits(),reader=_read_regular,plan=plan)
-        if reference is not None:
-            result['reference'] = reference
+    reference = _git_evidence(root,result['records'],result['evidence'],result['findings'],
+                              limits=limits,reader=_read_regular,plan=plan,
+                              inspection=inspection,progress=progress)
+    if reference is not None:
+        result['reference'] = reference
     return result

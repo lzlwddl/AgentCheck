@@ -173,6 +173,10 @@ def render_review_facts(review, identifier='review-facts'):
                 v = fact.get(key)
                 return ('未提取到' if v is None else (_bpb(v) if fact.get('unit') == 'BPB' and _number(v) else _text(v)) + _text(unit))
             symbol = '<br><code>' + _text(fact['symbol']) + '</code>' if fact.get('symbol') else ''
+            if fact.get('value_kind') == 'code_structure':
+                rows.append(f'<tr id="{identifier}-{i}"><td>{_text(fact.get("label") or fact.get("kind"))}</td>'
+                            f'<td colspan="2">{_text(fact.get("explanation"))}</td></tr>')
+                continue
             rows.append(f'<tr id="{identifier}-{i}"><td>{_text(fact.get("label") or fact.get("kind"))}'
                         f'{symbol}</td><td>{value("reference_value")}</td>'
                         f'<td>{value("current_value")}</td></tr>')
@@ -230,11 +234,51 @@ def render_comparison(view):
         output.append('<p id="comparison-claims">' + _text('；'.join(scores)) + '。这些是记录声明，未独立复评。</p>')
     if comparison.get('reference_ambiguous'):
         output.append('<p class="pending-note">存在多个可用参照；当前对象来自本报告明确记录的选择，不能据此推定实验亲缘。</p>')
+    review = view.summary.get('review') or {}
+    local = review.get('selected_comparison')
+    initial = review.get('initial_comparison')
+    if isinstance(local,dict) and isinstance(initial,dict):
+        output.append('<div id="selected-comparison-result"><p><strong>本轮变化：</strong>'+
+                      _text(local.get('explanation'))+'</p></div>')
+        output.append('<div id="initial-comparison-result" data-comparison-status="'+
+                      _text(initial.get('comparison_status'))+'"><p><strong>同时对照初始条件：</strong>'+
+                      view.rows_linked(initial.get('reference_id'))+' → '+
+                      view.rows_linked(comparison.get('candidate_id'))+'</p><p>'+
+                      _text(initial.get('explanation'))+'</p></div>')
     output += ['<details><summary>用其他比较视角生成新报告（命令仅展示）</summary>',
                '<p>更换视角需重新进行只读分析；页面不会切换或重新计算判断。NEW_OUTPUT 须为新输出目录。</p>',
                '<pre><code>python -m agentcheck autoresearch report . --compare previous-best --out NEW_OUTPUT\n'
                'python -m agentcheck autoresearch report . --compare initial --out NEW_OUTPUT\n'
                'python -m agentcheck autoresearch report . --pair REF CAND --out NEW_OUTPUT</code></pre></details></div>']
+    return ''.join(output)
+
+
+def render_inspection(view):
+    inspection = view.analysis.get('inspection')
+    if not isinstance(inspection,dict):
+        return ''
+    full = inspection.get('mode')=='full'
+    complete = inspection.get('history_complete') is True
+    output = ['<div id="inspection-coverage" data-history-complete="'+str(complete).lower()+'">',
+        '<h3>本次检查范围</h3><p>'+('完整历史模式' if full else '快速检查')+'：本轮对照 '+
+        _text(inspection.get('selected_complete'))+'/'+_text(inspection.get('selected_requested'))+
+        '，初始条件对照 '+_text(inspection.get('initial_complete'))+'/'+
+        _text(inspection.get('initial_requested'))+'。</p>']
+    if inspection.get('scope')=='selected_pair':
+        output.append('<p>本次只检查指定的两条记录，不表示已经覆盖全部实验历史。</p>')
+    elif not complete:
+        output.append('<p class="pending-note">历史检查尚未完整完成，未知记录可能隐藏更早变化。'+
+            ('查看缺失文件或资源上限；完整历史模式也不能自动补齐缺失的 Git 证据。' if full else
+             '可用 agentcheck autoresearch report . --full 在明确的资源上限内继续核查。')+'</p>')
+    else:
+        output.append('<p>所有请求的代码对照已完成；这不验证实际执行或成绩真实性。</p>')
+    missing = inspection.get('incomplete_record_ids') or []
+    if missing:
+        output.append('<details><summary>尚未完整检查的记录</summary><p>'+view.rows_linked(missing)+'</p></details>')
+    limits = inspection.get('limits') or {}
+    output.append('<details><summary>本次资源上限</summary><p>Git 时间 '+_text(limits.get('MAX_GIT_SECONDS'))+
+                  ' 秒；提交 '+_text(limits.get('MAX_GIT_RECORDS'))+'；命令 '+
+                  _text(limits.get('MAX_GIT_COMMANDS'))+'。达到上限后保留已有证据和缺口。</p></details></div>')
     return ''.join(output)
 
 
@@ -262,6 +306,8 @@ def render_timeline(view):
               f'<p class="scope-note">{_text(timeline.get("scope_note"))}</p>']
     if timeline.get('first_condition_change_id'):
         output.append('<p>首次观察到条件变化：' + view.rows_linked(timeline['first_condition_change_id']) + '</p>')
+    if timeline.get('first_unresolved_change_id'):
+        output.append('<p>首次观察到尚未解释的变化：' + view.rows_linked(timeline['first_unresolved_change_id']) + '</p>')
     start = timeline.get('candidate_start')
     if isinstance(start, dict):
         output.append(f'<div id="candidate-start" data-code-comparable="{_text(str(start.get("code_comparable")).lower())}" data-independently-verified="{_text(str(start.get("independently_verified")).lower())}"><h3>{_text(start.get("label"))}</h3><p>' +
@@ -312,7 +358,7 @@ def render_summary(view):
     output += [f'<div id="review-explanation"><p id="next-action"><strong>下一步：</strong>{_text(s.get("next_action"))}</p></div>',
                render_copy_task(s.get('copy_to_agent'))]
     if isinstance(review, dict):
-        output += [f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_comparison(view),
+        output += [f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_inspection(view), render_comparison(view),
                    render_code_coverage(review), render_review_facts(review)]
     else:
         output.append(f'<p class="conclusion">{_text(s.get("conclusion"))}</p>')

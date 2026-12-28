@@ -152,7 +152,7 @@ class EvolutionReviewTests(unittest.TestCase):
         h['records'][1]['git']['changes']=[{'path':'train.py','category':'metric_related_change',
             'locations_status':'complete','semantic':{'status':'partial','kind':'metric_expression',
             'unresolved':[{'code':'metric_effect_unverified'}],
-            'facts':[{'kind':'metric_expression','value_kind':'code_structure','changed':True}]}}]
+            'facts':[{'kind':'metric_expression','context':'reporting','value_kind':'code_structure','changed':True}]}}]
         s=analyze_history(h)['summary']
         self.assertEqual(s['timeline']['first_condition_change_id'],'r2')
         self.assertEqual(s['review']['state'],'insufficient_evidence')

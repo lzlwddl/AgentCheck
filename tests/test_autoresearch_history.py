@@ -276,7 +276,10 @@ class HistoryGitTests(unittest.TestCase):
         with patch.object(history,'MAX_GIT_BYTES',1):result=history.load_history(self.root)
         self.assertTrue(result['records'][0]['valid']);self.assertEqual(result['records'][0]['git']['status'],'unavailable')
         outside=self.base/'external';outside.write_text('not a Git object')
-        (self.root/'.git/objects/ff').symlink_to(outside)
+        # A generated object's hash may legitimately begin with ff.
+        unused=next(self.root/'.git/objects'/format(i,'02x') for i in range(256)
+                    if not (self.root/'.git/objects'/format(i,'02x')).exists())
+        unused.symlink_to(outside)
         result=history.load_history(self.root)
         self.assertEqual(result['records'][0]['git']['status'],'unavailable')
 

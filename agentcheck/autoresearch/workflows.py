@@ -69,14 +69,16 @@ def _new_directory(path):
     _check_components(path)
 
 
-def review(directory='.',out=None,*,comparison='previous-best',pair=None,simulation=False):
+def review(directory='.',out=None,*,comparison='previous-best',pair=None,simulation=False,
+           full=False,git_seconds=None,max_git_records=None,max_git_commands=None,progress=None):
     from .history import load_history
     from .analysis import analyze_history
     from .report import write_report
     source=input_directory(directory)
     destination=_output_path(out,source,'review')
     # Missing inputs never leave an empty report or mutate the source directory.
-    analysis=analyze_history(load_history(source,comparison=comparison,pair=pair))
+    analysis=analyze_history(load_history(source,comparison=comparison,pair=pair,full=full,
+        git_seconds=git_seconds,max_git_records=max_git_records,max_git_commands=max_git_commands,progress=progress))
     _new_directory(destination)
     write_report(destination,analysis,simulation=simulation)
     _check_components(destination);seal(destination)
