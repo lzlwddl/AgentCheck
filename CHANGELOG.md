@@ -2,6 +2,8 @@
 
 ## v0.3.0a8 — Interactive quickstart with live detection — 2026-12-28
 
+After local delivery, the user explicitly requested publication. Publish the tested aa028ce snapshot and this note to main and feat/autoresearch-pr1. Existing evidence retains its original pre-publication status; runtime, scenario inputs and validation artifacts remain unchanged.
+
 Add `agentcheck quickstart`: prepare three reproducible simulated Git histories, run the ordinary history reviewer and open an offline case explorer. Honest tuning, a reduced evaluation budget and a changed loss expression use the existing eight assigned score claims. Show computed findings, actual fixture diffs and exact Copy to Agent tasks; preserve unknowns and unverified scores. Support `--no-open`, case-specific links, portable project paths and fresh output directories. The concise README gains one command; detailed instructions stay in the guide.
 
 Validate ordinary-review JSON/task equality, input-driven changes, missing evidence, Git configuration isolation, fresh installation and desktop/mobile interaction. No model, training or real reevaluation runs are added. See docs/evidence/quickstart_20261228.json. Completed locally; not pushed.
