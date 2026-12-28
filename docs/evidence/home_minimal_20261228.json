@@ -1,0 +1,133 @@
+{
+  "scope": "docs-only adoption of the supplied minimal homepage",
+  "base_commit": "60019ef6bf3a8fcc1753fba5a714928268192ffa",
+  "package_version_changed": false,
+  "runtime_changed": false,
+  "pushed": false,
+  "supplied_inputs": {
+    "AgentCheck_Home.html": {
+      "bytes": 5515312,
+      "sha256": "93c7b5d0178bfdf4593bc647f5ce88e32dbb7a2006d2df56a864806a419b6d1b"
+    },
+    "AgentCheck_Home.zip": {
+      "bytes": 2328,
+      "sha256": "e027c357432f74800bdfd4826aa01124e55c12200b4bc0a3453e173fcd9c1b57"
+    },
+    "README.md": {
+      "bytes": 846,
+      "sha256": "6e32a9b18ea3822c65d4a376ed42297976ac8df41e1a1fb1f86146e426f6c4f5"
+    }
+  },
+  "adopted_files": {
+    "README.md": {
+      "bytes": 846,
+      "sha256": "6e32a9b18ea3822c65d4a376ed42297976ac8df41e1a1fb1f86146e426f6c4f5"
+    },
+    "docs/images/agentcheck.svg": {
+      "bytes": 5498,
+      "sha256": "2e927c7cba0f169efdc5f7701526e84002dddd1336c76ce721804fa89ae4e402"
+    }
+  },
+  "content_validation": {
+    "svg_score_points": 8,
+    "score_claims": [
+      1.0066,
+      1.0038,
+      1.0011,
+      0.9985,
+      0.9959,
+      0.9937,
+      0.9912,
+      0.9894
+    ],
+    "maximum_svg_rounding_difference_px": 0.04418604651201008,
+    "git_configured_eval_tokens": [
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      2500
+    ],
+    "relative_links": [
+      "CONTRIBUTING.md",
+      "LICENSE",
+      "docs/AUTORESEARCH_GUIDE.zh-CN.md",
+      "docs/images/agentcheck.svg",
+      "docs/images/autoresearch-workflow.gif",
+      "docs/walkthrough/README.md"
+    ],
+    "relative_links_exist": true,
+    "supplied_files_byte_identical": true
+  },
+  "installation": {
+    "command": "pip install git+https://github.com/lzlwddl/AgentCheck.git",
+    "exit_code": 0,
+    "isolated_venv": true,
+    "python": "3.13.15",
+    "version": "0.3.0a7",
+    "direct_url": {
+      "url": "https://github.com/lzlwddl/AgentCheck.git",
+      "vcs_info": {
+        "commit_id": "60019ef6bf3a8fcc1753fba5a714928268192ffa",
+        "vcs": "git"
+      }
+    }
+  },
+  "cli": {
+    "command": "agentcheck autoresearch report .",
+    "exit_code": 0,
+    "outside_checkout": true,
+    "inputs_unchanged": true,
+    "records": 8,
+    "scores_match_existing_sample": true,
+    "budget_fact_matches_existing_sample": true,
+    "review_state": "attention",
+    "verified_count": 0,
+    "recommended_run_id": null
+  },
+  "browser": {
+    "browser": "Chromium",
+    "version": "161.0.8219.4",
+    "checks": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 900,
+        "preview_rendered": true,
+        "horizontal_overflow": false,
+        "sample_modal_opened": true,
+        "gif_modal_opened": true,
+        "gif_natural_width": 1000,
+        "page_errors": [],
+        "external_requests": []
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844,
+        "preview_rendered": true,
+        "horizontal_overflow": false,
+        "sample_modal_opened": true,
+        "gif_modal_opened": true,
+        "gif_natural_width": 1000,
+        "page_errors": [],
+        "external_requests": []
+      }
+    ]
+  },
+  "validation_notes": [
+    "Browser checks use the supplied local HTML preview, not hosted GitHub rendering.",
+    "An initial browser script locator matched both report links; the exact text locator passed. The initial log is retained.",
+    "All eight records reuse the existing simulated fixture; no model, training or human study was run.",
+    "Runtime tests were not rerun because no runtime code changed."
+  ],
+  "local_artifacts": {
+    "path": "artifacts/home_minimal_20261228",
+    "file_count": 17,
+    "manifest_sha256": "06ccdbc504c9e82aac503b1c27806fc696cc770a16378a633e1f83f722badfb1",
+    "seal_verified": true
+  }
+}

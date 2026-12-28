@@ -1,5 +1,7 @@
 # Design decisions
 
+- The latest homepage preference supersedes the earlier v0.3.0a7 workflow-story layout. Adopt the supplied README and small animated SVG unchanged; keep one description, installation and usage, with linked examples and guides. Existing simulated data stays labeled, while research motivation, limitations and delivery history remain in detailed documents. This is a documentation change with no runtime or package-version change.
+
 - v0.3.0a7 makes the README follow the researcher's workflow: identify the experiment to inspect, understand a concrete configuration change, and hand off a review task. Keep Reward Hacking as the research motivation while distinguishing code observations from verified performance and intent. Move legacy examples, source navigation, version records and protocols into dedicated documents.
 - Use actual CLI output and browser interactions for the walkthrough. Label any command-output replay explicitly; use constructed histories without inventing training, measured user benefits or UI capabilities. Preserve original frames, full copied text and provenance. Old screenshots, previews and sealed evidence remain historical snapshots.
 - Status wording names the scope and next uncertainty. Unknown means missing necessary evidence, which may be an unread configuration even when all table records are present. Share the labels across overview and timeline; keep state keys, eligibility, ranking and verification semantics unchanged.

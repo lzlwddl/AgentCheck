@@ -1,5 +1,9 @@
 # Experiments
 
+## Minimal homepage — v0.3.0a7 documentation follow-up — 2026-12-28
+
+Reuse the existing eight simulated records without adding experiments. The supplied SVG matches all score claims and Git-configured token budgets; no actual training budget is inferred. A fresh GitHub install of60019ef reproduces the documented report command on an unchanged fixture copy outside the checkout. Desktop/mobile checks cover the supplied HTML preview and its report/GIF dialogs, not hosted GitHub rendering or human usability. Runtime tests were not rerun for this docs-only change; [validation](evidence/home_minimal_20261228.json) records the focused checks.
+
 ## Workflow presentation — v0.3.0a7 — 2026-12-28
 
 This follow-up updates presentation and documentation, not the experiment protocol. Runtime73fea4f keeps state keys, selection, comparison, score and verification semantics; shared labels describe inspected scope and missing evidence explicitly. Source and fresh noneditable core493each pass0skip, overlapping. The README walkthrough uses8assigned historical score claims from the existing developer generator, with actual installed-CLI execution and browser interactions; it is not8new model experiments. The100experiments/15%story is illustrative, not measured.
