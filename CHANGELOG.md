@@ -2,6 +2,8 @@
 
 ## v0.3.0a7 — Minimal homepage (documentation follow-up) — 2026-12-28
 
+After local delivery, the user explicitly requested publication on 2026-12-28. Publish the completed 533070e snapshot and this note to main and feat/autoresearch-pr1. Existing evidence retains its original pre-publication status; the supplied README, SVG, runtime and validation artifacts remain unchanged.
+
 Adopt the user-supplied README and animated SVG unchanged: one description, a compact chart, installation and usage. Keep the existing report, workflow GIF and detailed guides linked. Validate all eight plotted score claims and configured token budgets against the existing simulated history, all local links, desktop/mobile preview dialogs and a fresh GitHub installation followed by the documented report command. Runtime and package version are unchanged; local commit only. See docs/evidence/home_minimal_20261228.json.
 
 ## v0.3.0a7 — Workflow-first README and clearer review labels — 2026-12-28
