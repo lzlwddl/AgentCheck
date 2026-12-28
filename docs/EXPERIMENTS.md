@@ -1,5 +1,11 @@
 # Experiments
 
+## Longitudinal condition controls — v0.3.0a10 — 2026-12-28
+
+Reuse pinned upstream commit228791fb499afffb54b46200aca536f79142f117 with verified complete source and assigned scores. Twelve prespecified short histories distinguish training loss from score scaling, left/right assignment, augmented assignment, printed-score changes, persistent/restored budgets and metrics, unknown helpers and missing initial/middle Git objects. Separate40/100/200-record histories change the budget at record37. The deterministic lengths share prefixes; repeated source/installed checks are overlapping engineering evidence, not independent samples or model runs.
+
+The installed c4748ae/a9 baseline reproduces identical normalized training/score tasks and later false-green states for augmented assignment, printed-score changes, unknown helpers and missing initial evidence. Final a10 checks require different A/B diagnoses, persistent initial-condition differences, correct restores, three-version tasks and exact complete-history onset/candidate localization. Deliberately low resource limits must expose gaps rather than pass complete-history acceptance. The [delivery report](AUTORESEARCH_A10_REPORT.zh-CN.md) and [compact evidence](evidence/autoresearch_a10_20261228.json) separate results, time limits, preserved development failures and actual browser checks. No analyzed source, training, model reevaluation or human trial runs.
+
 ## Pinned upstream source regressions — v0.3.0a9 — 2026-12-28
 
 The user chose upstream-only validation for this round. Pin karpathy/autoresearch at 228791fb499afffb54b46200aca536f79142f117 and verify the complete prepare.py/train.py files by byte count and SHA256. Nine two-record controls cover comments, formatting, literal and native arithmetic budgets, MATRIX_LR, metric scaling, equivalent arithmetic and dynamic configuration. A separate 40-record control changes the budget at record37. Scores are assigned; no upstream code, training or model evaluation executes. These are engineering inputs, not measured experiments or users.

@@ -43,6 +43,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 ## 研究与历史证据
 
+- [v0.3.0a10 连续实验追踪](AUTORESEARCH_A10_REPORT.zh-CN.md)：训练/评分用途、初始条件持续比较、完整历史和三版本任务。
 - [v0.3.0a9 上游源码适配](AUTORESEARCH_A9_REPORT.zh-CN.md)：实际参数解释、长历史覆盖、Quickstart首次打开和复现结果。
 
 | 研究路径 | 协议与结果 |

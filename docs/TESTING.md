@@ -1,5 +1,30 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a10：双轨条件对照与长历史
+
+`core` 包含用途分类、未知数据流、双轨对照、恢复、新一轮差异、缺少初始证据及完整模式限额测试。`upstream` 同时运行既有 a9 回归和[新的固定控制](../tests/fixtures/autoresearch_a10/README.md)：12 份短历史及 40/100/200 条历史，真实源码、真实 Git 提交、人工成绩，不执行训练。
+
+```bash
+python scripts/fetch_autoresearch_fixture.py --out /tmp/agentcheck-upstream-NEW
+python scripts/run_checks.py --group core --group upstream --upstream-source /tmp/agentcheck-upstream-NEW
+```
+
+完整历史验收必须完成两种比较并精确定位 #37/#36；触及上限只算保守降级验证，不算全历史完成。测试另用极低命令上限检查明确缺口、候选为空、不能误绿。下载是显式准备步骤，测试不联网；哈希不匹配不允许跳过当作成功。
+
+要保留实际 CLI 产物并对比源码与非 editable 安装包，在安装了 AgentCheck 的环境运行生成器：
+
+```bash
+python tests/fixtures/autoresearch_a10/cases.py --source /tmp/agentcheck-upstream-NEW --out /tmp/agentcheck-a10-inputs-NEW
+python scripts/validate_autoresearch_a10.py --python /absolute/source-env/bin/python --mode source --inputs /tmp/agentcheck-a10-inputs-NEW --out /tmp/agentcheck-a10-source-NEW
+python scripts/validate_autoresearch_a10.py --python /absolute/installed-env/bin/python --mode installed --inputs /tmp/agentcheck-a10-inputs-NEW --out /tmp/agentcheck-a10-installed-NEW --compare /tmp/agentcheck-a10-source-NEW
+```
+
+源码模式从本 checkout 运行；安装模式使用 `-I` 并离开 checkout。驱动核对逐字节 JSON/HTML/任务、包摘要、输入内容与 mtime、实际 stderr 进度。相同输入多次运行和三种长度共享前缀，不增加独立实验样本。浏览器检查另需 Playwright/Chromium；它不属于产品依赖。
+
+可添加 `--case history_200` 将长历史放在独立调用和新目录中验证；这不会放宽完整比较的断言。本轮保留一次退出码 143 的整批 CLI 中断记录，已完成产物和单独补跑分别记录，不把中断整批标记为成功。
+
+[本轮报告](AUTORESEARCH_A10_REPORT.zh-CN.md)记录最终结果、已保留的开发失败及尚未验证的真实用户价值。旧报告和封存不改写。
+
 ## v0.3.0a9：指定上游源码与实际初始 URL
 
 源码和全新非editable安装分别通过 core519、upstream9，0失败、0跳过；重复安装不增加独立样本。真实源码加人工成绩的9份双记录控制及1份40记录历史，与产品三个模拟案例分开。
