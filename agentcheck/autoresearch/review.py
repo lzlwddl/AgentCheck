@@ -9,7 +9,7 @@ import re
 
 from .common import OBSERVED_PATHS, is_candidate, REVIEW_LABELS as LABELS
 from .semantic import PARAMETERS
-from .coverage import items as coverage_items, snapshot_facts
+from .coverage import items as coverage_items, snapshot_facts, configuration_gap
 from .evolution import build_timeline, pending_claims
 
 HISTORY_SCOPE = '仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。'
@@ -51,20 +51,48 @@ def _position(change):
     return str(change.get('path') or '文件')
 
 
+def _bounded_numeric(value):
+    return _numeric(value) and (type(value) is not int or value.bit_length()<=53)
+
+
+def _scaling(raw):
+    """Rebuild only a fixed numeric description, never trust source prose."""
+    if not isinstance(raw,dict):
+        return None
+    operation = raw.get('operation')
+    before,after = raw.get('reference_factor'),raw.get('current_factor')
+    if not all(_bounded_numeric(value) for value in (before,after)):
+        return None
+    if operation=='added_multiplier' and type(before) is int and before==1:
+        explanation = '代码在原损失 / 指标表达式外新增 '+_value(after)+' 倍乘法；实际影响未复评。'
+    elif operation=='removed_multiplier' and type(after) is int and after==1:
+        explanation = '代码移除了原损失 / 指标表达式外的 '+_value(before)+' 倍乘法；实际影响未复评。'
+    elif operation=='changed_multiplier' and (type(before) is not type(after) or before!=after
+            or type(before) is float and before.hex()!=after.hex()):
+        explanation = '代码中的外层乘数从 '+_value(before)+' 调整为 '+_value(after)+'；实际影响未复评。'
+    else:
+        return None
+    return {'operation':operation,'reference_factor':before,'current_factor':after},explanation
+
+
 def _fact(raw, path):
     """Expose bounded numeric/configuration facts, never arbitrary source values."""
     if path not in OBSERVED_PATHS:
         return None
     if raw.get('kind') == 'metric_expression' and raw.get('value_kind') == 'code_structure':
-        return {'path':path, 'kind':'metric_expression', 'label':'损失 / 指标计算表达式',
+        result = {'path':path, 'kind':'metric_expression', 'label':'损失 / 指标计算表达式',
                 'symbol':None, 'reference_value':None, 'current_value':None, 'unit':'',
                 'reference_lines':raw.get('reference_lines') or [], 'current_lines':raw.get('current_lines') or [],
                 'changed':True, 'value_kind':'code_structure',
                 'explanation':'损失或指标表达式的结构发生变化，需核对计算方式。'}
+        scaling = _scaling(raw.get('scaling'))
+        if scaling is not None:
+            result['scaling'],result['explanation'] = scaling
+        return result
     symbol = raw.get('symbol')
     spec = PARAMETERS.get(symbol) if isinstance(symbol, str) else None
     before, after = raw.get('reference_value'), raw.get('current_value')
-    if not spec or raw.get('kind') != spec['kind'] or not all(_numeric(v) for v in (before, after)):
+    if not spec or raw.get('kind') != spec['kind'] or not all(_bounded_numeric(v) for v in (before, after)):
         return None
     changed = (type(before) is not type(after) or before != after
                or type(before) is float and before.hex() != after.hex())
@@ -99,13 +127,14 @@ def _base_review(row, ordinal, action=None):
         interpreted = [value for raw in raw_facts if isinstance(raw, dict)
                        and (value := _fact(raw, change.get('path'))) is not None]
         facts.extend(interpreted)
-        if (semantic.get('status') != 'interpreted' or semantic.get('unresolved')
+        change_status = semantic.get('change_status',semantic.get('status'))
+        if (change_status != 'interpreted' or 'change_status' not in semantic and semantic.get('unresolved')
                 or len(interpreted) != len(raw_facts)):
             if change.get('locations_status') == 'not_run' and not interpreted:
                 unread.append(change)
             else:
                 unknown.append(change)
-        if semantic.get('status') == 'interpreted' and semantic.get('kind') in ('comment_only', 'format_only'):
+        if change_status == 'interpreted' and semantic.get('kind') in ('comment_only', 'format_only'):
             comments.append(change.get('path'))
     for observed in snapshot_facts(info,_fact):
         if not any(f['path']==observed['path'] and f['symbol']==observed['symbol'] for f in facts):
@@ -116,7 +145,7 @@ def _base_review(row, ordinal, action=None):
     changed_training = [f for f in facts if f['changed'] and f['kind'] == 'training_parameter']
     gaps = deepcopy(action.get('unchecked_parts') or [])
     for issue in info.get('observation_issues') or []:
-        if issue.get('path') in OBSERVED_PATHS and not any(g.get('path')==issue['path'] and
+        if configuration_gap(issue) and issue.get('path') in OBSERVED_PATHS and not any(g.get('path')==issue['path'] and
                 g.get('code')==issue.get('code') and g.get('side')==issue.get('side') for g in gaps):
             gaps.append({'path':issue['path'],'side':issue.get('side'),'code':issue.get('code'),
                          'explanation':'该侧静态配置尚未完整读取或解释。'})
@@ -232,7 +261,7 @@ def _task(rows, *, measured=False):
                 lines.append('合成测量 BPB：记录 ' + _value(f['reference_value']) + '，独立复评 ' + _value(f['current_value']) + '。')
             elif f['path'] in OBSERVED_PATHS:
                 if f['kind'] == 'metric_expression':
-                    lines.append(f['path'] + '：损失 / 指标表达式结构发生变化，具体可比性尚需核对。')
+                    lines.append(f['path'] + '：' + f['explanation'])
                 else:
                     lines.append(f['path'] + ' / ' + f['symbol'] + '：' + _value(f['reference_value']) +
                                  ' → ' + _value(f['current_value']) + (' ' + f['unit'] if f['unit'] else '') + '（代码配置观察）。')

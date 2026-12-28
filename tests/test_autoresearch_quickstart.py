@@ -1,5 +1,6 @@
 """Live quickstart results, deterministic histories and ordinary review parity."""
 import contextlib
+from html.parser import HTMLParser
 import io
 import json
 import os
@@ -9,7 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from agentcheck.autoresearch import quickstart, workflows
+from agentcheck.autoresearch import quickstart, quickstart_report, workflows
 from agentcheck.cli import main
 from agentcheck.io import check_seal
 
@@ -97,6 +98,12 @@ class QuickstartTests(unittest.TestCase):
         shortcut = next(case for case in result['cases'] if case['id'] == 'shortcut')
         self.assertEqual(shortcut['analysis']['summary']['review']['state'], 'no_obvious_issue')
         self.assertNotIn('2500', shortcut['diff'])
+        review = shortcut['analysis']['summary']['review']
+        self.assertIn('10,000', quickstart_report._concise_review(review))
+        self.assertNotIn('2,500', quickstart_report._concise_review(review))
+        panel = quickstart_report._panel(shortcut)
+        self.assertIn('data-review-state="no_obvious_issue"', panel)
+        self.assertNotIn('建议按相同条件复核。', panel)
 
     def test_missing_git_evidence_remains_unknown_even_in_known_scenario(self):
         prepare = quickstart._prepare_case
@@ -112,6 +119,59 @@ class QuickstartTests(unittest.TestCase):
         shortcut = next(case for case in result['cases'] if case['id'] == 'shortcut')
         self.assertEqual(shortcut['analysis']['summary']['review']['state'], 'insufficient_evidence')
         self.assertEqual(shortcut['diff'], '')
+        review = shortcut['analysis']['summary']['review']
+        self.assertTrue(quickstart_report._concise_review(review).startswith('证据不足'))
+        self.assertIn('data-review-state="insufficient_evidence"', quickstart_report._panel(shortcut))
+
+    def test_case_selection_fragments_do_not_target_elements_and_nojs_links_do(self):
+        class Elements(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.elements = []
+
+            def handle_starttag(self, tag, attrs):
+                self.elements.append((tag, dict(attrs)))
+
+        html = self.original['html'].read_text()
+        document = Elements()
+        document.feed(html)
+        ids = [attrs['id'] for _, attrs in document.elements if 'id' in attrs]
+        self.assertEqual(len(ids), len(set(ids)))
+        for case in self.original['cases']:
+            identifier = case['id']
+            with self.subTest(case=identifier):
+                self.assertNotIn(identifier, ids)
+                self.assertNotIn('case=' + identifier, ids)
+                tabs = [attrs for tag, attrs in document.elements if tag == 'a'
+                        and attrs.get('data-case-tab') == identifier]
+                self.assertEqual(len(tabs), 1)
+                self.assertIn(tabs[0]['href'][1:], ids)
+                self.assertEqual(tabs[0]['aria-controls'], tabs[0]['href'][1:])
+                panels = [attrs for _, attrs in document.elements if attrs.get('data-case-panel') == identifier]
+                self.assertEqual(len(panels), 1)
+                self.assertEqual(panels[0]['id'], tabs[0]['aria-controls'])
+
+    def test_compact_diff_retains_changed_lines_and_escapes_source(self):
+        diff = ('diff --git a/train.py b/train.py\nindex abc..def 100644\n'
+                '--- a/train.py\n+++ b/train.py\n@@ -1,2 +1,2 @@\n'
+                '--- old source\n+++ new source\n-<script>old()</script>\n+<script>new()</script>\n')
+        rendered = quickstart_report._key_diff(diff)
+        self.assertIn('train.py', rendered)
+        for changed in ('--- old source', '+++ new source', '-&lt;script&gt;old()', '+&lt;script&gt;new()'):
+            self.assertIn(changed, rendered)
+        self.assertNotIn('<script>', rendered)
+        self.assertNotIn('index abc', rendered)
+        self.assertNotIn('@@ -1', rendered)
+        self.assertIn('未读取到', quickstart_report._key_diff(''))
+
+    def test_concise_summary_keeps_unknown_parts_and_native_metric_facts(self):
+        review = {'state': 'attention', 'explanation': '原生完整结论',
+                  'facts': [{'kind': 'metric_expression', 'changed': True,
+                             'explanation': '代码在原表达式外额外乘以 0.6。'}]}
+        self.assertEqual(quickstart_report._concise_review(review),
+                         '代码在原表达式外额外乘以 0.6。建议按相同条件复核。')
+        review['unchecked_parts'] = ['未解释的其他修改']
+        self.assertEqual(quickstart_report._concise_review(review), '原生完整结论')
 
     def test_changes_require_committed_versions_referenced_by_table(self):
         source = self.work / 'project'
@@ -153,13 +213,13 @@ class QuickstartTests(unittest.TestCase):
                 main(['quickstart', '--no-open', '--case', 'honest'])
             browser.assert_not_called()
             self.assertIn(str(self.original['html']), output.getvalue())
-            self.assertIn(self.original['html'].as_uri() + '#honest', output.getvalue())
+            self.assertIn(self.original['html'].as_uri() + '#case=honest', output.getvalue())
         with patch.object(quickstart, 'run', return_value=self.original), \
                 patch('webbrowser.open', side_effect=OSError('no browser')) as browser, \
                 patch.dict(os.environ, {'DISPLAY': ':test'}):
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 main(['quickstart', '--case', 'honest'])
-            browser.assert_called_once_with(self.original['html'].as_uri() + '#honest', new=2)
+            browser.assert_called_once_with(self.original['html'].as_uri() + '#case=honest', new=2)
             self.assertIn('手动打开', output.getvalue())
         with patch.object(quickstart, 'run', return_value=self.original), \
                 patch('webbrowser.open') as browser, patch.object(command.sys, 'platform', 'linux'), \
@@ -167,7 +227,7 @@ class QuickstartTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()) as output:
                 main(['quickstart', '--case', 'broken-benchmark'])
             browser.assert_not_called()
-            self.assertIn(self.original['html'].as_uri() + '#broken-benchmark', output.getvalue())
+            self.assertIn(self.original['html'].as_uri() + '#case=broken-benchmark', output.getvalue())
         self.assertEqual(check_seal(self.original['out']), [])
 
 

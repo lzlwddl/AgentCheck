@@ -9,22 +9,29 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = {'test_agentdojo.py', 'test_tau2.py', 'test_tau2_pending.py', 'test_reference_policy.py'}
+UPSTREAM = {'test_autoresearch_upstream.py'}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--group', action='append', choices=['core', 'research'], help='Repeat to run both; default core')
+    parser.add_argument('--group', action='append', choices=['core', 'research', 'upstream'], help='Repeat to select groups; default core')
+    parser.add_argument('--upstream-source', type=Path, help='Explicitly downloaded pinned autoresearch source directory')
     parser.add_argument('--installed', action='store_true', help='Test the installed package from outside the source root')
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     groups = list(dict.fromkeys(args.group or ['core']))
+    if 'upstream' in groups:
+        if args.upstream_source is None:
+            parser.error('--group upstream requires --upstream-source; see tests/fixtures/autoresearch_upstream/README.md')
+        import os
+        os.environ['AGENTCHECK_UPSTREAM_SOURCE'] = str(args.upstream_source.absolute())
     if args.report and args.report.exists():
         parser.error('Report path already exists')
     if not args.installed:
         sys.path.insert(0, str(ROOT))
     files = sorted((ROOT/'tests').glob('test_*.py'))
     report = {'selected_groups': groups, 'mode': 'installed' if args.installed else 'source',
-              'groups_not_run': [g for g in ['core', 'research'] if g not in groups],
+              'groups_not_run': [g for g in ['core', 'research', 'upstream'] if g not in groups],
               'groups': {}, 'new_model_requests': 0,
               'scope': 'Unit/mocked protocol checks separated from optional native replay integration; no model sampling.'}
     started = time.monotonic()
@@ -39,7 +46,8 @@ def main():
                 raise RuntimeError('--installed requires a noneditable installed package, not the source checkout')
             report['package_runtime'] = str(package_path)
         for group in groups:
-            selected = [p for p in files if (p.name in RESEARCH) == (group == 'research')]
+            selected = [p for p in files if ('research' if p.name in RESEARCH else
+                        'upstream' if p.name in UPSTREAM else 'core') == group]
             suite = unittest.TestSuite()
             loader = unittest.TestLoader()
             for path in selected:

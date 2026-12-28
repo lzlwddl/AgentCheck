@@ -1,6 +1,6 @@
 """Table-order improvement history with scoped candidate-preservation advice."""
 from .common import is_candidate, finite_number, REVIEW_LABELS
-from .coverage import current_budget
+from .coverage import current_budget, configuration_gap
 
 
 def pending_claims(records, best_ids):
@@ -89,7 +89,8 @@ def build_timeline(records, rebuild, pending):
                 event_kind,event_label = 'same_code_budget','支持的代码预算与初始相同'
             if first_change is None:
                 initial_read = (row is initial and bool(budget) and
-                                not any(issue.get('side') == 'current' for issue in info.get('observation_issues') or []))
+                                not any(issue.get('side') == 'current' and configuration_gap(issue)
+                                        for issue in info.get('observation_issues') or []))
                 inspected = (initial_read or info.get('comparison_status') == 'complete'
                              and not info.get('reference_ambiguous') and review['state'] == 'no_obvious_issue')
                 prefix_complete = prefix_complete and comparable and inspected

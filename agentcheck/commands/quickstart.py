@@ -22,7 +22,7 @@ def dispatch(args, parser):
         parser.exit(2, 'AgentCheck: ' + message + '\n请选择尚不存在、无符号链接的输出目录；失败时已有文件会保留。\n')
     print('已准备 3 个模拟案例，并现场完成实验记录与 Git 历史审查。')
     print('成绩为预设模拟记录；未运行模型、训练或独立复评。')
-    url = result['html'].as_uri() + '#' + args.case
+    url = result['html'].as_uri() + '#case=' + args.case
     for line in ('HTML: ' + str(result['html']), 'URL: ' + url,
                  '模拟项目: ' + str(result['out'] / 'projects')):
         print(''.join(c if c.isprintable() else ' ' for c in line))

@@ -17,7 +17,7 @@ import time
 
 from .bounded_io import _no_symlinks, _read_regular
 from .common import OBSERVED_PATHS, _finding, add_gap, is_candidate, redact_text
-from .semantic import interpret_change, unknown_semantic
+from .semantic import interpret_change, unknown_semantic, SemanticCache
 from .comparison import plan_comparisons, priority_order
 
 
@@ -66,6 +66,7 @@ class _ObjectView:
         self.deadline = time.monotonic() + self.limits['MAX_GIT_SECONDS']
         self.commands = 0
         self.cache, self.blobs, self.blob_reasons, self.trees, self.snapshots = {}, {}, {}, {}, {}
+        self.semantic_cache = SemanticCache()
         self.gitdir.mkdir()
         (self.gitdir/'objects').mkdir()
         (self.gitdir/'refs').mkdir()
@@ -338,7 +339,8 @@ def _changes(view, baseline, current):
             continue
         old,new = sources
         change['semantic'] = (unknown_semantic('file_mode_changed','文件类型或执行权限变化未归入注释、格式或数值参数解释。')
-                              if change['reference_mode']!=change['current_mode'] else interpret_change(path,old,new))
+                              if change['reference_mode']!=change['current_mode'] else
+                              interpret_change(path,old,new,cache=view.semantic_cache))
         metric_related = False
         changed_spans = 0
         relevant, ordinary = [], []
@@ -429,9 +431,7 @@ def _snapshot(view, path, entry):
             if lines is None:
                 result = unknown_semantic(*view.blob_reasons[entry['oid']])
             else:
-                result = interpret_change(path,lines,lines)
-                if result['status']!='interpreted' or result.get('unresolved'):
-                    result['status'] = 'unknown'
+                result = interpret_change(path,lines,lines,cache=view.semantic_cache)
         result['source'] = 'literal_code_snapshot'
         result['not_execution'] = True
         view.snapshots[key] = result

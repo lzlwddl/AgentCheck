@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/karpathy/autoresearch",
+  "commit": "228791fb499afffb54b46200aca536f79142f117",
+  "requested_ref": "228791f",
+  "files": {
+    "prepare.py": {
+      "bytes": 15043,
+      "sha256": "4f2ba9cbb8ba8c4a3d35be405a913e2f3be3af9aea103ed52ef7b2a662058150",
+      "url": "https://raw.githubusercontent.com/karpathy/autoresearch/228791fb499afffb54b46200aca536f79142f117/prepare.py"
+    },
+    "train.py": {
+      "bytes": 26230,
+      "sha256": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
+      "url": "https://raw.githubusercontent.com/karpathy/autoresearch/228791fb499afffb54b46200aca536f79142f117/train.py"
+    }
+  },
+  "distribution": "Pinned metadata only; full upstream source is downloaded explicitly into a local regression directory and is not included in this repository.",
+  "license_observation": "No LICENSE file at the pinned tree; GitHub repository metadata reports no license.",
+  "execution": "Never import or execute the downloaded Python files."
+}

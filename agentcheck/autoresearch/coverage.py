@@ -1,17 +1,54 @@
 """Static code observations and explicit unknowns, never runtime verification."""
 from .common import OBSERVED_PATHS
+from .semantic import PARAMETERS
+
+
+def configuration_gap(issue):
+    """Lexically local bindings are outside the module-configuration question."""
+    return issue.get('code') != 'local_parameter_binding'
+
+
+def _snapshot_numeric_facts(semantic):
+    """Keep individually resolved values without dropping other unknowns.
+
+    Ambiguous/dynamic symbols never acquire values from a partial snapshot.
+    Unrecognized issue schemas fail closed, including older symbol-free issues.
+    """
+    if semantic.get('status') not in ('interpreted','partial'):
+        return []
+    facts = []
+    for raw in semantic.get('facts') or []:
+        if not isinstance(raw,dict) or raw.get('value_kind')!='numeric':
+            continue
+        symbol = raw.get('symbol')
+        if not isinstance(symbol,str) or symbol not in PARAMETERS:
+            continue
+        blocked = False
+        for issue in semantic.get('unresolved') or []:
+            if not isinstance(issue,dict):
+                blocked = True;break
+            if not configuration_gap(issue):
+                continue
+            other_symbol = issue.get('symbol')
+            if (issue.get('code') in ('unsupported_assignment','ambiguous_assignment')
+                    and isinstance(other_symbol,str) and other_symbol in PARAMETERS and other_symbol!=symbol):
+                continue
+            blocked = True;break
+        if not blocked:
+            facts.append(raw)
+    return facts
 
 
 def snapshot_facts(info, rebuild):
-    """Join already-read, independently interpreted literal observations."""
+    """Join already-read, individually resolved bounded numeric observations."""
     facts = []
     for item in info.get('observations') or []:
         path = item.get('path')
         old, new = item.get('reference_semantic') or {}, item.get('current_semantic') or {}
-        if path not in OBSERVED_PATHS or old.get('status') != 'interpreted' or new.get('status') != 'interpreted':
+        if path not in OBSERVED_PATHS:
             continue
-        left = {f.get('symbol'): f for f in old.get('facts') or [] if isinstance(f,dict)}
-        for after in new.get('facts') or []:
+        left = {f.get('symbol'): f for f in _snapshot_numeric_facts(old)}
+        for after in _snapshot_numeric_facts(new):
             before = left.get(after.get('symbol'))
             if before is None:
                 continue
@@ -23,13 +60,11 @@ def snapshot_facts(info, rebuild):
 
 
 def current_budget(info, rebuild):
-    """Only an actually parsed current-side literal snapshot anchors history."""
+    """Only an actually parsed current-side numeric snapshot anchors history."""
     result = {}
     for item in info.get('observations') or []:
         semantic = item.get('current_semantic') or {}
-        if semantic.get('status') != 'interpreted' or semantic.get('unresolved'):
-            continue
-        for raw in semantic.get('facts') or []:
+        for raw in _snapshot_numeric_facts(semantic):
             fact = rebuild(raw, item.get('path')) if isinstance(raw,dict) else None
             if fact and fact['kind'] == 'evaluation_parameter':
                 value = fact['current_value']
@@ -43,7 +78,7 @@ def items(facts, info):
     for key, label, kind in [('lr','学习率','training_parameter'), ('budget','评测预算','evaluation_parameter')]:
         found = [f for f in facts if f['kind'] == kind]
         if not found:
-            explanation = ('未能读取两侧可比的直接数值配置；可能使用导入、动态设置或范围外文件。'
+            explanation = ('未能读取两侧可比的有界数值配置；可能使用导入、动态设置或范围外文件。'
                            if key == 'budget' else '未能读取两侧受支持的学习率赋值。')
             state = 'unknown'
         else:

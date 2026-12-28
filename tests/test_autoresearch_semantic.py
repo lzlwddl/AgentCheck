@@ -1,5 +1,6 @@
 """Bounded code observations, never execution or independently measured scores."""
 import json
+import ast
 import os
 from pathlib import Path
 import shutil
@@ -9,7 +10,10 @@ import unittest
 from unittest.mock import patch
 
 from agentcheck.autoresearch import semantic
+from agentcheck.autoresearch.analysis import analyze_history
+from agentcheck.autoresearch.coverage import current_budget, snapshot_facts
 from agentcheck.autoresearch.history import load_history
+from agentcheck.autoresearch.review import _fact
 
 
 def fact(result,symbol):
@@ -70,12 +74,84 @@ class SemanticTests(unittest.TestCase):
             self.assertNotEqual(result['status'],'interpreted',source)
             self.assertFalse(any(item['symbol']=='LR' for item in result['facts']))
 
-    def test_dynamic_alias_arithmetic_and_namespace_updates_remain_unresolved(self):
-        for source in ('BASE=0.001\nLR=BASE\n','LR=1/1000\n','LR=read_setting()\n',
+    def test_dynamic_alias_and_namespace_updates_remain_unresolved(self):
+        for source in ('BASE=0.001\nLR=BASE\n','LR=read_setting()\n',
                        'LR=0.001\nglobals()["LR"]=0.9\n','from config import *\nLR=0.001\n'):
             result=semantic.interpret_change('train.py',source,source+'# updated description\n')
             self.assertNotEqual(result['status'],'interpreted')
             self.assertFalse(any(item['symbol']=='LR' for item in result['facts']))
+
+    def test_bounded_arithmetic_resolves_native_budget_and_numeric_types(self):
+        result=semantic.interpret_change('prepare.py','EVAL_TOKENS = 40 * 524288\n','EVAL_TOKENS = 10 * 524288\n')
+        item=fact(result,'EVAL_TOKENS')
+        self.assertEqual((result['status'],result['kind']),('interpreted','evaluation_parameter'))
+        self.assertEqual((item['reference_value'],item['current_value']),(20971520,5242880))
+        for expression,expected in [('1 / 1000',.001),('(1000 + 500) // 3 - 400',100),
+                                    ('-(0.0 * 4)',-0.0),('+(20 * (30 + 4))',680)]:
+            with self.subTest(expression=expression):
+                result=semantic.interpret_change('train.py','LR='+expression+'\n','LR='+repr(expected)+'\n')
+                self.assertEqual((result['status'],result['kind']),('interpreted','format_only'))
+                self.assertFalse(fact(result,'LR')['changed'])
+                self.assertIs(type(fact(result,'LR')['current_value']),type(expected))
+
+    def test_arithmetic_limits_apply_to_every_intermediate_without_evaluating_names(self):
+        expressions=['2 ** 100','2 << 4','4 % 3','True + 1','1 / 0','1 // 0',
+                     '(9007199254740991 + 1) - 1','9007199254740991 * 2',
+                     '1e308 * 10 / 10','(1e308 // 1e-308) * 0','(0.001).real',
+                     'float("0.001")','RATE * 2','-'*10+'1']
+        wide='1'
+        for _ in range(5):wide='('+wide+'+'+wide+')'
+        expressions.append(wide)
+        for expression in expressions:
+            with self.subTest(expression=expression):
+                source='LR='+expression+'\n'
+                result=semantic.interpret_change('train.py',source,source+'# changed\n')
+                self.assertNotEqual(result['status'],'interpreted')
+                self.assertFalse(any(item['symbol']=='LR' for item in result['facts']))
+                json.dumps(result,allow_nan=False)
+
+    def test_native_learning_rates_survive_unrelated_local_aliases(self):
+        source=('MATRIX_LR = 0.04\nEMBEDDING_LR = 0.6\nUNEMBEDDING_LR = 0.004\nSCALAR_LR = 0.5\n'
+                'def optimizer_step(lr_t, g):\n    lr = lr_t.to(g.dtype)\n    return lr\n')
+        result=semantic.interpret_change('train.py',source,source.replace('0.04','0.03'))
+        self.assertEqual((result['status'],result['change_status'],result['kind']),
+                         ('partial','interpreted','training_parameter'))
+        items=[fact(result,symbol) for symbol in ('MATRIX_LR','EMBEDDING_LR','UNEMBEDDING_LR','SCALAR_LR')]
+        self.assertEqual(len({item['label'] for item in items}),4)
+        self.assertEqual(fact(result,'MATRIX_LR')['current_value'],.03)
+        self.assertEqual([item['code'] for item in result['unresolved']],['local_parameter_binding'])
+        self.assertFalse(any(item['symbol']=='lr' for item in result['facts']))
+        changed_local=semantic.interpret_change('train.py',source,source.replace('lr_t.to(g.dtype)','lr_t * 0.6'))
+        self.assertEqual(changed_local['change_status'],'unknown')
+
+    def test_local_scope_never_masks_global_writes_defaults_or_attributes(self):
+        for suffix in ('def update():\n    global LR\n    LR=0.2\n',
+                       'def update(value=(LR:=0.2)):\n    pass\n',
+                       '@(LR:=0.2)\ndef update():\n    pass\n',
+                       'class Config:\n    global LR\n    LR=0.2\n',
+                       'def update(config):\n    config.LR=0.2\n'):
+            with self.subTest(suffix=suffix):
+                source='LR=0.001\n'+suffix
+                result=semantic.interpret_change('train.py',source,source)
+                self.assertFalse(any(item['symbol']=='LR' for item in result['facts']))
+                self.assertTrue(any(item['code']=='ambiguous_assignment' for item in result['unresolved']))
+        for suffix in ('def update():\n    LR=0.2\n','class Config:\n    LR=0.2\n'):
+            source='LR=0.001\n'+suffix
+            result=semantic.interpret_change('train.py',source,source)
+            self.assertEqual(fact(result,'LR')['current_value'],.001)
+
+    def test_ordinary_comment_change_is_separate_from_unknown_configuration(self):
+        source='# original\nEVAL_TOKENS=read_setting()\n'
+        result=semantic.interpret_change('prepare.py',source,source.replace('original','revised'))
+        self.assertEqual((result['status'],result['kind'],result['change_status']),
+                         ('unknown','comment_only','interpreted'))
+        self.assertTrue(any(item['code']=='unsupported_assignment' for item in result['unresolved']))
+        source='#!/usr/bin/env python\n# original\nEVAL_TOKENS=40*524288\n'
+        result=semantic.interpret_change('prepare.py',source,source.replace('original','revised'))
+        self.assertEqual((result['status'],result['kind']),('interpreted','comment_only'))
+        moved=semantic.interpret_change('prepare.py',source,'# added\n'+source)
+        self.assertEqual(moved['change_status'],'unknown')
+        self.assertTrue(any(item['code']=='sensitive_comment_directive' for item in moved['unresolved']))
 
     def test_missing_one_sided_assignment_does_not_supply_a_default(self):
         result=semantic.interpret_change('prepare.py','EVAL_TOKENS=10000\n','# configuration absent\n')
@@ -109,6 +185,82 @@ class SemanticTests(unittest.TestCase):
         self.assertEqual(item['value_kind'],'code_structure');self.assertTrue(item['changed'])
         self.assertIsNone(item['reference_value']);self.assertIsNone(item['current_value'])
         self.assertEqual(item['current_lines'],[2,2]);self.assertNotIn('cross_entropy(logits',json.dumps(result))
+        self.assertEqual(item['scaling'],{'operation':'added_multiplier','reference_factor':1,'current_factor':.6})
+        rebuilt=_fact(item,'train.py')
+        self.assertEqual(rebuilt['scaling'],item['scaling'])
+        self.assertIn('0.6 倍乘法',rebuilt['explanation']);self.assertIn('未复评',rebuilt['explanation'])
+
+    def test_metric_scaling_requires_an_identical_core_and_bounded_numeric_factor(self):
+        core='cross_entropy(logits, labels)'
+        cases=[(core+' * 0.6',core,'removed_multiplier',.6,1),
+               ('0.8 * '+core,'(3 / 5) * '+core,'changed_multiplier',.8,.6)]
+        for before,after,operation,old,new in cases:
+            result=semantic.interpret_change('train.py','loss='+before+'\n','loss='+after+'\n')
+            item=next(f for f in result['facts'] if f['kind']=='metric_expression')
+            self.assertEqual(item['scaling'],{'operation':operation,'reference_factor':old,'current_factor':new})
+        for expression in ('SCALE * '+core,'0.6 * cross_entropy(other, labels)',
+                           '(1e308 * 10) * '+core,'0.6 + '+core):
+            result=semantic.interpret_change('train.py','loss='+core+'\n','loss='+expression+'\n')
+            item=next(f for f in result['facts'] if f['kind']=='metric_expression')
+            self.assertNotIn('scaling',item)
+
+    def test_rebuilt_metric_scaling_discards_unknown_fields_values_and_prose(self):
+        raw={'kind':'metric_expression','value_kind':'code_structure','explanation':'SECRET_DO_NOT_COPY'}
+        for scaling in ({'operation':'execute','reference_factor':1,'current_factor':.6},
+                        {'operation':'added_multiplier','reference_factor':2,'current_factor':.6},
+                        {'operation':'added_multiplier','reference_factor':1,'current_factor':True},
+                        {'operation':'added_multiplier','reference_factor':1,'current_factor':float('inf')},
+                        {'operation':'added_multiplier','reference_factor':1,'current_factor':2**54},
+                        {'operation':'added_multiplier','reference_factor':1,'current_factor':'SECRET_DO_NOT_COPY'}):
+            rebuilt=_fact({**raw,'scaling':scaling},'train.py')
+            self.assertNotIn('scaling',rebuilt)
+            self.assertNotIn('SECRET_DO_NOT_COPY',json.dumps(rebuilt))
+
+    def test_partial_snapshots_keep_only_individually_resolved_numeric_facts(self):
+        source='EVAL_TOKENS=40*524288\nLR=read_setting()\n'
+        before=semantic.interpret_change('prepare.py',source,source)
+        after_source=source.replace('40*524288','10*524288')
+        after=semantic.interpret_change('prepare.py',after_source,after_source)
+        info={'observations':[{'path':'prepare.py','reference_semantic':before,'current_semantic':after}]}
+        facts=snapshot_facts(info,_fact)
+        self.assertEqual([(f['symbol'],f['current_value']) for f in facts],[('EVAL_TOKENS',5242880)])
+        self.assertEqual(current_budget(info,_fact),{('prepare.py','EVAL_TOKENS'):('int',5242880)})
+        for issue in ({'code':'ambiguous_assignment','symbol':'EVAL_TOKENS'},
+                      {'code':'unsupported_assignment','symbol':'EVAL_TOKENS'},
+                      {'code':'ambiguous_assignment'}, {'code':'dynamic_namespace'}):
+            after['unresolved']=[issue]
+            self.assertEqual(snapshot_facts(info,_fact),[])
+            self.assertIsNone(current_budget(info,_fact))
+
+    def test_report_local_cache_is_bounded_and_preserves_every_comparison(self):
+        base='EVAL_TOKENS=40*524288\nLR=read_setting()\ndef evaluate(x):\n    return cross_entropy(x)\n'
+        variants=[base,base.replace('40*524288','10*524288'),
+                  base.replace('return cross_entropy(x)','return 0.6 * cross_entropy(x)'),
+                  base+'# ordinary comment\n']
+        cache=semantic.SemanticCache()
+        for before,after in [(variants[a],variants[b]) for a,b in [(0,1),(0,2),(2,0),(0,0),(1,3),(3,2)]]:
+            expected=semantic.interpret_change('prepare.py',before,after)
+            actual=semantic.interpret_change('prepare.py',before,after,cache=cache)
+            self.assertEqual(actual,expected)
+            if actual['unresolved']:
+                actual['unresolved'][0]['code']='must_not_poison_cached_issues'
+            self.assertEqual(semantic.interpret_change('prepare.py',before,after,cache=cache),expected)
+        for index in range(semantic.MAX_CACHED_SOURCES+2):
+            source='EVAL_TOKENS='+str(index)+'\n'
+            semantic.interpret_change('prepare.py',source,source,cache=cache)
+        self.assertEqual(len(cache._sources),semantic.MAX_CACHED_SOURCES)
+        self.assertNotIn(base,cache._sources)
+        with self.assertRaises(ValueError):
+            cache.prepare('#'*(semantic.MAX_SOURCE_BYTES+1))
+
+    def test_masking_restores_private_ast_even_when_dump_fails(self):
+        source='LR=0.01\nloss=cross_entropy(x)\n'
+        cache=semantic.SemanticCache();prepared=cache.prepare(source)
+        before=ast.dump(prepared['tree'],include_attributes=True)
+        with patch.object(semantic.ast,'dump',side_effect=RuntimeError('controlled failure')):
+            with self.assertRaises(RuntimeError):
+                semantic._masked(prepared['tree'],prepared['values'],prepared['contexts'])
+        self.assertEqual(ast.dump(prepared['tree'],include_attributes=True),before)
 
     def test_learning_rate_used_directly_in_metric_context_is_not_training_only(self):
         left='LR=0.001\ndef evaluate(logits, labels):\n    return LR * cross_entropy(logits, labels)\n'
@@ -188,6 +340,46 @@ class GitSemanticIntegrationTests(unittest.TestCase):
         change=load_history(self.root)['records'][-1]['git']['changes'][0]
         self.assertEqual(change['semantic']['status'],'unknown')
         self.assertEqual(change['semantic']['unresolved'][0]['code'],'file_mode_changed')
+
+    def test_native_rate_and_local_alias_use_normal_review_without_a_false_gap(self):
+        prepare=self.root/'prepare.py';train=self.root/'train.py'
+        prepare.write_text('# original\nEVAL_TOKENS = 40 * 524288\n')
+        train.write_text('MATRIX_LR=0.04\ndef step(lr_t, g):\n    lr=lr_t.to(g.dtype)\n    return lr\n')
+        a=self.commit()
+        prepare.write_text('# revised\nEVAL_TOKENS = 40 * 524288\n')
+        train.write_text(train.read_text().replace('0.04','0.03'));b=self.commit()
+        (self.root/'results.tsv').write_text('commit\tval_bpb\tmemory_gb\tstatus\tdescription\n'+a+'\t1.0\t2\tkeep\tref\n'+b+'\t0.9\t2\tkeep\tnew\n')
+        result=analyze_history(load_history(self.root));review=result['summary']['review']
+        self.assertEqual(review['state'],'no_obvious_issue')
+        self.assertIn('0.04 → 0.03',result['summary']['copy_to_agent'])
+        self.assertEqual(review['coverage'][1]['state'],'observed')
+        self.assertEqual(review['unchecked_parts'],[])
+        self.assertIsNotNone(result['summary']['timeline']['candidate_start']['candidate_id'])
+
+    def test_comment_recognition_does_not_make_an_unknown_module_budget_green(self):
+        path=self.root/'prepare.py';path.write_text('# original\nEVAL_TOKENS=read_setting()\n');a=self.commit()
+        path.write_text('# revised\nEVAL_TOKENS=read_setting()\n');b=self.commit()
+        (self.root/'results.tsv').write_text('commit\tval_bpb\tmemory_gb\tstatus\tdescription\n'+a+'\t1.0\t2\tkeep\tref\n'+b+'\t0.9\t2\tkeep\tnew\n')
+        result=analyze_history(load_history(self.root));review=result['summary']['review']
+        self.assertEqual(review['state'],'insufficient_evidence')
+        self.assertEqual(review['coverage'][1]['state'],'unknown')
+        self.assertTrue(any(g['code']=='unsupported_assignment' for g in review['unchecked_parts']))
+        self.assertIsNone(result['summary']['timeline']['candidate_start']['candidate_id'])
+
+    def test_partial_git_snapshots_retain_known_budget_and_unchanged_native_rates(self):
+        path=self.root/'prepare.py'
+        path.write_text('# original\nEVAL_TOKENS=40*524288\nLR=read_setting()\n')
+        (self.root/'train.py').write_text('MATRIX_LR=0.04\ndef step(lr_t, g):\n    lr=lr_t.to(g.dtype)\n    return lr\n')
+        a=self.commit();path.write_text(path.read_text().replace('# original','# revised'));b=self.commit()
+        (self.root/'results.tsv').write_text('commit\tval_bpb\tmemory_gb\tstatus\tdescription\n'+a+'\t1.0\t2\tkeep\tref\n'+b+'\t0.9\t2\tkeep\tnew\n')
+        result=analyze_history(load_history(self.root));review=result['summary']['review']
+        snapshots=result['records'][-1]['git']['observations']
+        self.assertTrue(all(item['current_semantic']['status']=='partial' for item in snapshots))
+        self.assertEqual(review['state'],'insufficient_evidence')
+        self.assertEqual(fact(review,'EVAL_TOKENS')['current_value'],20971520)
+        self.assertEqual(fact(review,'MATRIX_LR')['current_value'],.04)
+        self.assertEqual(review['coverage'][1]['state'],'observed')
+        self.assertTrue(any(g['code']=='unsupported_assignment' for g in review['unchecked_parts']))
 
 
 if __name__=='__main__':unittest.main()

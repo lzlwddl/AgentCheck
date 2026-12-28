@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0a9 — Upstream AutoResearch adaptation
+
+- Explain bounded constant arithmetic and native MATRIX_LR / EMBEDDING_LR / UNEMBEDDING_LR / SCALAR_LR changes; preserve dynamic and ambiguous configuration gaps.
+- Recognize comment/format-only changes separately from incomplete observations, retain resolved facts in partial Git snapshots, and explain supported metric multipliers without claiming measured score effects.
+- Reuse at most four parsed sources during one bounded Git review; preserve existing file, command and time limits.
+- Keep Quickstart navigation visible on initial case URLs, show scores and actual changes first, and retain complete Copy to Agent tasks and unknown coverage.
+- Add explicit hash-pinned upstream regressions and actual-URL browser checks. README and packaged scenario inputs remain unchanged. No real training, independent model reevaluation or measured user-time benefit is claimed.
+
 ## v0.3.0a8 — Interactive quickstart with live detection — 2026-12-28
 
 After local delivery, the user explicitly requested publication. Publish the tested aa028ce snapshot and this note to main and feat/autoresearch-pr1. Existing evidence retains its original pre-publication status; runtime, scenario inputs and validation artifacts remain unchanged.

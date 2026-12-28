@@ -135,6 +135,18 @@ class EvolutionReviewTests(unittest.TestCase):
         h['records'][0]['git']['observation_issues']=[{'path':'train.py','side':'current','code':'blob_unavailable'}]
         self.assertIsNone(analyze_history(h)['summary']['timeline']['candidate_start']['candidate_id'])
 
+    def test_only_lexically_local_alias_issues_preserve_the_code_budget_candidate(self):
+        h=history([10000,10000,2500])
+        for row in h['records']:
+            row['git']['observation_issues']=[{'path':'train.py','side':'current','code':'local_parameter_binding'}]
+        result=analyze_history(h)
+        self.assertEqual(result['summary']['timeline']['candidate_start']['candidate_id'],'r2')
+        self.assertEqual(result['records'][1]['review']['state'],'no_obvious_issue')
+        for code in ('unsupported_assignment','dynamic_namespace','ambiguous_assignment','future_unknown_reason'):
+            h['records'][0]['git']['observation_issues'].append({'path':'train.py','side':'current','code':code})
+            self.assertIsNone(analyze_history(h)['summary']['timeline']['candidate_start']['candidate_id'])
+            h['records'][0]['git']['observation_issues'].pop()
+
     def test_later_equal_budget_does_not_silently_clear_a_metric_change(self):
         h=history([10000,10000,10000])
         h['records'][1]['git']['changes']=[{'path':'train.py','category':'metric_related_change',
