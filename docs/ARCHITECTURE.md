@@ -8,6 +8,8 @@ AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验�
 
 当前产品从表格记录和有界 Git 读取中生成比较、覆盖说明与复核任务。默认与此前最佳记录比较，也支持初始和指定两条视角；首屏与演进图使用同一份分析结果。[比较与证据边界](AUTORESEARCH_PR14_CONTRACT.md)。README 的操作演示使用这条普通历史审查路径。
 
+`quickstart` 先根据包内输入资源构造三个确定性的模拟 Git 项目，再调用同一个 `workflows.review`，并将结果交给案例切换页。场景生成与判断分离；输入资源没有预置检测状态。`simulation` 仅给 HTML 添加来源标记，分析 JSON、Copy to Agent 任务及未验证语义与普通审查一致。可见代码差异只来自这些公开模拟项目，普通历史仍保持原脱敏边界。
+
 ```mermaid
 flowchart LR
     T[results.tsv] --> H[history.load_table]

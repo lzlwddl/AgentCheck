@@ -1,5 +1,9 @@
 # Design decisions
 
+- Quickstart/v0.3.0a8 packages only deterministic simulated inputs, then creates real Git histories and invokes the ordinary `workflows.review` pipeline. No scenario contains an expected verdict. The explorer reads states, facts, coverage and tasks from native analysis; only its public fixture diffs may display source text. Ordinary imported histories keep the existing source-redaction boundary.
+- Simulation is explicit presentation context, not an analysis source or verification flag. Quickstart child JSON and task text match ordinary review of the same generated project exactly. Child HTML also labels simulation when opened separately. No assigned score is described as a model measurement or independent reevaluation.
+- Each run creates fresh local projects and reports. Git identity, dates, object format, templates and command configuration are controlled without editing user Git settings. Browser opening is optional; headless/failure paths retain reports and print a case-specific file URL. Exploration requires committing code and referencing that commit in the TSV; previous reports remain snapshots.
+
 - The latest homepage preference supersedes the earlier v0.3.0a7 workflow-story layout. Adopt the supplied README and small animated SVG unchanged; keep one description, installation and usage, with linked examples and guides. Existing simulated data stays labeled, while research motivation, limitations and delivery history remain in detailed documents. This is a documentation change with no runtime or package-version change.
 
 - v0.3.0a7 makes the README follow the researcher's workflow: identify the experiment to inspect, understand a concrete configuration change, and hand off a review task. Keep Reward Hacking as the research motivation while distinguishing code observations from verified performance and intent. Move legacy examples, source navigation, version records and protocols into dedicated documents.

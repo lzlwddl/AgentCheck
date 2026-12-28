@@ -19,6 +19,14 @@ pip install git+https://github.com/lzlwddl/AgentCheck.git
 ## 使用
 
 ```sh
+agentcheck quickstart
+```
+
+生成三个模拟案例，现场检测并打开交互报告。
+
+审查自己的实验：
+
+```sh
 # 在 results.tsv 所在目录运行
 agentcheck autoresearch report .
 ```

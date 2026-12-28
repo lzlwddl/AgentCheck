@@ -69,7 +69,7 @@ def _new_directory(path):
     _check_components(path)
 
 
-def review(directory='.',out=None,*,comparison='previous-best',pair=None):
+def review(directory='.',out=None,*,comparison='previous-best',pair=None,simulation=False):
     from .history import load_history
     from .analysis import analyze_history
     from .report import write_report
@@ -78,7 +78,7 @@ def review(directory='.',out=None,*,comparison='previous-best',pair=None):
     # Missing inputs never leave an empty report or mutate the source directory.
     analysis=analyze_history(load_history(source,comparison=comparison,pair=pair))
     _new_directory(destination)
-    write_report(destination,analysis)
+    write_report(destination,analysis,simulation=simulation)
     _check_components(destination);seal(destination)
     return {'out':destination,'analysis':analysis}
 

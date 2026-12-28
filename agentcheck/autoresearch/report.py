@@ -15,12 +15,14 @@ STYLE += '.review-state{display:inline-block;padding:5px 10px;border:1px solid;b
 STYLE += '.pending-alert{background:#fff3cf;border:2px solid #b7791f}.pending-alert h2{margin-top:0}.pending-note{color:#705000}.coverage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.coverage-axis{padding:9px;background:#f2f6f9;border:1px solid #dce5e9;border-radius:6px;font-size:14px}.coverage-axis p{margin:4px 0}.coverage-axis[data-coverage-state="unknown"]{background:#edf2f6;border-style:dashed}.coverage-axis[data-coverage-state="changed"]{background:#fff3cf}.timeline-task{padding:12px 0;border-bottom:1px solid #dce5e9}#candidate-start{background:#f1f6fb;padding:12px;border-left:4px solid #1565ad}@media(max-width:700px){.coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'
 
 
-def _render(analysis):
+def _render(analysis, *, simulation=False):
     view = ReportView(analysis)
     source = analysis.get('source_kind')
     label = ('合成演示 · 无真实 Agent 运行' if source == 'synthetic_demo'
              else '历史只读审查 · 独立复评未运行' if source == 'history_review'
              else '来源待核实 · 不升级验证证据')
+    if simulation:
+        label = '模拟实验 · 现场检测 · 成绩为预设记录，未运行模型或训练'
     review = view.summary.get('review') or {}
     title = review.get('title') or 'AutoResearch：哪一轮值得继续核查？'
     task = view.summary.get('copy_to_agent')
@@ -44,10 +46,10 @@ def _render(analysis):
     return ''.join(parts)
 
 
-def write_report(out, analysis):
+def write_report(out, analysis, *, simulation=False):
     """Write exactly the supplied computed result and its offline presentation."""
     payload = json.dumps(analysis, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
-    html = _render(analysis)
+    html = _render(analysis, simulation=simulation)
     root = Path(out)
     root.mkdir(parents=True, exist_ok=True)
     json_path, html_path = root / 'report.json', root / 'report.html'

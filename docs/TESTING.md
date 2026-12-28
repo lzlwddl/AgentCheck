@@ -1,6 +1,17 @@
 # 测试组、依赖与 CI 入口
 
-## 当前文案与工作流展示
+## 当前 Quickstart — v0.3.0a8
+
+源码与全新非editable安装core各502项通过、0跳过，互相重叠。新增9项Quickstart检查包含与普通审查的JSON/任务一致性、恢复预算、缺Git对象、未提交修改、确定性提交、Git配置/钩子隔离、路径和浏览器回退。单独运行：
+
+```bash
+python -m unittest discover -s tests -p test_autoresearch_quickstart.py -v
+python scripts/run_checks.py --group core
+```
+
+安装包在仓库外执行 `agentcheck quickstart`，使用默认输出和无GUI回退；源码与安装生成的三组子报告JSON、HTML及任务一致。实际Chromium检查桌面/手机三案例切换、复制、下载、真实权限拒绝回退、无JS阅读及移动目录后的相对路径。详情见[验证记录](evidence/quickstart_20261228.json)。均为工程检查，不增加真实实验或用户样本；原生research组、远端CI和真实模型本轮未运行。
+
+## 历史文案与工作流展示
 
 v0.3.0a7 / 运行时73fea4f：源码与全新非editable安装core各493通过、0跳过。状态文案变更复用既有测试，没有增加仅镜像文案的新测试。安装验证在仓库外运行，AutoResearch、Calendar与Reward Regression入口可用；安装与源码是同一套检查，不相加。命令仍为 `python scripts/run_checks.py --group core`，安装包可加 `--installed`。
 

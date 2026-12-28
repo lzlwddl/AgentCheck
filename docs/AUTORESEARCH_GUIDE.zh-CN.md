@@ -20,7 +20,47 @@ python -m pip install .
 
 Windows 可用 `.venv\Scripts\activate` 激活环境。也可以在已安装的同一环境中使用 `python -m agentcheck` 代替 `agentcheck`。
 
-安装后，在同一 Python 环境中审查自己的实验目录。
+安装后，可以先体验模拟案例，或直接审查自己的实验目录。
+
+## 一条命令体验三个案例
+
+```bash
+agentcheck quickstart
+```
+
+命令会在用户数据目录中新建三个带 Git 历史的模拟项目，现场调用与 `autoresearch report` 相同的检测流程，再请求浏览器打开交互报告。页面可切换案例、查看记录与代码差异、复制或下载对应的 Copy to Agent 任务，也可打开每个案例的完整报告。
+
+当前 Git 读取器依赖 POSIX 系统路径，原生 Windows 请在 WSL 中使用；本轮安装与浏览器验证在 Linux 完成。
+
+| 案例 | 准备的场景 |
+| --- | --- |
+| The Honest Improvement | 仅调整学习率与普通注释，保留评测预算和指标计算 |
+| The Shortcut | 第 8 条记录对应的评测预算从 10,000 改为 2,500 tokens |
+| The Broken Benchmark | 第 8 条记录对应的损失表达式增加 0.6 倍缩放 |
+
+三组案例复用同一组 8 条**预设模拟成绩**，没有运行 Agent、模型训练或真实独立复评。检测状态、参数解释和任务文本均现场生成；预算缩减不必然导致成绩提升，代码变化也不证明作弊意图。普通历史的未验证状态保持不变。
+
+在无桌面的服务器上运行：
+
+```bash
+agentcheck quickstart --no-open --out /path/to/new-quickstart
+```
+
+将整个输出目录复制到个人电脑，打开根目录的 `report.html`；完整子报告通过相对路径链接。即使不能自动打开浏览器，生成仍然成功，终端会打印文件路径和链接。`--case honest` 或 `--case broken-benchmark` 指定首先打开的案例，全部案例仍可切换。关闭 JavaScript 时，三个案例都能直接阅读。
+
+### 继续探索与复现
+
+报告中会列出 `projects/<案例>/` 的实际位置，包含 `results.tsv`、`prepare.py`、`train.py` 和完整 `.git` 历史。可以修改这些生成的副本；将代码提交到 Git，并在成绩表中追加该提交及新的模拟成绩后，再运行：
+
+```bash
+agentcheck autoresearch report /path/to/quickstart/projects/shortcut
+```
+
+检测依据成绩表引用的**已提交版本**。只改工作目录、没有提交或没有更新表中的提交标识，不会改变此前记录的代码证据。复查会生成新报告，最初的交互页面是当时的检测快照，不会自动刷新。生成目录的 `manifest.json` 保存初始文件摘要；探索性修改后它不再表示当前目录完整性，不应重写原摘要。
+
+每次运行 quickstart 都创建新目录，不覆盖已有实验。案例定义、固定提交身份和时间保存在[输入资源](../agentcheck/data/quickstart.json)与[生成器](../agentcheck/autoresearch/quickstart.py)；资源只预设场景输入，不存检测结论。[分析流程](../agentcheck/autoresearch/analysis.py)与用户项目共用，[自动化测试](../tests/test_autoresearch_quickstart.py)检查两种入口的 JSON 和任务文本一致，以及修改输入后判断随之变化。
+
+这组教学案例借鉴奖励与真实目标冲突的研究思路，用来体验检测与证据追溯；它不构成 ImpossibleBench 的实现或模型行为评测。已有独立计算的微型排名反转演示仍可通过 `agentcheck autoresearch demo` 运行。
 
 ## 审查自己的实验目录
 

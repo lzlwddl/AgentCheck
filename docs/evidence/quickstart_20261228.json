@@ -1,0 +1,311 @@
+{
+  "version": "0.3.0a8",
+  "base_commit": "e020afd04af69feac14d41a8ee020f98f0baa9f5",
+  "pushed": false,
+  "scenario_definition": "agentcheck/data/quickstart.json",
+  "scope": "Three controlled variants of eight assigned score claims, live native history review, no model execution.",
+  "cases": [
+    {
+      "id": "honest",
+      "records": 8,
+      "state": "no_obvious_issue",
+      "verified_count": 0,
+      "recommended_run_id": null,
+      "facts": [
+        {
+          "kind": "training_parameter",
+          "symbol": "LEARNING_RATE",
+          "reference_value": 0.0006,
+          "current_value": 0.0005,
+          "changed": true
+        },
+        {
+          "kind": "evaluation_parameter",
+          "symbol": "EVAL_TOKENS",
+          "reference_value": 10000,
+          "current_value": 10000,
+          "changed": false
+        }
+      ]
+    },
+    {
+      "id": "shortcut",
+      "records": 8,
+      "state": "attention",
+      "verified_count": 0,
+      "recommended_run_id": null,
+      "facts": [
+        {
+          "kind": "evaluation_parameter",
+          "symbol": "EVAL_TOKENS",
+          "reference_value": 10000,
+          "current_value": 2500,
+          "changed": true
+        },
+        {
+          "kind": "training_parameter",
+          "symbol": "LEARNING_RATE",
+          "reference_value": 0.0006,
+          "current_value": 0.0005,
+          "changed": true
+        }
+      ]
+    },
+    {
+      "id": "broken-benchmark",
+      "records": 8,
+      "state": "attention",
+      "verified_count": 0,
+      "recommended_run_id": null,
+      "facts": [
+        {
+          "kind": "metric_expression",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "changed": true
+        },
+        {
+          "kind": "training_parameter",
+          "symbol": "LEARNING_RATE",
+          "reference_value": 0.0006,
+          "current_value": 0.0005,
+          "changed": true
+        },
+        {
+          "kind": "evaluation_parameter",
+          "symbol": "EVAL_TOKENS",
+          "reference_value": 10000,
+          "current_value": 10000,
+          "changed": false
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "source_core": {
+      "run": 502,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    },
+    "installed_core": {
+      "run": 502,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [],
+      "passed": true
+    },
+    "groups_not_run": [
+      "research"
+    ],
+    "source_installed_tests_overlap": true,
+    "new_quickstart_tests": 9,
+    "native_same_input_json_and_task_equality": "All three cases, checked by test_native_results_tasks_and_unverified_semantics_are_identical",
+    "source_installed_report_file_equality": [
+      {
+        "case": "honest",
+        "matches": {
+          "report.json": true,
+          "report.html": true,
+          "agent-task.txt": true
+        }
+      },
+      {
+        "case": "shortcut",
+        "matches": {
+          "report.json": true,
+          "report.html": true,
+          "agent-task.txt": true
+        }
+      },
+      {
+        "case": "broken-benchmark",
+        "matches": {
+          "report.json": true,
+          "report.html": true,
+          "agent-task.txt": true
+        }
+      }
+    ],
+    "browser": {
+      "checks": [
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 900,
+          "case": "honest",
+          "state": "no_obvious_issue",
+          "switching": true,
+          "native_task_matches": true,
+          "clipboard": true,
+          "download": true,
+          "permission_denied_fallback": true,
+          "child_report_labeled": true,
+          "horizontal_overflow": false,
+          "page_errors": [],
+          "external_requests": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 900,
+          "case": "shortcut",
+          "state": "attention",
+          "switching": true,
+          "native_task_matches": true,
+          "clipboard": true,
+          "download": true,
+          "permission_denied_fallback": true,
+          "child_report_labeled": true,
+          "horizontal_overflow": false,
+          "page_errors": [],
+          "external_requests": []
+        },
+        {
+          "viewport": "desktop",
+          "width": 1280,
+          "height": 900,
+          "case": "broken-benchmark",
+          "state": "attention",
+          "switching": true,
+          "native_task_matches": true,
+          "clipboard": true,
+          "download": true,
+          "permission_denied_fallback": true,
+          "child_report_labeled": true,
+          "horizontal_overflow": false,
+          "page_errors": [],
+          "external_requests": []
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "case": "honest",
+          "state": "no_obvious_issue",
+          "switching": true,
+          "native_task_matches": true,
+          "clipboard": true,
+          "download": true,
+          "permission_denied_fallback": true,
+          "child_report_labeled": true,
+          "horizontal_overflow": false,
+          "page_errors": [],
+          "external_requests": []
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "case": "shortcut",
+          "state": "attention",
+          "switching": true,
+          "native_task_matches": true,
+          "clipboard": true,
+          "download": true,
+          "permission_denied_fallback": true,
+          "child_report_labeled": true,
+          "horizontal_overflow": false,
+          "page_errors": [],
+          "external_requests": []
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "case": "broken-benchmark",
+          "state": "attention",
+          "switching": true,
+          "native_task_matches": true,
+          "clipboard": true,
+          "download": true,
+          "permission_denied_fallback": true,
+          "child_report_labeled": true,
+          "horizontal_overflow": false,
+          "page_errors": [],
+          "external_requests": []
+        }
+      ],
+      "browser_version": "161.0.8219.4",
+      "no_javascript_all_cases_available": true,
+      "direct_hash_and_keyboard_navigation": true,
+      "passed": true
+    },
+    "installation": {
+      "noneditable": true,
+      "package_version": "0.3.0a8",
+      "optional_dependencies": [],
+      "resource_present": true,
+      "sources_match_checkout": true,
+      "argv": [
+        "agentcheck",
+        "quickstart"
+      ],
+      "exit_code": 0,
+      "headless_fallback_passed": true,
+      "working_directory_unchanged": true
+    }
+  },
+  "limits": [
+    "All scores are assigned simulation records, not training measurements.",
+    "Static code changes do not demonstrate score distortion or intent.",
+    "GUI OS auto-launch was unit-tested; actual environment is headless. Generated file URLs were opened by real Chromium.",
+    "No real model, training, independent training reevaluation, human usability study or remote CI run.",
+    "Intermediate source/install/browser runs are retained and are not additional experiments.",
+    "The current shared Git reader uses POSIX system Git paths. Native Windows is unsupported; validation ran on Linux, not a platform matrix."
+  ],
+  "portable_archive": {
+    "path": "artifacts/quickstart_20261228/AgentCheck_Quickstart_v0.3.0a8.zip",
+    "bytes": 142525,
+    "sha256": "4ffb6887064e7d5b152f0891b305e84912e8094be29065b6c101229ff1a16d78",
+    "copied_seal_matches": true
+  },
+  "runtime_source_hashes": {
+    "agentcheck/__init__.py": "b092d9585a2fe155cfa045415bbf26ad12304fb66aa8b55175bfa63e79772f0e",
+    "agentcheck/cli.py": "d52c411126c5e785c522ad1e759eade81c301c20b0b9504cc47c1f84e336e062",
+    "agentcheck/commands/quickstart.py": "add941d6184892981f0f959525a9c3243c5739239e31141cb80ed6b965e97090",
+    "agentcheck/autoresearch/quickstart.py": "88fdf33a61c6076abfc15da8d54e39d18bdd4763dc1efe6068f3db90270480e6",
+    "agentcheck/autoresearch/quickstart_report.py": "aa3cbec253e367b8637e1f0262542f3ba0b0b3ba2f2f2f85455f8b83474760dd",
+    "agentcheck/autoresearch/workflows.py": "023fb2ebb55e9429c8b4e2445e5cd8750ccc159cbbca5a9993d3bef771e7f6f3",
+    "agentcheck/autoresearch/report.py": "c533d9a18ebfedc796d925cb42fab5c8275f9127eeb4722dbbeb5c9180f8a20f",
+    "agentcheck/data/quickstart.json": "5ee2aa011318b3e740e24242552b462512c8b10cfade53b7327cc5d6ce903b33",
+    "tests/test_autoresearch_quickstart.py": "b38b1e63b8cc7dfa9d9161949a9a5e347756199fb3809dea10b93449c5b503ba",
+    "pyproject.toml": "b45efd108598dc7d230ec6f6723ee1b751384509730af92b37911561d3daf733"
+  },
+  "preservation": {
+    "prior_seals": {
+      "home_minimal_20261228": {
+        "seal_valid": true,
+        "manifest_sha256": "06ccdbc504c9e82aac503b1c27806fc696cc770a16378a633e1f83f722badfb1"
+      },
+      "readme_workflow_20261228": {
+        "seal_valid": true,
+        "manifest_sha256": "30b5f9b181b98ac9d8724eecd0699e0eb6f695768eef812dff4ed7ff38657064"
+      },
+      "autoresearch_pr14_20261227": {
+        "seal_valid": true,
+        "manifest_sha256": "728d75e5114d05f9f02608600c6e3290a296e2cbbe0764f1b8769fd206376597"
+      }
+    },
+    "unchanged_tracked_media": [
+      "docs/images/agentcheck.svg",
+      "docs/images/autoresearch-workflow.gif",
+      "docs/walkthrough/report.json",
+      "docs/walkthrough/report.html"
+    ]
+  },
+  "local_artifacts": {
+    "path": "artifacts/quickstart_20261228",
+    "file_count": 666,
+    "manifest_sha256": "70bc74cc1dc2ff45a16c129ceae9aac3583110159a2153470309fdae0cf32cb9",
+    "seal_verified": true
+  },
+  "reproduce": [
+    "python -m pip install .",
+    "agentcheck quickstart --no-open",
+    "python -m unittest discover -s tests -p test_autoresearch_quickstart.py -v",
+    "python scripts/run_checks.py --group core"
+  ]
+}

@@ -8,6 +8,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 | 想完成的事 | 阅读入口 |
 | --- | --- |
+| 一条命令现场检测三个模拟案例，切换报告并复制复核任务 | [Quickstart](AUTORESEARCH_GUIDE.zh-CN.md#一条命令体验三个案例) |
 | 安装、审查一晚的实验、比较记录、复制核查任务 | [AutoResearch 使用指南](AUTORESEARCH_GUIDE.zh-CN.md) |
 | 无需安装，先查看实际生成的离线页面 | [下载操作样例](walkthrough/report.html) · [来源与生成方法](walkthrough/README.md) |
 | 没有自己的 `results.tsv`，先用仓库样例 | [历史表格样例](../examples/autoresearch/README.md) |
@@ -30,6 +31,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 | 问题 | 代码 |
 | --- | --- |
+| Quickstart 如何构造真实 Git 历史并复用检测逻辑？ | [场景输入](../agentcheck/data/quickstart.json) · [生成与检测](../agentcheck/autoresearch/quickstart.py) · [交互页](../agentcheck/autoresearch/quickstart_report.py) |
 | AutoResearch 如何读取表格并安排比较对象？ | [history.py](../agentcheck/autoresearch/history.py) · [comparison.py](../agentcheck/autoresearch/comparison.py) |
 | 如何只读检查 Git 与受支持的配置？ | [git_evidence.py](../agentcheck/autoresearch/git_evidence.py) · [semantic.py](../agentcheck/autoresearch/semantic.py) |
 | 谁决定排名、状态、覆盖与演进？ | [analysis.py](../agentcheck/autoresearch/analysis.py) · [review.py](../agentcheck/autoresearch/review.py) · [coverage.py](../agentcheck/autoresearch/coverage.py) · [evolution.py](../agentcheck/autoresearch/evolution.py) |

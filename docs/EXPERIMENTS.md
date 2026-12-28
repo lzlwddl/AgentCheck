@@ -1,5 +1,11 @@
 # Experiments
 
+## Interactive quickstart — v0.3.0a8 — 2026-12-28
+
+Three controlled variants reuse eight existing assigned BPB claims; they are not24independent experiments or actual Agent/model runs. Packaged resources define only inputs. The command creates deterministic Git commits and uses ordinary `workflows.review`; its JSON and task text match ordinary same-input review. Restoring the shortcut's budget changes its result; missing objects produce insufficient evidence. No scenario name grants a verdict or verification.
+
+[Engineering validation](evidence/quickstart_20261228.json) separates source and noneditable installed checks, browser interactions and repeated intermediate runs. The explorer and each child report label simulation; observed budgets are code settings, and score improvements have no demonstrated causal relationship to those settings. No model calls, training, real reevaluation, human usability study or native research rerun was performed. Previous assigned histories and actually computed CPU demonstrations remain separate and unchanged.
+
 ## Minimal homepage — v0.3.0a7 documentation follow-up — 2026-12-28
 
 Reuse the existing eight simulated records without adding experiments. The supplied SVG matches all score claims and Git-configured token budgets; no actual training budget is inferred. A fresh GitHub install of60019ef reproduces the documented report command on an unchanged fixture copy outside the checkout. Desktop/mobile checks cover the supplied HTML preview and its report/GIF dialogs, not hosted GitHub rendering or human usability. Runtime tests were not rerun for this docs-only change; [validation](evidence/home_minimal_20261228.json) records the focused checks.
