@@ -1,6 +1,7 @@
 """Table-order improvement history with scoped candidate-preservation advice."""
 from .common import is_candidate, finite_number, REVIEW_LABELS
 from .coverage import current_budget, configuration_gap, evaluation_fact, snapshot_facts
+from .lifecycle import Conditions
 
 
 def pending_claims(records, best_ids):
@@ -154,6 +155,7 @@ def _dual_timeline(records, rebuild, pending):
     improvements = 0
     first_change = first_unknown = retained = None
     active_origin = None
+    conditions = Conditions()
     observed_gap = active_origin_gap = False
     prefix_complete = bool(initial_budget)
     gap_before_change = False
@@ -239,10 +241,19 @@ def _dual_timeline(records, rebuild, pending):
             if active_origin is None and (known_difference or baseline_unknown or local_facts):
                 active_origin = row
                 active_origin_gap = observed_gap
-            origin = active_origin
+            checks = conditions.observe(row,ordinal,baseline_facts,earlier_gaps=observed_gap) if row is not initial else []
+            current_checks = [check for check in checks if check['status'] in ('active','unresolved')]
+            relevant = current_checks[0] if current_checks else None
+            # A resolved score-expression episode cannot be the provenance of
+            # a different budget change. Compatibility fields follow the most
+            # relevant current check; every independent check remains below.
+            origin = next((item for item in valid if relevant and item['run_id']==relevant['origin_id']),
+                          active_origin if not checks else None)
             if row is not initial:
                 origin_facts = []
-                if origin is not None:
+                if relevant is not None:
+                    origin_facts = [relevant['origin_fact']]
+                elif origin is not None:
                     origin_facts = [f for f in (origin['review'].get('initial_comparison') or {}).get('facts') or []
                                     if f['changed'] and evaluation_fact(f)]
                     if not origin_facts:
@@ -256,10 +267,12 @@ def _dual_timeline(records, rebuild, pending):
                         (info.get('initial_comparison') or {}).get('reference_commit')
                         if baseline.get('reference_id')==(initial['run_id'] if initial else None) else None),
                     'initial_claimed_commit':initial.get('commit') if initial else None,
+                    'checks':checks,
                     'first_change_id':origin['run_id'] if origin else None,
                     'first_change_ordinal':ordinal_by_id.get(origin['run_id']) if origin else None,
                     'first_change_commit':(origin.get('git') or {}).get('resolved_commit') if origin else None,
-                    'first_change_may_have_earlier_gaps':gap_before_change or active_origin_gap,
+                    'first_change_may_have_earlier_gaps':(relevant['earlier_gaps'] if relevant is not None
+                                                        else gap_before_change or active_origin_gap),
                     'initial_differences':baseline_facts,'origin_differences':origin_facts,
                     'conditions_restored':bool(restored)}
             if restored:

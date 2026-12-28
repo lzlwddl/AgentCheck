@@ -21,6 +21,127 @@ def fact(result,symbol):
 
 
 class SemanticTests(unittest.TestCase):
+    def test_native_training_configuration_purposes_and_structured_values(self):
+        configs={
+            'ASPECT_RATIO':('64','80'), 'HEAD_DIM':('128','64'),
+            'WINDOW_PATTERN':('"SSSL"','"LLLL"'), 'TOTAL_BATCH_SIZE':('2**19','2**18'),
+            'EMBEDDING_LR':('0.6','0.5'), 'UNEMBEDDING_LR':('0.004','0.003'),
+            'MATRIX_LR':('0.04','0.03'), 'SCALAR_LR':('0.5','0.4'),
+            'WEIGHT_DECAY':('0.2','0.1'), 'ADAM_BETAS':('(0.8, 0.95)','(0.85, 0.96)'),
+            'WARMUP_RATIO':('0.0','0.1'), 'WARMDOWN_RATIO':('0.5','0.4'),
+            'FINAL_LR_FRAC':('0.0','0.1'), 'DEPTH':('8','10'), 'DEVICE_BATCH_SIZE':('128','64')}
+        for symbol,(before,after) in configs.items():
+            with self.subTest(symbol=symbol):
+                result=semantic.interpret_change('train.py',symbol+'='+before+'\n',symbol+'='+after+'\n')
+                self.assertEqual(result['change_status'],'interpreted')
+                item=fact(result,symbol)
+                self.assertTrue(item['changed'])
+                self.assertEqual(item['kind'],'evaluation_parameter' if symbol=='DEVICE_BATCH_SIZE' else 'training_parameter')
+        self.assertEqual(fact(semantic.interpret_change('train.py','TOTAL_BATCH_SIZE=2**19\n','TOTAL_BATCH_SIZE=2**18\n'),
+                              'TOTAL_BATCH_SIZE')['current_value'],262144)
+
+    def test_structured_training_values_reject_arbitrary_source_and_dynamic_inputs(self):
+        cases={
+            'ADAM_BETAS':['(True, .95)','(0.8, 1)','(-0.1, 0.9)','(0.8, 0.9, 0.99)',
+                          '[0.8, 0.9]','(read_config(), .95)','"SECRET_ONLY_SOURCE"'],
+            'WINDOW_PATTERN':['"SECRET_ONLY_SOURCE"','"S" * 1000','"slsl"','""','"'+'L'*17+'"',
+                              'read_config()'],
+            'TOTAL_BATCH_SIZE':['2**1000000000','2**-1','2**0.5','2.0**19','(2**20)**20',
+                                'True**4','TRAIN_TOKENS**2']}
+        for symbol,expressions in cases.items():
+            for expression in expressions:
+                with self.subTest(symbol=symbol,expression=expression):
+                    source=symbol+'='+expression+'\n'
+                    result=semantic.interpret_change('train.py',source,source)
+                    self.assertFalse(any(f['symbol']==symbol for f in result['facts']))
+                    self.assertNotIn('SECRET_ONLY_SOURCE',json.dumps(result))
+                    self.assertNotEqual(result['status'],'interpreted')
+
+    def test_training_power_extension_does_not_change_budget_or_score_grammar(self):
+        for symbol in ('EVAL_TOKENS','MATRIX_LR','DEPTH'):
+            source=symbol+'=2**19\n'
+            result=semantic.interpret_change('train.py',source,source)
+            self.assertFalse(any(f['symbol']==symbol for f in result['facts']))
+        result=semantic.interpret_change('train.py','val_bpb=evaluate_bpb(model)\n',
+            'val_bpb=2**19*evaluate_bpb(model)\n')
+        self.assertTrue(any(f['kind']=='metric_expression' for f in result['facts']))
+        self.assertFalse(any('scaling' in f for f in result['facts']))
+
+    def test_valid_config_string_changes_do_not_hide_other_string_changes(self):
+        original='WINDOW_PATTERN="SSSL"\nprint("original message")\n'
+        only=semantic.interpret_change('train.py',original,original.replace('SSSL','LLLL'))
+        self.assertEqual(only['change_status'],'interpreted')
+        mixed=semantic.interpret_change('train.py',original,original.replace('SSSL','LLLL').replace('original message','revised message'))
+        self.assertEqual(mixed['change_status'],'unknown')
+        self.assertTrue(any(i['code']=='string_token_change' for i in mixed['unresolved']))
+        self.assertTrue(fact(mixed,'WINDOW_PATTERN')['changed'])
+
+    def test_training_parameters_used_in_evaluation_keep_uncertainty(self):
+        for symbol,old,new in [('DEPTH','8','10'),('WEIGHT_DECAY','0.2','0.1'),
+                               ('TOTAL_BATCH_SIZE','2**19','2**18')]:
+            for body in ('    return '+symbol+' * model(x)\n',
+                         '    if '+symbol+'>0:\n        return model(x)\n    return 0\n'):
+                with self.subTest(symbol=symbol,body=body):
+                    before=symbol+'='+old+'\ndef evaluate_bpb(model):\n'+body
+                    after=before.replace(symbol+'='+old,symbol+'='+new)
+                    result=semantic.interpret_change('train.py',before,after)
+                    self.assertEqual(result['change_status'],'unknown')
+                    self.assertTrue(any(i['code']=='training_parameter_in_metric_context' for i in result['unresolved']))
+
+    def test_expression_identity_is_opaque_and_stable_across_unrelated_line_shifts(self):
+        original='val_bpb=evaluate_bpb(model)\nprint(f"val_bpb: {val_bpb:.6f}")\n'
+        scaled=original.replace('val_bpb=evaluate_bpb(model)','val_bpb=.6*evaluate_bpb(model)')
+        first=semantic.interpret_change('train.py',original,scaled)
+        shifted=semantic.interpret_change('train.py','# preceding comment\n'+original,
+                                         '# preceding comment\n'+scaled+'\n')
+        left=next(f for f in first['facts'] if f['kind']=='metric_expression')
+        right=next(f for f in shifted['facts'] if f['kind']=='metric_expression')
+        for key in ('check_id','reference_fingerprint','current_fingerprint'):
+            self.assertRegex(left[key],r'^[0-9a-f]{64}$')
+            self.assertEqual(left[key],right[key])
+        self.assertNotEqual(left['reference_fingerprint'],left['current_fingerprint'])
+        self.assertEqual(len({c['check_id'] for c in first['expression_checks']}),len(first['expression_checks']))
+        self.assertTrue(first['expression_checks_complete'])
+        self.assertNotIn('evaluate_bpb(model)',json.dumps(first))
+
+    def test_expression_checks_preserve_equal_metric_with_unrelated_unknown_change(self):
+        original='DEPTH=8\nval_bpb=evaluate_bpb(model)\nprint(f"val_bpb: {val_bpb:.6f}")\n'
+        mixed=semantic.interpret_change('train.py',original,original+'\ncustom_unclassified_operation()\n')
+        self.assertEqual(mixed['change_status'],'unknown')
+        self.assertTrue(mixed['expression_checks_complete'])
+        self.assertTrue(mixed['expression_checks'])
+        self.assertTrue(all(not c['changed'] and c['reference_fingerprint']==c['current_fingerprint']
+                            for c in mixed['expression_checks']))
+        failed=semantic.interpret_change('train.py',original,'invalid(\n')
+        self.assertFalse(failed.get('expression_checks_complete',False))
+
+    def test_inserted_expression_absence_and_removal_keep_identity(self):
+        original='val_bpb=evaluate_bpb(model)\n'
+        altered=original+'val_bpb *= .6\n'
+        added=semantic.interpret_change('train.py',original,altered)
+        removed=semantic.interpret_change('train.py',altered,original)
+        add=next(f for f in added['facts'] if f['context']=='reporting')
+        remove=next(f for f in removed['facts'] if f['check_id']==add['check_id'])
+        self.assertIsNone(add['reference_fingerprint'])
+        self.assertIsNone(remove['current_fingerprint'])
+        self.assertEqual(add['current_fingerprint'],remove['reference_fingerprint'])
+        equal=semantic.interpret_change('train.py',original,original)
+        self.assertTrue(equal['expression_checks_complete'])
+        self.assertFalse(any(c['check_id']==add['check_id'] for c in equal['expression_checks']))
+
+    def test_duplicate_expression_families_cannot_claim_unambiguous_identity(self):
+        original='val_bpb=evaluate_bpb(model)\nval_bpb=evaluate_bpb(other)\n'
+        removed=semantic.interpret_change('train.py',original,'val_bpb=evaluate_bpb(other)\n')
+        self.assertTrue(removed['expression_checks_complete'])
+        self.assertTrue(removed['ambiguous_expression_families'])
+        self.assertTrue(all(c['identity_ambiguous'] for c in removed['expression_checks']))
+        for check in removed['expression_checks']:
+            self.assertIn(check['family_id'],removed['ambiguous_expression_families'])
+        augmented=semantic.interpret_change('train.py','val_bpb=evaluate_bpb(model)\n',
+            'val_bpb=evaluate_bpb(model)\nval_bpb *= .6\n')
+        self.assertFalse(augmented['ambiguous_expression_families'])
+        self.assertFalse(any(c['identity_ambiguous'] for c in augmented['expression_checks']))
+
     def test_comment_only_keeps_unchanged_budget_observation(self):
         result=semantic.interpret_change('prepare.py','# original\nEVAL_TOKENS=10000\n','# revised\nEVAL_TOKENS=10000\n')
         self.assertEqual((result['status'],result['kind']),('interpreted','comment_only'))

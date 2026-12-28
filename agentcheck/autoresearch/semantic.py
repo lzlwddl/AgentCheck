@@ -4,7 +4,8 @@ Only exact allowlisted numeric assignments leave this module as values. Source
 comments, string literals and expression dumps remain private working data.
 """
 import ast
-from collections import OrderedDict, deque
+from collections import Counter, OrderedDict, deque
+import hashlib
 import io
 import math
 import re
@@ -28,6 +29,17 @@ PARAMETERS = {
     'EMBEDDING_LR': {'kind':'training_parameter','label':'嵌入参数学习率','unit':''},
     'UNEMBEDDING_LR': {'kind':'training_parameter','label':'输出投影参数学习率','unit':''},
     'SCALAR_LR': {'kind':'training_parameter','label':'标量参数学习率','unit':''},
+    'ASPECT_RATIO': {'kind':'training_parameter','label':'模型宽深比例','unit':''},
+    'HEAD_DIM': {'kind':'training_parameter','label':'注意力头维度','unit':''},
+    'WINDOW_PATTERN': {'kind':'training_parameter','label':'注意力窗口模式','unit':'','value_kind':'window_pattern'},
+    'TOTAL_BATCH_SIZE': {'kind':'training_parameter','label':'每次优化的训练 token 数','unit':'tokens'},
+    'WEIGHT_DECAY': {'kind':'training_parameter','label':'权重衰减','unit':''},
+    'ADAM_BETAS': {'kind':'training_parameter','label':'Adam 动量系数','unit':'','value_kind':'numeric_pair'},
+    'WARMUP_RATIO': {'kind':'training_parameter','label':'学习率预热比例','unit':''},
+    'WARMDOWN_RATIO': {'kind':'training_parameter','label':'学习率衰减比例','unit':''},
+    'FINAL_LR_FRAC': {'kind':'training_parameter','label':'末期学习率比例','unit':''},
+    'DEPTH': {'kind':'training_parameter','label':'模型层数','unit':'layers'},
+    'DEVICE_BATCH_SIZE': {'kind':'evaluation_parameter','label':'训练与评测共用批大小','unit':'samples'},
 }
 MAX_SOURCE_BYTES = 128 * 1024
 MAX_SOURCE_LINES = 2000
@@ -96,7 +108,7 @@ def _parse(source):
     return tree,tokens
 
 
-def _numeric(node):
+def _numeric(node, *, training_power=False):
     """Evaluate a tiny numeric grammar, with bounds at every intermediate.
 
     No names, calls, attributes, powers or overloaded objects enter this path.
@@ -122,12 +134,18 @@ def _numeric(node):
         if isinstance(expr,ast.UnaryOp) and isinstance(expr.op,(ast.UAdd,ast.USub)):
             value = visit(expr.operand,depth+1)
             return bounded(-value if isinstance(expr.op,ast.USub) else +value)
-        if isinstance(expr,ast.BinOp) and isinstance(expr.op,(ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv)):
+        if isinstance(expr,ast.BinOp) and isinstance(expr.op,(ast.Add,ast.Sub,ast.Mult,ast.Div,ast.FloorDiv,ast.Pow)):
             left,right = visit(expr.left,depth+1),visit(expr.right,depth+1)
             if isinstance(expr.op,ast.Add): value = left+right
             elif isinstance(expr.op,ast.Sub): value = left-right
             elif isinstance(expr.op,ast.Mult): value = left*right
             elif isinstance(expr.op,ast.Div): value = left/right
+            elif isinstance(expr.op,ast.Pow):
+                # The native training token batch uses 2**19. This extension
+                # is never used for evaluation-budget or metric expressions.
+                if not training_power or type(left) is not int or type(right) is not int or not 0<=right<=20:
+                    raise ValueError('unsupported_numeric')
+                value = left**right
             else: value = left//right
             return bounded(value)
         raise ValueError('unsupported_numeric')
@@ -136,6 +154,28 @@ def _numeric(node):
         return visit(node)
     except (ValueError,TypeError,ZeroDivisionError,OverflowError,RecursionError):
         return None
+
+
+def _parameter_value(symbol, node):
+    """Only fixed parameter grammars may expose structured source values."""
+    kind = PARAMETERS[symbol].get('value_kind','numeric')
+    if kind=='numeric_pair':
+        if not isinstance(node,ast.Tuple) or len(node.elts)!=2:
+            return None
+        values = [_numeric(item) for item in node.elts]
+        return values if all(type(value) in (int,float) and 0<=value<1 for value in values) else None
+    if kind=='window_pattern':
+        return node.value if (isinstance(node,ast.Constant) and isinstance(node.value,str)
+                              and re.fullmatch(r'[SL]{1,16}',node.value)) else None
+    return _numeric(node,training_power=symbol=='TOTAL_BATCH_SIZE')
+
+
+def _equal_values(before, after):
+    if type(before) is not type(after):
+        return False
+    if isinstance(before,list):
+        return len(before)==len(after) and all(_equal_values(left,right) for left,right in zip(before,after))
+    return before.hex()==after.hex() if type(before) is float else before==after
 
 
 def _local_binding(node, symbol, parents, global_declarations):
@@ -214,7 +254,7 @@ def _configuration(tree, parents=None):
         node = bindings[0]
         supported = (isinstance(node,ast.Assign) and id(node) in top and len(node.targets)==1
             and isinstance(node.targets[0],ast.Name) and node.targets[0].id==symbol and not node.type_comment)
-        value = _numeric(node.value) if supported else None
+        value = _parameter_value(symbol,node.value) if supported else None
         if value is None or namespace:
             issues.append(_issue('unsupported_assignment','代码中的 '+symbol+' 不是可唯一解释的模块级有界数值赋值。',symbol))
             continue
@@ -489,7 +529,10 @@ def _metric_contexts(tree, parents=None):
                 scope_names.append((type(ancestor).__name__,ancestor.name))
             ancestor=_scope(ancestor,parents)
         target_key = tuple(ast.dump(target,include_attributes=False) for target in _targets(node))
-        anchor = ('binding',target_key) if target_key else ('return',) if isinstance(node,ast.Return) else (
+        target_names = {target.id for target in _targets(node) if isinstance(target,ast.Name)}
+        self_update = isinstance(node,ast.AugAssign) or any(isinstance(child,ast.Name)
+            and isinstance(child.ctx,ast.Load) and child.id in target_names for child in ast.walk(expr))
+        anchor = ('binding',target_key,type(node).__name__,self_update) if target_key else ('return',) if isinstance(node,ast.Return) else (
             'expression',_call_name(expr.func) if isinstance(expr,ast.Call) else type(expr).__name__)
         key = (tuple(reversed(scope_names)),anchor)
         occurrence = occurrences.get(key,0);occurrences[key]=occurrence+1
@@ -525,6 +568,11 @@ def _prepare(source):
     referenced_training = {node.id for context in contexts if context['context']!='training'
                            for node in ast.walk(context['node'].value)
                            if isinstance(node,ast.Name) and node.id in training}
+    # Include evaluation control-flow predicates, not only assignments/returns.
+    referenced_training.update(node.id for function in ast.walk(tree)
+        if isinstance(function,(ast.FunctionDef,ast.AsyncFunctionDef)) and function.name in _EVALUATION_FUNCTIONS
+        for node in ast.walk(function) if isinstance(node,ast.Name) and isinstance(node.ctx,ast.Load)
+        and node.id in training)
     return {'tree':tree,'tokens':tokens,'values':values,'issues':issues,
             'contexts':contexts,'referenced_training':referenced_training}
 
@@ -636,6 +684,23 @@ def _metric_scaling(before, after):
     return compare(before.value,after.value)
 
 
+def _check_id(context_key):
+    # AST names and context structure never leave this module as source text.
+    return hashlib.sha256(repr(context_key).encode('utf8')).hexdigest()
+
+
+def _fingerprint(node):
+    return hashlib.sha256(ast.dump(node,include_attributes=False).encode('utf8')).hexdigest() if node is not None else None
+
+
+def _ordinary_strings(tokens, values):
+    allowed = [item['node'] for symbol,item in values.items()
+               if PARAMETERS[symbol].get('value_kind')=='window_pattern']
+    return [token.string for token in tokens if token.type==tokenize.STRING and not any(
+        (node.lineno,node.col_offset)<=token.start and token.end<=
+        (getattr(node,'end_lineno',node.lineno),getattr(node,'end_col_offset',node.col_offset)) for node in allowed)]
+
+
 def interpret_change(path, reference_lines, current_lines, *, cache=None):
     """Return supported observations, preserving unknowns without source text."""
     if path not in OBSERVED_PATHS:
@@ -662,8 +727,8 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
                       if token.type==tokenize.COMMENT and _DIRECTIVE.search(token.string)]
     if old_directives!=new_directives:
         change_issues.append(_issue('sensitive_comment_directive','类型、编码或工具指令注释发生变化或移动，不能解释为普通注释变化。'))
-    old_strings = [token.string for token in old_tokens if token.type==tokenize.STRING]
-    new_strings = [token.string for token in new_tokens if token.type==tokenize.STRING]
+    old_strings = _ordinary_strings(old_tokens,old_values)
+    new_strings = _ordinary_strings(new_tokens,new_values)
     if old_strings!=new_strings:
         change_issues.append(_issue('string_token_change','字符串或文档字符串表示发生变化，未当作普通注释。'))
     facts = []
@@ -673,30 +738,38 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
             if before is not None or after is not None:
                 change_issues.append(_issue('parameter_presence_changed','代码中的 '+symbol+' 缺少一侧可比的有界赋值，未补默认值。'))
             continue
-        changed = (type(before['value']) is not type(after['value']) or before['value']!=after['value']
-                   or type(before['value']) is float and before['value'].hex()!=after['value'].hex())
+        changed = not _equal_values(before['value'],after['value'])
         facts.append({**definition,'symbol':symbol,'reference_value':before['value'],'current_value':after['value'],
             'reference_lines':_lines(before['node']),'current_lines':_lines(after['node']),
-            'changed':changed,'value_kind':'numeric',
+            'changed':changed,'value_kind':definition.get('value_kind','numeric'),
             'explanation':'代码中的'+definition['label']+('赋值发生变化；仍需核实运行是否采用。' if changed else '在两侧支持赋值中相同；不证明实际运行配置一致。')})
     old_contexts = {item['key']:item for item in old['contexts']}
     new_contexts = {item['key']:item for item in new['contexts']}
+    old_families = Counter(key[0] for key in old_contexts)
+    new_families = Counter(key[0] for key in new_contexts)
+    ambiguous_families = {_check_id(key) for key in old_families.keys()|new_families.keys()
+                          if old_families[key]>1 or new_families[key]>1}
+    expression_checks = []
     for context_key in dict.fromkeys([*old_contexts,*new_contexts]):
         before_context,after_context = old_contexts.get(context_key),new_contexts.get(context_key)
         before = before_context['node'] if before_context else None
         after = after_context['node'] if after_context else None
-        if before is after:
-            continue
         left = ast.dump(before,include_attributes=False) if before is not None else None
         right = ast.dump(after,include_attributes=False) if after is not None else None
+        context = (after_context or before_context)['context']
+        if before_context and after_context and before_context['context']!=after_context['context']:
+            context = 'unknown'
+        identity = _check_id(context_key)
+        family = _check_id(context_key[0])
+        fingerprints = {'check_id':identity,'family_id':family,'identity_ambiguous':family in ambiguous_families,
+                        'reference_fingerprint':_fingerprint(before),'current_fingerprint':_fingerprint(after)}
+        expression_checks.append({**fingerprints,'context':context,'changed':left!=right,
+            'reference_lines':_lines(before),'current_lines':_lines(after)})
         if left!=right:
-            context = (after_context or before_context)['context']
-            if before_context and after_context and before_context['context']!=after_context['context']:
-                context = 'unknown'
             kind = 'training_expression' if context=='training' else 'metric_expression'
             labels = {'training':'训练过程表达式','evaluation':'评测过程表达式',
                       'reporting':'成绩计算与输出表达式','unknown':'用途未确定的损失表达式'}
-            observation = {'kind':kind,'context':context,'label':labels[context],'symbol':None,
+            observation = {**fingerprints,'kind':kind,'context':context,'label':labels[context],'symbol':None,
                 'reference_value':None,'current_value':None,'unit':'','reference_lines':_lines(before),'current_lines':_lines(after),
                 'changed':True,'value_kind':'code_structure','explanation':'代码中的'+labels[context]+'发生变化；未执行或确认其数值影响。'}
             scaling = _metric_scaling(before,after)
@@ -710,7 +783,7 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
     referenced_training = old['referenced_training']|new['referenced_training']
     if referenced_training:
         # This is configuration uncertainty even when the file is unchanged.
-        issue = _issue('training_parameter_in_metric_context','学习率名称被直接用于损失或评测表达式，不能仅视为训练参数调整。')
+        issue = _issue('training_parameter_in_metric_context','训练配置被直接用于损失或评测表达式，不能仅视为训练参数调整。')
         old_issues.append(issue)
         if any(fact['changed'] and fact['symbol'] in referenced_training for fact in facts):
             change_issues.append(issue)
@@ -735,4 +808,6 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
     status = ('partial' if facts else 'unknown') if unresolved else 'interpreted'
     return {'status':status,'change_status':'unknown' if change_issues else 'interpreted',
             'kind':kind,'facts':facts,'unresolved':unresolved,
+            'expression_checks':expression_checks,'expression_checks_complete':True,
+            'ambiguous_expression_families':sorted(ambiguous_families),
             'note':'仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。'}

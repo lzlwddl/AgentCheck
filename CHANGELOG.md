@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0a11 — Focus on current evidence
+
+Prioritize retained score changes over generic edits and track each evaluation parameter or score expression independently, including restoration, reintroduction and missing evidence. Generate the headline, per-check view and passive Agent task from the same current checks. Recognize 14 native training configurations while treating the shared device batch size as an evaluation condition; preserve unknown usage. Fix unexplained-change locators that selected already understood lines. Local delivery; see docs/AUTORESEARCH_A11_REPORT.zh-CN.md.
+
 ## v0.3.0a10 — Longitudinal evaluation-condition review
 
 Separate supported training-loss changes from evaluation and reported-score changes. Recognize augmented assignments and score-output scaling; compare candidates with both their selected peer and the initial eligible record so later tuning cannot hide a retained scoring change. Add bounded `--full` inspection, explicit coverage/progress and three-version passive review tasks. Validate against pinned upstream source, controlled histories and missing/unknown/restored evidence. README and Quickstart presentation/inputs remain unchanged; local delivery only. See docs/AUTORESEARCH_A10_REPORT.zh-CN.md.

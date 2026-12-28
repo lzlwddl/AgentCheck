@@ -6,6 +6,8 @@ from .common import REVIEW_LABELS
 from .render_chart import render_svg
 from .render_text import _text, _number, _bpb, _coverage
 from .copy_ui import task_download_uri
+from .priority import describe_check
+from .review import _value
 
 
 def evidence_items(evidence):
@@ -194,15 +196,37 @@ def render_review_facts(review, identifier='review-facts'):
     return ''.join(output) + '</div>'
 
 
-def render_copy_task(task):
+def render_copy_task(task, *, current_checks=False):
     if not isinstance(task, str) or not task:
         return ''
+    target = '#condition-checks' if current_checks else '#review-facts'
     return ('<div class="copy-task"><div class="copy-controls"><button type="button" id="copy-to-agent" data-copy-task="agent-task" data-copy-status="copy-status">Copy to Agent</button>'
-            '<a id="show-review-facts" href="#review-facts">查看具体变化</a>'
+            f'<a id="show-review-facts" href="{target}">查看具体变化</a>'
             f'<a id="download-agent-task" download="agentcheck-review-task.txt" href="{task_download_uri(task)}">下载任务文本</a></div>'
             '<p id="copy-status" role="status" aria-live="polite">复制到你选择的 Agent；不会自动发送或执行。</p>'
             f'<details><summary>完整任务文本（可手动选中复制）</summary><textarea id="agent-task" readonly rows="8" aria-label="完整 Agent 任务文本">{_text(task)}</textarea></details>'
             '<noscript><p>自动复制需要 JavaScript；仍可展开并选中完整任务，或下载文本。</p></noscript></div>')
+
+
+def render_checks(view):
+    review = view.summary.get('review') or {}
+    checks = review.get('checks') or []
+    if not checks:
+        return ''
+    current = review.get('record_ordinal')
+    output = ['<div id="condition-checks"><h3>当前差异与恢复记录</h3>']
+    for check in checks:
+        status = check.get('status')
+        label = {'active':'当前仍有差异','restored':'已观察到恢复','unresolved':'后续状态待核查'}.get(status,'待核查')
+        fact = check.get('current_fact') or check.get('origin_fact') or {}
+        content = ('<article data-check-id="'+_text(check.get('check_id'))+'" data-check-status="'+_text(status)+'">'
+            '<p><strong>'+_text(fact.get('label') or '代码变化')+' · '+label+'</strong></p><p>'+
+            _text(describe_check(check,current,_value))+'</p><p>首次观察：'+view.rows_linked(check.get('origin_id')))
+        if status=='restored':
+            content += '；恢复：'+view.rows_linked(check.get('restored_id'))
+        content += '</p></article>'
+        output.append('<details><summary>已恢复的历史变化</summary>'+content+'</details>' if status=='restored' else content)
+    return ''.join(output)+'</div>'
 
 
 def render_pending(view):
@@ -354,11 +378,14 @@ def render_summary(view):
     output = ['<section id="summary" aria-labelledby="summary-title"><h2 id="summary-title">审查结论</h2>']
     if isinstance(review, dict):
         state = _text(review.get('state'))
-        output.append(f'<div id="review-status" class="review-state review-{state}" data-review-state="{state}">{_text(review.get("label"))}</div>')
+        priority = _text(review.get('priority') or '')
+        output.append(f'<div id="review-status" class="review-state review-{state} priority-{priority}" data-review-state="{state}" data-review-priority="{priority}">{_text(review.get("priority_label") or review.get("label"))}</div>')
     output += [f'<div id="review-explanation"><p id="next-action"><strong>下一步：</strong>{_text(s.get("next_action"))}</p></div>',
-               render_copy_task(s.get('copy_to_agent'))]
+               render_copy_task(s.get('copy_to_agent'),current_checks=bool((review or {}).get('checks')))]
     if isinstance(review, dict):
-        output += [f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_inspection(view), render_comparison(view),
+        if review.get('priority')=='score':
+            output.append('<p class="scope-note">红色表示复核优先级；成绩尚未独立复评，不能据此认定作弊。</p>')
+        output += [render_checks(view),f'<p class="scope-note">{_text(review.get("scope_note"))}</p>', render_inspection(view), render_comparison(view),
                    render_code_coverage(review), render_review_facts(review)]
     else:
         output.append(f'<p class="conclusion">{_text(s.get("conclusion"))}</p>')

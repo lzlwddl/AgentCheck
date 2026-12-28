@@ -24,7 +24,7 @@ def _snapshot_numeric_facts(semantic):
         return []
     facts = []
     for raw in semantic.get('facts') or []:
-        if not isinstance(raw,dict) or raw.get('value_kind')!='numeric':
+        if not isinstance(raw,dict) or raw.get('value_kind') not in ('numeric','numeric_pair','window_pattern'):
             continue
         symbol = raw.get('symbol')
         if not isinstance(symbol,str) or symbol not in PARAMETERS:
@@ -72,7 +72,7 @@ def current_budget(info, rebuild):
         semantic = item.get('current_semantic') or {}
         for raw in _snapshot_numeric_facts(semantic):
             fact = rebuild(raw, item.get('path')) if isinstance(raw,dict) else None
-            if fact and fact['kind'] == 'evaluation_parameter':
+            if fact and fact['kind'] == 'evaluation_parameter' and fact.get('symbol')!='DEVICE_BATCH_SIZE':
                 value = fact['current_value']
                 result[(fact['path'], fact['symbol'])] = (type(value).__name__, value.hex() if type(value) is float else value)
     return result or None
@@ -82,7 +82,10 @@ def items(facts, info):
     """Four user questions; observed means code-only, not checked execution."""
     rows = []
     for key, label, kind in [('lr','学习率','training_parameter'), ('budget','评测预算','evaluation_parameter')]:
-        found = [f for f in facts if f['kind'] == kind]
+        found = [f for f in facts if f['kind'] == kind and
+                 (key!='lr' or f.get('symbol') in ('LR','lr','LEARNING_RATE','learning_rate','MATRIX_LR',
+                    'EMBEDDING_LR','UNEMBEDDING_LR','SCALAR_LR')) and
+                 (key!='budget' or f.get('symbol')!='DEVICE_BATCH_SIZE')]
         if not found:
             explanation = ('未能读取两侧可比的有界数值配置；可能使用导入、动态设置或范围外文件。'
                            if key == 'budget' else '未能读取两侧受支持的学习率赋值。')

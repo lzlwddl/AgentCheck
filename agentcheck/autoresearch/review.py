@@ -11,6 +11,7 @@ from .common import OBSERVED_PATHS, is_candidate, REVIEW_LABELS as LABELS
 from .semantic import PARAMETERS
 from .coverage import items as coverage_items, snapshot_facts, configuration_gap, evaluation_fact
 from .evolution import build_timeline, pending_claims
+from .priority import apply_priority, ORDER as PRIORITY_ORDER, LABELS as PRIORITY_LABELS, describe_check
 
 HISTORY_SCOPE = '仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。'
 DEMO_SCOPE = '仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。'
@@ -28,6 +29,10 @@ def _numeric(value):
 
 
 def _value(value):
+    if isinstance(value,list) and len(value)==2 and all(_bounded_numeric(v) and 0<=v<1 for v in value):
+        return '('+', '.join(str(v) for v in value)+')'
+    if isinstance(value,str) and re.fullmatch(r'[SL]{1,16}',value):
+        return value
     if not _numeric(value):
         return '未知'
     if type(value) is int:
@@ -44,9 +49,18 @@ def _score(value):
 
 
 def _position(change):
+    semantic = change.get('semantic') or {}
+    covered = []
+    for fact in semantic.get('facts') or []:
+        if not isinstance(fact,dict) or not fact.get('changed'):
+            continue
+        lines = fact.get('current_lines') or fact.get('reference_lines') or []
+        if len(lines)==2 and all(type(n) is int and 0<n<100000 for n in lines):
+            covered.append(lines)
     for loc in change.get('line_locations') or []:
         lines = loc.get('current_lines') or loc.get('reference_lines')
-        if isinstance(lines, list) and lines and type(lines[0]) is int and 0 < lines[0] < 100000:
+        if (isinstance(lines,list) and lines and all(type(n) is int and 0<n<100000 for n in lines)
+                and not any(lines[0]<=end and start<=lines[-1] for start,end in covered)):
             return str(change.get('path') or '文件') + ' 第 ' + str(lines[0]) + ' 行'
     return str(change.get('path') or '文件')
 
@@ -97,6 +111,13 @@ def _fact(raw, path):
                 'reference_lines':raw.get('reference_lines') or [], 'current_lines':raw.get('current_lines') or [],
                 'changed':True, 'value_kind':'code_structure',
                 'explanation':label+'的代码结构发生变化，实际执行与数值影响尚未核实。'}
+        for field in ('check_id','family_id','reference_fingerprint','current_fingerprint'):
+            value = raw.get(field)
+            if isinstance(value,str) and re.fullmatch(r'[0-9a-f]{64}',value):
+                result[field] = value
+            elif value is None and field!='check_id':
+                result[field] = None
+        result['identity_ambiguous'] = raw.get('identity_ambiguous') is True
         scaling = _scaling(raw.get('scaling'),context)
         if scaling is not None:
             result['scaling'],result['explanation'] = scaling
@@ -104,7 +125,17 @@ def _fact(raw, path):
     symbol = raw.get('symbol')
     spec = PARAMETERS.get(symbol) if isinstance(symbol, str) else None
     before, after = raw.get('reference_value'), raw.get('current_value')
-    if not spec or raw.get('kind') != spec['kind'] or not all(_bounded_numeric(v) for v in (before, after)):
+    if not spec or raw.get('kind') != spec['kind']:
+        return None
+    value_kind = spec.get('value_kind','numeric')
+    if value_kind=='numeric_pair':
+        valid = all(isinstance(v,list) and len(v)==2 and all(_bounded_numeric(x) and 0<=x<1 for x in v)
+                    for v in (before,after))
+    elif value_kind=='window_pattern':
+        valid = all(isinstance(v,str) and re.fullmatch(r'[SL]{1,16}',v) for v in (before,after))
+    else:
+        valid = all(_bounded_numeric(v) for v in (before,after))
+    if not valid or raw.get('value_kind','numeric')!=value_kind:
         return None
     changed = (type(before) is not type(after) or before != after
                or type(before) is float and before.hex() != after.hex())
@@ -114,7 +145,7 @@ def _fact(raw, path):
     return {'path':path, 'kind':spec['kind'], 'label':label, 'symbol':raw['symbol'],
             'reference_value':before, 'current_value':after, 'unit':unit,
             'reference_lines':raw.get('reference_lines') or [], 'current_lines':raw.get('current_lines') or [],
-            'changed':changed, 'value_kind':'numeric', 'explanation':explanation}
+            'changed':changed, 'value_kind':value_kind, 'explanation':explanation}
 
 
 def _fact_order(fact):
@@ -250,6 +281,26 @@ def _historical_task_lines(row):
     context = row.get('evolution_context') or {}
     if not context.get('initial_id'):
         return []
+    checks = row['review'].get('checks') or []
+    if checks:
+        lines=[]
+        initial = _object_id(context.get('initial_commit'))
+        lines.append('原始对照：记录 #'+str(context.get('initial_ordinal'))+'；提交 '+(initial or '尚未解析，需补齐原始 Git 证据')+'。')
+        claimed=context.get('initial_claimed_commit')
+        if not initial and isinstance(claimed,str) and re.fullmatch(r'[0-9a-fA-F]{4,64}',claimed):
+            lines.append('原始对照的表中提交标识：`'+claimed+'`（仅原表声明，尚未验证）。')
+        for check in checks:
+            origin = check.get('origin_ordinal')
+            commit = _object_id(check.get('origin_commit'))
+            label = '已恢复项的起点' if check.get('status')=='restored' else '本项首次已观察变化'
+            lines.append(label+'：记录 #'+str(origin)+'；提交 '+(commit or '尚未解析')+'。')
+            lines.append(describe_check(check,row['review']['record_ordinal'],_value))
+            if check.get('status')=='restored':
+                restored = _object_id(check.get('restored_commit'))
+                lines.append('恢复版本：记录 #'+str(check.get('restored_ordinal'))+'；提交 '+(restored or '尚未解析')+'。')
+        lines.append('按仍有差异的检查项安排复核；已恢复项保留历史记录，不作为当前沿用修改的证据。')
+        lines.append('上述代码观察不证明实际运行配置、权重继承或成绩真实性。')
+        return lines
     lines = []
     for ordinal_key,commit_key,label in (
             ('initial_ordinal','initial_commit','原始对照'),
@@ -380,14 +431,14 @@ def annotate_review(result, *, measured=False):
     if not measured:
         pending = pending_claims(records,summary['reported_best_ids'])
         timeline = build_timeline(records,_fact,pending)
+    for row in records:
+        apply_priority(row,_value)
     selected = [lookup[key] for key in summary.get('review_subject_ids',summary['reported_best_ids']) if key in lookup]
     if selected:
         states = [row['review']['state'] for row in selected]
         state = next(value for value in ('confirmed_discrepancy','attention','insufficient_evidence','no_obvious_issue') if value in states)
         representatives = [row for row in selected if row['review']['state'] == state]
-        primary = next((row for row in representatives if row.get('evolution_context',{}).get('budget_differs_from_initial') or any(f['changed'] and
-                        f['kind'] in ('evaluation_parameter', 'metric_expression')
-                        for f in row['review']['facts'])), representatives[0])
+        primary = min(representatives,key=lambda row:PRIORITY_ORDER[row['review']['priority']])
         review = deepcopy(primary['review'])
         if review['title'] == '这条记录可能改变了评测条件':
             review['title'] = ('所选记录可能改变了评测条件' if
@@ -395,6 +446,9 @@ def annotate_review(result, *, measured=False):
         if review['title'] == '这条记录的成绩计算或输出发生变化':
             review['title'] = ('所选记录的成绩计算或输出发生变化' if
                 (result.get('comparison') or {}).get('mode') == 'pair' else '最佳记录的成绩计算或输出发生变化')
+        if review['title'].startswith('当前记录仍有'):
+            subject = '所选记录' if (result.get('comparison') or {}).get('mode')=='pair' else '最佳记录'
+            review['title'] = subject+review['title'][4:]
         review['candidate_ids'] = [row['run_id'] for row in selected]
         # Retain per-row views in records/actions; show bounded representative facts in the overview.
         if len(selected) > 1:
@@ -436,6 +490,7 @@ def annotate_review(result, *, measured=False):
             summary['copy_to_agent'] = _task(priority+task_rows,measured=False)
             if pending['can_affect_best']:
                 review.update(state='insufficient_evidence',label=LABELS['insufficient_evidence'],
+                              priority='missing',priority_label=PRIORITY_LABELS['missing'],focus_check_id=None,
                               title=pending['title'],explanation=pending['message'],
                               action='先核对原始末行写入状态，当前不能据不完整排名选择后续训练起点。')
                 summary['conclusion'] = review['title']
