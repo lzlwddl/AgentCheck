@@ -2,6 +2,8 @@
 
 ## 2026-12-28 — 当前异常优先级与逐项追踪 / v0.3.0a11 current handoff
 
+用户随后明确要求推送。本次授权范围为已验证的 0a31080、d441e53 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“本地交付，未推送”及封存 JSON 的 pushed=false 保留原本地交付时点含义；本次不改写运行时、案例输入或验证数据。
+
 [本轮报告](AUTORESEARCH_A11_REPORT.zh-CN.md) · [验证记录](evidence/autoresearch_a11_20261228.json) · [23份控制与原生用途](../tests/fixtures/autoresearch_a11/README.md)。基线255d832，实现0a31080，本轮本地交付，未推送。
 
 首页优先解释当前评分/评测差异，和Copy to Agent共享逐项证据。每项分别保存首次观察、当前状态、恢复提交及缺口；支持互换、同时存在、分开恢复及再次修改。原生15配置中14项明确训练用途，DEVICE_BATCH_SIZE为共享评测条件。已解释的变化行不再充当未知位置。完整模式和验证边界保留，README及三个Quickstart输入不变。
