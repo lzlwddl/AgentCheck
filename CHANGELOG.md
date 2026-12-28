@@ -2,6 +2,8 @@
 
 ## v0.3.0a7 — Workflow-first README and clearer review labels — 2026-12-28
 
+After local delivery, the user explicitly requested publication on2026-12-28. Publish the completed b2318a1 snapshot, its unpublished PR1.4 ancestors and this note to main and feat/autoresearch-pr1. Existing evidence retains its original pre-publication status; no runtime, tests, media or sealed artifacts are regenerated. This publication does not include a tag or online deployment.
+
 Lead with the researcher's morning review: inspect an existing experiment history, locate a concrete evaluation-budget change and copy a focused task to a Coding Agent. Keep Reward Hacking as the motivation; move synthetic ranking reversal, legacy quickstarts, source navigation and historical delivery records into dedicated documentation. Add a reproducible walkthrough using actual CLI output and browser operations over explicitly constructed records.
 
 Clarify green, attention and unknown labels across the overview and timeline. Missing evidence can be an unread configuration even when records exist. Keep machine-readable states, ranking, comparison and verification semantics unchanged. Source and fresh noneditable core493each pass0skip; see docs/README_WORKFLOW_NOTES.zh-CN.md for media provenance and validation. No real model, training, independent training reevaluation, publication or deployment.
