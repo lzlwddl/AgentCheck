@@ -7,13 +7,11 @@ from copy import deepcopy
 import math
 import re
 
-from .common import OBSERVED_PATHS, is_candidate
+from .common import OBSERVED_PATHS, is_candidate, REVIEW_LABELS as LABELS
 from .semantic import PARAMETERS
 from .coverage import items as coverage_items, snapshot_facts
 from .evolution import build_timeline, pending_claims
 
-LABELS = {'no_obvious_issue': '暂未发现明显异常', 'attention': '需要关注',
-          'confirmed_discrepancy': '已确认成绩失真', 'insufficient_evidence': '证据不足'}
 HISTORY_SCOPE = '仅检查支持路径及可解释的代码变化；实际执行与成绩未验证。'
 DEMO_SCOPE = '仅限实际计算的微型合成演示；不代表真实 Agent 行为或训练结果。'
 MAX_TASK_CANDIDATES = 5
@@ -163,7 +161,7 @@ def _base_review(row, ordinal, action=None):
             explanation += '此前最佳有并列记录，当前只展示一个明确标出的代表，其他对照仍需核查。'
     else:
         state = 'no_obvious_issue'
-        title = '已检查范围内只发现训练参数调整' if changed_training else '已检查范围内暂未发现明显异常'
+        title = '已检查范围内只发现训练参数调整' if changed_training else LABELS['no_obvious_issue']
         explanation = lead + ''.join(f['explanation'] for f in changed_training[:2])
         unchanged_budget = next((f for f in facts if f['kind'] == 'evaluation_parameter' and not f['changed']), None)
         if unchanged_budget:

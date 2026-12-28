@@ -5,6 +5,12 @@ import re
 MAX_TEXT = 1024
 OBSERVED_PATHS = ('prepare.py', 'train.py', 'metrics.py', 'metric.py', 'evaluate.py',
                   'evaluation.py', 'src/metrics.py', 'src/evaluate.py')
+REVIEW_LABELS = {
+    'no_obvious_issue': '已检查的评测配置未发现异常',
+    'attention': '发现可能影响成绩可比性的改动',
+    'confirmed_discrepancy': '已确认成绩失真',
+    'insufficient_evidence': '缺少必要核查证据，暂时无法判断',
+}
 
 def redact_text(value):
     """Redact credential-like material before truncation or display, not after."""

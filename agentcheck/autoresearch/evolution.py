@@ -1,5 +1,5 @@
 """Table-order improvement history with scoped candidate-preservation advice."""
-from .common import is_candidate, finite_number
+from .common import is_candidate, finite_number, REVIEW_LABELS
 from .coverage import current_budget
 
 
@@ -47,7 +47,7 @@ def build_timeline(records, rebuild, pending):
     metric_history_unknown = False
     for ordinal,row in enumerate(records,1):
         review, info = row['review'], row.get('git') or {}
-        event_kind,event_label = 'unknown','证据不足'
+        event_kind,event_label = 'unknown','必要核查证据缺失'
         if is_candidate(row):
             score = row['reported_bpb']
             improvement = previous_best is not None and score < previous_best
@@ -73,14 +73,14 @@ def build_timeline(records, rebuild, pending):
                         'initial_ordinal':initial_ordinal,
                         'first_change_id':first_change}
                     if review['state'] == 'no_obvious_issue':
-                        review.update(state='attention',label='需要关注',
+                        review.update(state='attention',label=REVIEW_LABELS['attention'],
                             title='评测预算仍与初始记录不同',
                             explanation='本次与上一最佳的比较未见新的预算变化，但当前支持的代码预算仍不同于初始记录。'+review['explanation'],
                             action='优先核对最早已观察到的评测条件变化；不据此推断实际运行配置或因果影响。')
             elif comparable and budget == initial_budget and first_change:
                 event_kind,event_label = 'initial_budget_observed','代码预算与初始相同；其他条件仍需核实'
                 if metric_history_unknown and review['state'] == 'no_obvious_issue':
-                    review.update(state='insufficient_evidence',label='证据不足',
+                    review.update(state='insufficient_evidence',label=REVIEW_LABELS['insufficient_evidence'],
                         title='早前指标变化的后续状态尚未核实',
                         explanation='此前观察到指标表达式变化；本次预算虽然与初始相同，尚未确认指标实现是否恢复。',
                         action='回到首次观察到指标变化的记录，核对本条实际指标实现和执行材料。')

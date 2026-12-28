@@ -2,6 +2,7 @@
 import math
 
 from .analysis import chart_role
+from .common import REVIEW_LABELS
 from .render_chart import render_svg
 from .render_text import _text, _number, _bpb, _coverage
 from .copy_ui import task_download_uri
@@ -275,8 +276,7 @@ def render_timeline(view):
     for i, entry in enumerate(entries):
         state, kind = _text(entry.get('review_state')), _text(entry.get('event_kind'))
         label = (view.row_map.get(entry.get('run_id'), {}).get('review') or {}).get('label')
-        label = label or {'no_obvious_issue':'暂未发现明显异常','attention':'需要关注',
-                          'confirmed_discrepancy':'已确认成绩失真','insufficient_evidence':'证据不足'}.get(entry.get('review_state'), entry.get('review_state'))
+        label = label or REVIEW_LABELS.get(entry.get('review_state'), entry.get('review_state'))
         row = (f'<tr id="timeline-record-{i}" data-evolution-kind="{kind}" data-review-state="{state}">'
                '<td>' + view.row_link(entry.get('run_id')) + '</td><td>' + _bpb(entry.get('reported_bpb')) + '</td>'
                f'<td>{_text(label)}</td><td>{_text(entry.get("event_label"))}</td></tr>')
