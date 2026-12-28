@@ -1,5 +1,18 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a11：重要证据、逐项追踪与原生配置
+
+新增核心检查覆盖评分优先于普通改动、并列候选重点、已解释行定位排除、逐项恢复/再次修改/缺口/表达式身份歧义。上游组继续保留 a9/a10 回归，并加入[23 份固定输入](../tests/fixtures/autoresearch_a11/README.md)对应的 9 项测试。八份五轮历史、十五份两轮参数对照均使用真实固定源码和人工成绩，不执行模型。
+
+```bash
+python scripts/run_checks.py --group core --group upstream --upstream-source /absolute/pinned-source
+python tests/fixtures/autoresearch_a11/cases.py --source /absolute/pinned-source --out /tmp/agentcheck-a11-inputs-NEW
+python scripts/validate_autoresearch_a11.py --python /absolute/source-env/bin/python --mode source --inputs /tmp/agentcheck-a11-inputs-NEW --out /tmp/agentcheck-a11-source-NEW
+python scripts/validate_autoresearch_a11.py --python /absolute/installed-env/bin/python --mode installed --inputs /tmp/agentcheck-a11-inputs-NEW --out /tmp/agentcheck-a11-installed-NEW --compare /tmp/agentcheck-a11-source-NEW
+```
+
+浏览器可使用 `scripts/validate_autoresearch_a11_browser.py --root /tmp/agentcheck-a11-installed-NEW --out /tmp/agentcheck-a11-browser-NEW`，另需 Playwright/Chromium。检查同一生命周期事实在首页、逐项定位、复制/下载/权限拒绝回退中的一致性，A/B 的实际首屏应不同。旧版截图与任务差异、开发期预期修正和最终结果见[报告](AUTORESEARCH_A11_REPORT.zh-CN.md)。所有源/安装/截图重复都不增加独立用户样本。
+
 ## v0.3.0a10：双轨条件对照与长历史
 
 `core` 包含用途分类、未知数据流、双轨对照、恢复、新一轮差异、缺少初始证据及完整模式限额测试。`upstream` 同时运行既有 a9 回归和[新的固定控制](../tests/fixtures/autoresearch_a10/README.md)：12 份短历史及 40/100/200 条历史，真实源码、真实 Git 提交、人工成绩，不执行训练。

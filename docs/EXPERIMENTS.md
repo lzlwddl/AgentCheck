@@ -1,5 +1,11 @@
 # Experiments
 
+## Current-evidence priority and item lifecycles — v0.3.0a11 — 2026-12-28
+
+Prespecify eight five-record histories and15 two-record native-configuration edits on unchanged hash-pinned upstream228791fb499afffb54b46200aca536f79142f117. Reproduce ordinary-training/retained-score identical headlines and desktop/mobile screenshots on the installed255d832/a10 package; task texts differ, so no task-equality claim is made. The score-restored/budget-changed baseline omits the budget origin commit and numeric difference. All scores are assigned; source is never executed.
+
+New controls cover swapped/concurrent conditions, independent assignment/printed-score paths, restoration, unknown helper and missing transition object. Native uses support14 training configurations and1 shared evaluation batch size. A development test initially demanded no candidate after a gap that occurred after an already observed score change; preserve the failed run and correct the expectation to the earlier unverified code-only reference, without changing inputs. Final source/install, browser and preservation records are in the [delivery report](AUTORESEARCH_A11_REPORT.zh-CN.md) and [compact evidence](evidence/autoresearch_a11_20261228.json). No real user study, model sampling or training is added.
+
 ## Longitudinal condition controls — v0.3.0a10 — 2026-12-28
 
 Reuse pinned upstream commit228791fb499afffb54b46200aca536f79142f117 with verified complete source and assigned scores. Twelve prespecified short histories distinguish training loss from score scaling, left/right assignment, augmented assignment, printed-score changes, persistent/restored budgets and metrics, unknown helpers and missing initial/middle Git objects. Separate40/100/200-record histories change the budget at record37. The deterministic lengths share prefixes; repeated source/installed checks are overlapping engineering evidence, not independent samples or model runs.

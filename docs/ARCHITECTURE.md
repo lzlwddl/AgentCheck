@@ -10,6 +10,8 @@ AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验�
 
 每条被检查的候选同时保存 `git.initial_comparison`，锚定表内首条有效 keep；原有顶层 Git 字段仍描述所选参照。`review.selected_comparison` 保留本轮判断，`review.initial_comparison` 保留初始条件判断，`evolution` 再处理持续差异、未知与明确恢复，避免只调参后误绿。`inspection` 记录模式、资源上限、两类完成数量、缺失记录与原因；`--pair` 的覆盖始终只限所选对照。
 
+`lifecycle.py` 为每个预算参数和评分表达式保存独立起点、当前事实与恢复记录。表达式使用结构位置摘要和两侧结构指纹，完整的逐项解析证据才允许标记恢复；重复身份歧义或缺失读取保留未知。`priority.py` 选择当前重点，`review.priority` 与验证状态分开，`review.focus_check_id` 指向 `review.checks` 中同一个检查项。HTML、首屏说明及任务都消费这些结果，渲染层不重新判断风险。历史全局最早变化与当前各项起点独立保留。
+
 静态表达式附带 `training / evaluation / reporting / unknown` 用途。训练用途须在支持的代码块内证明损失进入反向传播且未逃逸；常见验证成绩赋值、复合赋值和打印表达式分别保留评测或输出用途，跨函数/未知 helper 不猜测。解释只呈现固定措辞、数值与位置，不向任务插入源代码文本。
 
 快速模式保留旧限额；`--full` 使用显式有界配置和 stderr 进度。对象、blob、比较结果与少量语义树在同一次审查内共享缓存；没有跨报告持久缓存。完整模式不保证完成，报告以实际比对状态呈现缺口，且不会执行输入项目。
