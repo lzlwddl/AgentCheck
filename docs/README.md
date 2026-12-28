@@ -43,6 +43,8 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 ## 研究与历史证据
 
+- [v0.3.0a9 上游源码适配](AUTORESEARCH_A9_REPORT.zh-CN.md)：实际参数解释、长历史覆盖、Quickstart首次打开和复现结果。
+
 | 研究路径 | 协议与结果 |
 | --- | --- |
 | AutoResearch：表格、代码比较、来源与输出约定 | [基础契约](AUTORESEARCH_PR1_CONTRACT.md) · [PR1.4 比较与演进范围](AUTORESEARCH_PR14_CONTRACT.md) |

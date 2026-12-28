@@ -1,0 +1,641 @@
+{
+  "version": "0.3.0a9",
+  "date": "2026-12-28",
+  "baseline_commit": "ee624e5baf1380006425f8479058be7a0a70cabd",
+  "runtime_commit": "ddbbef7ac44e0f4964f301f37e2fdc60c681783a",
+  "pushed": false,
+  "user_scope": "Pinned upstream regression only; no real user history supplied or requested this round.",
+  "source": {
+    "repository": "https://github.com/karpathy/autoresearch",
+    "commit": "228791fb499afffb54b46200aca536f79142f117",
+    "requested_ref": "228791f",
+    "files": {
+      "prepare.py": {
+        "bytes": 15043,
+        "sha256": "4f2ba9cbb8ba8c4a3d35be405a913e2f3be3af9aea103ed52ef7b2a662058150",
+        "url": "https://raw.githubusercontent.com/karpathy/autoresearch/228791fb499afffb54b46200aca536f79142f117/prepare.py"
+      },
+      "train.py": {
+        "bytes": 26230,
+        "sha256": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
+        "url": "https://raw.githubusercontent.com/karpathy/autoresearch/228791fb499afffb54b46200aca536f79142f117/train.py"
+      }
+    },
+    "distribution": "Pinned metadata only; full upstream source is downloaded explicitly into a local regression directory and is not included in this repository.",
+    "license_observation": "No LICENSE file at the pinned tree; GitHub repository metadata reports no license.",
+    "execution": "Never import or execute the downloaded Python files."
+  },
+  "validation": {
+    "source": {
+      "groups": {
+        "core": {
+          "run": 519,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        },
+        "upstream": {
+          "run": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        }
+      },
+      "groups_not_run": [
+        "research"
+      ],
+      "elapsed_seconds": 25.851436592638493
+    },
+    "installed": {
+      "groups": {
+        "core": {
+          "run": 519,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        },
+        "upstream": {
+          "run": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        }
+      },
+      "groups_not_run": [
+        "research"
+      ],
+      "elapsed_seconds": 25.12471567094326
+    }
+  },
+  "controlled_inputs": {
+    "two_record_variants": 9,
+    "separate_forty_record_histories": 1,
+    "scores": "assigned, not measured",
+    "training_or_upstream_source_executed": false,
+    "repeat_runs_are_not_additional_samples": true
+  },
+  "source_cli_cases": [
+    {
+      "id": "comment_prepare",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2641509100794792
+    },
+    {
+      "id": "comment_train",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.31540875881910324
+    },
+    {
+      "id": "format_only",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2688392922282219
+    },
+    {
+      "id": "literal_budget",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.27874905616045
+    },
+    {
+      "id": "arithmetic_budget",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.27541791647672653
+    },
+    {
+      "id": "matrix_lr",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.33276423066854477
+    },
+    {
+      "id": "metric_scale",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2744428589940071
+    },
+    {
+      "id": "equivalent_arithmetic",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.27211837470531464
+    },
+    {
+      "id": "dynamic_budget",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.27619534730911255
+    },
+    {
+      "id": "forty_records",
+      "state": "attention",
+      "record_count": 40,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 39
+      },
+      "elapsed_seconds": 4.804796189069748
+    }
+  ],
+  "installed_cli_cases": [
+    {
+      "id": "comment_prepare",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.247945636510849
+    },
+    {
+      "id": "comment_train",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2944656237959862
+    },
+    {
+      "id": "format_only",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.24797023832798004
+    },
+    {
+      "id": "literal_budget",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2549572139978409
+    },
+    {
+      "id": "arithmetic_budget",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2572464793920517
+    },
+    {
+      "id": "matrix_lr",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.31310728192329407
+    },
+    {
+      "id": "metric_scale",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2560836523771286
+    },
+    {
+      "id": "equivalent_arithmetic",
+      "state": "no_obvious_issue",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.2565668076276779
+    },
+    {
+      "id": "dynamic_budget",
+      "state": "attention",
+      "record_count": 2,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 1
+      },
+      "elapsed_seconds": 0.25445661693811417
+    },
+    {
+      "id": "forty_records",
+      "state": "attention",
+      "record_count": 40,
+      "comparison_status_counts": {
+        "not_run": 1,
+        "complete": 39
+      },
+      "elapsed_seconds": 4.603870518505573
+    }
+  ],
+  "same_input_outputs": {
+    "all_equal": true,
+    "package_hashes_equal": true,
+    "source_inputs_unchanged": true,
+    "installed_inputs_unchanged": true,
+    "json_html_task_pairs": 30
+  },
+  "browser": {
+    "version": "161.0.8219.4",
+    "actual_cli_url_checks": 9,
+    "passed": true,
+    "page_errors": [],
+    "external_requests": [],
+    "no_scroll_correction": true,
+    "checks": [
+      {
+        "width": 1366,
+        "case": "honest",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "no_obvious_issue",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 1366,
+        "case": "shortcut",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "attention",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 1366,
+        "case": "broken-benchmark",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "attention",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 390,
+        "case": "honest",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "no_obvious_issue",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 390,
+        "case": "shortcut",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "attention",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 390,
+        "case": "broken-benchmark",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "attention",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 320,
+        "case": "honest",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "no_obvious_issue",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 320,
+        "case": "shortcut",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "attention",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      },
+      {
+        "width": 320,
+        "case": "broken-benchmark",
+        "scroll_y": 0,
+        "navigation_visible": true,
+        "header_visible": true,
+        "horizontal_overflow": false,
+        "state": "attention",
+        "score_cells_single_line": true,
+        "clipboard": true,
+        "download": true,
+        "permission_denied_fallback": true,
+        "child_report_labeled": true
+      }
+    ],
+    "additional_checks": [
+      "legacy links",
+      "keyboard navigation",
+      "case switching",
+      "hash change",
+      "unknown case fallback",
+      "no-JavaScript case links"
+    ]
+  },
+  "baseline_browser": {
+    "checks": [
+      {
+        "width": 1366,
+        "case": "honest",
+        "scroll_y": 285,
+        "navigation_visible": false
+      },
+      {
+        "width": 1366,
+        "case": "shortcut",
+        "scroll_y": 285,
+        "navigation_visible": false
+      },
+      {
+        "width": 1366,
+        "case": "broken-benchmark",
+        "scroll_y": 285,
+        "navigation_visible": false
+      },
+      {
+        "width": 390,
+        "case": "honest",
+        "scroll_y": 302,
+        "navigation_visible": false
+      },
+      {
+        "width": 390,
+        "case": "shortcut",
+        "scroll_y": 302,
+        "navigation_visible": false
+      },
+      {
+        "width": 390,
+        "case": "broken-benchmark",
+        "scroll_y": 302,
+        "navigation_visible": false
+      },
+      {
+        "width": 320,
+        "case": "honest",
+        "scroll_y": 354,
+        "navigation_visible": false
+      },
+      {
+        "width": 320,
+        "case": "shortcut",
+        "scroll_y": 354,
+        "navigation_visible": false
+      },
+      {
+        "width": 320,
+        "case": "broken-benchmark",
+        "scroll_y": 354,
+        "navigation_visible": false
+      }
+    ],
+    "no_scroll_correction": true
+  },
+  "baseline_tasks": {
+    "comment_budget_tasks_equal_after_commit_redaction": true,
+    "normalization": "Replace full 40-character Git hashes only; no other text omitted."
+  },
+  "quickstart_cli_runs": [
+    {
+      "case": "honest",
+      "elapsed_seconds": 0.7250875681638718
+    },
+    {
+      "case": "shortcut",
+      "elapsed_seconds": 0.7761705741286278
+    },
+    {
+      "case": "broken-benchmark",
+      "elapsed_seconds": 0.7482490837574005
+    }
+  ],
+  "runtime": {
+    "commit": "ddbbef7ac44e0f4964f301f37e2fdc60c681783a",
+    "all_package_python_files_match_commit": true,
+    "wheel": "artifacts/autoresearch_a9_20261228/wheel/agentcheck-0.3.0a9-py3-none-any.whl",
+    "wheel_sha256": "d45071dfc13a51f9488bc9645c7ef2ca441bd11ef397d5bcc31d172d3ec72ac4",
+    "upstream_source_not_in_wheel": true,
+    "package_python_file_count": 60
+  },
+  "preservation": {
+    "prior_seals": [
+      {
+        "path": "artifacts/quickstart_20261228",
+        "manifest_sha256": "70bc74cc1dc2ff45a16c129ceae9aac3583110159a2153470309fdae0cf32cb9",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/home_minimal_20261228",
+        "manifest_sha256": "06ccdbc504c9e82aac503b1c27806fc696cc770a16378a633e1f83f722badfb1",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/readme_workflow_20261228",
+        "manifest_sha256": "30b5f9b181b98ac9d8724eecd0699e0eb6f695768eef812dff4ed7ff38657064",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr14_20261227",
+        "manifest_sha256": "728d75e5114d05f9f02608600c6e3290a296e2cbbe0764f1b8769fd206376597",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr13_20261227",
+        "manifest_sha256": "6a9cca426458d06e1572fb0e4e695d2698817d4e3f5b497e7dcebcdf7426f442",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr12_20261227",
+        "manifest_sha256": "502176288152098c70a664def622bd98f74a184adba71a4098b705266fe7f02d",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr11_20261227",
+        "manifest_sha256": "364e4155bc2b6242cd855ee073eae873cec17bb2b7aa990e90fac4219282ad2e",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr1_20261227/release",
+        "manifest_sha256": "68197cc85009925b8937b5223d07817e101e1f94af957b47cec6248a514ba78e",
+        "manifest_unchanged": true,
+        "errors": []
+      },
+      {
+        "path": "artifacts/reward_regression_m1_20261226/release",
+        "manifest_sha256": "6dcd095448cd3b518823b2ccc68f394a5f568a324c5e0c96a4dec634dfa0bbd6",
+        "manifest_unchanged": true,
+        "errors": []
+      }
+    ],
+    "unchanged_inputs": [
+      {
+        "path": "README.md",
+        "unchanged": true,
+        "sha256": "d085bffd7723e669f1b3d6b5da75832fef0a8034c12c7f11a05578a6244744a9"
+      },
+      {
+        "path": "agentcheck/data/quickstart.json",
+        "unchanged": true,
+        "sha256": "5ee2aa011318b3e740e24242552b462512c8b10cfade53b7327cc5d6ce903b33"
+      }
+    ]
+  },
+  "retained_intermediate_results": [
+    "baseline-upstream-tests.log: old-runtime feature assertions failed, including missing new fact fields",
+    "upstream-initial.log: first observed change delayed by the existing time bound",
+    "semantic_history_diagnostic_1/reports and reports_optimized: partial coverage before scoped caching",
+    "ui-baseline: original direct-link scrolling regression",
+    "ui-after: intermediate 320px score wrap before nowrap correction",
+    "download-initial.json: upstream LICENSE URL returned 404; Python files verified separately"
+  ],
+  "not_run": [
+    "real training histories",
+    "model calls",
+    "training",
+    "independent real-model reevaluation",
+    "human usability or time-savings study",
+    "native research test group",
+    "remote CI",
+    "push or deployment"
+  ],
+  "limitations": [
+    "Static code facts do not prove effective runtime configuration, score accuracy or intent.",
+    "Dynamic/imported settings and unsupported expressions remain unknown.",
+    "Full forty-record coverage was observed locally; wall-clock limits can yield partial coverage on other hosts.",
+    "Candidate record36 is an unverified code-conditions comparison, not a proven trustworthy training start."
+  ],
+  "artifact_directory": "artifacts/autoresearch_a9_20261228",
+  "reproduction": {
+    "core_and_upstream": "python scripts/run_checks.py --group core --group upstream --upstream-source PINNED_SOURCE_DIRECTORY",
+    "fetch_source": "python scripts/fetch_autoresearch_fixture.py --out NEW_SOURCE_DIRECTORY",
+    "browser": "python scripts/validate_quickstart_browser.py --urls CLI_URL_MAPPING_JSON --out NEW_BROWSER_DIRECTORY"
+  },
+  "seal": {
+    "algorithm": "sha256",
+    "manifest_sha256": "84172d983575402c432eb371806e67e508dae389f70b37ebcc67826b80421dae",
+    "files": 1550,
+    "verified": true
+  },
+  "forty_record_result": {
+    "comparisons_complete": 39,
+    "comparisons_total": 39,
+    "first_observed_change_ordinal": 37,
+    "affected_ordinals": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "candidate_ordinal": 36,
+    "candidate_independently_verified": false,
+    "scope": "Code conditions only; original resource limits retained."
+  }
+}

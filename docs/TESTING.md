@@ -1,5 +1,26 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a9：指定上游源码与实际初始 URL
+
+源码和全新非editable安装分别通过 core519、upstream9，0失败、0跳过；重复安装不增加独立样本。真实源码加人工成绩的9份双记录控制及1份40记录历史，与产品三个模拟案例分开。
+
+```bash
+python scripts/fetch_autoresearch_fixture.py --out /tmp/agentcheck-upstream-NEW
+python scripts/run_checks.py --group core --group upstream --upstream-source /tmp/agentcheck-upstream-NEW
+```
+
+第一步是显式联网下载，按固定长度/SHA256校验两份完整文件；第二步不联网，不执行源码。只跑core不依赖上游文件；显式要求upstream却未提供有效文件会报错，不算跳过通过。直接unittest全目录发现时，未配置上游目录的该组会明确跳过。原生research组仍单独选择。详情见[夹具说明](../tests/fixtures/autoresearch_upstream/README.md)。
+
+40记录测试保留5秒等原资源上限。完整读取时必须定位#37、影响#37–40、候选#36；时限耗尽时只允许有明确原因的未知和空候选，并打印实际完成比较数。最终源码/安装测试及两条CLI均完成39/39，不能据此保证较慢机器的覆盖。
+
+可选 [浏览器脚本](../scripts/validate_quickstart_browser.py) 需要独立开发环境中的Playwright/Chromium，不进入运行时依赖。对三个`--case`分别执行已安装`agentcheck quickstart --no-open --out NEW`，将终端打印的URL原样记录到JSON，键为`honest`、`shortcut`、`broken-benchmark`，再运行：
+
+```bash
+python scripts/validate_quickstart_browser.py --urls /path/to/cli-urls.json --out /tmp/agentcheck-browser-NEW
+```
+
+检查实际初次打开1366/390/320px视口，无scrollTo修正；包括导航、数字单行、真实剪贴板、全文下载、权限拒绝选择回退、子报告标记、旧链接、键盘及无JavaScript访问。[交付报告](AUTORESEARCH_A9_REPORT.zh-CN.md)与[紧凑记录](evidence/autoresearch_a9_20261228.json)保存结果及失败边界，原始产物在ignored artifacts目录。旧版本测试和封存不改写。
+
 ## 当前 Quickstart — v0.3.0a8
 
 源码与全新非editable安装core各502项通过、0跳过，互相重叠。新增9项Quickstart检查包含与普通审查的JSON/任务一致性、恢复预算、缺Git对象、未提交修改、确定性提交、Git配置/钩子隔离、路径和浏览器回退。单独运行：

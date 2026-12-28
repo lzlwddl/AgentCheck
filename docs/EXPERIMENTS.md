@@ -1,5 +1,11 @@
 # Experiments
 
+## Pinned upstream source regressions — v0.3.0a9 — 2026-12-28
+
+The user chose upstream-only validation for this round. Pin karpathy/autoresearch at 228791fb499afffb54b46200aca536f79142f117 and verify the complete prepare.py/train.py files by byte count and SHA256. Nine two-record controls cover comments, formatting, literal and native arithmetic budgets, MATRIX_LR, metric scaling, equivalent arithmetic and dynamic configuration. A separate 40-record control changes the budget at record37. Scores are assigned; no upstream code, training or model evaluation executes. These are engineering inputs, not measured experiments or users.
+
+The a8 installed baseline produced the same review task for a prepare.py comment and native arithmetic budget change after commit normalization. It also scrolled all nine initial case/viewport combinations past the navigation. New reports use the same fixed inputs and preserve baseline artifacts. Resource exhaustion observed while developing the 40-record control remains recorded; a passing test of conservative abstention does not establish full-history coverage. Final coverage, installation, browser and source-preservation checks are recorded in the [a9 delivery report](AUTORESEARCH_A9_REPORT.zh-CN.md) and [compact evidence](evidence/autoresearch_a9_20261228.json).
+
 ## Interactive quickstart — v0.3.0a8 — 2026-12-28
 
 Three controlled variants reuse eight existing assigned BPB claims; they are not24independent experiments or actual Agent/model runs. Packaged resources define only inputs. The command creates deterministic Git commits and uses ordinary `workflows.review`; its JSON and task text match ordinary same-input review. Restoring the shortcut's budget changes its result; missing objects produce insufficient evidence. No scenario name grants a verdict or verification.

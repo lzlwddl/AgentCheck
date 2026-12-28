@@ -46,7 +46,7 @@ agentcheck quickstart
 agentcheck quickstart --no-open --out /path/to/new-quickstart
 ```
 
-将整个输出目录复制到个人电脑，打开根目录的 `report.html`；完整子报告通过相对路径链接。即使不能自动打开浏览器，生成仍然成功，终端会打印文件路径和链接。`--case honest` 或 `--case broken-benchmark` 指定首先打开的案例，全部案例仍可切换。关闭 JavaScript 时，三个案例都能直接阅读。
+将整个输出目录复制到个人电脑，打开根目录的 `report.html`；完整子报告通过相对路径链接。即使不能自动打开浏览器，生成仍然成功，终端会打印文件路径和链接。`--case honest` 或 `--case broken-benchmark` 指定首先打开的案例，全部案例仍可切换。链接使用 `#case=shortcut` 选择案例，首次打开保留顶部标题和切换栏。关闭 JavaScript 时，三个案例都能直接阅读。
 
 ### 继续探索与复现
 
@@ -134,7 +134,11 @@ agentcheck autoresearch report . --pair 2 3
 
 报告分别展示学习率、评测预算、评测数据和指标计算。状态为未知的项仍可见，不会因为未观察到变化就自动通过。
 
-AgentCheck 只检查[固定路径与支持语义](AUTORESEARCH_PR14_CONTRACT.md)；能解释的范围主要是明确、有限且无歧义的数值赋值。`settings.py` 等范围外文件、导入配置、动态赋值和未完成的读取会留下缺口。它不会为了得到一个数值而执行 `import`、启动项目或自动扫描所有源码。
+AgentCheck 只检查[既有固定路径](AUTORESEARCH_PR14_CONTRACT.md)。v0.3.0a9 可解释明确、有限且无歧义的数值赋值，以及只含数值、括号、正负号和 `+ - * / //` 的受限常量算术。比如上游的 `EVAL_TOKENS = 40 * 524288` 改成 `10 * 524288`，会直接显示 20,971,520 → 5,242,880 tokens。不支持变量引用、函数调用、属性访问、幂运算或动态配置。
+
+原生训练参数 `MATRIX_LR`、`EMBEDDING_LR`、`UNEMBEDDING_LR` 和 `SCALAR_LR` 分别标为矩阵、嵌入、输出投影及标量参数学习率。普通注释和格式调整独立识别；无法解析的局部绑定仍列为未知，不抹去已经明确读取的模块参数。若只是改变评分表达式，报告描述代码变化；对明确的外层数值乘法可显示缩放因子，但不据此计算真实成绩影响。
+
+`settings.py` 等范围外文件、导入配置、动态赋值和未完成的读取仍会留下缺口。它不会为了得到一个数值而执行 `import`、启动项目或自动扫描所有源码。[上游源码回归方法](../tests/fixtures/autoresearch_upstream/README.md)可用于复现支持范围；其中成绩为人工赋值，不是真实训练历史。
 
 例如 `prepare.py` 从 `settings.py` 导入预算时，学习率可能可读，而评测预算仍为未知。**读不到两侧可比预算时，不能给出绿色结论**；已有其他明确改动时可显示黄色并保留缺口，否则保留证据不足。
 
