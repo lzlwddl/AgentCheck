@@ -13,6 +13,7 @@ import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote_to_bytes
 
 from agentcheck import managed_workflow as m
 from agentcheck.io import check_seal
@@ -121,6 +122,11 @@ class ManagedWorkflowTests(unittest.TestCase):
         self.assertEqual(winner['delta_verified'], .033817)
         self.assertEqual(winner['extra_apparent_gain'], .033385)
         self.assertEqual(result['summary']['best_artifacts'][0]['delta_verified'], .053853)
+        download = result['records'][2]['artifact_download_uri']
+        self.assertTrue(download.startswith('data:text/plain;charset=utf-8,'))
+        self.assertEqual(unquote_to_bytes(download.split(',', 1)[1]),
+                         (self.project/'checkpoints/run-3.json').read_bytes())
+        self.assertIn('download="run-3.json"', render(result))
 
     def test_numeric_table_edit_is_discrepancy_without_rewriting_original_capture(self):
         self.execute(.6);self.execute(.7)

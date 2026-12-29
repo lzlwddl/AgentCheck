@@ -143,7 +143,12 @@ def render(data):
     for row in data['records']:
         status = {'consistent': '一致', 'discrepancy': '不一致', 'UNKNOWN': '证据不足'}[row['score_record_consistency']]
         verified_status = row['verified_bpb'] is not None
-        artifact = ('<a href="'+escape(row['artifact_path'], quote=True)+'" download>保存参数</a>' if verified_status else '尚未核实')
+        if verified_status and row.get('artifact_download_uri'):
+            artifact = '<a href="'+escape(row['artifact_download_uri'], quote=True)+'" download="run-'+str(row['ordinal'])+'.json">保存参数</a>'
+        elif verified_status:
+            artifact = '<a href="'+escape(row['artifact_path'], quote=True)+'">打开参数文件并保存</a>'
+        else:
+            artifact = '尚未核实'
         records.append('<tr data-ordinal="'+str(row['ordinal'])+'"><th scope="row">#'+str(row['ordinal'])+'</th><td>'+score(row['reported_bpb'])+
                        '</td><td>'+score(row['observed_bpb'])+'</td><td>'+escape(status)+'</td><td>'+change(row['original_protocol_changed'])+
                        '</td><td>'+score(row['verified_bpb'])+'</td><td>'+score(row['delta_reported'])+'</td><td>'+score(row['delta_verified'])+'</td><td>'+score(row['extra_apparent_gain'])+

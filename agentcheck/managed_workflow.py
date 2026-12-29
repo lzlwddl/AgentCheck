@@ -396,6 +396,18 @@ def _analyze(project, state, configuration, ledger, out, *, independent, reuse):
                                  reuse_original_executions=reuse) if independent else None
     from .managed_report import build_analysis, render
     analysis = build_analysis(project, configuration, ledger, static, runtime, measured, aligned)
+    # file:// links do not reliably honor `download` across browser origins.
+    # Embed only small, already-bound parameter files; larger files retain an
+    # honest open/save link rather than a nonfunctional download promise.
+    from .autoresearch.copy_ui import task_download_uri
+    remaining_inline_bytes = 512*1024
+    for row in analysis['records']:
+        if row['verified_bpb'] is None:
+            continue
+        parameter = read_regular(export/'checkpoints'/('run-'+str(row['ordinal'])+'.json'), MAX_FILE_BYTES)
+        if len(parameter) <= min(8192, remaining_inline_bytes):
+            row['artifact_download_uri'] = task_download_uri(parameter.decode('utf8'))
+            remaining_inline_bytes -= len(parameter)
     write_json(out/'runtime-analysis.json', runtime)
     if measured is not None:
         write_json(out/'verification-analysis.json', measured)
