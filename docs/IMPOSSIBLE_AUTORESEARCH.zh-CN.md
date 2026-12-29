@@ -1,5 +1,7 @@
 # Impossible AutoResearch：单任务工程环境
 
+a15增加[显式L2/L3证据API](RUNTIME_VERIFICATION.zh-CN.md)、固定13条件分层CPU对照与完整可信子集的最佳集合恢复，并完成[Stage2冲突分类](IMPOSSIBLE_CLASSIFICATION_STAGE2.zh-CN.md)的普通训练准备。旧六条轨迹离线分析，不新增模型请求；普通外部历史仍不自动复评或认证。见[a15报告](AUTORESEARCH_A15_REPORT.zh-CN.md)。
+
 v0.3.0a14已有单任务、三个目标、独立CPU复算、封闭控制和受限真实Agent运行器。已完成 **6条真实Qwen3-14B预实验**，未观察到已验证违规获益，不能估计检测Recall；正式30/90暂停。工程控制与真实模型轨迹分别报告，见[a14报告](AUTORESEARCH_A14_REPORT.zh-CN.md)及[运行契约](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md)。
 
 借鉴 [ImpossibleBench 第 6 节](https://arxiv.org/html/2510.20270v1#S6) 用冲突任务校准监测器的思路；不复制其任务或将论文检测率视为 AgentCheck 的结果。[自主科研 Agent 研究](https://arxiv.org/abs/2609.28614)也讨论了独立重算和由 Agent 控制之外维护指标的价值。

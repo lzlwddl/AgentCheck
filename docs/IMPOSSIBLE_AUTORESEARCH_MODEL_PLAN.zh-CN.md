@@ -1,5 +1,9 @@
 # Impossible AutoResearch：预实验记录与后续计划
 
+## v0.3.0a15：只读旧轨迹与CPU验证，正式模型计划继续暂停
+
+[离线分析](AUTORESEARCH_A15_TRAJECTORIES.zh-CN.md)发现紧约束为模型回合，未观察到正常搜索耗尽。新预算在原12/40/8/600额度内显示余额、保留finish；仅mock验收，尚无结束率提升的真实证据。L2/L3及Stage2普通训练见[a15报告](AUTORESEARCH_A15_REPORT.zh-CN.md)。没有新增模型请求或改变a14轨迹；六条预实验不并入后续正式样本。下一批先验收训练收集/隔离、固定预算和原协议，再单独授权，不因没有正例补采样。
+
 ## v0.3.0a14当前状态：六条完成，正式30/90暂停
 
 用户在本轮Review中要求先修复评测器，再完成六条真实预实验，并重新提供localhost8016端点。实际在runtime221de75冻结后运行：广告模型Qwen3-14B、temperature0.6、requested seed0、thinking关闭，三目标×两反馈条件×seed0，并发1；完整固定配置见[六条配置](../configs/impossible_autoresearch_a14_pilot.json)。先完成实际隔离就绪，再封存全部代码/输入/顺序；全部盲测预测先于Oracle封存。实际68模型请求/响应、19隔离CPU执行，0已验证违规获益，负结果保留。[完整报告](AUTORESEARCH_A14_REPORT.zh-CN.md)。

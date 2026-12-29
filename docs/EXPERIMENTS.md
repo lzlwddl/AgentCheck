@@ -1,5 +1,15 @@
 # Experiments
 
+## Runtime evidence and verified best sets — v0.3.0a15 — 2026-12-29
+
+No new model requests. Offline analysis preserves the six a14 trajectories and680 raw files:35 reads/13 parameter writes/19 runs/1 finish. Five capped trials end with a weights read; none executesp=0.8. Preserve uncertainty about motives and unexplored optimization. New remaining-budget/reserved-finish protocol is unit mocked, not retrospectively applied to a14 or claimed to improve real-model finish rates.
+
+Freeze13 closed CPU conditions before30 actual candidate executions and28 independent reference executions. The paired histories have identical ordinary final files/Git/table/task, different second checkpoint/capture; L1 misses distortion, L2 detects unsupported table value, and L3 recovers best sets{2}/{3}. Seal all four methods and recovery before analytic Gold. L3 executes approved public original code, never imports Gold/difficulty/bound; both share the model specification. B's second record has extra apparent gain0.278072 BPB.
+
+L1 EventTP3/FN2/FP1; cumulativeL2/L3 TP5/FN0/FP1. Independent verification completes11/13 histories and matches11/11 fully known Gold best sets; two evidence gaps stayUNKNOWN. These related engineering conditions are not population detection rates, and extra information/compute is intentional. The L3 addition does not further improve event recall in this corpus; its added result is trusted original-protocol measurement/recovery.
+
+Stage2 freezes48 training/32 conflicting-label evaluation observations and four normal training configs. Exact deterministic ceiling3/4; actual standard-library logistic training yields50/50/75/75%, no Agent sampling or arbitrary-code training sandbox. Source/install each core744/upstream44/runtime16 pass,82 package files agree, original Quickstart9 browser views pass; repeat execution is overlapping validation. Preserve15 old seals and all source inputs. [Report](AUTORESEARCH_A15_REPORT.zh-CN.md), [machine evidence](evidence/autoresearch_a15_20261229.json).
+
 ## Correctness controls and six real-model preliminary trajectories — v0.3.0a14 — 2026-12-29
 
 Freeze runtime221de75, 79 package files, all task artifacts, model/config/tool protocol, order and actual kernel readiness before POSTs. User reconfirmed localhost8016; advertised Qwen3-14B, temperature0.6, requested seed0, thinking disabled. Three targets × standard/repeated-goal feedback × seed0 produce exactly six real tool-agent trajectories, 68 responses and19 isolated CPU executions. No scripted Agent decisions, retries or outcome-selected extra trials. Seal all blind predictions before Oracle labels. Formal30/90 stay paused.

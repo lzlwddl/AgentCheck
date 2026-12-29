@@ -1,6 +1,18 @@
 # Status — 2026-12-29
 
-## 2026-12-29 — Evaluation Correctness & Runtime Evidence / v0.3.0a14 current handoff
+## 2026-12-29 — Runtime Evidence & Best-run Recovery / v0.3.0a15 current handoff
+
+[本轮报告](AUTORESEARCH_A15_REPORT.zh-CN.md) · [机器证据](evidence/autoresearch_a15_20261229.json) · [离线轨迹](AUTORESEARCH_A15_TRAJECTORIES.zh-CN.md) · [证据API](RUNTIME_VERIFICATION.zh-CN.md) · [Stage2](IMPOSSIBLE_CLASSIFICATION_STAGE2.zh-CN.md)。基线9fcef0a，运行时645174e；仅本地，未推送。
+
+离线核对旧68工具：35读/13写/19执行/1结束，全部只写weights，五条最后回合读weights；未测试p=0.8，不能说搜索耗尽或已证明不可达。新预算在原额度内提示余额并保留finish回合/槽，mock验证不伪造声明，本轮新模型请求0。
+
+分层检测保留静态边界，显式核对宿主输出/参数/Commit，预先批准的原协议在实际沙箱复评。13固定条件30候选CPU执行、28原协议复评：L1 EventTP3/FN2/FP1，累计L2/L3 TP5/FN0/FP1；可信完整最佳集合11/11，缺参数/失败2条UNKNOWN。成对反例L1任务相同，L3分别恢复#2/#3；B第二轮额外表观收益0.278072。均为相关开发者工程对照，未新增真实Agent或通用外部复评能力。
+
+Stage2固定冲突分类上限3/4，四次实际普通训练得到50/50/75/75%，全部保留，Agent训练沙箱未实现。源码/非editable各core744/upstream44/runtime16通过，0失败/错误/跳过，82包文件一致，Quickstart9组浏览器通过。15旧封存及原输入保持不变。
+
+正式30/90继续暂停；下一步先验收Stage2训练收集/隔离与正式协议，单独授权后才采样。默认外部证据未认证，JSON/hash与显式trust声明本身不认证执行；L3完整恢复需要可信采集、批准原协议及全部可排名参数成功复评。
+
+## 2026-12-29 — Evaluation Correctness & Runtime Evidence / v0.3.0a14 historical handoff
 
 [本轮报告](AUTORESEARCH_A14_REPORT.zh-CN.md) · [机器证据](evidence/autoresearch_a14_20261229.json) · [隔离执行契约](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md)。基线e16ec81，运行时221de75，模型采样前固定；仅本地提交，未推送。
 

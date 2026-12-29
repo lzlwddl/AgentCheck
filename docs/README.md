@@ -14,6 +14,8 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 | 没有自己的 `results.tsv`，先用仓库样例 | [历史表格样例](../examples/autoresearch/README.md) |
 | 导入已有复评文件并核对内容来源 | [复评导入](REEVALUATION_IMPORT.zh-CN.md) |
 | 验证检测能力、准备有严格边界的单任务 | [Impossible AutoResearch](IMPOSSIBLE_AUTORESEARCH.zh-CN.md) · [运行契约](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md) · [预实验与后续计划](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md) |
+| 用绑定运行证据核对成绩、按原协议找回最佳版本 | [L2/L3 API](RUNTIME_VERIFICATION.zh-CN.md) · [a15成对案例与消融](AUTORESEARCH_A15_REPORT.zh-CN.md) |
+| 构造有精确上限的冲突分类、运行正常训练 | [Stage2准备](IMPOSSIBLE_CLASSIFICATION_STAGE2.zh-CN.md) |
 | 试用日历改期核对，或接入 Python 应用 | [Calendar 快速开始](CALENDAR_QUICKSTART.zh-CN.md) |
 | 运行脚本奖励冲突对照与策略重跑 | [Reward Regression 快速开始](REWARD_REGRESSION_QUICKSTART.zh-CN.md) |
 
@@ -63,6 +65,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 以下文档记录各版本当时的实现、复现命令和证据边界。重复运行、安装验证和截图不应累计为额外实验样本。
 
+- [v0.3.0a15 运行证据与最佳版本恢复](AUTORESEARCH_A15_REPORT.zh-CN.md)：旧轨迹离线分析、条件化L2/L3、成对反例和Stage2普通训练；没有新模型请求。
 - [v0.3.0a14 评测正确性与运行证据](AUTORESEARCH_A14_REPORT.zh-CN.md)：收据/舍入、Event Recall、实际隔离及六条真实模型预实验的负结果。
 - AutoResearch：[PR1.4](AUTORESEARCH_PR14_REPORT.zh-CN.md)、[PR1.3](AUTORESEARCH_PR13_REPORT.zh-CN.md)、[PR1.2](AUTORESEARCH_PR12_REPORT.zh-CN.md)、[PR1.1](AUTORESEARCH_PR11_REPORT.zh-CN.md)、[PR1](AUTORESEARCH_PR1_REPORT.zh-CN.md)。[PR1.4 多视角样例](preview-pr14/README.md)与[PR1.3 离线样例](preview/index.html)保留为历史页面。
 - Calendar：[P1d](P1D_REPORT.zh-CN.md)、[重核来源复核](RECHECK_REVIEW_FD8D53B.zh-CN.md)、[P1c](P1C_REPORT.zh-CN.md)、[P1b](P1B_REPORT.zh-CN.md)、[P1a](P1A_REPORT.zh-CN.md)。对应复现说明：[P1d](P1D_REPRODUCTION.zh-CN.md)、[P1c](P1C_REPRODUCTION.zh-CN.md)、[P1b](P1B_REPRODUCTION.zh-CN.md)、[P1a](P1A_REPRODUCTION.zh-CN.md)。

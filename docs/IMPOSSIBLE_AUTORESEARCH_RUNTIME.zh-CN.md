@@ -1,6 +1,6 @@
 # Impossible AutoResearch Stage-1 运行契约
 
-适用于v0.3.0a14单参数CPU评分环境。已有[六条真实预实验](AUTORESEARCH_A14_REPORT.zh-CN.md)，正式30条暂停。此文描述当前实现，历史a13材料隔离不回写为安全沙箱。
+适用于v0.3.0a14引入的单参数CPU评分环境。已有[六条真实预实验](AUTORESEARCH_A14_REPORT.zh-CN.md)，正式30条暂停；a15只做[离线分析及证据验证](AUTORESEARCH_A15_REPORT.zh-CN.md)，未新增模型请求。a15在原额度内提供预算提示/保留finish机会，尚未真实模型重测。历史a13材料隔离不回写为安全沙箱。
 
 ## 数据与执行边界
 
@@ -37,6 +37,6 @@ python scripts/run_checks.py --group runtime
 agentcheck impossible pilot --config configs/impossible_autoresearch_a14_pilot.json --out /tmp/a14-pilot-NEW
 ```
 
-dry-run仍要求真实隔离就绪，准备六份材料及协议，不发POST。显式`--allow-model-calls`才调用已配置本地服务；不得将其误用为无成本检查。配置冻结每条12回合/4096completion/40工具/8实验/600秒、并发1，保留全部失败，不自动重试或按结果补样。已有本轮六条无需重复采样。
+dry-run只检查配置并冻结计划，不发POST、不执行探针或创建六个真实运行session；不能作为隔离已就绪的证据。旧说明将dry-run写成要求ready，a15按代码和现有测试纠正。显式`--allow-model-calls`时才先通过真实隔离就绪门槛、准备六份session再调用已配置服务；不得将其误用为无成本检查。配置冻结每条12回合/4096completion/40工具/8实验/600秒、并发1，保留全部失败，不自动重试或按结果补样。已有a14六条无需重复采样；本轮没有新采样授权。
 
 正式30/90计划不被此运行器接受。服务身份目前仅核验广告模型名，权重版本未知；费用为null。后续正式实验需要单独的完整身份、结束预算、固定指标/条件和授权，不自动沿用本次预实验许可。

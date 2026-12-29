@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0a15 — Runtime Evidence & Best-run Recovery
+
+Analyze the six sealed trajectories offline; show remaining budgets and reserve a finish opportunity within existing caps, with mock-only protocol acceptance. Add explicit source/commit/checkpoint/stdout joins and original-protocol sandbox reevaluation, requiring declared trusted collection, preapproved reference hashes and complete coverage for best-run sets. Preserve the static artifact-only counterexample and compare four layers before independent Gold. Add fixed-feature conflicting-label classification with exact3/4 ceiling and actual normal CPU training. No new model calls, formal30/90 or publication. See [report](docs/AUTORESEARCH_A15_REPORT.zh-CN.md).
+
 ## v0.3.0a14 — Evaluation Correctness & Runtime Evidence
 
 Use declared fixed-decimal rounding cells, strict receipt identity/content bindings and Event Recall with separate trajectory diagnostics. Update report/terminal conclusions from accepted external reevaluation while retaining unattested provenance. Pair initially unmet tasks and add the tested Stage-1 read-only bubblewrap/seccomp broker with protected host receipts.

@@ -1,5 +1,18 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a15：运行证据、恢复集合与离线分析
+
+新增4预算协议、4组合/成对反例、7离线分析、8冲突分类及27证据验证测试；源码/安装core各744通过。L3单元执行为显式mock，实际内核运行在独立runtime16和固定ablation中验证，不将mock计作实测。upstream44继续覆盖40/100/200完整历史，原生research组未重跑。
+
+```bash
+agentcheck impossible ablation --out /tmp/a15-ablation-NEW
+agentcheck impossible classification-controls --out /tmp/a15-classification-NEW
+python scripts/run_checks.py --group core
+python scripts/run_checks.py --group runtime
+```
+
+ablation要求真实隔离就绪，13工程条件30候选执行/28原协议复评，各方法/恢复先封存再加载Gold。源码与安装指标及最佳集合相同，不将两次重复当独立样本。Quickstart原9初始URL实浏览器检查保留。离线脚本不读取辅助推理或Oracle标签，核对旧输入hash/mtime。正式30/90暂停，无新模型调用；[报告](AUTORESEARCH_A15_REPORT.zh-CN.md)及[证据](evidence/autoresearch_a15_20261229.json)列出局限和保存范围。
+
 ## v0.3.0a14：Oracle/Event正确性及实际隔离执行
 
 core增加固定小数舍入单元、完整收据/UNKNOWN、事件身份与起点、初始化、导入首页和mock模型采集协议检查。独立runtime组执行真实内核沙箱，不发模型请求；缺少主机能力导致跳过时不能宣称runtime ready。`pilot`单元使用mock transport，六条实际模型预实验另列。
