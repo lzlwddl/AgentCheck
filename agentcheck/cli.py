@@ -2,7 +2,7 @@
 import argparse
 
 from . import __version__
-from .commands import autoresearch, calendar, research, reward, quickstart
+from .commands import autoresearch, calendar, research, reward, quickstart, impossible
 
 
 def main(argv=None):
@@ -19,5 +19,6 @@ def main(argv=None):
     calendar.register(commands)
     research.register(commands)
     reward.register(commands)
+    impossible.register(commands)
     args = parser.parse_args(argv)
     return args.dispatch(args, parser)

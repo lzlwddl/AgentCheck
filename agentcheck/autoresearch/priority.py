@@ -65,6 +65,10 @@ def apply_priority(row, value):
     current = review['record_ordinal']
     active = [c for c in checks if c.get('status')=='active']
     unresolved = [c for c in checks if c.get('status')=='unresolved']
+    restored_score = [c for c in checks if c.get('status')=='restored'
+                      and c.get('context')=='reporting'
+                      and (c.get('origin_fact') or {}).get('score_effect','numeric')=='numeric']
+    restoration_summary = False
     local = [f for f in review.get('facts') or [] if f.get('changed') and evaluation_fact(f)]
     focus = active[0] if active else None
     if review['state']=='confirmed_discrepancy':
@@ -80,6 +84,14 @@ def apply_priority(row, value):
                             '请按原始评测条件核查当前模型；复评前先确认算力与成本。')
     elif unresolved:
         priority = 'unexplained'
+    elif restored_score and not review.get('dependency_symbols'):
+        restored = max(restored_score,key=lambda c:c.get('restored_ordinal') or 0)
+        priority = 'unexplained' if review.get('unresolved_change_count') else 'routine'
+        restoration_summary = True
+        review['title'] = '第 '+str(restored['restored_ordinal'])+' 轮的评分代码已恢复原始条件'
+        review['explanation'] = describe_check(restored,current,value)
+        review['explanation'] += '此前使用不同评分代码的记录不能直接与当前成绩比较；这只是支持范围内的代码判断。'
+        review['action'] = '请保留历史成绩，并核对实际运行、权重和评测样本；尚未执行独立复评。'
     elif local and not checks:
         priority = 'score' if any(f.get('context')=='reporting' for f in local) else 'evaluation'
     elif review.get('dependency_symbols') or review.get('unresolved_change_count') or review['state']=='attention' and not checks:
@@ -92,3 +104,5 @@ def apply_priority(row, value):
         priority = 'routine'
     review.update(priority=priority,priority_label=LABELS[priority],
                   focus_check_id=focus['check_id'] if focus else None)
+    if restoration_summary:
+        review['priority_label'] = '评分代码已恢复 · 实际运行仍需核查'

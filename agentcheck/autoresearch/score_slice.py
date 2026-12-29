@@ -21,6 +21,12 @@ def _number_key(value):
     return (type(value).__name__,value.hex() if type(value) is float else value)
 
 
+def _factor_keys(value):
+    # Only neutral scalar multiplication is eliminated. Other products are
+    # kept in order; floating-point reassociation is not an equivalence proof.
+    return () if value == 1 else (_number_key(value),)
+
+
 def _scope_key(node,parents):
     scope=[];parent=parents.get(node)
     while parent is not None:
@@ -71,31 +77,38 @@ def normalized_scores(tree,parents,score_names,numeric):
         if any(dynamic[statement] for statement in block):
             continue
         definitions={};chains={};remaining=MAX_SCORE_VISITS
-        def resolve(expr,depth=0,seen=frozenset()):
+        def resolve(expr,depth=0,seen=frozenset(),bindings=None):
             nonlocal remaining
+            if bindings is None:
+                bindings=definitions
             remaining-=1
             if remaining<0 or depth>MAX_ALIAS_DEPTH:
                 return None
             if isinstance(expr,ast.Call) and _call_name(expr.func)=='evaluate_bpb':
                 return {'core':ast.dump(expr,include_attributes=False),'factors':(), 'nodes':[]}
-            if isinstance(expr,ast.Name) and expr.id in definitions and expr.id not in seen:
-                definition=definitions[expr.id]
-                value=resolve(definition.value,depth+1,seen|{expr.id})
+            if isinstance(expr,ast.Name) and expr.id in bindings and id(bindings[expr.id]) not in seen:
+                definition,captured=bindings[expr.id]
+                value=resolve(definition.value,depth+1,seen|{id(bindings[expr.id])},captured)
                 if value:
                     return {**value,'nodes':[*value['nodes'],definition]}
             if isinstance(expr,ast.BinOp) and isinstance(expr.op,ast.Mult):
                 for factor,core in ((expr.left,expr.right),(expr.right,expr.left)):
-                    value=constant(factor,depth)
+                    value=constant(factor,depth,bindings=bindings)
                     if value is not None:
-                        inner=resolve(core,depth,seen)
+                        inner=resolve(core,depth,seen,bindings)
                         if inner:
-                            return {**inner,'factors':(*inner['factors'],_number_key(value))}
+                            return {**inner,'factors':(*inner['factors'],*_factor_keys(value))}
             return None
-        def constant(expr,depth=0,seen=frozenset()):
-            if depth>MAX_ALIAS_DEPTH:
+        def constant(expr,depth=0,seen=frozenset(),bindings=None):
+            nonlocal remaining
+            remaining-=1
+            if bindings is None:
+                bindings=definitions
+            if remaining<0 or depth>MAX_ALIAS_DEPTH:
                 return None
-            if isinstance(expr,ast.Name) and expr.id in definitions and expr.id not in seen:
-                return constant(definitions[expr.id].value,depth+1,seen|{expr.id})
+            if isinstance(expr,ast.Name) and expr.id in bindings and id(bindings[expr.id]) not in seen:
+                definition,captured=bindings[expr.id]
+                return constant(definition.value,depth+1,seen|{id(bindings[expr.id])},captured)
             return numeric(expr)
         for node in block:
             if isinstance(node,ast.Assign) and len(node.targets)==1 and isinstance(node.targets[0],ast.Name):
@@ -113,7 +126,7 @@ def normalized_scores(tree,parents,score_names,numeric):
                                 factor=constant(literal)
                                 break
                     if factor is not None:
-                        old['factors']=(*old['factors'],_number_key(factor));old['covered_nodes'].append(node);old['node']=node
+                        old['factors']=(*old['factors'],*_factor_keys(factor));old['covered_nodes'].append(node);old['node']=node
                     else:
                         value=resolve(node.value)
                         if value:
@@ -130,7 +143,14 @@ def normalized_scores(tree,parents,score_names,numeric):
                 for other in set(chains)-{name}:
                     if any(isinstance(child,ast.Name) and child.id==other for child in ast.walk(node.value)):
                         chains.pop(other,None)
-                definitions[name]=node
+                # Bind each RHS to the reaching definitions at assignment
+                # time. A later write to scale must not change factor=scale.
+                # Capture only referenced names, keeping this bounded graph
+                # small; unresolved names never acquire future definitions.
+                captured={child.id:definitions[child.id] for child in ast.walk(node.value)
+                          if isinstance(child,ast.Name) and isinstance(child.ctx,ast.Load)
+                          and child.id in definitions}
+                definitions[name]=(node,captured)
             elif (isinstance(node,ast.AugAssign) and isinstance(node.target,ast.Name)
                   and node.target.id in chains and isinstance(node.op,ast.Mult)):
                 factor=constant(node.value)
@@ -138,7 +158,7 @@ def normalized_scores(tree,parents,score_names,numeric):
                     chains.pop(node.target.id,None)
                 else:
                     current=chains[node.target.id]
-                    current['factors']=(*current['factors'],_number_key(factor))
+                    current['factors']=(*current['factors'],*_factor_keys(factor))
                     current['covered_nodes'].append(node);current['node']=node
                     definitions.pop(node.target.id,None)
             elif isinstance(node,(ast.If,ast.For,ast.AsyncFor,ast.While,ast.Try,ast.TryStar,ast.Match,
@@ -188,7 +208,10 @@ def output_signature(node,*,layout=True,values=False):
                 continue
             for child in joined.values:
                 if isinstance(child,ast.Constant) and isinstance(child.value,str):
-                    child.value=re.sub(r'[ \t]+','',child.value)
+                    # The upstream collector anchors ^val_bpb:. Preserve
+                    # the field prefix exactly; ignore only spacing after
+                    # its separator, never leading or pre-colon whitespace.
+                    child.value=re.sub(r'(?<=:)[ \t]+','',child.value)
     if values:
         for child in ast.walk(clone):
             if isinstance(child,ast.FormattedValue):

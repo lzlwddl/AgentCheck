@@ -18,6 +18,8 @@ def register(commands):
     review.add_argument('--git-seconds',type=float,help='Full-mode Git inspection deadline in seconds (0.1–600; default 120)')
     review.add_argument('--max-git-records',type=int,help='Full-mode distinct commit-reference bound (1–4096; default 512)')
     review.add_argument('--max-git-commands',type=int,help='Full-mode Git command bound (1–65536; default 4096)')
+    review.add_argument('--reevaluation',type=Path,help='Explicit external result bundle; checks file hashes, never runs evaluators')
+    review.add_argument('--reevaluation-max-bytes',type=int,help='Total artifact hash budget; default 2 GiB, maximum 64 GiB; 30 second deadline')
     for action in (demo,review):
         action.add_argument('--out',type=Path,help='New output directory, outside the analyzed directory')
         action.set_defaults(dispatch=dispatch)
@@ -42,7 +44,8 @@ def dispatch(args,parser):
         if args.autoresearch_action=='demo':result=workflows.demo(args.out)
         else:result=workflows.review(args.directory,args.out,comparison=args.compare,pair=args.pair,full=args.full,
             git_seconds=args.git_seconds,max_git_records=args.max_git_records,max_git_commands=args.max_git_commands,
-            progress=progress if args.full else None)
+            progress=progress if args.full else None,reevaluation=args.reevaluation,
+            reevaluation_max_bytes=args.reevaluation_max_bytes)
     except (ValueError,OSError) as error:
         message=''.join(c if c.isprintable() else ' ' for c in str(error))[:1200]
         parser.exit(2,'AgentCheck: '+message+'\n修复建议：确认可读的 results.tsv；使用无 ..、无符号链接、位于输入目录外的新输出路径，并检查写权限。\n')

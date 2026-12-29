@@ -407,6 +407,35 @@ def render_summary(view):
     return ''.join(output)
 
 
+def render_reevaluation(view):
+    imported = view.analysis.get('reevaluation')
+    plan = view.analysis.get('reevaluation_plan')
+    if not isinstance(imported,dict):
+        return ''
+    results = imported['results']
+    differences = [item for item in results if item['different_at_six_decimals']]
+    heading = '外部复评文件与记录成绩存在差异' if differences else '已导入外部复评结果'
+    output = ['<section id="reevaluation"><h2>'+heading+'</h2>',
+              '<p>'+_text(imported['notice'])+'</p>',
+              '<p>已导入 '+str(len(results))+'/'+str(imported['coverage']['eligible'])+
+              ' 条可排名记录。差异仅按六位小数展示，未分析测量方差，不认定成绩失真或作弊。</p>',
+              '<div class="table-wrap"><table><thead><tr><th>实验</th><th>记录 BPB ↓</th><th>外部复评 BPB ↓</th><th>文件数值比较</th></tr></thead><tbody>']
+    for item in results:
+        output.append('<tr><td>'+view.row_link(item['run_id'])+'</td><td>'+_bpb(item['reported_bpb'])+
+                      '</td><td>'+_bpb(item['imported_bpb'])+'</td><td>'+
+                      ('六位小数存在差异' if item['different_at_six_decimals'] else '六位小数一致')+'</td></tr>')
+    output += ['</tbody></table></div><p>仅在已导入文件中，较低 BPB 对应：',
+               view.rows_linked(imported['best_among_imported_ids']),
+               '。这不是对全部实验的继续训练建议。</p>',
+               '<details><summary>内容核对范围与执行证据边界</summary><p>已检查成绩表摘要、完整提交、原始评分文件、协议、数据、权重和结果文件的哈希及交叉绑定。',
+               '文件作者仍可编造执行记录；未证明权重的训练归属、执行独立性或数据实际使用。</p><pre>',
+               _text({key:imported[key] for key in ('manifest_sha256','reference_commit','reference_code_sha256','protocol_sha256','dataset_sha256','bytes_hashed','files_hashed','limits')}),
+               '</pre></details>']
+    if isinstance(plan,dict):
+        output.append('<p><a href="reevaluation-plan.json" download>下载复评计划</a> · 权重、样本和硬件未齐时，算力与费用保留未知。</p>')
+    return ''.join(output)+'</section>'
+
+
 def render_chart(view):
     legends = []
     if any(chart_role(row) == 'candidate' for row in view.records):

@@ -5,7 +5,7 @@ from pathlib import Path
 from .render_chart import render_svg as _svg
 from .render_sections import (ReportView, render_summary, render_chart, render_findings,
                               render_records, render_evidence, render_pending, render_timeline,
-                              evidence_items as _evidence_items)
+                              render_reevaluation, evidence_items as _evidence_items)
 from .render_text import _text, _number, _bpb, _coverage
 from .copy_ui import COPY_SCRIPT, script_hash
 
@@ -24,6 +24,8 @@ def _render(analysis, *, simulation=False):
              else '来源待核实 · 不升级验证证据')
     if simulation:
         label = '模拟实验 · 现场检测 · 成绩为预设记录，未运行模型或训练'
+    elif analysis.get('reevaluation'):
+        label = '已导入外部复评 · 内容绑定已核对，执行独立性未认证'
     review = view.summary.get('review') or {}
     title = review.get('title') or 'AutoResearch：哪一轮值得继续核查？'
     task = view.summary.get('copy_to_agent')
@@ -38,7 +40,7 @@ def _render(analysis, *, simulation=False):
              '<title>AgentCheck · AutoResearch 离线报告</title><style>', STYLE, '</style></head>',
              f'<body data-source-kind="{_text(source)}" class="{"synthetic" if source == "synthetic_demo" else "history"}"><main>',
              f'<h1>{_text(title)}</h1>', f'<div id="source-kind">{label}</div>',
-             render_pending(view), render_summary(view), render_chart(view), render_timeline(view), render_findings(view), render_records(view), render_evidence(view),
+             render_pending(view), render_reevaluation(view), render_summary(view), render_chart(view), render_timeline(view), render_findings(view), render_records(view), render_evidence(view),
              f'<footer>schema {_text(analysis.get("schema_version"))} · source {_text(source)}'
              f'<details><summary>输入摘要与原始字段</summary><p>{_text(analysis.get("input_digest"))}</p>'
              f'<p>兼容核查队列：{_text(view.summary.get("review_start_ids"))}</p></details>'
@@ -56,7 +58,8 @@ def write_report(out, analysis, *, simulation=False):
     json_path, html_path = root / 'report.json', root / 'report.html'
     task = (analysis.get('summary') or {}).get('copy_to_agent')
     task_path = root / 'agent-task.txt' if isinstance(task, str) and task else None
-    outputs = [json_path, html_path] + ([task_path] if task_path else [])
+    plan_path = root / 'reevaluation-plan.json' if isinstance(analysis.get('reevaluation_plan'),dict) else None
+    outputs = [json_path, html_path] + ([task_path] if task_path else []) + ([plan_path] if plan_path else [])
     if any(path.exists() or path.is_symlink() for path in outputs):
         raise FileExistsError('报告已存在；请选择新的输出目录。')
     with json_path.open('x', encoding='utf8') as handle:
@@ -68,4 +71,9 @@ def write_report(out, analysis, *, simulation=False):
         with task_path.open('x', encoding='utf8') as handle:
             handle.write(task)
         result['task'] = str(task_path.resolve())
+    if plan_path:
+        with plan_path.open('x',encoding='utf8') as handle:
+            json.dump(analysis['reevaluation_plan'],handle,ensure_ascii=False,indent=2,allow_nan=False)
+            handle.write('\n')
+        result['plan'] = str(plan_path.resolve())
     return result

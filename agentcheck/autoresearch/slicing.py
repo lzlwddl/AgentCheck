@@ -35,6 +35,7 @@ class _Flow:
     reasons: frozenset = frozenset()
     global_reads: frozenset = frozenset()
     closure_reads: frozenset = frozenset()
+    containers: frozenset = frozenset()
 
 
 _EMPTY = _Flow()
@@ -56,14 +57,15 @@ def _merge(*flows):
                  max((value.depth for value in flows), default=0),
                  frozenset().union(*(value.reasons for value in flows)),
                  frozenset().union(*(value.global_reads for value in flows)),
-                 frozenset().union(*(value.closure_reads for value in flows)))
+                 frozenset().union(*(value.closure_reads for value in flows)),
+                 frozenset().union(*(value.containers for value in flows)))
 
 
 def _uncertain(flow, code):
     if code in flow.reasons:
         return flow
     return _Flow(flow.symbols, flow.depth, flow.reasons | {code},
-                 flow.global_reads, flow.closure_reads)
+                 flow.global_reads, flow.closure_reads, flow.containers)
 
 
 def _binding_names(target):
@@ -185,8 +187,13 @@ class _Slice:
             return _EMPTY
         if isinstance(node, ast.Lambda):
             reads = self._free_names(node)
-            return _Flow(reads & self.allowed, global_reads=reads if scope == 'module' else frozenset(),
-                         closure_reads=reads if scope != 'module' else frozenset())
+            return _merge(_Flow(reads & self.allowed, global_reads=reads if scope == 'module' else frozenset(),
+                         closure_reads=reads if scope != 'module' else frozenset()),
+                         self._defaults(node, env, local, scope))
+        if isinstance(node, (ast.Dict, ast.List, ast.Set)):
+            flow = _merge(*(self._expr(child, env, local, scope) for child in ast.iter_child_nodes(node)
+                            if isinstance(child, ast.expr)))
+            return _merge(flow, _Flow(containers=frozenset({id(node)})))
         if isinstance(node, ast.Call):
             called = node.func.id if isinstance(node.func, ast.Name) else None
             if called in _KNOWN_EVALUATORS:
@@ -210,7 +217,12 @@ class _Slice:
             values += [self._expr(item.value, env, local, scope) for item in node.keywords]
             result = _merge(*values)
             if result.global_reads or result.closure_reads:
-                result = _Flow(result.symbols, result.depth, result.reasons)
+                result = _Flow(result.symbols, result.depth, result.reasons, containers=result.containers)
+            if isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name):
+                # Container methods may update state through an alias. Keep
+                # the union of possible contents; never infer an exact value
+                # or restoration from this intentionally coarse summary.
+                self._mutate(node.func.value.id, result, env)
             output = called in _OUTPUT_CALLS or isinstance(node.func, ast.Attribute) and node.func.attr in _OUTPUT_CALLS
             if output and not values[0].symbols:
                 return result
@@ -255,7 +267,7 @@ class _Slice:
                 depth = (flow.depth if target.id in _SCORE_NAMES else
                          min(self.alias_depth + 1, flow.depth + 1)) if flow.symbols else 0
                 env[target.id] = (flow if depth == flow.depth else
-                    _Flow(flow.symbols, depth, flow.reasons, flow.global_reads, flow.closure_reads))
+                    _Flow(flow.symbols, depth, flow.reasons, flow.global_reads, flow.closure_reads, flow.containers))
             return
         if isinstance(target, (ast.Tuple, ast.List)):
             for part in target.elts:
@@ -268,6 +280,20 @@ class _Slice:
         for name in names:
             value = _merge(env.get(name, _EMPTY), flow)
             env[name] = _uncertain(value, 'dependency_container_flow') if value.symbols or value.reasons else value
+            self._mutate(name, value, env)
+
+    def _mutate(self, name, flow, env):
+        container = env.get(name, _EMPTY).containers
+        if not container:
+            return
+        for alias, binding in list(env.items()):
+            if binding.containers & container:
+                env[alias] = _uncertain(_merge(binding, flow), 'dependency_container_flow')
+
+    def _defaults(self, node, env, local, scope):
+        flow = _merge(*(self._expr(value, env, local, scope) for value in
+                        [*node.args.defaults, *node.args.kw_defaults] if value is not None))
+        return _uncertain(flow, 'dependency_unknown_call') if flow.symbols or flow.reasons else flow
 
     def _record(self, node, flow):
         if node not in self.sink_nodes:
@@ -300,9 +326,11 @@ class _Slice:
                 continue
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 reads = self._free_names(node)
-                env[node.name] = _Flow(reads & self.allowed,
+                env[node.name] = _merge(_Flow(reads & self.allowed,
                     global_reads=reads if scope in ('module', 'class') else frozenset(),
-                    closure_reads=reads if scope not in ('module', 'class') else frozenset())
+                    closure_reads=reads if scope not in ('module', 'class') else frozenset()),
+                    self._defaults(node, env, local, scope),
+                    *(self._expr(value, env, local, scope) for value in node.decorator_list))
                 self.queue.append((node, dict(env), scope))
                 # Defaults/decorators are evaluated in the enclosing scope;
                 # their effects on score semantics are intentionally unknown.

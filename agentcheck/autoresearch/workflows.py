@@ -70,7 +70,8 @@ def _new_directory(path):
 
 
 def review(directory='.',out=None,*,comparison='previous-best',pair=None,simulation=False,
-           full=False,git_seconds=None,max_git_records=None,max_git_commands=None,progress=None):
+           full=False,git_seconds=None,max_git_records=None,max_git_commands=None,progress=None,
+           reevaluation=None,reevaluation_max_bytes=None):
     from .history import load_history
     from .analysis import analyze_history
     from .report import write_report
@@ -79,6 +80,12 @@ def review(directory='.',out=None,*,comparison='previous-best',pair=None,simulat
     # Missing inputs never leave an empty report or mutate the source directory.
     analysis=analyze_history(load_history(source,comparison=comparison,pair=pair,full=full,
         git_seconds=git_seconds,max_git_records=max_git_records,max_git_commands=max_git_commands,progress=progress))
+    from .reevaluation import make_plan, import_results, DEFAULT_BYTES
+    analysis['reevaluation_plan']=make_plan(analysis)
+    if reevaluation is not None:
+        import_results(analysis,reevaluation,maximum_bytes=DEFAULT_BYTES if reevaluation_max_bytes is None else reevaluation_max_bytes)
+    elif reevaluation_max_bytes is not None:
+        raise ValueError('--reevaluation-max-bytes 需要同时提供 --reevaluation。')
     _new_directory(destination)
     write_report(destination,analysis,simulation=simulation)
     _check_components(destination);seal(destination)

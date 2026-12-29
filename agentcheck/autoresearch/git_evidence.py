@@ -6,6 +6,7 @@ passed explicitly; this module never imports history or the analysis layer.
 from contextlib import contextmanager
 from copy import deepcopy
 import difflib
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -453,6 +454,9 @@ def _snapshot(view, path, entry):
                 result = unknown_semantic(*view.blob_reasons[entry['oid']])
             else:
                 result = interpret_change(path,lines,lines,cache=view.semantic_cache)
+                # Exact Git-blob UTF-8 bytes, before any semantic masking.
+                # Used only to check explicitly imported evaluator copies.
+                result['content_sha256'] = hashlib.sha256(''.join(lines).encode('utf8')).hexdigest()
         result['source'] = 'literal_code_snapshot'
         result['not_execution'] = True
         view.snapshots[key] = result
