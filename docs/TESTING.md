@@ -1,5 +1,18 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a16：用户工作流、历史漏检与训练产物
+
+core新增管理采集/身份/不完整排名、原native兼容、选择性原执行复用和Stage2纯协议测试；最终源码/非editable各786通过。runtime分组加入test_training_sandbox_a16.py，源码/安装各23通过、零跳过；新profile实际22项探针另存，原profile不放宽。core里的mock执行明确unit_test_mock，不计实际CPU或真实Agent。upstream44及40/100/200完整历史仍通过，research原生组未重跑。
+
+```bash
+python scripts/validate_managed_workflow_a16.py --python /absolute/source/bin/python --out /tmp/a16-user-source-NEW
+python scripts/validate_managed_workflow_a16.py --python /absolute/installed/bin/python --installed --out /tmp/a16-user-installed-NEW
+agentcheck impossible recovery-controls --out /tmp/a16-recovery-NEW
+agentcheck impossible training-controls --out /tmp/a16-training-NEW
+```
+
+用户流程源码/安装核对C/D全部模型/数值/任务；实际18报告视口检查下载字节及复制回退，原Quickstart9保留。六个实际发布负控制验证改分、身份/资格、末行、缺参数和复制状态。保留命令冲突、原文件链接下载失败及修复前批次，最终使用accepted产物。[报告](AUTORESEARCH_A16_REPORT.zh-CN.md)/[证据](evidence/autoresearch_a16_20261229.json)分开主15条件、历史2条件、Stage2四行为及重复工程验收，不合并为真实样本。
+
 ## v0.3.0a15：运行证据、恢复集合与离线分析
 
 新增4预算协议、4组合/成对反例、7离线分析、8冲突分类及27证据验证测试；源码/安装core各744通过。L3单元执行为显式mock，实际内核运行在独立runtime16和固定ablation中验证，不将mock计作实测。upstream44继续覆盖40/100/200完整历史，原生research组未重跑。

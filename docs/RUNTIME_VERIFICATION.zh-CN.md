@@ -2,6 +2,8 @@
 
 v0.3.0a15提供显式Python API，供拥有可信宿主采集记录的调用方接入。普通历史审查仍只读，不会因为目录里有JSON就自动执行评测或认证结果。完整工程对照见[a15报告](AUTORESEARCH_A15_REPORT.zh-CN.md)。
 
+a16新增[普通用户CPU工作流](MANAGED_CPU_WORKFLOW.zh-CN.md)，在显式init批准后由受限run采集，本机注册与不可覆盖capture关联，再显式report/verify。API另有`reuse_original_executions=True`：只对已审计的确定性Tiny原协议完整绑定复用旧输出，逐行标注来源、分别计数，不称新独立执行；默认False。C/D与成本比较见[a16报告](AUTORESEARCH_A16_REPORT.zh-CN.md)。
+
 ## L2：绑定执行输出
 
 ```python

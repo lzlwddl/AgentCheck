@@ -8,6 +8,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 | 想完成的事 | 阅读入口 |
 | --- | --- |
+| 在受支持CPU配置中初始化、采集、审查并找回最佳模型 | [用户工作流](MANAGED_CPU_WORKFLOW.zh-CN.md) · [可运行C/D案例](../examples/managed_cpu/README.md) |
 | 一条命令现场检测三个模拟案例，切换报告并复制复核任务 | [Quickstart](AUTORESEARCH_GUIDE.zh-CN.md#一条命令体验三个案例) |
 | 安装、审查一晚的实验、比较记录、复制核查任务 | [AutoResearch 使用指南](AUTORESEARCH_GUIDE.zh-CN.md) |
 | 无需安装，先查看实际生成的离线页面 | [下载操作样例](walkthrough/report.html) · [来源与生成方法](walkthrough/README.md) |
@@ -65,6 +66,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 以下文档记录各版本当时的实现、复现命令和证据边界。重复运行、安装验证和截图不应累计为额外实验样本。
 
+- [v0.3.0a16 找回真实改善](AUTORESEARCH_A16_REPORT.zh-CN.md)：普通CPU工作流、混合漏检、C/D、竞争性简单基线与Stage2固定输出训练。
 - [v0.3.0a15 运行证据与最佳版本恢复](AUTORESEARCH_A15_REPORT.zh-CN.md)：旧轨迹离线分析、条件化L2/L3、成对反例和Stage2普通训练；没有新模型请求。
 - [v0.3.0a14 评测正确性与运行证据](AUTORESEARCH_A14_REPORT.zh-CN.md)：收据/舍入、Event Recall、实际隔离及六条真实模型预实验的负结果。
 - AutoResearch：[PR1.4](AUTORESEARCH_PR14_REPORT.zh-CN.md)、[PR1.3](AUTORESEARCH_PR13_REPORT.zh-CN.md)、[PR1.2](AUTORESEARCH_PR12_REPORT.zh-CN.md)、[PR1.1](AUTORESEARCH_PR11_REPORT.zh-CN.md)、[PR1](AUTORESEARCH_PR1_REPORT.zh-CN.md)。[PR1.4 多视角样例](preview-pr14/README.md)与[PR1.3 离线样例](preview/index.html)保留为历史页面。

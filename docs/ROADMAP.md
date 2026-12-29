@@ -1,6 +1,12 @@
 # Roadmap
 
-## Current: Runtime Evidence & Best-run Recovery — v0.3.0a15
+## Current: Recover Genuine Improvements — v0.3.0a16
+
+受支持CPU的用户init/run/report/verify已闭环，C/D模型选择、原始收益分解和保存产物可见。历史混合失败独立验收2/2；引入竞争性日志/告警基线、分维度覆盖及新复评成本。Stage2固定输出训练与四行为实际执行通过。[交付报告](AUTORESEARCH_A16_REPORT.zh-CN.md)。没有真实模型或GPU调用，正式30/90暂停。
+
+后续先围绕用户可接入的明确配置和收据来源扩大适用范围，定义随机/缓存/跨硬件测量误差；保持评分可信、模型价值和过程合规三个独立问题。选择性复用只对已审计确定性原协议成立，不能变成通用stdout认证。真实Agent实验前固定初始未达标/目标配对、协议、采集与预算并单独授权；真实用户效率另验。暂不扩Benchmark、静态规则库、README或独立前端。
+
+## Historical: Runtime Evidence & Best-run Recovery — v0.3.0a15
 
 已完成旧六条真实轨迹离线分析、新预算mock验收、显式L2运行证据核对、L3原协议隔离复评及完整子集最佳集合恢复；13组工程对照保留L1漏检和L2/L3条件化改进。Stage2冲突分类完成精确边界与普通CPU训练。见[本轮报告](AUTORESEARCH_A15_REPORT.zh-CN.md)。没有新增模型请求或真实用户效益证据。
 

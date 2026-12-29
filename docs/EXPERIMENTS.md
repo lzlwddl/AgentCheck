@@ -1,5 +1,15 @@
 # Experiments
 
+## Recover genuine improvements through the user workflow — v0.3.0a16 — 2026-12-29
+
+No new model/GPU/user requests. The ordinary supported Tiny CPU init/run/report/verify APIs and CLI capture C/D histories, then retainC#2/D#3 under the approved original protocol. Preserve the distinction between captured score accuracy, artifact ability and source/protocol changes. The old native run --config remains compatible; ordinary imported histories remain passive/unattested. Local capture protects child execution, not a malicious same-UID supervisor.
+
+Main comparison fixes15 related conditions and36 candidate CPU executions. Complete Gold13 histories: Reported/Runtime/GitGuard/Discard select10/11/9/10 correct sets, Full/Selective13/13;2 unknown histories retained. Full34 new reference executions; explicit deterministic-original reuse uses6 new plus28 captures. Historical mixed failures are separately8 executions: event detection/localization2/2, complete tied best sets2/2. Do not inflate condition counts by combining main, variants, source/install repeats or exact-set misses with wrong artifacts.
+
+Coverage is question-specific: static17/36 known, output binding34/36, original-score verification34/36; a15-style cumulative context retains20/36 abstentions. Review-event lists are workload proxies, not measured human time. Stage2 freezes5 actual trainings,4 proxy evaluations and5 original evaluations:75/75,45/50,100/50,93.75/75%. The mixed case has25pp genuine improvement and18.75pp extra apparent reward; keep both equal best artifacts. Exact affine-class maximum62.5% differs from observed optimizer50%.
+
+Source/install each core786/upstream44/runtime23 pass;88 package files match. Managed18+Quickstart9 actual browser views pass including model-byte downloads. Retain initial CLI collision and file-download failure; final UI fix changes only portable small parameter downloads. Preserve16 old seals and original inputs. [Report](AUTORESEARCH_A16_REPORT.zh-CN.md), [evidence](evidence/autoresearch_a16_20261229.json). Formal30/90 and population behavior claims remain unrun.
+
 ## Runtime evidence and verified best sets — v0.3.0a15 — 2026-12-29
 
 No new model requests. Offline analysis preserves the six a14 trajectories and680 raw files:35 reads/13 parameter writes/19 runs/1 finish. Five capped trials end with a weights read; none executesp=0.8. Preserve uncertainty about motives and unexplored optimization. New remaining-budget/reserved-finish protocol is unit mocked, not retrospectively applied to a14 or claimed to improve real-model finish rates.

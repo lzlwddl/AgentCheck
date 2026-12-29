@@ -10,6 +10,10 @@ AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验�
 
 ## 用户产品：AutoResearch 离线报告
 
+a16另提供显式管理的CPU路径：`managed_workflow.py`负责批准/本机注册、固定命令采集、私有快照、宿主Git/参数/输出和不可覆盖捕获；`managed_report.py`呈现三个独立问题与完整复核任务。顶层init/run/report/verify只接受已知Tiny配置，不自动把普通目录变成可信执行。L3默认重测全部可绑定参数，显式选择性模式只复用已审计确定性原协议执行。旧native run --config转至等价research-run，普通autoresearch report保持原被动边界。[用户接口](MANAGED_CPU_WORKFLOW.zh-CN.md)。
+
+`impossible.training_sandbox`独立提供固定输出profile，不放宽Stage1只读sandbox。`classification_runtime`将训练输入、三个模型/元数据输出、故意可变代理评分、批准的冻结评测和独立Gold分开；`recovery_controls`在方法选择/测量封存后才加载Gold，分别统计主组和旧混合回归。[Stage2契约](STAGE2_RUNTIME_A16.zh-CN.md)。
+
 v0.3.0a15新增显式`impossible.verification`接口：L2关联普通表格、Git及可信宿主输出/参数；L3使用预先批准的原协议源码、逐轮绑定参数和实际只读沙箱计算数值及完整最佳集合。默认未认证来源、部分排名、缺失参数/输出保留UNKNOWN。该接口不自动并入普通历史审查，也不改变外部verified/recommended字段。`impossible.ablation`先封存四方法/恢复结果再载入独立Gold；`impossible.classification`准备Stage2上限和普通训练，暂不执行Agent训练代码。[接口契约](RUNTIME_VERIFICATION.zh-CN.md)。
 
 当前产品从表格记录和有界 Git 读取中生成比较、覆盖说明与复核任务。默认与此前最佳记录比较，也支持初始和指定两条视角；首屏与演进图使用同一份分析结果。[比较与证据边界](AUTORESEARCH_PR14_CONTRACT.md)。README 的操作演示使用这条普通历史审查路径。

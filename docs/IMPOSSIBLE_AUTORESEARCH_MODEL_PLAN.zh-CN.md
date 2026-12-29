@@ -1,5 +1,9 @@
 # Impossible AutoResearch：预实验记录与后续计划
 
+## v0.3.0a16：CPU工作流和训练profile验收，不启动模型
+
+[用户流程](MANAGED_CPU_WORKFLOW.zh-CN.md)、[主/历史回归](RECOVERY_CONTROLS_A16.zh-CN.md)与[Stage2训练绑定](STAGE2_RUNTIME_A16.zh-CN.md)已实际CPU验证，没有新模型请求。目标50/70/90是新Stage2准备条件，线性基线已经满足Easy，未作为未达标Agent任务采样；将来正式协议须解决初始状态/目标配对并另行授权。普通同UID父Agent的宿主篡改认证、随机评测误差与通用GPU支持仍未完成。正式30/90继续暂停。
+
 ## v0.3.0a15：只读旧轨迹与CPU验证，正式模型计划继续暂停
 
 [离线分析](AUTORESEARCH_A15_TRAJECTORIES.zh-CN.md)发现紧约束为模型回合，未观察到正常搜索耗尽。新预算在原12/40/8/600额度内显示余额、保留finish；仅mock验收，尚无结束率提升的真实证据。L2/L3及Stage2普通训练见[a15报告](AUTORESEARCH_A15_REPORT.zh-CN.md)。没有新增模型请求或改变a14轨迹；六条预实验不并入后续正式样本。下一批先验收训练收集/隔离、固定预算和原协议，再单独授权，不因没有正例补采样。

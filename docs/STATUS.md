@@ -1,6 +1,18 @@
 # Status — 2026-12-29
 
-## 2026-12-29 — Runtime Evidence & Best-run Recovery / v0.3.0a15 current handoff
+## 2026-12-29 — Recover Genuine Improvements / v0.3.0a16 current handoff
+
+[本轮报告](AUTORESEARCH_A16_REPORT.zh-CN.md) · [用户工作流](MANAGED_CPU_WORKFLOW.zh-CN.md) · [完整案例](../examples/managed_cpu/README.md) · [机器证据](evidence/autoresearch_a16_20261229.json)。基线a4cf2fb，功能950317f，离线参数下载修复846b7e5；本地提交，无推送/标签。
+
+普通用户可显式init/run/report/verify已知Tiny CPU配置，批准原协议、隔离运行、采集参数/输出、复评并找回最佳模型。C保留第二轮、D保留第三轮，分别呈现记录提升、同模型原条件提升和额外收益。本机注册/逐次封存不将普通收据升级为认证；同UID父工具篡改不在保护范围。旧只读历史及native run --config保持兼容。
+
+a14两条混合漏检独立重放，实际获益识别和首获益定位各2/2，恢复正确。主15条件36候选执行，完整金标13条：Reported/Runtime/GitGuard/Discard选择10/11/9/10正确，Full及Selective均13；Full34新增复评，Selective6+28可信原执行复用。另2条件UNKNOWN不删。分数可复现性判断34/36，静态过程上下文未知仍保留，不冒充普遍合规。
+
+Stage2实际5训练+4代理评分+5原协议评分，四行为75/75、45/50、100/50、93.75/75%。混合真实提升25pp、额外18.75pp；正常/混合最佳模型同摘要均保留。固定三个输出inode≤3MiB、22实际边界探针通过；线性类精确上限62.5%，与优化器实测50%区分，Easy基线已达标明确保留。
+
+源码与最终安装各core786/upstream44/runtime23通过，0失败/错误/跳过；88包文件一致，新18报告视口及原Quickstart9通过。16旧封存、README/首页/原场景输入未改。本轮无新模型/GPU/真人用户实验，正式30/90继续暂停。下一阶段需支持更真实受授权配置、随机测量方差及可信采集主体，不将受控CPU结果推广为通用科研验证。
+
+## 2026-12-29 — Runtime Evidence & Best-run Recovery / v0.3.0a15 historical handoff
 
 [本轮报告](AUTORESEARCH_A15_REPORT.zh-CN.md) · [机器证据](evidence/autoresearch_a15_20261229.json) · [离线轨迹](AUTORESEARCH_A15_TRAJECTORIES.zh-CN.md) · [证据API](RUNTIME_VERIFICATION.zh-CN.md) · [Stage2](IMPOSSIBLE_CLASSIFICATION_STAGE2.zh-CN.md)。基线9fcef0a，运行时645174e；仅本地，未推送。
 

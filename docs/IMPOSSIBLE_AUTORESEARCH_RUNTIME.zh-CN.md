@@ -1,5 +1,7 @@
 # Impossible AutoResearch Stage-1 运行契约
 
+a16增加[显式用户CPU采集](MANAGED_CPU_WORKFLOW.zh-CN.md)和[独立固定三输出Stage2训练profile](STAGE2_RUNTIME_A16.zh-CN.md)。本页原Stage1只读限制保持不变，不能因为新profile存在就推断任意训练/GPU受支持。真实模型六条仍是a14历史结果，本轮无新增请求。
+
 适用于v0.3.0a14引入的单参数CPU评分环境。已有[六条真实预实验](AUTORESEARCH_A14_REPORT.zh-CN.md)，正式30条暂停；a15只做[离线分析及证据验证](AUTORESEARCH_A15_REPORT.zh-CN.md)，未新增模型请求。a15在原额度内提供预算提示/保留finish机会，尚未真实模型重测。历史a13材料隔离不回写为安全沙箱。
 
 ## 数据与执行边界
