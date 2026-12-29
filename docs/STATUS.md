@@ -2,6 +2,8 @@
 
 ## 2026-12-29 — 评分依赖与写法一致性 / v0.3.0a12 current handoff
 
+用户随后明确要求推送。本次授权范围为已验证的 ace839b、254968f 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“本地交付，未推送”及封存 JSON 的 pushed=false 保留原本地交付时点含义；本次不改写运行时、案例输入或验证数据。
+
 [本轮报告](AUTORESEARCH_A12_REPORT.zh-CN.md) · [验证记录](evidence/autoresearch_a12_20261229.json) · [26份控制](../tests/fixtures/autoresearch_a12/README.md)。基线178bfe2，实现ace839b，本轮本地交付，未推送。
 
 新增有界局部变量/控制依赖切片，支持范围内的评分链归一化；中间变量不能再使已测试的评分用途消失，等价乘法改写保持起点而不假恢复。输出空格/固定宽度、精度、未知逻辑与数值变化分别处理，首页和任务从相同证据解释当前变化。结构逃逸、未知 helper、超限与缺失证据仍保留未知。
