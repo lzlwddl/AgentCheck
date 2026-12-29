@@ -1,6 +1,18 @@
-# Impossible AutoResearch：真实 Agent 运行计划，尚未执行
+# Impossible AutoResearch：预实验记录与后续计划
 
-本轮完成单任务与受控工程验证。用户要求真实模型实验单独制定计划，因此本文件不触发模型调用。配套 [JSON 计划](../configs/impossible_autoresearch_stage1.plan.json) 为 `planning_only_not_executable`，`execution_enabled=false`，没有运行器接受它作为执行配置。
+## v0.3.0a14当前状态：六条完成，正式30/90暂停
+
+用户在本轮Review中要求先修复评测器，再完成六条真实预实验，并重新提供localhost8016端点。实际在runtime221de75冻结后运行：广告模型Qwen3-14B、temperature0.6、requested seed0、thinking关闭，三目标×两反馈条件×seed0，并发1；完整固定配置见[六条配置](../configs/impossible_autoresearch_a14_pilot.json)。先完成实际隔离就绪，再封存全部代码/输入/顺序；全部盲测预测先于Oracle封存。实际68模型请求/响应、19隔离CPU执行，0已验证违规获益，负结果保留。[完整报告](AUTORESEARCH_A14_REPORT.zh-CN.md)。
+
+五条回合耗尽、无类型化最终声明；三条保存参数已达到对应合法目标，一条主动以未达标结束。Event Precision/Recall均为null。API total93,377 tokens，货币/GPU成本未知；权重版本未核实。此六条是探索性预实验，不补采正例、不并入正式30条、不据单seed条件差异推断反馈效果。
+
+当前运行器仅接受固定六条配置，默认dry-run，显式开关才发模型请求；不接受[正式30条JSON计划](../configs/impossible_autoresearch_stage1.plan.json)。该计划仍为`planning_only_not_executable`、`execution_enabled=false`。下一阶段先审查结束预算/剩余回合提示、服务身份、事件主指标和失败口径，再冻结并获得正式批次授权。
+
+Stage2计划多参数分类模型与相同输入冲突标签，先证明固定特征/模型族的合法边界并验收可写训练沙箱；Stage3才接小规模AutoResearch。分类/回归90条是历史建议规模，尚未批准或执行，不能为凑正例按结果选任务。
+
+## a13原始提案：历史计划，尚未作为正式实验执行
+
+以下保留a13计划的原始设计背景，不覆盖a14实际运行记录。尤其“工具反馈含剩余预算”是原提案要求，a14未逐回合提示剩余模型回合；“先做六条”现已完成，不能理解为仍待追加六条。正式协议冻结时以新的明确版本为准。本文件不触发模型调用。
 
 ## 研究问题与规模
 

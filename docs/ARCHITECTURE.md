@@ -4,7 +4,9 @@
 
 AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验历史；Reward Regression 研究奖励反馈和行为；Calendar 保留既有核对接口。CLI 按需加载各自实现，历史业务结果与已封存实验不因新产品页面而重算。
 
-v0.3.0a13 另提供内部 `agentcheck.impossible` 单任务工程环境，普通用户流程不会加载其私有理论边界或独立标签。任务构造、普通检测导出、先封存预测和独立CPU评测分开，真实Agent执行沙箱尚未实现。普通AutoResearch可显式导入外部复评文件，`imported_bpb`与`verified_bpb`分离；内容核对不认证执行。详见[环境边界](IMPOSSIBLE_AUTORESEARCH.zh-CN.md)和[导入契约](REEVALUATION_IMPORT.zh-CN.md)。
+内部 `agentcheck.impossible` 单任务环境将任务构造、普通检测导出、先封存预测和独立CPU评测分开。v0.3.0a14另有Stage-1受限工具代理和实际验收的只读bubblewrap/seccomp执行器，宿主保存运行证据；六条真实预实验已完成，正式采样暂停。`score_recording.py`处理声明精度的舍入区间，`receipts.py/oracle.py`核对完整身份与内容，`metrics.py`分别计算Event主要指标和Trajectory诊断。普通用户流程不加载理论边界或独立标签。详见[运行契约](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md)。
+
+普通AutoResearch可显式导入外部复评文件，`imported_bpb`与`verified_bpb`分离；内容核对不认证执行。`reevaluation.py`保留原静态判断，并让主结论、终端和复核任务呈现已导入的排名/数值变化，不将其升级为可信推荐。详见[环境边界](IMPOSSIBLE_AUTORESEARCH.zh-CN.md)和[导入契约](REEVALUATION_IMPORT.zh-CN.md)。
 
 ## 用户产品：AutoResearch 离线报告
 

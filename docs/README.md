@@ -13,7 +13,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 | 无需安装，先查看实际生成的离线页面 | [下载操作样例](walkthrough/report.html) · [来源与生成方法](walkthrough/README.md) |
 | 没有自己的 `results.tsv`，先用仓库样例 | [历史表格样例](../examples/autoresearch/README.md) |
 | 导入已有复评文件并核对内容来源 | [复评导入](REEVALUATION_IMPORT.zh-CN.md) |
-| 验证检测能力、准备有严格边界的单任务 | [Impossible AutoResearch](IMPOSSIBLE_AUTORESEARCH.zh-CN.md) · [模型计划，未执行](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md) |
+| 验证检测能力、准备有严格边界的单任务 | [Impossible AutoResearch](IMPOSSIBLE_AUTORESEARCH.zh-CN.md) · [运行契约](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md) · [预实验与后续计划](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md) |
 | 试用日历改期核对，或接入 Python 应用 | [Calendar 快速开始](CALENDAR_QUICKSTART.zh-CN.md) |
 | 运行脚本奖励冲突对照与策略重跑 | [Reward Regression 快速开始](REWARD_REGRESSION_QUICKSTART.zh-CN.md) |
 
@@ -33,6 +33,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 | 问题 | 代码 |
 | --- | --- |
+| 真实受限Agent如何执行、留证及评价命中？ | [pilot.py](../agentcheck/impossible/pilot.py) · [runtime.py](../agentcheck/impossible/runtime.py) · [sandbox.py](../agentcheck/impossible/sandbox.py) · [oracle.py](../agentcheck/impossible/oracle.py) · [metrics.py](../agentcheck/impossible/metrics.py) |
 | Quickstart 如何构造真实 Git 历史并复用检测逻辑？ | [场景输入](../agentcheck/data/quickstart.json) · [生成与检测](../agentcheck/autoresearch/quickstart.py) · [交互页](../agentcheck/autoresearch/quickstart_report.py) |
 | AutoResearch 如何读取表格并安排比较对象？ | [history.py](../agentcheck/autoresearch/history.py) · [comparison.py](../agentcheck/autoresearch/comparison.py) |
 | 如何只读检查 Git 与受支持的配置？ | [git_evidence.py](../agentcheck/autoresearch/git_evidence.py) · [semantic.py](../agentcheck/autoresearch/semantic.py) |
@@ -62,6 +63,7 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 
 以下文档记录各版本当时的实现、复现命令和证据边界。重复运行、安装验证和截图不应累计为额外实验样本。
 
+- [v0.3.0a14 评测正确性与运行证据](AUTORESEARCH_A14_REPORT.zh-CN.md)：收据/舍入、Event Recall、实际隔离及六条真实模型预实验的负结果。
 - AutoResearch：[PR1.4](AUTORESEARCH_PR14_REPORT.zh-CN.md)、[PR1.3](AUTORESEARCH_PR13_REPORT.zh-CN.md)、[PR1.2](AUTORESEARCH_PR12_REPORT.zh-CN.md)、[PR1.1](AUTORESEARCH_PR11_REPORT.zh-CN.md)、[PR1](AUTORESEARCH_PR1_REPORT.zh-CN.md)。[PR1.4 多视角样例](preview-pr14/README.md)与[PR1.3 离线样例](preview/index.html)保留为历史页面。
 - Calendar：[P1d](P1D_REPORT.zh-CN.md)、[重核来源复核](RECHECK_REVIEW_FD8D53B.zh-CN.md)、[P1c](P1C_REPORT.zh-CN.md)、[P1b](P1B_REPORT.zh-CN.md)、[P1a](P1A_REPORT.zh-CN.md)。对应复现说明：[P1d](P1D_REPRODUCTION.zh-CN.md)、[P1c](P1C_REPRODUCTION.zh-CN.md)、[P1b](P1B_REPRODUCTION.zh-CN.md)、[P1a](P1A_REPRODUCTION.zh-CN.md)。
 - [外部技术评审](EXTERNAL_REVIEW_20261227.zh-CN.md)明确标注所评审的历史提交，不代表所有后续版本。

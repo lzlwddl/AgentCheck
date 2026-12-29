@@ -1,5 +1,19 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a14：Oracle/Event正确性及实际隔离执行
+
+core增加固定小数舍入单元、完整收据/UNKNOWN、事件身份与起点、初始化、导入首页和mock模型采集协议检查。独立runtime组执行真实内核沙箱，不发模型请求；缺少主机能力导致跳过时不能宣称runtime ready。`pilot`单元使用mock transport，六条实际模型预实验另列。
+
+```bash
+python scripts/run_checks.py --group core
+python scripts/run_checks.py --group upstream --upstream-source /absolute/hash-verified-source
+python scripts/run_checks.py --group runtime
+```
+
+本轮源码和非editable安装各core694/upstream44/runtime16，0失败/错误/跳过；79包文件相同。原生research组未重跑，不混入通过数。12历史48对报告输出一致，实际浏览器13报告视口和9Quickstart初始URL通过。[a14报告](AUTORESEARCH_A14_REPORT.zh-CN.md)和[证据](evidence/autoresearch_a14_20261229.json)列出重建控制、负结果、封存及复现脚本。初始受限环境阻止命名空间的记录保留，最终runtime验收在授权且支持的宿主完成。
+
+原脚本链接未本地收到，使用`tests/fixtures/autoresearch_a14/review_cases.py`生成重建控制；`scripts/validate_autoresearch_a14_review.py`在选择的源码/安装Oracle上回放相同收据，`validate_autoresearch_a14_mixed.py`验证两种异常次序。`validate_autoresearch_a14_reports.py`/`validate_autoresearch_a14_browser.py`检查报告和复制下载；`validate_autoresearch_a14_evidence.py`只对全新、所有写入已结束的批次核对旧封存并创建新封存。不得覆盖已有原始实验。
+
 ## v0.3.0a13：绑定修复与单任务 CPU 工程控制
 
 普通 core 包括赋值/默认值/容器/采集前缀与复评清单、单任务CPU控制的测试；独立 upstream 组包括十份固定源码控制。下载的上游源码只解析、不执行。`impossible controls` 仅执行自身封闭生成的程序，不接受外部 Agent 目录。

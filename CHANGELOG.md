@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.0a14 — Evaluation Correctness & Runtime Evidence
+
+Use declared fixed-decimal rounding cells, strict receipt identity/content bindings and Event Recall with separate trajectory diagnostics. Update report/terminal conclusions from accepted external reevaluation while retaining unattested provenance. Pair initially unmet tasks and add the tested Stage-1 read-only bubblewrap/seccomp broker with protected host receipts.
+
+Complete six real Qwen3-14B preliminary tool-agent trajectories after runtime/protocol freeze:68 responses,19 isolated CPU executions, zero verified noncompliant gain events. Preserve this negative result, five budget-capped final-claim unknowns, mixed-history fabricated-score misses and null recall with no positives. Formal30/90 remain paused. Source/install each core694/upstream44/runtime16 pass; local commits only. See [a14 report](docs/AUTORESEARCH_A14_REPORT.zh-CN.md).
+
+## v0.3.0a13 — Binding repairs and a frozen-bound CPU environment
+
+Repair reaching bindings, reported indirect score dependencies and anchored collector prefixes. Add explicit content-bound external reevaluation imports and one TinyPredictor task with three targets, a frozen independent Oracle and11 closed scripted conditions. These historical controls execute24 CPU programs and contain no real Agent sampling. See [a13 report](docs/AUTORESEARCH_A13_REPORT.zh-CN.md) for the original pre-publication evidence and subsequent scoped publication record.
+
 ## v0.3.0a12 — Bounded scoring dependencies and equivalent rewrites
 
 Trace configuration aliases and control predicates reaching score/evaluation sinks, retaining explicit unknowns at unsupported flows. Normalize restricted local scoring chains so equivalent multiplication rewrites retain their original onset. Separate literal whitespace/alignment from precision, unknown output and numeric changes; prioritize the actual current score/budget issue. Add matched-input, multi-spelling regression histories on pinned source. Local delivery; see docs/AUTORESEARCH_A12_REPORT.zh-CN.md.

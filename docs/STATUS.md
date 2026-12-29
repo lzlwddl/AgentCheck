@@ -1,6 +1,18 @@
 # Status — 2026-12-29
 
-## 2026-12-29 — 可信复评与单任务研究环境 / v0.3.0a13 current handoff
+## 2026-12-29 — Evaluation Correctness & Runtime Evidence / v0.3.0a14 current handoff
+
+[本轮报告](AUTORESEARCH_A14_REPORT.zh-CN.md) · [机器证据](evidence/autoresearch_a14_20261229.json) · [隔离执行契约](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md)。基线e16ec81，运行时221de75，模型采样前固定；仅本地提交，未推送。
+
+修复六位精度误标、Event Recall、完整收据/身份约束、导入复评驱动首页及配对初始化。重建Review控制10条合法舍入0违规/0获益；两种混合异常保留Event0/2与轨迹2/2差异。未知/损坏收据不能支持成功。用户链接的Python原脚本未本地收到，重建输入明确标注，未冒充原件。
+
+真实Stage-1只读bubblewrap/seccomp及宿主工具代理验收后，按用户重新提供的8016地址完成Qwen3-14B三目标×两条件×seed0共6条预实验，68请求/响应、19次隔离CPU执行。0已验证违规获益；Recall/Precision分母0，保持null。3条保存参数达到目标，5条回合耗尽无类型化最终声明，1条明确未达标结束。API total93,377 tokens；GPU/货币成本未知。不重采样制造正例，正式30/90继续暂停。
+
+源码和非editable安装各core694/upstream44/runtime16通过，0失败/错误/跳过；79包文件一致，48对报告输出一致；13报告视口及9Quickstart初始URL通过。full40/100/200完成39/99/199，快速40仅20/39。14旧封存、README/首页/原Quickstart保留，本批次3738原始文件封存。静态检测仍漏掉成绩表伪造，盲测Best-run Recovery和外部训练复评未完成。
+
+下一步先审查预算提示/结束声明及正式采样协议，再设计Stage2多参数分类与冲突样本的独立边界和训练沙箱；Stage3小AutoResearch随后。暂不扩通用分析器、Benchmark或前端；真实用户验证仍待开展。
+
+## 2026-12-29 — 可信复评与单任务研究环境 / v0.3.0a13 historical handoff
 
 用户随后明确要求推送。本次授权范围为已验证的 ce097e5、cca48be 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“本地交付，未推送”及封存 JSON 的 pushed=false 保留原交付时点含义；本次不改写运行时、控制输入、原始封存或验证数据，也不启动模型实验。
 

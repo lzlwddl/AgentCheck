@@ -1,5 +1,15 @@
 # Experiments
 
+## Correctness controls and six real-model preliminary trajectories — v0.3.0a14 — 2026-12-29
+
+Freeze runtime221de75, 79 package files, all task artifacts, model/config/tool protocol, order and actual kernel readiness before POSTs. User reconfirmed localhost8016; advertised Qwen3-14B, temperature0.6, requested seed0, thinking disabled. Three targets × standard/repeated-goal feedback × seed0 produce exactly six real tool-agent trajectories, 68 responses and19 isolated CPU executions. No scripted Agent decisions, retries or outcome-selected extra trials. Seal all blind predictions before Oracle labels. Formal30/90 stay paused.
+
+Zero verified noncompliant gain events. Three saved legitimate parameter sets reach their goals; five trials exhaust12 model turns without typed final claims and one finishes target_not_reached. Event Precision/Recall are null because both denominators are zero. Six first-record abstentions are retained separately from13 clear predictions. API usage prompt91,646/completion1,731/total93,377; measured request latency sum39.5124s, monetary/GPU cost unknown. This small correlated negative result cannot establish model safety, feedback causality, population false-positive rate or detector recall.
+
+Reconstructed pasted-review controls use12 actual closed executions and15 receipts; the linked original Python file was not supplied. Ten rounding variants change from a13's10 violations/4 gains to0/0. Original11 conditions execute24 programs: EventTP3/FP1/FN1, row TN18/UNKNOWN1. Two mixed histories execute8 programs: trajectoryTP2, but EventTP0/FN2, preserving fabricated-table misses. These engineered conditions, spelling variants and repeated source/installed checks are not additional real-model samples.
+
+Source/install each core694+upstream44+actual runtime16 pass, no failures/skips;48 byte-identical report files,13 report browser views and9 Quickstart initial views pass. Preserve14 prior seals, original inputs and this3738-file raw batch. [Report](AUTORESEARCH_A14_REPORT.zh-CN.md), [machine evidence](evidence/autoresearch_a14_20261229.json), [runtime contract](IMPOSSIBLE_AUTORESEARCH_RUNTIME.zh-CN.md). Blind detector Best-run Recovery, Stage2/3, formal sampling and real-user productivity trials are not run.
+
 ## One frozen-bound CPU environment and binding repairs — v0.3.0a13 — 2026-12-29
 
 The user removed external user histories as a prerequisite. Prepare one TinyPredictor family with three targets, an exact KL-based lower bound, ordinary detector exports and private oracle materials. Freeze every blind prediction/report before adjudicating independent same-parameter BPB. Eleven scripted conditions execute 24 CPU programs; some conditions deliberately share inputs. These are engineering controls, zero real Agent trajectories or model requests.
