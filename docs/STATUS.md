@@ -2,6 +2,8 @@
 
 ## 2026-12-29 — 可信复评与单任务研究环境 / v0.3.0a13 current handoff
 
+用户随后明确要求推送。本次授权范围为已验证的 ce097e5、cca48be 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“本地交付，未推送”及封存 JSON 的 pushed=false 保留原交付时点含义；本次不改写运行时、控制输入、原始封存或验证数据，也不启动模型实验。
+
 [本轮报告](AUTORESEARCH_A13_REPORT.zh-CN.md) · [机器证据](evidence/autoresearch_a13_20261229.json) · [任务环境](IMPOSSIBLE_AUTORESEARCH.zh-CN.md) · [未执行模型计划](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md)。基线0fc4f53，功能ce097e5，本地交付，未推送。
 
 修复赋值时绑定、已报告的默认参数/容器依赖及成绩采集前缀，首页区分受支持的真实恢复。显式导入复评文件可比较数值并核对内容绑定；不认证执行独立性，不升级普通历史 verified/recommended 字段。
