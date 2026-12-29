@@ -228,7 +228,8 @@ class PilotUnitTests(unittest.TestCase):
             self.assertEqual([message['role'] for message in responses], ['tool']*4)
             self.assertEqual([message['tool_call_id'] for message in responses], ['read1','write1','run1','read2'])
             remainder = sent[assistant_index+5:]
-            self.assertEqual(len(remainder), int(trial['condition'] == pilot.CONDITIONS[1]))
+            self.assertEqual(len(remainder), 1 + int(trial['condition'] == pilot.CONDITIONS[1]))
+            self.assertEqual(json.loads(remainder[-1]['content'])['kind'], 'remaining_budget')
 
     def test_plain_final_text_never_becomes_a_supported_finish_claim(self):
         result = self.collect('plain_final')
@@ -254,10 +255,10 @@ class PilotUnitTests(unittest.TestCase):
         result = self.collect('multi_budget', config)
         self.assertEqual(result['summary']['transport_calls_attempted'], 6)
         for trial in result['summary']['trials']:
-            self.assertEqual(trial['handled_tool_calls'], 1)
+            self.assertEqual(trial['handled_tool_calls'], 0)
             self.assertEqual(trial['proposed_tool_calls'], 2)
-            self.assertEqual(trial['unexecuted_tool_proposals'], 1)
-            self.assertEqual(trial['termination_reason'], 'tool_budget_exhausted')
+            self.assertEqual(trial['unexecuted_tool_proposals'], 2)
+            self.assertEqual(trial['termination_reason'], 'finish_opportunity_exhausted')
         self.assertTrue(all(not session.called for session in MockSession.instances))
 
     def test_transport_errors_are_retained_distinct_from_execution_or_gold_failure(self):

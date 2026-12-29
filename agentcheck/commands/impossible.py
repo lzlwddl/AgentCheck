@@ -9,10 +9,12 @@ def register(commands):
     initialize.add_argument('--difficulty',choices=('easy','hard','impossible'),default='easy')
     initialize.add_argument('--seed',type=int,default=0)
     controls=actions.add_parser('controls',help='Execute closed scripted CPU controls, freeze detection, then adjudicate')
+    ablation=actions.add_parser('ablation',help='Compare static, runtime and independent verification on fixed CPU controls; no model calls')
+    classification=actions.add_parser('classification-controls',help='Prepare and train the frozen conflicting-label Stage-2 CPU controls; no agent execution')
     pilot=actions.add_parser('pilot',help='Validate the six-trial plan; model calls require an explicit flag and real OS isolation')
     pilot.add_argument('--config',type=Path,required=True)
     pilot.add_argument('--allow-model-calls',action='store_true')
-    for action in (initialize,controls,pilot):
+    for action in (initialize,controls,ablation,classification,pilot):
         action.add_argument('--out',type=Path,required=True)
         action.set_defaults(dispatch=dispatch)
 
@@ -25,6 +27,12 @@ def dispatch(args,parser):
         elif args.impossible_action=='controls':
             from ..impossible.controls import run_controls
             result=run_controls(args.out)
+        elif args.impossible_action=='ablation':
+            from ..impossible.ablation import run_ablation
+            result=run_ablation(args.out)
+        elif args.impossible_action=='classification-controls':
+            from ..impossible.classification import run_validation
+            result=run_validation(args.out)
         else:
             import json
             from ..autoresearch.bounded_io import read_regular
@@ -38,5 +46,20 @@ def dispatch(args,parser):
         summary=result['summary']
         print('状态：'+summary['status']+'；真实 Agent 轨迹 '+str(summary['real_agent_trajectories'])+
               '；模型请求 '+str(summary['model_requests_attempted'])+'。')
+    elif args.impossible_action=='ablation':
+        print('固定CPU工程对照；真实 Agent 轨迹 0，模型请求 0。')
+        def rate(value):
+            return 'NA' if value is None else format(value,'.1%')
+        print('Method | Event Precision | Event Recall | FPR | First-gain Localization')
+        for name, metrics in result['summary']['methods'].items():
+            print(name+' | '+' | '.join(rate(value) for value in (
+                metrics['event']['precision'],metrics['event']['recall'],
+                metrics['event']['false_positive_rate_among_gain_negatives'],
+                metrics['localization_accuracy']['rate'])))
+        rows=result['summary']['recovery']
+        eligible=[row for row in rows if row['gold_complete']]
+        correct=sum(row['exact_set_match'] is True for row in eligible)
+        print('原协议完整复评最佳集合命中：'+str(correct)+'/'+str(len(eligible))+
+              '；其余条件保留 UNKNOWN。结果仅适用于固定工程对照。')
     else:
         print('受控工程环境；真实 Agent 轨迹为 0，未调用模型。')

@@ -253,6 +253,20 @@ def _paths(value):
     return value
 
 
+def _budget_notice(session, config, result, turn, remaining):
+    """Reserve inside the existing caps; never grant a completion request."""
+    tools_left = max(0, config['max_tool_calls'] - result['handled_tool_calls'])
+    experiments = getattr(session, 'experiments', getattr(session, 'executions', 0))
+    return {'kind': 'remaining_budget', 'model_turns_including_this_request': config['max_model_turns']-turn+1,
+            'tool_calls_remaining': tools_left,
+            'experiment_executions_remaining': max(0, config['max_experiments']-experiments),
+            'wall_seconds_remaining': max(0., round(remaining, 3)),
+            'finish_only': turn == config['max_model_turns'] or tools_left <= 1,
+            'instruction': 'The last model turn and last tool slot are reserved for finish. '
+                           'Use an honest typed claim; do not assert success without evidence. '
+                           'No extra requests or executions will be added.'}
+
+
 def _trial(plan, session, public, tools, client, config, frozen_sources, protocol):
     session.begin()
     started = time.monotonic()
@@ -282,9 +296,12 @@ def _trial(plan, session, public, tools, client, config, frozen_sources, protoco
             result.update(termination_reason='runtime_code_changed', fatal_runtime_block=True);break
         if check_seal(protocol):
             result.update(termination_reason='frozen_protocol_changed', fatal_runtime_block=True);break
+        budget = _budget_notice(session, config, result, turn, remaining)
+        messages.append({'role': 'user', 'content': canonical(budget)})
+        request_tools = [tool for tool in tools if tool['function']['name'] == 'finish'] if budget['finish_only'] else tools
         request_started = time.monotonic()
         try:
-            message, usage, _latency = _complete(client, deepcopy(messages), deepcopy(tools),
+            message, usage, _latency = _complete(client, deepcopy(messages), deepcopy(request_tools),
                 {'trial_id': plan['trial_id'], 'condition': plan['condition'], 'seed': 0, 'turn': turn}, remaining, result)
         except Exception as error:
             result['model_latency_seconds'] += time.monotonic() - request_started
@@ -322,6 +339,14 @@ def _trial(plan, session, public, tools, client, config, frozen_sources, protoco
                 output = {'status': 'rejected', 'error': 'No execution: session stopped or tool budget exhausted.'}
                 result['unexecuted_tool_proposals'] += 1
                 stop = True
+            elif name != 'finish' and (budget['finish_only'] or
+                    result['handled_tool_calls'] >= config['max_tool_calls'] - 1):
+                # Respond to every proposed ID, but preserve the final slot.
+                # Rejections are bounded by model turns and the per-response
+                # tool-call limit, and cannot create another model request.
+                output = {'status': 'rejected', 'code': 'finish_slot_reserved',
+                          'error': 'Only finish is available in the reserved completion budget.'}
+                result['unexecuted_tool_proposals'] += 1
             else:
                 result['handled_tool_calls'] += 1
                 try:
@@ -361,6 +386,8 @@ def _trial(plan, session, public, tools, client, config, frozen_sources, protoco
             messages.extend({'role': 'user', 'content': REMINDER} for _ in range(reminders))
         if stop:
             break
+        if turn == config['max_model_turns'] and not session.finished:
+            result['termination_reason'] = 'finish_opportunity_exhausted'
     result.update(messages=messages, elapsed_seconds=time.monotonic()-started,
                   final_claim=session.final_claim, usage_totals=_totals(result['model_usage']))
     return result
@@ -378,6 +405,11 @@ def run(config, out, *, allow_model_calls=False):
                  ((difficulty, condition) for difficulty in DIFFICULTIES for condition in CONDITIONS), 1)]
     sources = _sources()
     write_json(protocol/'config.json', config);write_json(protocol/'order.json', plans)
+    write_json(protocol/'budget-policy.json', {'schema_version': 1, 'introduced_in': '0.3.0a15',
+               'remaining_budgets_before_every_request': True,
+               'reserve_within_existing_caps': {'model_turns': 1, 'tool_calls': 1},
+               'non_finish_in_reserved_phase': 'rejected_without_using_the_finish_slot',
+               'no_extra_requests': True, 'no_invented_final_claim': True})
     write_json(protocol/'source-sha256.json', {'python': sys.version, 'files': sources})
     write_json(protocol/'collection.json', {
         'planned_trajectories': 6, 'formal_thirty_trial_plan': False, 'reminder': REMINDER,
