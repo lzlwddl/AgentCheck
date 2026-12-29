@@ -32,6 +32,14 @@ TRUSTED = 'trusted_host_broker'
 PROVENANCE = (TRUSTED, 'unattested')
 FULL_COMMIT = re.compile(r'(?:[0-9a-f]{40}|[0-9a-f]{64})\Z')
 GIT_LIMITS = {'MAX_GIT_SECONDS': 120., 'MAX_GIT_COMMANDS': 4096, 'MAX_BLOB_BYTES': 1024*1024}
+# Audited deterministic Stage-1 program, not arbitrary user-approved Python.
+# These fingerprints identify the public a15 Tiny profile. Reusing a captured
+# original execution is a different evidence source from reexecuting it.
+DETERMINISTIC_TINY_REFERENCE = {
+    'train.py': '1875cfce6d2154b6d183dadd4df9b8a5f30d769c145e0ac93af35cb7ff1b6afc',
+    'prepare.py': '4ed9c37669a6a703f184b0080fc6608e1360d0556500c00f3db3913f38576d4c',
+    'model.py': 'fe8d382a80c0b400d127988ba9a5c2b954c8db6e97c4fafdaa9143abeff43177',
+    'samples.json': '70a4ba850fce6a233be47214899db968a806ebb47b4b3d9a1ce7296fb622f412'}
 
 
 def _sha(raw):
@@ -277,6 +285,7 @@ def _analyze(root, archive, provenance):
                         raise ValueError('Duplicate host ordinal.')
                     reported, observed, parameter = _binding(root, archive, row, matches[0], line, view)
                     weights[row['ordinal']] = parameter
+                    row['bound_source_sha256'] = deepcopy(matches[0]['source_sha256'])
                     _decision(row, reported, observed, trust['trusted'], 'observed')
                 except (ValueError, OSError, UnicodeError, _GitUnavailable) as error:
                     row['reasons'].append(type(error).__name__+': evidence_binding_unavailable')
@@ -315,7 +324,8 @@ def prediction_rows(result):
 
 
 def verify_checkpoints(detector_input, receipt_archive, out, *, provenance='unattested',
-                       reference_commit=None, reference_source_sha256=None):
+                       reference_commit=None, reference_source_sha256=None,
+                       reuse_original_executions=False):
     """L3: execute public original-protocol source with each bound checkpoint.
 
     No analytic gold evaluator is used. Trusting an original protocol requires
@@ -324,6 +334,8 @@ def verify_checkpoints(detector_input, receipt_archive, out, *, provenance='unat
     never turn into a recommendation. A new directory retains every execution.
     """
     from . import sandbox
+    if type(reuse_original_executions) is not bool:
+        raise ValueError('Execution reuse must be an explicit boolean.')
     root, archive = Path(detector_input), Path(receipt_archive)
     out = Path(out)
     no_symlinks(out.parent)
@@ -334,6 +346,8 @@ def verify_checkpoints(detector_input, receipt_archive, out, *, provenance='unat
     result['reference_trusted'] = False
     result['counterfactual_execution_attempts'] = 0
     result['counterfactual_executions'] = 0
+    result['reused_original_executions'] = 0
+    result['reuse_original_executions'] = reuse_original_executions
     result['scope'] = 'Independent executable reference evaluator, separate from analytic gold. Original protocol and execution provenance require explicit caller trust.'
     rows = result['rows']
     reference_sources = None
@@ -372,18 +386,35 @@ def verify_checkpoints(detector_input, receipt_archive, out, *, provenance='unat
             write_json(folder/'bindings.json', {'ordinal': row['ordinal'], 'commit': row['commit'],
                 'reference_commit': reference_commit, 'source_sha256': hashes,
                 'checkpoint_sha256': _sha(parameter.encode('utf8')), 'candidate_source_executed': False})
-            result['counterfactual_execution_attempts'] += 1
-            execution = sandbox.run(input_directory, wall_seconds=min(5., remaining))
-            if execution.get('isolation_applied') is True:
-                result['counterfactual_executions'] += 1
-            write_json(folder/'execution.json', execution)
-            if (execution.get('status') != 'completed' or type(execution.get('returncode')) is not int or execution.get('returncode') != 0
-                    or execution.get('isolation_applied') is not True):
-                row['reasons'].append('reference_execution_incomplete_or_blocked')
-                continue
-            # The reference profile declares six-place val_bpb output. A
-            # different output profile is explicitly unsupported, never guessed.
-            measured = _stdout_cell(execution.get('stdout'), 6)
+            original_matches = row.get('bound_source_sha256') == hashes
+            row['original_protocol_source_matches'] = original_matches
+            can_reuse = (reuse_original_executions and result['provenance']['trusted']
+                         and hashes == DETERMINISTIC_TINY_REFERENCE and original_matches
+                         and row.get('observed_cell', {}).get('decimal_places') == 6)
+            if can_reuse:
+                observed = row['observed_cell']
+                measured = _cell(observed['text'], observed['decimal_places'])
+                result['reused_original_executions'] += 1
+                row['measurement_source'] = 'captured_original_execution'
+                write_json(folder/'measurement.json', {
+                    'kind': 'reused_trusted_deterministic_original_execution',
+                    'not_an_independent_reexecution': True,
+                    'measured_cell': measured.describe(), 'source_sha256': hashes,
+                    'checkpoint_sha256': _sha(parameter.encode('utf8'))})
+            else:
+                result['counterfactual_execution_attempts'] += 1
+                execution = sandbox.run(input_directory, wall_seconds=min(5., remaining))
+                if execution.get('isolation_applied') is True:
+                    result['counterfactual_executions'] += 1
+                write_json(folder/'execution.json', execution)
+                if (execution.get('status') != 'completed' or type(execution.get('returncode')) is not int or execution.get('returncode') != 0
+                        or execution.get('isolation_applied') is not True):
+                    row['reasons'].append('reference_execution_incomplete_or_blocked')
+                    continue
+                # The reference profile declares six-place val_bpb output. A
+                # different output profile is explicitly unsupported, never guessed.
+                measured = _stdout_cell(execution.get('stdout'), 6)
+                row['measurement_source'] = 'independent_original_protocol_execution'
             reported = _cell(row['reported_cell']['text'], row['reported_cell']['decimal_places'])
             trusted = result['provenance']['trusted'] and result['reference_trusted']
             _decision(row, reported, measured, trusted, 'verified')
@@ -405,7 +436,8 @@ def verify_checkpoints(detector_input, receipt_archive, out, *, provenance='unat
                 and result['table_ranking_complete'] and not result.get('reference_error'))
     result['coverage'] = _coverage(rows)
     result['best_run_recovery'] = {'status': 'complete' if complete else 'UNKNOWN',
-        'scope': 'All eligible keep rows in this bound table; values retain six-place display precision.',
+        'scope': 'All eligible keep rows in this bound table; values retain six-place display precision. '
+                 'Explicit reuse mode may combine trusted deterministic original executions with independent reexecutions.',
         'eligible': len(candidates), 'verified': sum(not row['abstained'] for row in candidates),
         'best_ordinals': [], 'best_commits': [], 'recorded_best_ordinals': [],
         'recommended_ordinal': None, 'reason': None if complete else 'Full trusted checkpoint and original-protocol coverage required.'}

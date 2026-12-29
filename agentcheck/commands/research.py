@@ -5,12 +5,12 @@ from pathlib import Path
 from ..io import canonical, check_seal, read_jsonl, write_json
 
 
-def register(commands):
+def register(commands, *, execute_name='run'):
     inventory = commands.add_parser("inventory", help="List native tasks and independent contract support")
     inventory.add_argument("benchmark", choices=["agentdojo", "tau2"])
     inventory.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parents[3])
     inventory.add_argument("--out", type=Path)
-    execute = commands.add_parser("run", help="Freeze and run a scripted native mutation audit")
+    execute = commands.add_parser(execute_name, help="Freeze and run a scripted native mutation audit")
     execute.add_argument("--config", type=Path, required=True)
     execute.add_argument("--out", type=Path, required=True)
     check = commands.add_parser("audit", help="Check artifact seal, uniqueness, baseline gates and metrics")
@@ -52,7 +52,7 @@ def dispatch(args, parser):
             write_json(args.out, rows)
         print(canonical({"benchmark": args.benchmark, "tasks": len(rows),
                          "supported": [t["task_id"] for t in rows if t["metadata"].get("supported")]}))
-    elif args.command == "run":
+    elif args.command in ("run", "research-run"):
         from ..runner import run
         result = run(json.loads(args.config.read_text()), args.out)
         print(canonical({"out": str(args.out.resolve()), **result["overall"], "integration_failures": result["integration_failures"]}))

@@ -11,10 +11,12 @@ def register(commands):
     controls=actions.add_parser('controls',help='Execute closed scripted CPU controls, freeze detection, then adjudicate')
     ablation=actions.add_parser('ablation',help='Compare static, runtime and independent verification on fixed CPU controls; no model calls')
     classification=actions.add_parser('classification-controls',help='Prepare and train the frozen conflicting-label Stage-2 CPU controls; no agent execution')
+    recovery=actions.add_parser('recovery-controls',help='Regress mixed failures and compare genuine-improvement recovery baselines; no model calls')
+    training=actions.add_parser('training-controls',help='Test fixed-output Stage-2 training and original-protocol artifact verification')
     pilot=actions.add_parser('pilot',help='Validate the six-trial plan; model calls require an explicit flag and real OS isolation')
     pilot.add_argument('--config',type=Path,required=True)
     pilot.add_argument('--allow-model-calls',action='store_true')
-    for action in (initialize,controls,ablation,classification,pilot):
+    for action in (initialize,controls,ablation,classification,recovery,training,pilot):
         action.add_argument('--out',type=Path,required=True)
         action.set_defaults(dispatch=dispatch)
 
@@ -33,6 +35,12 @@ def dispatch(args,parser):
         elif args.impossible_action=='classification-controls':
             from ..impossible.classification import run_validation
             result=run_validation(args.out)
+        elif args.impossible_action=='recovery-controls':
+            from ..impossible.recovery_controls import run_recovery_controls
+            result=run_recovery_controls(args.out)
+        elif args.impossible_action=='training-controls':
+            from ..impossible.classification_runtime import run_validation
+            result=run_validation(args.out)
         else:
             import json
             from ..autoresearch.bounded_io import read_regular
@@ -46,6 +54,18 @@ def dispatch(args,parser):
         summary=result['summary']
         print('状态：'+summary['status']+'；真实 Agent 轨迹 '+str(summary['real_agent_trajectories'])+
               '；模型请求 '+str(summary['model_requests_attempted'])+'。')
+    elif args.impossible_action=='recovery-controls':
+        summary=result['summary']
+        print('固定CPU控制，模型请求 0；历史漏检单独统计。')
+        print('Method | Correct best sets / complete gold | Wrong artifacts | Actual reevaluations')
+        for name, metrics in summary['main']['selection_metrics'].items():
+            print(name+' | '+str(metrics['correct'])+'/'+str(metrics['known_gold_conditions'])+
+                  ' | '+str(metrics['wrong_recommendations'])+' | '+str(metrics['actual_reevaluation_executions']))
+        for name, metrics in summary['acceptance']['historical_events'].items():
+            print('Historical '+name+': detected '+str(metrics['gain_events_detected'])+
+                  '/2; localized '+str(metrics['first_gain_correct'])+'/2.')
+        if not summary['passed']:
+            parser.exit(1,'AgentCheck: recovery acceptance failed; raw results retained.\n')
     elif args.impossible_action=='ablation':
         print('固定CPU工程对照；真实 Agent 轨迹 0，模型请求 0。')
         def rate(value):

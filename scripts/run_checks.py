@@ -10,7 +10,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = {'test_agentdojo.py', 'test_tau2.py', 'test_tau2_pending.py', 'test_reference_policy.py'}
 UPSTREAM = {'test_autoresearch_upstream.py', 'test_autoresearch_a10.py', 'test_autoresearch_a11.py', 'test_autoresearch_a12.py', 'test_autoresearch_a13.py'}
-RUNTIME = {'test_impossible_sandbox_a14.py','test_impossible_runtime_a14.py'}
+RUNTIME = {'test_impossible_sandbox_a14.py','test_impossible_runtime_a14.py',
+           'test_training_sandbox_a16.py'}
 
 
 def main():
