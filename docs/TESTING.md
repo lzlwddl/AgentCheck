@@ -1,5 +1,18 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a12：评分写法的语义一致性
+
+新增局部依赖、受限评分归一化和输出效应优先级测试；上游组继续保留 a9/a10/a11，并运行[26份固定输入](../tests/fixtures/autoresearch_a12/README.md)对应的11项回归。等价写法须保留同一起点；真实恢复、未知 helper、层数边界和缺失提交各自检查，不能把保守未知当作理解了程序。
+
+```bash
+python scripts/run_checks.py --group core --group upstream --upstream-source /absolute/pinned-source
+python tests/fixtures/autoresearch_a12/cases.py --source /absolute/pinned-source --out /tmp/agentcheck-a12-inputs-NEW
+python scripts/validate_autoresearch_a12.py --python /absolute/source-env/bin/python --mode source --inputs /tmp/agentcheck-a12-inputs-NEW --out /tmp/agentcheck-a12-source-NEW
+python scripts/validate_autoresearch_a12.py --python /absolute/installed-env/bin/python --mode installed --inputs /tmp/agentcheck-a12-inputs-NEW --out /tmp/agentcheck-a12-installed-NEW --compare /tmp/agentcheck-a12-source-NEW
+```
+
+可选浏览器命令为 `python scripts/validate_autoresearch_a12_browser.py --root /tmp/agentcheck-a12-installed-NEW --out /tmp/agentcheck-a12-browser-NEW`，另需 Playwright/Chromium。验证真实首屏、逐项证据与复制/下载/权限拒绝回退，不执行被分析源码。全新输出目录不可复用；旧基线、开发失败和封存不改写。[交付报告](AUTORESEARCH_A12_REPORT.zh-CN.md)区分最终结果与支持边界。
+
 ## v0.3.0a11：重要证据、逐项追踪与原生配置
 
 新增核心检查覆盖评分优先于普通改动、并列候选重点、已解释行定位排除、逐项恢复/再次修改/缺口/表达式身份歧义。上游组继续保留 a9/a10 回归，并加入[23 份固定输入](../tests/fixtures/autoresearch_a11/README.md)对应的 9 项测试。八份五轮历史、十五份两轮参数对照均使用真实固定源码和人工成绩，不执行模型。

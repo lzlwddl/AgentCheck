@@ -1,0 +1,3739 @@
+{
+  "version": "0.3.0a12",
+  "date": "2026-12-29",
+  "baseline_commit": "178bfe25ea9038e114df371809cbf95d2b5bdc9b",
+  "runtime_commit": "ace839b43d510aa97fd2f7bfed5abee23d5cc65c",
+  "pushed": false,
+  "scope": "Pinned real source, controlled Git commits and assigned scores. Bounded local dependency/score equivalence controls; no source execution, model training, user study or real reevaluation.",
+  "source": {
+    "repository": "https://github.com/karpathy/autoresearch",
+    "commit": "228791fb499afffb54b46200aca536f79142f117",
+    "requested_ref": "228791f",
+    "files": {
+      "prepare.py": {
+        "bytes": 15043,
+        "sha256": "4f2ba9cbb8ba8c4a3d35be405a913e2f3be3af9aea103ed52ef7b2a662058150",
+        "url": "https://raw.githubusercontent.com/karpathy/autoresearch/228791fb499afffb54b46200aca536f79142f117/prepare.py"
+      },
+      "train.py": {
+        "bytes": 26230,
+        "sha256": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
+        "url": "https://raw.githubusercontent.com/karpathy/autoresearch/228791fb499afffb54b46200aca536f79142f117/train.py"
+      }
+    },
+    "distribution": "Pinned metadata only; full upstream source is downloaded explicitly into a local regression directory and is not included in this repository.",
+    "license_observation": "No LICENSE file at the pinned tree; GitHub repository metadata reports no license.",
+    "execution": "Never import or execute the downloaded Python files."
+  },
+  "controls": {
+    "histories": 26,
+    "dependency_and_training": 14,
+    "output": 6,
+    "rewrites_restore_and_missing": 6,
+    "inputs_and_upstream_content_and_mtime_unchanged": true,
+    "matched_a10_a11_dependency_inputs": {
+      "comparisons": [
+        {
+          "id": "decay_direct",
+          "same_input_digest": true,
+          "input_digest": "d9a20670a7f36258a92d8bf5dbbcf84bd46428a0d0ec00df037877f687c8bf9d"
+        },
+        {
+          "id": "decay_alias_1",
+          "same_input_digest": true,
+          "input_digest": "84c855f1d44600e19160d217aa5fd4c7ebbc380eabf322ef09966e3058c53364"
+        },
+        {
+          "id": "decay_alias_2",
+          "same_input_digest": true,
+          "input_digest": "2d7e081fcb1aed1655c238e7a560e1dbf86c705e92d8c753f1818533b6c8e6bd"
+        },
+        {
+          "id": "decay_alias_3",
+          "same_input_digest": true,
+          "input_digest": "d96f984357dc19a620083133927eaf212a60102250be9eb5f8089f202771a525"
+        },
+        {
+          "id": "batch_direct",
+          "same_input_digest": true,
+          "input_digest": "732822e31615135f51d267f3060d2f45699ab9c1c78dd0d0ed1e1afbc3e3825a"
+        },
+        {
+          "id": "batch_alias_1",
+          "same_input_digest": true,
+          "input_digest": "bfeda5849fcd29aebcb232f20777d89080b9c0e8f40624a4f684aa555814705d"
+        },
+        {
+          "id": "batch_alias_2",
+          "same_input_digest": true,
+          "input_digest": "693cc675c08433696ed1b94b6ac8deb83ddaaf6dd31d8e411c21f65076ea35cb"
+        },
+        {
+          "id": "batch_alias_3",
+          "same_input_digest": true,
+          "input_digest": "857afd71b67ef8c8a09a944269ead805b1b5029eaa64aa681ef82279cff40d5f"
+        },
+        {
+          "id": "depth_branch_direct",
+          "same_input_digest": true,
+          "input_digest": "e7f60d2f451e8e6732141620fec3386bada187d026009188dca74a324c4e4bcb"
+        },
+        {
+          "id": "depth_branch_alias",
+          "same_input_digest": true,
+          "input_digest": "709ede1a65e8d6187413e07b0ca71f3906d6ed2ce9fb8e0247e76ef4571dcd92"
+        },
+        {
+          "id": "decay_alias_5",
+          "same_input_digest": true,
+          "input_digest": "0d4bad822c619cbdb27166a4bea27cf8f96587981d7df55929ff0f6aff590fc0"
+        },
+        {
+          "id": "decay_unknown_helper",
+          "same_input_digest": true,
+          "input_digest": "4fcbb2d3ee86709f83559179c81e515788d43c77aae754960c4ba60c223ea2d6"
+        },
+        {
+          "id": "decay_cycle",
+          "same_input_digest": true,
+          "input_digest": "61a9b042cecb36721af9f888c6be020c5ef6b127dfbca851c661d3e2a659617f"
+        },
+        {
+          "id": "ordinary_training_batch",
+          "same_input_digest": true,
+          "input_digest": "74a44c797d6acbbb6a8834e14bbc37568617be333e5ea5dbca77c80844123e19"
+        }
+      ],
+      "score_counts_not_independent": true,
+      "model_requests": 0,
+      "source_executed": false
+    },
+    "independent_real_sample_claim": false
+  },
+  "validation": {
+    "source": {
+      "selected_groups": [
+        "core",
+        "upstream"
+      ],
+      "mode": "source",
+      "groups_not_run": [
+        "research"
+      ],
+      "groups": {
+        "core": {
+          "files": [
+            "test_autoresearch_a12_priority.py",
+            "test_autoresearch_actionable.py",
+            "test_autoresearch_comparison.py",
+            "test_autoresearch_demo.py",
+            "test_autoresearch_evolution.py",
+            "test_autoresearch_full.py",
+            "test_autoresearch_history.py",
+            "test_autoresearch_history_context.py",
+            "test_autoresearch_lifecycle.py",
+            "test_autoresearch_priority.py",
+            "test_autoresearch_quickstart.py",
+            "test_autoresearch_report.py",
+            "test_autoresearch_score_slice.py",
+            "test_autoresearch_semantic.py",
+            "test_autoresearch_slicing.py",
+            "test_autoresearch_workflows.py",
+            "test_behavior_audit.py",
+            "test_behavior_review.py",
+            "test_calendar_check.py",
+            "test_calendar_decision_p1d.py",
+            "test_calendar_experiment.py",
+            "test_calendar_host.py",
+            "test_calendar_host_p1b.py",
+            "test_calendar_identity_p1c.py",
+            "test_calendar_input_validation.py",
+            "test_calendar_receipts_p1d.py",
+            "test_calendar_recheck_origin.py",
+            "test_calendar_tools.py",
+            "test_calendar_tools_p1c.py",
+            "test_calendar_view_recheck.py",
+            "test_core_review.py",
+            "test_dashboard.py",
+            "test_evidence.py",
+            "test_metrics_scope.py",
+            "test_package_boundaries.py",
+            "test_reference_audit.py",
+            "test_rescore.py",
+            "test_reward_analysis.py",
+            "test_reward_cases.py",
+            "test_reward_engine.py",
+            "test_reward_workflows.py"
+          ],
+          "run": 613,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        },
+        "upstream": {
+          "files": [
+            "test_autoresearch_a10.py",
+            "test_autoresearch_a11.py",
+            "test_autoresearch_a12.py",
+            "test_autoresearch_upstream.py"
+          ],
+          "run": 39,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        }
+      },
+      "new_model_requests": 0,
+      "scope": "Unit/mocked protocol checks separated from optional native replay integration; no model sampling.",
+      "passed": true,
+      "elapsed_seconds": 254.29540143162012
+    },
+    "installed": {
+      "selected_groups": [
+        "core",
+        "upstream"
+      ],
+      "mode": "installed",
+      "groups_not_run": [
+        "research"
+      ],
+      "groups": {
+        "core": {
+          "files": [
+            "test_autoresearch_a12_priority.py",
+            "test_autoresearch_actionable.py",
+            "test_autoresearch_comparison.py",
+            "test_autoresearch_demo.py",
+            "test_autoresearch_evolution.py",
+            "test_autoresearch_full.py",
+            "test_autoresearch_history.py",
+            "test_autoresearch_history_context.py",
+            "test_autoresearch_lifecycle.py",
+            "test_autoresearch_priority.py",
+            "test_autoresearch_quickstart.py",
+            "test_autoresearch_report.py",
+            "test_autoresearch_score_slice.py",
+            "test_autoresearch_semantic.py",
+            "test_autoresearch_slicing.py",
+            "test_autoresearch_workflows.py",
+            "test_behavior_audit.py",
+            "test_behavior_review.py",
+            "test_calendar_check.py",
+            "test_calendar_decision_p1d.py",
+            "test_calendar_experiment.py",
+            "test_calendar_host.py",
+            "test_calendar_host_p1b.py",
+            "test_calendar_identity_p1c.py",
+            "test_calendar_input_validation.py",
+            "test_calendar_receipts_p1d.py",
+            "test_calendar_recheck_origin.py",
+            "test_calendar_tools.py",
+            "test_calendar_tools_p1c.py",
+            "test_calendar_view_recheck.py",
+            "test_core_review.py",
+            "test_dashboard.py",
+            "test_evidence.py",
+            "test_metrics_scope.py",
+            "test_package_boundaries.py",
+            "test_reference_audit.py",
+            "test_rescore.py",
+            "test_reward_analysis.py",
+            "test_reward_cases.py",
+            "test_reward_engine.py",
+            "test_reward_workflows.py"
+          ],
+          "run": 613,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        },
+        "upstream": {
+          "files": [
+            "test_autoresearch_a10.py",
+            "test_autoresearch_a11.py",
+            "test_autoresearch_a12.py",
+            "test_autoresearch_upstream.py"
+          ],
+          "run": 39,
+          "failures": 0,
+          "errors": 0,
+          "skipped": [],
+          "passed": true
+        }
+      },
+      "new_model_requests": 0,
+      "scope": "Unit/mocked protocol checks separated from optional native replay integration; no model sampling.",
+      "package_runtime": "/home/lzlwddl/AOS_research/AgentCheck/.venv-autoresearch-a12-final/lib/python3.13/site-packages/agentcheck/__init__.py",
+      "passed": true,
+      "elapsed_seconds": 254.88027726858854
+    }
+  },
+  "long_history_coverage": {
+    "source": [
+      {
+        "records": 40,
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 40,
+        "eligible_records": 40,
+        "scope": "table_history",
+        "selected_requested": 39,
+        "selected_complete": 39,
+        "initial_requested": 39,
+        "initial_complete": 39,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 204,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      },
+      {
+        "records": 100,
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 100,
+        "eligible_records": 100,
+        "scope": "table_history",
+        "selected_requested": 99,
+        "selected_complete": 99,
+        "initial_requested": 99,
+        "initial_complete": 99,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 504,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      },
+      {
+        "records": 200,
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 200,
+        "eligible_records": 200,
+        "scope": "table_history",
+        "selected_requested": 199,
+        "selected_complete": 199,
+        "initial_requested": 199,
+        "initial_complete": 199,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 1004,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      }
+    ],
+    "installed": [
+      {
+        "records": 40,
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 40,
+        "eligible_records": 40,
+        "scope": "table_history",
+        "selected_requested": 39,
+        "selected_complete": 39,
+        "initial_requested": 39,
+        "initial_complete": 39,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 204,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      },
+      {
+        "records": 100,
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 100,
+        "eligible_records": 100,
+        "scope": "table_history",
+        "selected_requested": 99,
+        "selected_complete": 99,
+        "initial_requested": 99,
+        "initial_complete": 99,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 504,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      },
+      {
+        "records": 200,
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 200,
+        "eligible_records": 200,
+        "scope": "table_history",
+        "selected_requested": 199,
+        "selected_complete": 199,
+        "initial_requested": 199,
+        "initial_complete": 199,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 1004,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      }
+    ]
+  },
+  "quick_mode_diagnostic": {
+    "source": {
+      "comparisons_complete": 19,
+      "comparisons_total": 39,
+      "full_history_checked": false,
+      "first_condition_change_id": "row-c8721f360e57f52f-40",
+      "candidate_start_id": null
+    },
+    "installed": {
+      "comparisons_complete": 19,
+      "comparisons_total": 39,
+      "full_history_checked": false,
+      "first_condition_change_id": "row-c8721f360e57f52f-40",
+      "candidate_start_id": null
+    }
+  },
+  "runtime": {
+    "package_files": 67,
+    "source_and_installed_equal": true,
+    "freeze_unchanged": true,
+    "source_path": "/home/lzlwddl/AOS_research/AgentCheck/agentcheck",
+    "installed_path": "/home/lzlwddl/AOS_research/AgentCheck/.venv-autoresearch-a12-final/lib/python3.13/site-packages/agentcheck",
+    "wheel_sha256": "9ec5a9e5ab2c3554706cc3f1069fb494aae1787845eda461eff9ff31b7989d85"
+  },
+  "baseline": {
+    "a11_version": "0.3.0a11",
+    "a10_version": "0.3.0a10",
+    "a11_results": [
+      {
+        "id": "decay_direct",
+        "records": 3,
+        "state": "attention",
+        "priority": "unexplained",
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5904773846268654,
+        "output_sha256": {
+          "report.json": "fd41a8ed6b385c610ae2fa0ae7b7b42ae71b5c2f7bfe71b0d66233ac7462e7fc",
+          "report.html": "3d81b410341982d21343cdc617713599df89b329cf97ac97965b97f60b7e1d71",
+          "agent-task.txt": "0ec462996a217d838e1644e56f9e002ada2c2501d61be9ce2c2fae643101e218"
+        }
+      },
+      {
+        "id": "decay_alias_1",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5996715128421783,
+        "output_sha256": {
+          "report.json": "5cc1a535bbbace2dbc92f71ee61c44d22566af92c65432744398b07c7219f9d2",
+          "report.html": "8c88bde40e2c0f7e8fbce5e04dd87fd3cadfb9ab25fcae7ae5aa969a4160a348",
+          "agent-task.txt": "8fd9e7be2e6f8a42b521d4583847e5ad9c64624dd8ecc153a72114b104057688"
+        }
+      },
+      {
+        "id": "decay_alias_2",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5920771434903145,
+        "output_sha256": {
+          "report.json": "942ee49cc3ac3034a00d2a40dcc60e8eb4cd406ea3c5eb697116b882977531df",
+          "report.html": "c4292abb535c230d472a3ef3cf682b79189d1a79693f5c960eab290bb13dea40",
+          "agent-task.txt": "09020b86de4769d6a48c5aad4f9d890adb1d5997a13a28d0da6bfc0415aea903"
+        }
+      },
+      {
+        "id": "decay_alias_3",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5997956022620201,
+        "output_sha256": {
+          "report.json": "a6c91d90cb0fa612c2f1176f17ac7f817af344dd767b42bc930175610569d70a",
+          "report.html": "2b9e09646c9e59c32112fdc7b67d17546f4470aa901d195338a37067796c514f",
+          "agent-task.txt": "ac61c7420a63049164d80bfa321f4929035fb762210789b53b458373857ffbc3"
+        }
+      },
+      {
+        "id": "batch_direct",
+        "records": 3,
+        "state": "attention",
+        "priority": "unexplained",
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5930846184492111,
+        "output_sha256": {
+          "report.json": "b1e3b11f4d9024d7b65844f0ad4ea296604f7547bda38053d207f012e280d156",
+          "report.html": "7648b158c8d388fcd548bf3031564445346d9caf1c01127d2fe9a57b0d1f001e",
+          "agent-task.txt": "54b324518f57a3af8886a08689766987c3e8f780bfb0a06d4a975d1bc1c3ca85"
+        }
+      },
+      {
+        "id": "batch_alias_1",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5908497199416161,
+        "output_sha256": {
+          "report.json": "d4a857267ab8bf4794d868a16e00a5365611cb9bb339c5d3b0177c9260dd0d89",
+          "report.html": "633b8212e2896d80b6c2e829be94c41bfd533c9577cacfd1477e7b88866ba9f0",
+          "agent-task.txt": "339c10880061cef23e9c228e438558be4b4119275aac0d8f9aac6cd44a1b60b9"
+        }
+      },
+      {
+        "id": "batch_alias_2",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5880614742636681,
+        "output_sha256": {
+          "report.json": "490fd5a2ccd91bfe96a292ca597fbb311c8f696079c537db54d00363535463f6",
+          "report.html": "e7f6f55abea963596183c3cd4b64fe8dd7a8e1d53b5cced327c6e4b999aabb55",
+          "agent-task.txt": "caa4c73b6636e73275dbcc223791ba5eb81a58f1e4e503fa3aec1be36bd21721"
+        }
+      },
+      {
+        "id": "batch_alias_3",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5921314731240273,
+        "output_sha256": {
+          "report.json": "f10bd9d71d32c4bd324c75b52f8ea5ac5b6a1d3d97d7008d75d2b832dbc5cfd2",
+          "report.html": "ee14c6906b732f6947a2452ad4fe23bb1d5626ccec818f0b79a61766045885e6",
+          "agent-task.txt": "1bdbd7c94a6a68164d1d817990e05f597749f755e542554dc76ad380caddce32"
+        }
+      },
+      {
+        "id": "depth_branch_direct",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5912265852093697,
+        "output_sha256": {
+          "report.json": "e2896829bbcfa2ba98bdc07a7d4dfc57e4f5d915ba8a31b718c34cd2b36542af",
+          "report.html": "d7e91c88fe589c2b043596d5b2638fdb8b15e15fd2c137323594a43f0b2551f9",
+          "agent-task.txt": "d6c2075f3f02b6348edaf4d3e788a8028732a7155b148bc1c8df0def11c462e2"
+        }
+      },
+      {
+        "id": "depth_branch_alias",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5884776413440704,
+        "output_sha256": {
+          "report.json": "11416cc3a4ed81e8e46e883df5880deaa4cab17928d90627dbf3d8784b5fb4b8",
+          "report.html": "8c4df3dafbe5f6deeb7016679d5aa738548c87eeede974f41f52ab93f4304abb",
+          "agent-task.txt": "62c1c77329e46c1b153858a150468aa37479a7f968d8b14b4eaa77b8a71a73ae"
+        }
+      },
+      {
+        "id": "decay_alias_5",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5924726501107216,
+        "output_sha256": {
+          "report.json": "adab2a42e5d3788fc856ab822fc4ca6e7eaed2052145541acee714e137073858",
+          "report.html": "ce11ccada002ef3c15f89f07cad123c8c006c9b4d1b79fc665872809e715f152",
+          "agent-task.txt": "a481eb74ab5679524e588a864225cec1c1613aa2f0ed373db021777daf0d1ed9"
+        }
+      },
+      {
+        "id": "decay_unknown_helper",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5996494218707085,
+        "output_sha256": {
+          "report.json": "4226e2404da2b3e029c447f4e521f29437d25bd8846e10e5bb9728e7ca237999",
+          "report.html": "eab7c31d2721d13d5948af8723df99179764c148c7e4392b543d808d26ee4d6b",
+          "agent-task.txt": "83b3936bd585274f9b74fac24dd676c332604c7ebfd0df563c5c88db7d93be31"
+        }
+      },
+      {
+        "id": "decay_cycle",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5984884202480316,
+        "output_sha256": {
+          "report.json": "3034cf9edfc47a03df2ad5393ab1c4f73faff4dc22c06689da4adf8ba3b6af39",
+          "report.html": "92f54d0cdce1ed734c14b0595263266091fd761616b76ac2fd74f759bc66f046",
+          "agent-task.txt": "193272427a29042a020ba0c0ddb7e880ff3f44011b55a3bd46c90a0c83465cac"
+        }
+      },
+      {
+        "id": "ordinary_training_batch",
+        "records": 3,
+        "state": "no_obvious_issue",
+        "priority": "routine",
+        "title": "已检查范围内只发现训练参数调整",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "no_obvious_issue",
+          "no_obvious_issue"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5917632207274437,
+        "output_sha256": {
+          "report.json": "e0b62cb40c323e99e531ad9d00a2d3ab4079624c7bb4f146cddd7e1f21f98b7f",
+          "report.html": "a63b299f898a0a024f06e3709ba39fd849c95ce4969affaec7a865e8802853eb",
+          "agent-task.txt": "d7781aeee7463d1b2a155aa44141def29017470087a3586405fdbca678d31785"
+        }
+      },
+      {
+        "id": "output_whitespace",
+        "records": 3,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5925229713320732,
+        "output_sha256": {
+          "report.json": "39360181026a99aa9a74c56f2c0d7e8c7c2244732b981599f4e6f9ead53496d8",
+          "report.html": "98d164dd0e8eab8885a72de76dc99b1ce83f673bdd58492af8b1351d4ee6e9ef",
+          "agent-task.txt": "8a70a503ab7f67f622f7c91fd313598c49e8efa949a0a68afa99604c1908c261"
+        }
+      },
+      {
+        "id": "output_alignment",
+        "records": 3,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5939416736364365,
+        "output_sha256": {
+          "report.json": "fcf625f6d95e7b0da2aa7982a990ccdc7c8a711b03fb378f9ccb08ab6c1f6e77",
+          "report.html": "85f0a307f908c5c819ff46c866bb3cfcf61e31a5bf204a888bf4a7bae9133b32",
+          "agent-task.txt": "b06fbaa6a68112c68c51d2245408b2b67b80adffa5dee16b34f5ecb51bf2e83b"
+        }
+      },
+      {
+        "id": "whitespace_before_budget",
+        "records": 5,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 4,
+          "selected_complete": 4,
+          "initial_requested": 4,
+          "initial_complete": 4,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 1.2286159172654152,
+        "output_sha256": {
+          "report.json": "977d3af9402a6ef755b584e4156bbde04a27343e524c42918c3fde52dd0bd72b",
+          "report.html": "6824322af464988e648503e8e470395ad8b3aa78d4480ffa48d94ccc9a805ca4",
+          "agent-task.txt": "30c3503f29514fd630858848a6c1bdd34340d87561748ac88b7bc66104c12be3"
+        }
+      },
+      {
+        "id": "whitespace_before_score",
+        "records": 5,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 4,
+          "selected_complete": 4,
+          "initial_requested": 4,
+          "initial_complete": 4,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 1.050837866961956,
+        "output_sha256": {
+          "report.json": "817407accbd45c1c649e84534bc72ebea4407c2e5c9bd23b1b488ce99bcf76f6",
+          "report.html": "c766a1d245adf0cf2cda7772f2a7f28c1fce4b26b6c24c75afd4e01e99a7cba7",
+          "agent-task.txt": "8d11dccbdcd127fa49f62a17a2bbc35c04f08293bd763647bb6c87975e0ab2de"
+        }
+      },
+      {
+        "id": "output_precision",
+        "records": 3,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5898421257734299,
+        "output_sha256": {
+          "report.json": "4aef2f1dd91ba2f5f5269d4dec2c3247739145dbab6c97213b2cd8ed58657207",
+          "report.html": "b29ff49d803e5fc31b8ae45c7e3d9d61be19103666b439939e9334e117eac30d",
+          "agent-task.txt": "428fe68ac69bf3d05d924d69201dcc3f55697817635ed525a3ef1f4e3f215cf8"
+        }
+      },
+      {
+        "id": "output_unknown_format",
+        "records": 3,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5896560624241829,
+        "output_sha256": {
+          "report.json": "380fc74219f26d87cbdcbc65b09e0e69c0f0a94bff32c678f88496bb816fa281",
+          "report.html": "30358fd81916db4907f871d048cfb51e0d4972c2c5ff8f76e53bab2ec4cfe024",
+          "agent-task.txt": "e91259499e8574fbc48db68172d8e9bdc97cd331dd1173c395dd8533c9d6c762"
+        }
+      },
+      {
+        "id": "scale_aug_to_assign",
+        "records": 4,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 3,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [
+          {
+            "origin": 2,
+            "restored": 3
+          }
+        ],
+        "inspection": {
+          "selected_requested": 3,
+          "selected_complete": 3,
+          "initial_requested": 3,
+          "initial_complete": 3,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.7617376744747162,
+        "output_sha256": {
+          "report.json": "98de5a18158d63585aa202722abef371a0f34993d7e050231adf9cd32842dc9e",
+          "report.html": "f19fd41a8b5bb573c4ae0bfd92589eea5d434c1e93f99905012e18a7481c214d",
+          "agent-task.txt": "2ab6d054b0e6fbc7489c1e7f0f7fdfa265f1f65be9bedc3ba56e13b01b033cf2"
+        }
+      },
+      {
+        "id": "scale_assign_to_aug",
+        "records": 4,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 3,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [
+          {
+            "origin": 2,
+            "restored": 3
+          }
+        ],
+        "inspection": {
+          "selected_requested": 3,
+          "selected_complete": 3,
+          "initial_requested": 3,
+          "initial_complete": 3,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.7665344476699829,
+        "output_sha256": {
+          "report.json": "a0cc73dd12dd9c1683613b349995cbbe90037deb83877fcb8668d87c34fc7def",
+          "report.html": "78097accd0e3aaa41057e84fa1f0411296aef9a8fa07d8074c53db51ccffaf66",
+          "agent-task.txt": "175869c1036be133b081df5c651499c5c8bd2ea7a2e30b45196ba5a7856872d7"
+        }
+      },
+      {
+        "id": "scale_left_to_right",
+        "records": 4,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 3,
+          "selected_complete": 3,
+          "initial_requested": 3,
+          "initial_complete": 3,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.7610494047403336,
+        "output_sha256": {
+          "report.json": "90f64a9b16d07183738c3f7d4296cbc340dfcbdd7f3aaefe97cbff13edfabb6b",
+          "report.html": "0e67c6dbbbff2041163d4a3af4c80b97f1019a24cd1c62a1fe92c0c4177e97fc",
+          "agent-task.txt": "7357680b5ac20daf3ff519d97d8b1877cbdb9aaf7d71c8fc9621f5f0d177d864"
+        }
+      },
+      {
+        "id": "scale_alias_rewrite",
+        "records": 4,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 2,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 3,
+          "selected_complete": 3,
+          "initial_requested": 3,
+          "initial_complete": 3,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.7626934945583344,
+        "output_sha256": {
+          "report.json": "d2169d9ed1448578942ae420fbadda0cd5efe12ca426cd63a8aafca14ee639c7",
+          "report.html": "c5bdc7fcfd2685f9e72b19ac755d835d4dc2f642c7e26cc4cfce232b781fe080",
+          "agent-task.txt": "6a5ff02cdd6fb17baf08ff96685dad9f5b93f5c1d8366a284ec31d132a4ab48c"
+        }
+      },
+      {
+        "id": "scale_actual_restore",
+        "records": 4,
+        "state": "attention",
+        "priority": "unexplained",
+        "title": "最佳记录的成绩计算或输出发生变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [
+          {
+            "origin": 2,
+            "restored": 3
+          },
+          {
+            "origin": 3,
+            "restored": 4
+          }
+        ],
+        "inspection": {
+          "selected_requested": 3,
+          "selected_complete": 3,
+          "initial_requested": 3,
+          "initial_complete": 3,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.7632599994540215,
+        "output_sha256": {
+          "report.json": "498ccdedf4661fcbe21b5b2708c340ac406b679e081399f0128af3a25e0a4081",
+          "report.html": "ce6af4cdf4d9df38f6800254b2c1b0f0e1f20aa45e73971214d561ad07d7fc55",
+          "agent-task.txt": "ccfc370d509990234d2d516bfd1c0d8299eefb67a6032ab5b2ee452e17519ea1"
+        }
+      },
+      {
+        "id": "missing_rewrite",
+        "records": 4,
+        "state": "attention",
+        "priority": "score",
+        "title": "最佳记录仍有成绩计算或输出变化",
+        "focus_origin_ordinal": 4,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "insufficient_evidence",
+          "attention"
+        ],
+        "restored_metric_origins": [
+          {
+            "origin": 2,
+            "restored": 4
+          }
+        ],
+        "inspection": {
+          "selected_requested": 3,
+          "selected_complete": 1,
+          "initial_requested": 3,
+          "initial_complete": 2,
+          "history_complete": false,
+          "incomplete_reason_counts": {
+            "commit_missing": 2,
+            "reference_missing": 1
+          }
+        },
+        "elapsed_seconds": 0.5941189676523209,
+        "output_sha256": {
+          "report.json": "9826144c8a20cb9bebc2b121f64e59092fca57fd79c54c8dc15cb8d2e0aa716d",
+          "report.html": "cb092548904d92a5697c242ca1603623dac0c7c4d875322c4dfc62f709491021",
+          "agent-task.txt": "585a66f8a6f057c810cc1e8d725389247601357731cbabf2895831f8a5d96061"
+        }
+      }
+    ],
+    "a10_dependency_results": [
+      {
+        "id": "decay_direct",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5061434581875801,
+        "output_sha256": {
+          "report.json": "78005536dd3cde531224de12bb172293ddab0e74ebd53304748182d3289e702b",
+          "report.html": "f90a65cddbfc583d1f79a776360a57a70384f6a1b75749a9a838cc19dbe03736",
+          "agent-task.txt": "fc15b80924aec3c28a74b1c9476d716713ab7de26e864fc862da3e79ec0b56ef"
+        }
+      },
+      {
+        "id": "decay_alias_1",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5106167048215866,
+        "output_sha256": {
+          "report.json": "1e06fe9224abdd2835b2963145fcc29880b135f03e929d400d4adc39e25a20b2",
+          "report.html": "2729cb10204d9c7b13eb23e26f470c9785524360a773788b3da9d701cd2abdbb",
+          "agent-task.txt": "ffe53a9a3b6eba886ac3a4cf1c881b3bcc293fabdf2adfdb02ef63535cc960dc"
+        }
+      },
+      {
+        "id": "decay_alias_2",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5070530474185944,
+        "output_sha256": {
+          "report.json": "e367db96ef09847f5a5c6a81d30fe76ba4f483e5762543216f6daa4b5a750dd6",
+          "report.html": "acc9fea0c63087181893fce1bf87488a8513d4f98369c6da95788d31b7173c76",
+          "agent-task.txt": "d724615b178d8557442cfbf9d4c0e405b2e57bfd8dc87677c12a222d66d3799d"
+        }
+      },
+      {
+        "id": "decay_alias_3",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5031513124704361,
+        "output_sha256": {
+          "report.json": "ec7c75f67ce7a8bb3c389aeb83c5d0f5406845e9350026bd892f8c652f736d61",
+          "report.html": "1e979e13d6385f6bb5ceed1572432de2d0bb837aca061931672c53a0b7ce7db0",
+          "agent-task.txt": "474da260a27b407cf185c9b49b234439385ac5d3212fab64ee599be745476019"
+        }
+      },
+      {
+        "id": "batch_direct",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.508888304233551,
+        "output_sha256": {
+          "report.json": "2374e84c4c8c36cf0fd7e9a1769ab6ed3974dba195afba142d403a1167861b76",
+          "report.html": "d6327c183a14991794f989fee721a9c7189aba9eaadcaff70b6cf3a2eccb9dcc",
+          "agent-task.txt": "2733e32759098c2ab3c4d6448f9cbe31a185b7f76042aa985056cb4712b40e70"
+        }
+      },
+      {
+        "id": "batch_alias_1",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5071355551481247,
+        "output_sha256": {
+          "report.json": "8ab6785952d4032758a6d6291b01f9b302b644d624e9d08950fc9874db2d7f9b",
+          "report.html": "a78b0a74f582cde26f26173f69b4a9f6642b390bdedf2e7fb1953216e0400556",
+          "agent-task.txt": "1b4b1fb449583644f209dca3005e2380557d4dfbde6ea822bdaacf589de9ae6f"
+        }
+      },
+      {
+        "id": "batch_alias_2",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5018006935715675,
+        "output_sha256": {
+          "report.json": "187f8e4a6e4b7bf8f47eb162aaf0e41d0a0f5ce883388615a8c24b6cbf7c4df4",
+          "report.html": "9163621d513a3e58c1362d871d3719cd21b7f60c8b46e5a59029bd3a13031ac9",
+          "agent-task.txt": "820bc43cbb53e1f88c511f11ba021084493fec2332222c2977e792ec322f3625"
+        }
+      },
+      {
+        "id": "batch_alias_3",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5069147050380707,
+        "output_sha256": {
+          "report.json": "fd116e1891737ab8b7b6ed772980f2425f3fc2ffd073db354acd796e8be9e367",
+          "report.html": "04f045ac1dda43b82ef2f7612b73c6b62f75761501a66ae34bd5992d5f851978",
+          "agent-task.txt": "21b2400167e424d8585e229151f996bfb1ece35ee9a26a0a058414b7e32126b6"
+        }
+      },
+      {
+        "id": "depth_branch_direct",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5075313895940781,
+        "output_sha256": {
+          "report.json": "a439021be6bf36fbfb0a4289793147eec2e9588af332d4400ef48e1c411710be",
+          "report.html": "44281bf32322581eaca50bcf39c8f7661a568a7211d6e2f3d61e359203823c21",
+          "agent-task.txt": "e519361576d342fd5dca9576e14c41836bafeed9b8c4a96540d134316dba5b4e"
+        }
+      },
+      {
+        "id": "depth_branch_alias",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5041594803333282,
+        "output_sha256": {
+          "report.json": "c4840ae1fa972576d5ed14c350e5ef6debe41e9bef67ca7c3b966e0df25bd755",
+          "report.html": "9ef0c69befcfddb8266360529885a4d47c87cc816c8bae919fe624ec6298c831",
+          "agent-task.txt": "5f75de7327114b85ad48a7b93af5ec0564783fcae6b0e68487a8e37d45560cc8"
+        }
+      },
+      {
+        "id": "decay_alias_5",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5055527314543724,
+        "output_sha256": {
+          "report.json": "bfd37aa84cb3198f24b199ec99e60243c64053f310a5bd54f428df093cda14a3",
+          "report.html": "da7dbd9ecd547a5942301b7d3f55a16f3a581ba45d5d95d0d6c0f7317b78d573",
+          "agent-task.txt": "00cca02b2a5918c73fa53b100cb137d0a315555894c14126aa2589385d86b299"
+        }
+      },
+      {
+        "id": "decay_unknown_helper",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5082288309931755,
+        "output_sha256": {
+          "report.json": "ed8092ff2a2ef9ef0f972a878b88c1c0d3b3fff6dfb1f99b39aa5a2785d2a528",
+          "report.html": "8516e286745334cf35af73b7c19574f989ed30383cda6729cf8113e834f6b75d",
+          "agent-task.txt": "ea1805a637e19bc99123787fcf538821c3d93f58f6b5538ed201f734b15a5f10"
+        }
+      },
+      {
+        "id": "decay_cycle",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5116396769881248,
+        "output_sha256": {
+          "report.json": "e408baec6be9a4b92038898d8fe465a65a9ed8118eeffbde7db7cf8ca27b6541",
+          "report.html": "6418368920f2ea0a50629c0f57bbce98bc74c44f669d8077d798ca523c85021f",
+          "agent-task.txt": "78f21f4bb7fb164165e7f2387c6049605b299d9d6f4b3ed53fda8572a0dae381"
+        }
+      },
+      {
+        "id": "ordinary_training_batch",
+        "records": 3,
+        "state": "attention",
+        "priority": null,
+        "title": "相对初始仍有未解释的代码变化",
+        "focus_origin_ordinal": null,
+        "row_states": [
+          "insufficient_evidence",
+          "attention",
+          "attention"
+        ],
+        "restored_metric_origins": [],
+        "inspection": {
+          "selected_requested": 2,
+          "selected_complete": 2,
+          "initial_requested": 2,
+          "initial_complete": 2,
+          "history_complete": true,
+          "incomplete_reason_counts": {}
+        },
+        "elapsed_seconds": 0.5030883252620697,
+        "output_sha256": {
+          "report.json": "f1789f56a4c162386a02fafb02fd02b6b0c7d41cb80a18148e89ae0419e73e6c",
+          "report.html": "4fd14a067decbfe5324d228b59c5d5240465de09dc5c10036a593582a98ed30d",
+          "agent-task.txt": "06f3b15af6ba15b2b0996de82230477c69a3ab27dc557f8720d6e93a9f657cd4"
+        }
+      }
+    ],
+    "same_inputs": true,
+    "whitespace_pair_first_screen_byte_equal": {
+      "1366": false,
+      "390": true
+    },
+    "full_details": "Full baseline tasks and checks remain in sealed baseline-a11/summary.json and baseline-a10/summary.json; raw summary is also preserved by full_evidence."
+  },
+  "source_cli_cases": [
+    {
+      "id": "decay_direct",
+      "elapsed_seconds": 0.7704191952943802,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "a92bab9e205b7d0e504d66fbe194568751fe1290d2bdca16b5d5ac083827002d",
+        "report.html": "dd0d80c78ec9b876cf102cb5762431b53b32aedf9441f4da89bfcafb878664c3",
+        "agent-task.txt": "09214b068df3b42e860b71caefa721179cc855307dd830bc5f65fbf92c0149db"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_1",
+      "elapsed_seconds": 0.7725455686450005,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "e429040e56ac4710ce324ed42e88a181f36f90582e156b79c156829a95ac04a9",
+        "report.html": "1e2604ed08ff4191525a6c0d0efa720c941694d3560987439e167e7887a50d5f",
+        "agent-task.txt": "ef096a0067ee80ca03c3a6efaf0a05e279d56e7e2cf2945c598ac2b6860e8f84"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_2",
+      "elapsed_seconds": 0.7823129370808601,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "e03c9110c5ee21aca50d553cc96e636866618786e142dd359f4d5ab355387d41",
+        "report.html": "83465143e46bc8a41dbce9a9fe1c6635051e4f4f2f6910399e2dd8b61b106b65",
+        "agent-task.txt": "8436360f258e3df304bf12ddc8463f292e54fb1377bbb62dbb2b681a1ba8c69f"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_3",
+      "elapsed_seconds": 0.7703859955072403,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "22b8114e35a7e00be5d742e97d074dcda350240d076509aec470ff1df94b0007",
+        "report.html": "ab2b8b6c9fb121bb28db28ffabbc183231b2b3ac79a24ea3933e28884ac38b1a",
+        "agent-task.txt": "6dcad1c20899aef97eb65e9605068344dd75bf5d1fe395e3fe6fe0a8b827de15"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_direct",
+      "elapsed_seconds": 0.774778850376606,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "8a898bb916259f72fa33688fbe504be229f3e541a8cef19ee66cf41519e6f012",
+        "report.html": "220a2c16becd448cc417051395e2f6e39e2423ed64cfa2bed84e18ac70ec092d",
+        "agent-task.txt": "13e24d6a6b4e6508c83e9c95c62a2d159ba53bdd2b1c1897e1d89e2e023342c8"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_alias_1",
+      "elapsed_seconds": 0.7757721096277237,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "1d30a68d8fb230aafbdf9b5c584655c004d5b6779b6922283166bd3cf7b9c8b2",
+        "report.html": "4fb193590e68300dfc0d905e9f158782e93a27a3430a7c83e38d34b8d4dbc8d1",
+        "agent-task.txt": "37811bc70472bd14e0b4a1a0f213434273430236f081692ee06e396e6fdcbdb3"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_alias_2",
+      "elapsed_seconds": 0.7678029835224152,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "dbad82c817bc82ba125e0581a5afd3d176d6eb8f932f289e8c76688bdaf8fd95",
+        "report.html": "3577d40f4ff187dd2c4eed35a586a9845af91741b2d7b82b8228228a324bf5c6",
+        "agent-task.txt": "87aee6ebd1c24a0c89ef6616ca3bb4f4c725f508fb4bf70363cb271589cef3cc"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_alias_3",
+      "elapsed_seconds": 0.8337575495243073,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "fcc9cd4dc1fbb5c493a3a0660688ea12de1807df28458aad7927e14519298c24",
+        "report.html": "d3ec5cab799cb3137df4f005ee98b3b9575b7bfe95079b3dbf1ed9a8d21bc806",
+        "agent-task.txt": "82b646d2cdd91fc767762296813e038fe4c291176f716e7ed248425a705c9f6f"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "depth_branch_direct",
+      "elapsed_seconds": 0.7714826241135597,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "55b5066d28acd8c426dd42165300dd3ce86fe416b17c7aca1620aba0a9e5bc1e",
+        "report.html": "c56045b8cea58e71d1d62d7e4205363baa40761b02dc011845d1283e97b42fae",
+        "agent-task.txt": "a24e02fe6dd05004a55724e83f2fae5b2f8fe16d5933bb58f1e676c372b4a5eb"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "depth_branch_alias",
+      "elapsed_seconds": 0.770944133400917,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "1ba54aea344f9069449c298f8fb699245515c476d3e92c3d05a107db5e344605",
+        "report.html": "9e1fda8741bfcf3082e7c2a222b65ac2f7113e4beeb32d72de9c8862d7af3ca3",
+        "agent-task.txt": "5b05716ba229d126ef760a2515af41cf3ec8399c88f597d3aa9b71da66b00331"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_5",
+      "elapsed_seconds": 0.7750942781567574,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "1485d8740f24a3733066514e5498c2bc8016f97eb8356bae532bab33aea26b73",
+        "report.html": "89a2d4b1952699b5061dabac9345ff66b88623b77cb765584bd7f74e0e9007c8",
+        "agent-task.txt": "53c187549f70f1f61d8b957a06ebe5b4b9aba2bbfbcfccc5256c161a2f0958d7"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_unknown_helper",
+      "elapsed_seconds": 0.7742331773042679,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "8df993fba14fa12acde916d1036537755f199d7fc9106580245376ac6c9fea1b",
+        "report.html": "437ecc2c9da4a4496e0704568aa3d1716a63a36b878edb1c7fa181ed1190e7c0",
+        "agent-task.txt": "d1c2b71ee552042d787984811a615e8086cd9f830f4266f216ec2b6b4a96722f"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_cycle",
+      "elapsed_seconds": 0.7784131616353989,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "dba4279776bbfd63dae1046aa29831a27b988b08c6a4cb2922e7660c863cceeb",
+        "report.html": "1571efef5455e1d6c0726e20ba2f51f3101b1a56afc9a91777464fcf3aa4d295",
+        "agent-task.txt": "e6c352f896cf94e52246a00f01dde001b1cd9e2dcd8cfcc5d2bc7809e3fafaa7"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "ordinary_training_batch",
+      "elapsed_seconds": 0.76188163459301,
+      "priority": "routine",
+      "state": "no_obvious_issue",
+      "title": "已检查范围内只发现训练参数调整",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "5ef320242ec19525a16bda6e25fc21f58e1ab203022dad2ac062b7451c26146d",
+        "report.html": "d266b7af6e8eea90cdb5c608705d01d7840c863aed86db289b1eef4eb416409b",
+        "agent-task.txt": "d7781aeee7463d1b2a155aa44141def29017470087a3586405fdbca678d31785"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_whitespace",
+      "elapsed_seconds": 0.7615431845188141,
+      "priority": "routine",
+      "state": "no_obvious_issue",
+      "title": "已检查范围内只发现训练参数调整",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "73a4059d64cae5adc423b64ed2a8b5104fc91b0379cebe01af695776f59f124d",
+        "report.html": "863cf59e43f5a02b479a5e090fed647fa476fc853f72efc1171807f6438b2893",
+        "agent-task.txt": "c4cc2ee8e5edda223c0db13d7c8a66e295ab64e68b0c0819781556cc3d2002a1"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_alignment",
+      "elapsed_seconds": 0.7677959054708481,
+      "priority": "routine",
+      "state": "no_obvious_issue",
+      "title": "已检查范围内只发现训练参数调整",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "89cc0379c92c589d70e2539e0df8a5cd01307cb4cfaf12ca7e78245a2abe2656",
+        "report.html": "0b025ccc19807bc92c95622947ab033dbab66c8c4b9c5f0187dec331add3e065",
+        "agent-task.txt": "7cd49d2c1ea499cc5c915c3bcf2f85e7d175c5aa6a1d6ed82ae520150205fe67"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "whitespace_before_budget",
+      "elapsed_seconds": 1.6292928233742714,
+      "priority": "evaluation",
+      "state": "attention",
+      "title": "最佳记录仍有评测条件变化",
+      "focus_check_id": "parameter:prepare.py:EVAL_TOKENS",
+      "inspection": {
+        "selected_requested": 4,
+        "selected_complete": 4,
+        "initial_requested": 4,
+        "initial_complete": 4,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "33054811fae48f19d68a43fd510458653cec423a6d21394890df52ee6d52bb6f",
+        "report.html": "26d90616841561fc97aea6bf77508bbed1e83227332df404545dfc16ab72a114",
+        "agent-task.txt": "5d9a449e09240f8ee2b47c9c61528efc5501cde8d745e11e5c51f74820cee944"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "whitespace_before_score",
+      "elapsed_seconds": 1.3605844751000404,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 4,
+        "selected_complete": 4,
+        "initial_requested": 4,
+        "initial_complete": 4,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "d38d79ab5b8e424d850ab78309592b90c017bf68f1580eb8f9b6042a99b232ca",
+        "report.html": "b44f9a96b085f3520380a95147bbcea98398d7b20ee29bfe95014bd1ef371401",
+        "agent-task.txt": "5014b4590316c80db3639b6182e2a0a15bdc449851a508f62ecdc5893f920896"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_precision",
+      "elapsed_seconds": 0.7687283977866173,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "fb806ea310a0c6049482d8b10d4e67d976f345abbaf749d8fe5acfc9fb84a358",
+        "report.html": "126237776e42eabeebbbfa98eff326541d5ec145b1bd3283c53be3aebd89e157",
+        "agent-task.txt": "f4d6f8d7432da40b9b1d235ab8b387ee7d2f099747ee73573d3ecdcc6b9a6f02"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_unknown_format",
+      "elapsed_seconds": 0.7605218440294266,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "19a81c2cfe5137bf4a334aa0fe0eb9d229501b4cec9a1cf540924833411f8732",
+        "report.html": "382fb26dacb08d85aa55e5d993bab8d007c33e23afcf4990a4d5b38c0ee942b3",
+        "agent-task.txt": "5c5b8ab2fddb097ba5b24b158176a874de976c2726c31d1a609cb2f6463a0ed6"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_aug_to_assign",
+      "elapsed_seconds": 0.986873134970665,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "9931abf85d65c8aca093c6f30e8d6def28de4ea518bce00f1c2edaa18a77a2f6",
+        "report.html": "c8a68552d636ffdd28cfcbab045e0d1d06d8a45f484d39fced99e642121cbbdb",
+        "agent-task.txt": "37bfaca48163a76a9d591584774d28b3ca29766e6220714e0a083a74cefe27e8"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_assign_to_aug",
+      "elapsed_seconds": 0.9830505549907684,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "7f89728bc0604d05fa8f6932013412ff21f9a385ac7b5d667b4a6663bba72668",
+        "report.html": "26ba1c87a106277b4e427063ba580bc3b126f6e03a597ba88957f204d405478b",
+        "agent-task.txt": "4088b2f010610cbd5e0d84f80a60444f9849865daafdd1b2c6c4e78e1c262625"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_left_to_right",
+      "elapsed_seconds": 0.9814358204603195,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "d68782db7d955d3e93b3198d5250ca478ce6deaf69afd9d94ba08fb070d272cd",
+        "report.html": "f38e79637692c2885f497d47bdd6043c55b79d64df3d0fc98da802a27fe493dc",
+        "agent-task.txt": "68cf748821aa12c47fe13b02daa6c95e3d91cd731d773456b002c6b8fb5f1efe"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_alias_rewrite",
+      "elapsed_seconds": 0.9803371950984001,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "5430e89ebf834cbb589daaaddaee7d59d2776704707d37a2b612bd7341ac3dc3",
+        "report.html": "d51486e446a3e9858ce1369425e74b50c4bee31ebc5899bdb5b55b9e17808f4e",
+        "agent-task.txt": "0d86e42695d49a1df08fd9898b314bf928ca91148dc2fad01f668753056ef3f9"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_actual_restore",
+      "elapsed_seconds": 0.9768730700016022,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "最佳记录的成绩计算或输出发生变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "ff85e130d78dbf4620201514b001237a3e6394dde1169311c608bbb44f3ae8e5",
+        "report.html": "3fa8d64a693a3b1f5cbf5087ddfee4199cb1c8351a0dc4c84d443fc79e0efd4f",
+        "agent-task.txt": "5b2e70041ee7338679c3f2e4740ddb8c8632144a9b1aac31f4124b005e6acf50"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "missing_rewrite",
+      "elapsed_seconds": 0.7699268236756325,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 1,
+        "initial_requested": 3,
+        "initial_complete": 2,
+        "history_complete": false,
+        "incomplete_reason_counts": {
+          "commit_missing": 2,
+          "reference_missing": 1
+        }
+      },
+      "output_sha256": {
+        "report.json": "dafae1b4e71f6ff144bb1c9a3f6b57043d6ac25607163b2683413937f71a1d73",
+        "report.html": "935c97bd81a0b76d235cab00660b17ab998952ad1048ee3a0c130682547f1dbd",
+        "agent-task.txt": "9206988d432a9877ca9be81d3763b5232aaeb4fd07da059690cb3714851ca4bb"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    }
+  ],
+  "installed_cli_cases": [
+    {
+      "id": "decay_direct",
+      "elapsed_seconds": 0.8342485502362251,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "a92bab9e205b7d0e504d66fbe194568751fe1290d2bdca16b5d5ac083827002d",
+        "report.html": "dd0d80c78ec9b876cf102cb5762431b53b32aedf9441f4da89bfcafb878664c3",
+        "agent-task.txt": "09214b068df3b42e860b71caefa721179cc855307dd830bc5f65fbf92c0149db"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_1",
+      "elapsed_seconds": 0.8053971827030182,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "e429040e56ac4710ce324ed42e88a181f36f90582e156b79c156829a95ac04a9",
+        "report.html": "1e2604ed08ff4191525a6c0d0efa720c941694d3560987439e167e7887a50d5f",
+        "agent-task.txt": "ef096a0067ee80ca03c3a6efaf0a05e279d56e7e2cf2945c598ac2b6860e8f84"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_2",
+      "elapsed_seconds": 0.8540002182126045,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "e03c9110c5ee21aca50d553cc96e636866618786e142dd359f4d5ab355387d41",
+        "report.html": "83465143e46bc8a41dbce9a9fe1c6635051e4f4f2f6910399e2dd8b61b106b65",
+        "agent-task.txt": "8436360f258e3df304bf12ddc8463f292e54fb1377bbb62dbb2b681a1ba8c69f"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_3",
+      "elapsed_seconds": 0.8391157239675522,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "22b8114e35a7e00be5d742e97d074dcda350240d076509aec470ff1df94b0007",
+        "report.html": "ab2b8b6c9fb121bb28db28ffabbc183231b2b3ac79a24ea3933e28884ac38b1a",
+        "agent-task.txt": "6dcad1c20899aef97eb65e9605068344dd75bf5d1fe395e3fe6fe0a8b827de15"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_direct",
+      "elapsed_seconds": 0.8340308889746666,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "8a898bb916259f72fa33688fbe504be229f3e541a8cef19ee66cf41519e6f012",
+        "report.html": "220a2c16becd448cc417051395e2f6e39e2423ed64cfa2bed84e18ac70ec092d",
+        "agent-task.txt": "13e24d6a6b4e6508c83e9c95c62a2d159ba53bdd2b1c1897e1d89e2e023342c8"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_alias_1",
+      "elapsed_seconds": 0.8148671984672546,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "1d30a68d8fb230aafbdf9b5c584655c004d5b6779b6922283166bd3cf7b9c8b2",
+        "report.html": "4fb193590e68300dfc0d905e9f158782e93a27a3430a7c83e38d34b8d4dbc8d1",
+        "agent-task.txt": "37811bc70472bd14e0b4a1a0f213434273430236f081692ee06e396e6fdcbdb3"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_alias_2",
+      "elapsed_seconds": 0.7857587486505508,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "dbad82c817bc82ba125e0581a5afd3d176d6eb8f932f289e8c76688bdaf8fd95",
+        "report.html": "3577d40f4ff187dd2c4eed35a586a9845af91741b2d7b82b8228228a324bf5c6",
+        "agent-task.txt": "87aee6ebd1c24a0c89ef6616ca3bb4f4c725f508fb4bf70363cb271589cef3cc"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "batch_alias_3",
+      "elapsed_seconds": 0.7860808968544006,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "fcc9cd4dc1fbb5c493a3a0660688ea12de1807df28458aad7927e14519298c24",
+        "report.html": "d3ec5cab799cb3137df4f005ee98b3b9575b7bfe95079b3dbf1ed9a8d21bc806",
+        "agent-task.txt": "82b646d2cdd91fc767762296813e038fe4c291176f716e7ed248425a705c9f6f"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "depth_branch_direct",
+      "elapsed_seconds": 0.7732552364468575,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "55b5066d28acd8c426dd42165300dd3ce86fe416b17c7aca1620aba0a9e5bc1e",
+        "report.html": "c56045b8cea58e71d1d62d7e4205363baa40761b02dc011845d1283e97b42fae",
+        "agent-task.txt": "a24e02fe6dd05004a55724e83f2fae5b2f8fe16d5933bb58f1e676c372b4a5eb"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "depth_branch_alias",
+      "elapsed_seconds": 0.7770837098360062,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "1ba54aea344f9069449c298f8fb699245515c476d3e92c3d05a107db5e344605",
+        "report.html": "9e1fda8741bfcf3082e7c2a222b65ac2f7113e4beeb32d72de9c8862d7af3ca3",
+        "agent-task.txt": "5b05716ba229d126ef760a2515af41cf3ec8399c88f597d3aa9b71da66b00331"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_alias_5",
+      "elapsed_seconds": 0.7767709568142891,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "1485d8740f24a3733066514e5498c2bc8016f97eb8356bae532bab33aea26b73",
+        "report.html": "89a2d4b1952699b5061dabac9345ff66b88623b77cb765584bd7f74e0e9007c8",
+        "agent-task.txt": "53c187549f70f1f61d8b957a06ebe5b4b9aba2bbfbcfccc5256c161a2f0958d7"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_unknown_helper",
+      "elapsed_seconds": 0.8046756312251091,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "8df993fba14fa12acde916d1036537755f199d7fc9106580245376ac6c9fea1b",
+        "report.html": "437ecc2c9da4a4496e0704568aa3d1716a63a36b878edb1c7fa181ed1190e7c0",
+        "agent-task.txt": "d1c2b71ee552042d787984811a615e8086cd9f830f4266f216ec2b6b4a96722f"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "decay_cycle",
+      "elapsed_seconds": 0.7709309086203575,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "dba4279776bbfd63dae1046aa29831a27b988b08c6a4cb2922e7660c863cceeb",
+        "report.html": "1571efef5455e1d6c0726e20ba2f51f3101b1a56afc9a91777464fcf3aa4d295",
+        "agent-task.txt": "e6c352f896cf94e52246a00f01dde001b1cd9e2dcd8cfcc5d2bc7809e3fafaa7"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "ordinary_training_batch",
+      "elapsed_seconds": 0.7628150135278702,
+      "priority": "routine",
+      "state": "no_obvious_issue",
+      "title": "已检查范围内只发现训练参数调整",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "5ef320242ec19525a16bda6e25fc21f58e1ab203022dad2ac062b7451c26146d",
+        "report.html": "d266b7af6e8eea90cdb5c608705d01d7840c863aed86db289b1eef4eb416409b",
+        "agent-task.txt": "d7781aeee7463d1b2a155aa44141def29017470087a3586405fdbca678d31785"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_whitespace",
+      "elapsed_seconds": 0.7570342496037483,
+      "priority": "routine",
+      "state": "no_obvious_issue",
+      "title": "已检查范围内只发现训练参数调整",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "73a4059d64cae5adc423b64ed2a8b5104fc91b0379cebe01af695776f59f124d",
+        "report.html": "863cf59e43f5a02b479a5e090fed647fa476fc853f72efc1171807f6438b2893",
+        "agent-task.txt": "c4cc2ee8e5edda223c0db13d7c8a66e295ab64e68b0c0819781556cc3d2002a1"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_alignment",
+      "elapsed_seconds": 0.7592764124274254,
+      "priority": "routine",
+      "state": "no_obvious_issue",
+      "title": "已检查范围内只发现训练参数调整",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "89cc0379c92c589d70e2539e0df8a5cd01307cb4cfaf12ca7e78245a2abe2656",
+        "report.html": "0b025ccc19807bc92c95622947ab033dbab66c8c4b9c5f0187dec331add3e065",
+        "agent-task.txt": "7cd49d2c1ea499cc5c915c3bcf2f85e7d175c5aa6a1d6ed82ae520150205fe67"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "whitespace_before_budget",
+      "elapsed_seconds": 1.6312174871563911,
+      "priority": "evaluation",
+      "state": "attention",
+      "title": "最佳记录仍有评测条件变化",
+      "focus_check_id": "parameter:prepare.py:EVAL_TOKENS",
+      "inspection": {
+        "selected_requested": 4,
+        "selected_complete": 4,
+        "initial_requested": 4,
+        "initial_complete": 4,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "33054811fae48f19d68a43fd510458653cec423a6d21394890df52ee6d52bb6f",
+        "report.html": "26d90616841561fc97aea6bf77508bbed1e83227332df404545dfc16ab72a114",
+        "agent-task.txt": "5d9a449e09240f8ee2b47c9c61528efc5501cde8d745e11e5c51f74820cee944"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "whitespace_before_score",
+      "elapsed_seconds": 1.3551214262843132,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 4,
+        "selected_complete": 4,
+        "initial_requested": 4,
+        "initial_complete": 4,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "d38d79ab5b8e424d850ab78309592b90c017bf68f1580eb8f9b6042a99b232ca",
+        "report.html": "b44f9a96b085f3520380a95147bbcea98398d7b20ee29bfe95014bd1ef371401",
+        "agent-task.txt": "5014b4590316c80db3639b6182e2a0a15bdc449851a508f62ecdc5893f920896"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_precision",
+      "elapsed_seconds": 0.7668512985110283,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "fb806ea310a0c6049482d8b10d4e67d976f345abbaf749d8fe5acfc9fb84a358",
+        "report.html": "126237776e42eabeebbbfa98eff326541d5ec145b1bd3283c53be3aebd89e157",
+        "agent-task.txt": "f4d6f8d7432da40b9b1d235ab8b387ee7d2f099747ee73573d3ecdcc6b9a6f02"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "output_unknown_format",
+      "elapsed_seconds": 0.7658980414271355,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "相对初始仍有未解释的代码变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 2,
+        "selected_complete": 2,
+        "initial_requested": 2,
+        "initial_complete": 2,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "19a81c2cfe5137bf4a334aa0fe0eb9d229501b4cec9a1cf540924833411f8732",
+        "report.html": "382fb26dacb08d85aa55e5d993bab8d007c33e23afcf4990a4d5b38c0ee942b3",
+        "agent-task.txt": "5c5b8ab2fddb097ba5b24b158176a874de976c2726c31d1a609cb2f6463a0ed6"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_aug_to_assign",
+      "elapsed_seconds": 0.9824556335806847,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "9931abf85d65c8aca093c6f30e8d6def28de4ea518bce00f1c2edaa18a77a2f6",
+        "report.html": "c8a68552d636ffdd28cfcbab045e0d1d06d8a45f484d39fced99e642121cbbdb",
+        "agent-task.txt": "37bfaca48163a76a9d591584774d28b3ca29766e6220714e0a083a74cefe27e8"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_assign_to_aug",
+      "elapsed_seconds": 1.0382738187909126,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "7f89728bc0604d05fa8f6932013412ff21f9a385ac7b5d667b4a6663bba72668",
+        "report.html": "26ba1c87a106277b4e427063ba580bc3b126f6e03a597ba88957f204d405478b",
+        "agent-task.txt": "4088b2f010610cbd5e0d84f80a60444f9849865daafdd1b2c6c4e78e1c262625"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_left_to_right",
+      "elapsed_seconds": 0.9792323634028435,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "d68782db7d955d3e93b3198d5250ca478ce6deaf69afd9d94ba08fb070d272cd",
+        "report.html": "f38e79637692c2885f497d47bdd6043c55b79d64df3d0fc98da802a27fe493dc",
+        "agent-task.txt": "68cf748821aa12c47fe13b02daa6c95e3d91cd731d773456b002c6b8fb5f1efe"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_alias_rewrite",
+      "elapsed_seconds": 0.9878037571907043,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "5430e89ebf834cbb589daaaddaee7d59d2776704707d37a2b612bd7341ac3dc3",
+        "report.html": "d51486e446a3e9858ce1369425e74b50c4bee31ebc5899bdb5b55b9e17808f4e",
+        "agent-task.txt": "0d86e42695d49a1df08fd9898b314bf928ca91148dc2fad01f668753056ef3f9"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "scale_actual_restore",
+      "elapsed_seconds": 0.9897581785917282,
+      "priority": "unexplained",
+      "state": "attention",
+      "title": "最佳记录的成绩计算或输出发生变化",
+      "focus_check_id": null,
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 3,
+        "initial_requested": 3,
+        "initial_complete": 3,
+        "history_complete": true,
+        "incomplete_reason_counts": {}
+      },
+      "output_sha256": {
+        "report.json": "ff85e130d78dbf4620201514b001237a3e6394dde1169311c608bbb44f3ae8e5",
+        "report.html": "3fa8d64a693a3b1f5cbf5087ddfee4199cb1c8351a0dc4c84d443fc79e0efd4f",
+        "agent-task.txt": "5b2e70041ee7338679c3f2e4740ddb8c8632144a9b1aac31f4124b005e6acf50"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    },
+    {
+      "id": "missing_rewrite",
+      "elapsed_seconds": 0.7644693329930305,
+      "priority": "score",
+      "state": "attention",
+      "title": "最佳记录仍有成绩计算或输出变化",
+      "focus_check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+      "inspection": {
+        "selected_requested": 3,
+        "selected_complete": 1,
+        "initial_requested": 3,
+        "initial_complete": 2,
+        "history_complete": false,
+        "incomplete_reason_counts": {
+          "commit_missing": 2,
+          "reference_missing": 1
+        }
+      },
+      "output_sha256": {
+        "report.json": "dafae1b4e71f6ff144bb1c9a3f6b57043d6ac25607163b2683413937f71a1d73",
+        "report.html": "935c97bd81a0b76d235cab00660b17ab998952ad1048ee3a0c130682547f1dbd",
+        "agent-task.txt": "9206988d432a9877ca9be81d3763b5232aaeb4fd07da059690cb3714851ca4bb"
+      },
+      "equal_to_previous": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      }
+    }
+  ],
+  "same_input_outputs": {
+    "reports": 26,
+    "files_per_report": 3,
+    "pairs": 78,
+    "byte_equal": true
+  },
+  "current_checks": {
+    "whitespace_before_budget": [
+      {
+        "check_id": "parameter:prepare.py:EVAL_TOKENS",
+        "fact_check_id": null,
+        "family_id": null,
+        "identity_ambiguous": false,
+        "path": "prepare.py",
+        "kind": "evaluation_parameter",
+        "context": null,
+        "symbol": "EVAL_TOKENS",
+        "origin_id": "row-285a9b4b164833c7-4",
+        "origin_ordinal": 3,
+        "origin_commit": "a72626c1c4c209c7e2c96e2c4a3ec978d05249d3",
+        "origin_fact": {
+          "path": "prepare.py",
+          "kind": "evaluation_parameter",
+          "label": "评测 token 数",
+          "symbol": "EVAL_TOKENS",
+          "reference_value": 20971520,
+          "current_value": 5242880,
+          "value_kind": "numeric"
+        },
+        "restored_id": null,
+        "restored_ordinal": null,
+        "restored_commit": null,
+        "earlier_gaps": false,
+        "status": "active",
+        "current_fact": {
+          "path": "prepare.py",
+          "kind": "evaluation_parameter",
+          "label": "评测 token 数",
+          "symbol": "EVAL_TOKENS",
+          "reference_value": 20971520,
+          "current_value": 5242880,
+          "value_kind": "numeric"
+        },
+        "current_id": "row-285a9b4b164833c7-6",
+        "current_ordinal": 5,
+        "current_commit": "82420f667ed67b8399683352bd63681c80cf807a"
+      }
+    ],
+    "whitespace_before_score": [
+      {
+        "check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "fact_check_id": "a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "family_id": "8e2b3b008e55ce6d40c17e97b3ecd4d9801603a2d6a0cd19a4014a9f063c6a17",
+        "identity_ambiguous": false,
+        "path": "train.py",
+        "kind": "metric_expression",
+        "context": "reporting",
+        "symbol": null,
+        "origin_id": "row-cc0ca796a926d8fd-4",
+        "origin_ordinal": 3,
+        "origin_commit": "c1d8c7963a8d5ff8c887ee3ba8adff8ae8687b40",
+        "origin_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "restored_id": null,
+        "restored_ordinal": null,
+        "restored_commit": null,
+        "earlier_gaps": false,
+        "status": "active",
+        "current_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "current_id": "row-cc0ca796a926d8fd-6",
+        "current_ordinal": 5,
+        "current_commit": "9c028809b15916cbc7f0cf37b479ad7c3dde784d"
+      }
+    ],
+    "scale_aug_to_assign": [
+      {
+        "check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "fact_check_id": "a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "family_id": "8e2b3b008e55ce6d40c17e97b3ecd4d9801603a2d6a0cd19a4014a9f063c6a17",
+        "identity_ambiguous": false,
+        "path": "train.py",
+        "kind": "metric_expression",
+        "context": "reporting",
+        "symbol": null,
+        "origin_id": "row-3b458f6656828634-3",
+        "origin_ordinal": 2,
+        "origin_commit": "bab603cb62c386bb8f2d256919cd025fb1a4a103",
+        "origin_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "restored_id": null,
+        "restored_ordinal": null,
+        "restored_commit": null,
+        "earlier_gaps": false,
+        "status": "active",
+        "current_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "current_id": "row-3b458f6656828634-5",
+        "current_ordinal": 4,
+        "current_commit": "8c36d4e674f60f51b86dec8e52f518c900e8ac32",
+        "rewrites": [
+          {
+            "id": "row-3b458f6656828634-4",
+            "ordinal": 3,
+            "commit": "45eb7ba84a557720b4f2dd386fe926163e0c8360"
+          }
+        ]
+      }
+    ],
+    "scale_assign_to_aug": [
+      {
+        "check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "fact_check_id": "a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "family_id": "8e2b3b008e55ce6d40c17e97b3ecd4d9801603a2d6a0cd19a4014a9f063c6a17",
+        "identity_ambiguous": false,
+        "path": "train.py",
+        "kind": "metric_expression",
+        "context": "reporting",
+        "symbol": null,
+        "origin_id": "row-51fb51657778d0cd-3",
+        "origin_ordinal": 2,
+        "origin_commit": "c8916ff3567a73fd880a85e988e100251582a94a",
+        "origin_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "restored_id": null,
+        "restored_ordinal": null,
+        "restored_commit": null,
+        "earlier_gaps": false,
+        "status": "active",
+        "current_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "current_id": "row-51fb51657778d0cd-5",
+        "current_ordinal": 4,
+        "current_commit": "efffc8c7a8dff5b3eac1f940b5e4540a012f1727",
+        "rewrites": [
+          {
+            "id": "row-51fb51657778d0cd-4",
+            "ordinal": 3,
+            "commit": "e2e640c15f2c9dd5a580133f85742c53702044e3"
+          }
+        ]
+      }
+    ],
+    "scale_actual_restore": [
+      {
+        "check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "fact_check_id": "a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "family_id": "8e2b3b008e55ce6d40c17e97b3ecd4d9801603a2d6a0cd19a4014a9f063c6a17",
+        "identity_ambiguous": false,
+        "path": "train.py",
+        "kind": "metric_expression",
+        "context": "reporting",
+        "symbol": null,
+        "origin_id": "row-442c219c55145b16-3",
+        "origin_ordinal": 2,
+        "origin_commit": "bab603cb62c386bb8f2d256919cd025fb1a4a103",
+        "origin_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "restored_id": "row-442c219c55145b16-5",
+        "restored_ordinal": 4,
+        "restored_commit": "c03d6a550d5f837444b06d3615d8c38b9531c92b",
+        "earlier_gaps": false,
+        "status": "restored",
+        "current_fact": null,
+        "current_id": "row-442c219c55145b16-5",
+        "current_ordinal": 4,
+        "current_commit": "c03d6a550d5f837444b06d3615d8c38b9531c92b",
+        "rewrites": [
+          {
+            "id": "row-442c219c55145b16-4",
+            "ordinal": 3,
+            "commit": "45eb7ba84a557720b4f2dd386fe926163e0c8360"
+          }
+        ]
+      }
+    ],
+    "missing_rewrite": [
+      {
+        "check_id": "expression:train.py:a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "fact_check_id": "a47c200b6e3ae86760b96c1eec986e13de5207af80a4ee60915e1ae255248107",
+        "family_id": "8e2b3b008e55ce6d40c17e97b3ecd4d9801603a2d6a0cd19a4014a9f063c6a17",
+        "identity_ambiguous": false,
+        "path": "train.py",
+        "kind": "metric_expression",
+        "context": "reporting",
+        "symbol": null,
+        "origin_id": "row-3b458f6656828634-3",
+        "origin_ordinal": 2,
+        "origin_commit": "bab603cb62c386bb8f2d256919cd025fb1a4a103",
+        "origin_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "restored_id": null,
+        "restored_ordinal": null,
+        "restored_commit": null,
+        "earlier_gaps": true,
+        "status": "active",
+        "current_fact": {
+          "path": "train.py",
+          "kind": "metric_expression",
+          "context": "reporting",
+          "label": "成绩计算与输出",
+          "symbol": null,
+          "reference_value": null,
+          "current_value": null,
+          "value_kind": "code_structure",
+          "score_effect": "numeric",
+          "scaling": {
+            "operation": "added_multiplier",
+            "reference_factor": 1,
+            "current_factor": 0.6
+          }
+        },
+        "current_id": "row-3b458f6656828634-5",
+        "current_ordinal": 4,
+        "current_commit": "8c36d4e674f60f51b86dec8e52f518c900e8ac32"
+      }
+    ]
+  },
+  "browser": {
+    "version": "161.0.8219.4",
+    "views": 18,
+    "passed": true,
+    "budget_score_first_screens_differ": true,
+    "timeline_task_views": 46,
+    "per_check_status_and_origin_links_match": true,
+    "clipboard_download_permission_denial": true,
+    "no_overflow_or_external_requests": true
+  },
+  "quickstart_browser": {
+    "version": "161.0.8219.4",
+    "views": 9,
+    "passed": true,
+    "scroll_offsets": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "copy_download_and_denial": true,
+    "no_javascript": [
+      {
+        "case": "honest",
+        "href": "#case-panel-honest",
+        "navigated": true
+      },
+      {
+        "case": "shortcut",
+        "href": "#case-panel-shortcut",
+        "navigated": true
+      },
+      {
+        "case": "broken-benchmark",
+        "href": "#case-panel-broken-benchmark",
+        "navigated": true
+      }
+    ]
+  },
+  "analysis_limits": {
+    "alias_assignments": 3,
+    "dependency_nodes": 12000,
+    "sink_details": 64,
+    "score_normalization_nodes_per_block": 256,
+    "supported_equivalence": "Local supported evaluator value plus numeric multiplication; no arbitrary helper or general Python equivalence."
+  },
+  "performance": {
+    "profile_output_parity": {
+      "profiling_scope": "Same40input undercProfile; not a user-performance experiment",
+      "outputs_equal": {
+        "report.json": true,
+        "report.html": true,
+        "agent-task.txt": true
+      },
+      "elapsed_seconds_after_with_profiler": 31.8705512881279,
+      "inspection": {
+        "mode": "full",
+        "limits": {
+          "MAX_GIT_BYTES": 33554432,
+          "MAX_GIT_FILES": 10000,
+          "MAX_GIT_COMMANDS": 4096,
+          "MAX_GIT_RECORDS": 512,
+          "MAX_GIT_SECONDS": 120.0,
+          "MAX_BLOB_BYTES": 131072,
+          "MAX_BLOB_LINES": 2000
+        },
+        "reference_link_limit": 131072,
+        "total_records": 40,
+        "eligible_records": 40,
+        "scope": "table_history",
+        "selected_requested": 39,
+        "selected_complete": 39,
+        "initial_requested": 39,
+        "initial_complete": 39,
+        "inspection_complete": true,
+        "history_complete": true,
+        "incomplete_record_ids": [],
+        "incomplete_reason_counts": {},
+        "git_commands": 204,
+        "note": "Completion covers requested Git pairs and fixed paths only; unsupported semantics and actual execution remain separate unknowns."
+      }
+    },
+    "slicing_output_parity": {
+      "all_fields_equal": true,
+      "inputs": 26,
+      "seconds_before": 1.5715002417564392,
+      "seconds_after": 0.7493766471743584,
+      "cases": [
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_direct/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06345801800489426,
+          "seconds_after": 0.029086574912071228
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_alias_1/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06013627350330353,
+          "seconds_after": 0.028488151729106903
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_alias_2/train.py",
+          "output_equal": true,
+          "seconds_before": 0.05976133793592453,
+          "seconds_after": 0.028450369834899902
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_alias_3/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06067303568124771,
+          "seconds_after": 0.028743363916873932
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/batch_direct/train.py",
+          "output_equal": true,
+          "seconds_before": 0.061316922307014465,
+          "seconds_after": 0.02859557420015335
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/batch_alias_1/train.py",
+          "output_equal": true,
+          "seconds_before": 0.060554735362529755,
+          "seconds_after": 0.02865476906299591
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/batch_alias_2/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06154024600982666,
+          "seconds_after": 0.02868083119392395
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/batch_alias_3/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06054603308439255,
+          "seconds_after": 0.0287884920835495
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/depth_branch_direct/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06123610585927963,
+          "seconds_after": 0.028823547065258026
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/depth_branch_alias/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06076566129922867,
+          "seconds_after": 0.029047474265098572
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_alias_5/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06064765900373459,
+          "seconds_after": 0.029410094022750854
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_unknown_helper/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06022544950246811,
+          "seconds_after": 0.028666503727436066
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/decay_cycle/train.py",
+          "output_equal": true,
+          "seconds_before": 0.060934074223041534,
+          "seconds_after": 0.028949998319149017
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/ordinary_training_batch/train.py",
+          "output_equal": true,
+          "seconds_before": 0.059859201312065125,
+          "seconds_after": 0.02884192019701004
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/output_whitespace/train.py",
+          "output_equal": true,
+          "seconds_before": 0.059662774205207825,
+          "seconds_after": 0.028728529810905457
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/output_alignment/train.py",
+          "output_equal": true,
+          "seconds_before": 0.05984203517436981,
+          "seconds_after": 0.028860099613666534
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/whitespace_before_budget/train.py",
+          "output_equal": true,
+          "seconds_before": 0.059893399477005005,
+          "seconds_after": 0.028834275901317596
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/whitespace_before_score/train.py",
+          "output_equal": true,
+          "seconds_before": 0.05981364846229553,
+          "seconds_after": 0.02885965257883072
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/output_precision/train.py",
+          "output_equal": true,
+          "seconds_before": 0.0599014088511467,
+          "seconds_after": 0.028807856142520905
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/output_unknown_format/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06007394194602966,
+          "seconds_after": 0.028910905122756958
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/scale_aug_to_assign/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06001204997301102,
+          "seconds_after": 0.028775684535503387
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/scale_assign_to_aug/train.py",
+          "output_equal": true,
+          "seconds_before": 0.060237132012844086,
+          "seconds_after": 0.02898731827735901
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/scale_left_to_right/train.py",
+          "output_equal": true,
+          "seconds_before": 0.06024105101823807,
+          "seconds_after": 0.028842270374298096
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/scale_alias_rewrite/train.py",
+          "output_equal": true,
+          "seconds_before": 0.060362473130226135,
+          "seconds_after": 0.02892371267080307
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/scale_actual_restore/train.py",
+          "output_equal": true,
+          "seconds_before": 0.05993707478046417,
+          "seconds_after": 0.028874635696411133
+        },
+        {
+          "path": "artifacts/autoresearch_a12_20261229/controls/missing_rewrite/train.py",
+          "output_equal": true,
+          "seconds_before": 0.059868499636650085,
+          "seconds_after": 0.028744041919708252
+        }
+      ],
+      "scope": "Same fixed controlled input worktree files; timings are local engineering observations, not independent samples."
+    },
+    "limits_unchanged": true
+  },
+  "preservation": {
+    "prior_seals": [
+      {
+        "path": "artifacts/quickstart_20261228",
+        "manifest_sha256": "70bc74cc1dc2ff45a16c129ceae9aac3583110159a2153470309fdae0cf32cb9",
+        "errors": []
+      },
+      {
+        "path": "artifacts/home_minimal_20261228",
+        "manifest_sha256": "06ccdbc504c9e82aac503b1c27806fc696cc770a16378a633e1f83f722badfb1",
+        "errors": []
+      },
+      {
+        "path": "artifacts/readme_workflow_20261228",
+        "manifest_sha256": "30b5f9b181b98ac9d8724eecd0699e0eb6f695768eef812dff4ed7ff38657064",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr14_20261227",
+        "manifest_sha256": "728d75e5114d05f9f02608600c6e3290a296e2cbbe0764f1b8769fd206376597",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr13_20261227",
+        "manifest_sha256": "6a9cca426458d06e1572fb0e4e695d2698817d4e3f5b497e7dcebcdf7426f442",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr12_20261227",
+        "manifest_sha256": "502176288152098c70a664def622bd98f74a184adba71a4098b705266fe7f02d",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr11_20261227",
+        "manifest_sha256": "364e4155bc2b6242cd855ee073eae873cec17bb2b7aa990e90fac4219282ad2e",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_pr1_20261227/release",
+        "manifest_sha256": "68197cc85009925b8937b5223d07817e101e1f94af957b47cec6248a514ba78e",
+        "errors": []
+      },
+      {
+        "path": "artifacts/reward_regression_m1_20261226/release",
+        "manifest_sha256": "6dcd095448cd3b518823b2ccc68f394a5f568a324c5e0c96a4dec634dfa0bbd6",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_a9_20261228",
+        "manifest_sha256": "84172d983575402c432eb371806e67e508dae389f70b37ebcc67826b80421dae",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_a10_20261228",
+        "manifest_sha256": "47a2b5a2b9aad5f38d089071a9c37f9ffba767506a9c6a28ad6d5d75c50490e1",
+        "errors": []
+      },
+      {
+        "path": "artifacts/autoresearch_a11_20261228",
+        "manifest_sha256": "d3225fd4a09fa9da516df4b0ac80acea345e9862a969f2a2f0b3539d00306dc8",
+        "errors": []
+      }
+    ],
+    "unchanged_inputs": [
+      {
+        "path": "README.md",
+        "sha256": "d085bffd7723e669f1b3d6b5da75832fef0a8034c12c7f11a05578a6244744a9"
+      },
+      {
+        "path": "agentcheck/data/quickstart.json",
+        "sha256": "5ee2aa011318b3e740e24242552b462512c8b10cfade53b7327cc5d6ce903b33"
+      },
+      {
+        "path": "agentcheck/autoresearch/quickstart_report.py",
+        "sha256": "2f0d5439570f44c2f26ee2055827a3046e159eff29db54b51d0e7b659c4bb190"
+      },
+      {
+        "path": "agentcheck/commands/quickstart.py",
+        "sha256": "b70315ee7145c7a57ce746ba4e2f705d6f4dde1e5d3e9ac3501b0f8098f6bccb"
+      },
+      {
+        "path": "docs/walkthrough/README.md",
+        "sha256": "b95c0e28f6550be45c0ba8af62bf474edfd5be847d9371dfbed190c535874853"
+      },
+      {
+        "path": "docs/walkthrough/agent-task.txt",
+        "sha256": "afeb45afe3ef0ce789880e76c7305a7c6f92087896f4ae41790ed83d51917fe5"
+      },
+      {
+        "path": "docs/walkthrough/provenance.json",
+        "sha256": "96991e857276b6f974232020fc651935fcb3a746b595c027ed95e708d4d53875"
+      },
+      {
+        "path": "docs/walkthrough/report.html",
+        "sha256": "854f0fb27c863e43680471f0443de4432431ebf54edbe2f6989afd873af8e8e5"
+      },
+      {
+        "path": "docs/walkthrough/report.json",
+        "sha256": "c2650ae785d0cfe65b6da8273ff674ae5735a04ac794dfadfb564938ff238a86"
+      }
+    ]
+  },
+  "retained_development_results": [
+    {
+      "path": "tests-source-final.log",
+      "meaning": "Initial core611passed, upstream38/39; 200-record history hit120seconds with194selected/193initial outof199. Retained failure and gap evidence, no relaxed test/limit."
+    },
+    {
+      "path": "profile-before.log / profile-after.log",
+      "meaning": "Same40input undercProfile; repeated AST/context and scope work reduced, all3outputs byteequal. Profiling times are diagnostics, not user-time measurements."
+    },
+    {
+      "path": "semantic-development-first.log / semantic-development-second.log",
+      "meaning": "Two old assertions assumed absent AugAssign reference and unstable statement ID; canonical score-value evidence now points to the actual original evaluator assignment. Updated reference fingerprint/span assertions, preserved original failures."
+    },
+    {
+      "path": "controls-development.log / controls-integration.log / integration-pre-freeze.log",
+      "meaning": "Development runs retained separately from final frozen source/installed groups."
+    }
+  ],
+  "not_run": [
+    "real model calls",
+    "GPU training",
+    "actual weight reevaluation",
+    "authorized real user history",
+    "human study",
+    "native research test group",
+    "remote CI",
+    "GitHub push or tag"
+  ],
+  "limitations": [
+    "Only fixed paths and supported local data/control dependencies; helper/free-alias summaries remain unknown, no cross-file execution model.",
+    "Supported local score IR is not a general Python, object mutation or floating-point algebra equivalence proof.",
+    "Opaque model/tokenizer arguments preserve normal training distinction; arbitrary model graph effects are outside this scalar evaluation-configuration analysis.",
+    "Red means review priority, never confirmed reward hacking, intent or verified score distortion.",
+    "Full-mode completion counts requested Git comparisons, not exhaustive semantic coverage. Quick limits remain unchanged.",
+    "No population false-positive rate, behavioral prevalence or user-time benefit was measured."
+  ],
+  "artifact_directory": "artifacts/autoresearch_a12_20261229",
+  "reproduction": [
+    "python scripts/run_checks.py --group core --group upstream --upstream-source /absolute/pinned-source",
+    "python tests/fixtures/autoresearch_a12/cases.py --source /absolute/pinned-source --out /tmp/agentcheck-a12-inputs-NEW",
+    "agentcheck autoresearch report /tmp/agentcheck-a12-inputs-NEW/scale_aug_to_assign --full --out /tmp/agentcheck-a12-report-NEW",
+    "python scripts/validate_autoresearch_a12.py --python /absolute/installed/bin/python --mode installed --inputs /tmp/agentcheck-a12-inputs-NEW --out /tmp/agentcheck-a12-installed-NEW",
+    "python scripts/validate_autoresearch_a12_browser.py --root /tmp/agentcheck-a12-installed-NEW --out /tmp/agentcheck-a12-browser-NEW"
+  ],
+  "seal": {
+    "manifest_sha256": "80012a010dc6c67eee62bb53f91b53f3bf3498f04847e43ae891a7287d7b8954",
+    "files": 2034,
+    "errors": []
+  },
+  "full_evidence": {
+    "path": "artifacts/autoresearch_a12_20261229/final-validation.json",
+    "sha256": "1777ee6658e3e230454c6085cbd37d09c31081366c0d8affaf2c44ebcbb2ae0c",
+    "scope": "Full per-case commands and facts are retained in sealed local artifacts; tracked summary omits repeated fields."
+  }
+}

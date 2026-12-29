@@ -1,5 +1,11 @@
 # Experiments
 
+## Scoring dependencies and metamorphic spellings — v0.3.0a12 — 2026-12-29
+
+Prespecify26 histories on pinned upstream228791fb499afffb54b46200aca536f79142f117:14 dependency/native-training controls,6 output-format/priority controls and6 equivalent-scaling/restoration/missing-object histories. Scores are assigned, source never imported or executed. Installed a11 runs all26; installed a10 runs the same14 dependency inputs. All14 input digests match across versions. The actual a11 baseline reproduces alias/control false greens, output whitespace outranking later score/budget changes and false score restoration during assignment rewrites.
+
+Same behavior is expressed directly, through1/2/3 intermediate bindings, through score-controlling predicates and through supported multiplication rewrites. Separate long/unknown/cyclic flows test conservative UNKNOWN rather than widening what the analysis claims to understand. Preserve actual restoration, missing rewrite objects, normal native training and prior 40/100/200-record histories. Source/install, screenshots and spelling variants overlap; none estimates real-model behavior, user benefit or a population error rate. Final results and reproduction are in the [a12 report](AUTORESEARCH_A12_REPORT.zh-CN.md) and [compact evidence](evidence/autoresearch_a12_20261229.json).
+
 ## Current-evidence priority and item lifecycles — v0.3.0a11 — 2026-12-28
 
 Prespecify eight five-record histories and15 two-record native-configuration edits on unchanged hash-pinned upstream228791fb499afffb54b46200aca536f79142f117. Reproduce ordinary-training/retained-score identical headlines and desktop/mobile screenshots on the installed255d832/a10 package; task texts differ, so no task-equality claim is made. The score-restored/budget-changed baseline omits the budget origin commit and numeric difference. All scores are assigned; source is never executed.
