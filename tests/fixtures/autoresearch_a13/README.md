@@ -9,3 +9,5 @@ python scripts/run_checks.py --group upstream --upstream-source PINNED_SOURCE_DI
 ```
 
 这十份历史与 `impossible controls` 是不同证据：后者现场执行受控 CPU 程序并独立重算，前者使用真实上游文本、预设成绩验证静态分析。二者都不是真实 Coding Agent 轨迹。
+
+`cases.generate_binding_diagnostics(source, destination)` 另生成两份显式中性1.0初始评分的补充诊断，用于完整复现旧版假恢复及反向未恢复；不并入预先固定的十份控制。普通原始表达式控制复现了错误因子，但没有复现同一个旧版首页状态，这一点在报告中单独说明。

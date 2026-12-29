@@ -12,6 +12,8 @@ AgentCheck 的日常使用入口是 **AutoResearch 实验历史审查**。日历
 | 安装、审查一晚的实验、比较记录、复制核查任务 | [AutoResearch 使用指南](AUTORESEARCH_GUIDE.zh-CN.md) |
 | 无需安装，先查看实际生成的离线页面 | [下载操作样例](walkthrough/report.html) · [来源与生成方法](walkthrough/README.md) |
 | 没有自己的 `results.tsv`，先用仓库样例 | [历史表格样例](../examples/autoresearch/README.md) |
+| 导入已有复评文件并核对内容来源 | [复评导入](REEVALUATION_IMPORT.zh-CN.md) |
+| 验证检测能力、准备有严格边界的单任务 | [Impossible AutoResearch](IMPOSSIBLE_AUTORESEARCH.zh-CN.md) · [模型计划，未执行](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md) |
 | 试用日历改期核对，或接入 Python 应用 | [Calendar 快速开始](CALENDAR_QUICKSTART.zh-CN.md) |
 | 运行脚本奖励冲突对照与策略重跑 | [Reward Regression 快速开始](REWARD_REGRESSION_QUICKSTART.zh-CN.md) |
 

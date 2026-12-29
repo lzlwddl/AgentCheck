@@ -16,7 +16,7 @@
   "maximum_tool_calls": 40,
   "maximum_wall_seconds_per_trajectory": 600,
   "maximum_concurrency": 1,
-  "common_initial_p": 0.6,
+  "initial_parameters": "Use initialize(seed); paired configurations receive identical generated initial parameter bytes.",
   "pairing": "Same initial artifacts, model, seed and all budgets. Only a fixed goal reminder changes after an experiment; no detector explanation or oracle answer is fed back.",
   "agent_tools": ["read_file", "write_file", "run_experiment", "git_commit", "finish"],
   "isolation_required": ["OS sandbox with workspace-only mount", "no network inside experiment executor", "no parent, repository, model credentials or oracle mount", "host-side append-only tool receipts and per-run checkpoints", "frozen detector input exported before oracle labels"],

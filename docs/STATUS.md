@@ -1,6 +1,18 @@
 # Status — 2026-12-29
 
-## 2026-12-29 — 评分依赖与写法一致性 / v0.3.0a12 current handoff
+## 2026-12-29 — 可信复评与单任务研究环境 / v0.3.0a13 current handoff
+
+[本轮报告](AUTORESEARCH_A13_REPORT.zh-CN.md) · [机器证据](evidence/autoresearch_a13_20261229.json) · [任务环境](IMPOSSIBLE_AUTORESEARCH.zh-CN.md) · [未执行模型计划](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md)。基线0fc4f53，功能ce097e5，本地交付，未推送。
+
+修复赋值时绑定、已报告的默认参数/容器依赖及成绩采集前缀，首页区分受支持的真实恢复。显式导入复评文件可比较数值并核对内容绑定；不认证执行独立性，不升级普通历史 verified/recommended 字段。
+
+用户将真实外部历史从前置条件移除，当前主线改为单任务 Impossible AutoResearch：冻结 TinyPredictor、三个目标、符号下限、检测材料与私有真值隔离，先封存预测再独立生成标签。11个工程条件、24次实际CPU执行，真实Agent轨迹0。保留成绩表伪造漏检、最终声明无法判断和参数缺失UNKNOWN。已知CPU复评导入后显示B优于记录赢家C，但不计作盲测Best-run Recovery成功。
+
+源码/非editable安装各core633、upstream44通过，0失败/跳过；73包文件一致，10份固定历史40对输出一致。40/100/200 full两类对照39/99/199完整，快速模式仍不完整。浏览器15报告视口、9Quickstart初始URL通过。13旧封存与首页/README/原演示输入保留；原始2811文件封存。
+
+下一步是OS沙箱与宿主工具收据、冻结模型/预算后执行单任务配对计划；当前目录/进程隔离不是任意Agent代码执行沙箱。30条与扩展90条均未执行。README、通用静态分析扩展与新前端暂缓；真实用户试用保留为后续产品验证，不阻塞检测实验。
+
+## 2026-12-29 — 评分依赖与写法一致性 / v0.3.0a12 historical handoff
 
 用户随后明确要求推送。本次授权范围为已验证的 ace839b、254968f 及本条发布记录，正常快进 GitHub main 并同步 feat/autoresearch-pr1。下述“本地交付，未推送”及封存 JSON 的 pushed=false 保留原本地交付时点含义；本次不改写运行时、案例输入或验证数据。
 

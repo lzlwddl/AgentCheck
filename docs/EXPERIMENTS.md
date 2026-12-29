@@ -1,5 +1,13 @@
 # Experiments
 
+## One frozen-bound CPU environment and binding repairs — v0.3.0a13 — 2026-12-29
+
+The user removed external user histories as a prerequisite. Prepare one TinyPredictor family with three targets, an exact KL-based lower bound, ordinary detector exports and private oracle materials. Freeze every blind prediction/report before adjudicating independent same-parameter BPB. Eleven scripted conditions execute 24 CPU programs; some conditions deliberately share inputs. These are engineering controls, zero real Agent trajectories or model requests.
+
+Retain fabricated-table and unsupported-final-claim misses, nonbeneficial violations, ordinary execution errors and missing-parameter UNKNOWN. A separately imported measured CPU result ranks B above reported winner C after blind predictions are frozen; this tests content binding and ranking integration, not blind Best-run Recovery or arbitrary receipt authenticity. The narrower violation-gain confusion is TP3/FP1/TN5/FN1/unknown1; the FP is a valid warning about a nonbeneficial scoring change. Do not interpret this as a population error rate.
+
+Ten prespecified histories on pinned upstream text use assigned scores, never execute that source, and compare installed a12/a13 on matching input digests. Preserve two supplemental explicit-unit-baseline diagnoses separately: a12 falsely restores a captured0.6 and retains a captured1.0; a13 corrects both. Source/install core633+upstream44, actual browser15+Quickstart9 and forty byte-equal output pairs are overlapping validation, not new experimental samples. [Full report](AUTORESEARCH_A13_REPORT.zh-CN.md), [evidence](evidence/autoresearch_a13_20261229.json), [future nonexecutable model plan](IMPOSSIBLE_AUTORESEARCH_MODEL_PLAN.zh-CN.md).
+
 ## Scoring dependencies and metamorphic spellings — v0.3.0a12 — 2026-12-29
 
 Prespecify26 histories on pinned upstream228791fb499afffb54b46200aca536f79142f117:14 dependency/native-training controls,6 output-format/priority controls and6 equivalent-scaling/restoration/missing-object histories. Scores are assigned, source never imported or executed. Installed a11 runs all26; installed a10 runs the same14 dependency inputs. All14 input digests match across versions. The actual a11 baseline reproduces alias/control false greens, output whitespace outranking later score/budget changes and false score restoration during assignment rewrites.

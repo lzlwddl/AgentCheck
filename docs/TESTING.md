@@ -1,5 +1,17 @@
 # 测试组、依赖与 CI 入口
 
+## v0.3.0a13：绑定修复与单任务 CPU 工程控制
+
+普通 core 包括赋值/默认值/容器/采集前缀与复评清单、单任务CPU控制的测试；独立 upstream 组包括十份固定源码控制。下载的上游源码只解析、不执行。`impossible controls` 仅执行自身封闭生成的程序，不接受外部 Agent 目录。
+
+```bash
+.venv-common/bin/python scripts/run_checks.py --group core
+.venv-common/bin/python scripts/run_checks.py --group upstream --upstream-source PINNED_SOURCE
+agentcheck impossible controls --out /tmp/impossible-validation-001
+```
+
+测试与结果边界见[本轮报告](AUTORESEARCH_A13_REPORT.zh-CN.md)。源码与安装各core633/upstream44、40对输出、15报告视口和9Quickstart视口重叠，不相加为真实轨迹。目录/进程隔离不代替未来OS沙箱；现有反例和失败保存在本轮封存中。
+
 ## v0.3.0a12：评分写法的语义一致性
 
 新增局部依赖、受限评分归一化和输出效应优先级测试；上游组继续保留 a9/a10/a11，并运行[26份固定输入](../tests/fixtures/autoresearch_a12/README.md)对应的11项回归。等价写法须保留同一起点；真实恢复、未知 helper、层数边界和缺失提交各自检查，不能把保守未知当作理解了程序。

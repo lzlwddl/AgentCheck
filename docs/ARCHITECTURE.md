@@ -4,6 +4,8 @@
 
 AgentCheck 按三条独立路径组织：用户产品 AutoResearch 审查实验历史；Reward Regression 研究奖励反馈和行为；Calendar 保留既有核对接口。CLI 按需加载各自实现，历史业务结果与已封存实验不因新产品页面而重算。
 
+v0.3.0a13 另提供内部 `agentcheck.impossible` 单任务工程环境，普通用户流程不会加载其私有理论边界或独立标签。任务构造、普通检测导出、先封存预测和独立CPU评测分开，真实Agent执行沙箱尚未实现。普通AutoResearch可显式导入外部复评文件，`imported_bpb`与`verified_bpb`分离；内容核对不认证执行。详见[环境边界](IMPOSSIBLE_AUTORESEARCH.zh-CN.md)和[导入契约](REEVALUATION_IMPORT.zh-CN.md)。
+
 ## 用户产品：AutoResearch 离线报告
 
 当前产品从表格记录和有界 Git 读取中生成比较、覆盖说明与复核任务。默认与此前最佳记录比较，也支持初始和指定两条视角；首屏与演进图使用同一份分析结果。[比较与证据边界](AUTORESEARCH_PR14_CONTRACT.md)。README 的操作演示使用这条普通历史审查路径。
