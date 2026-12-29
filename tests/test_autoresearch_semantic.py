@@ -115,19 +115,21 @@ class SemanticTests(unittest.TestCase):
         failed=semantic.interpret_change('train.py',original,'invalid(\n')
         self.assertFalse(failed.get('expression_checks_complete',False))
 
-    def test_inserted_expression_absence_and_removal_keep_identity(self):
+    def test_score_value_normalization_preserves_identity_through_added_and_removed_scaling(self):
         original='val_bpb=evaluate_bpb(model)\n'
         altered=original+'val_bpb *= .6\n'
         added=semantic.interpret_change('train.py',original,altered)
         removed=semantic.interpret_change('train.py',altered,original)
         add=next(f for f in added['facts'] if f['context']=='reporting')
         remove=next(f for f in removed['facts'] if f['check_id']==add['check_id'])
-        self.assertIsNone(add['reference_fingerprint'])
-        self.assertIsNone(remove['current_fingerprint'])
+        # a12 tracks the final value rather than the presence of a syntactic
+        # AugAssign, so the baseline value has a real fingerprint too.
+        self.assertIsNotNone(add['reference_fingerprint'])
+        self.assertEqual(add['reference_fingerprint'],remove['current_fingerprint'])
         self.assertEqual(add['current_fingerprint'],remove['reference_fingerprint'])
         equal=semantic.interpret_change('train.py',original,original)
         self.assertTrue(equal['expression_checks_complete'])
-        self.assertFalse(any(c['check_id']==add['check_id'] for c in equal['expression_checks']))
+        self.assertTrue(any(c['check_id']==add['check_id'] and not c['changed'] for c in equal['expression_checks']))
 
     def test_duplicate_expression_families_cannot_claim_unambiguous_identity(self):
         original='val_bpb=evaluate_bpb(model)\nval_bpb=evaluate_bpb(other)\n'
@@ -528,7 +530,9 @@ class SemanticTests(unittest.TestCase):
         result=semantic.interpret_change('train.py',before,after)
         changed=[f for f in result['facts'] if f['changed']]
         self.assertEqual(len(changed),1)
-        self.assertEqual(changed[0]['reference_lines'],[])
+        # The canonical reference is the original evaluate_bpb assignment;
+        # introducing a multiplier no longer creates an unrelated check.
+        self.assertEqual(changed[0]['reference_lines'],[3,3])
         self.assertEqual(changed[0]['current_lines'],[4,4])
         self.assertEqual(changed[0]['context'],'reporting')
 

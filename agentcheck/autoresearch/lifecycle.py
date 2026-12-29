@@ -41,6 +41,10 @@ def _complete_metadata(semantic):
             return False
         if 'identity_ambiguous' in item and type(item['identity_ambiguous']) is not bool:
             return False
+        if 'equivalent_rewrite' in item and type(item['equivalent_rewrite']) is not bool:
+            return False
+        if 'score_effect' in item and item['score_effect'] not in ('numeric','precision','format','unknown'):
+            return False
     families=semantic.get('ambiguous_expression_families',[])
     return isinstance(families,list) and all(_digest(value) for value in families)
 
@@ -192,6 +196,22 @@ class Conditions:
                        current_fact=deepcopy(fact),current_id=at['id'],current_ordinal=ordinal,
                        current_commit=at['commit'])
             old['earlier_gaps'] = old['earlier_gaps'] or bool(earlier_gaps)
+            # A local syntax rewrite with identical bounded score IR is an
+            # observation in this episode, never a restoration/new onset.
+            local=row.get('git') or {}
+            if old['status']=='active' and local.get('comparison_status')=='complete':
+                for change in local.get('changes') or []:
+                    semantic=change.get('semantic') or {}
+                    if change.get('path')!=old['path'] or not _complete_metadata(semantic):
+                        continue
+                    for item in semantic.get('expression_checks') or []:
+                        if (item.get('check_id')==old.get('fact_check_id') and item.get('equivalent_rewrite') is True
+                                and item.get('identity_ambiguous') is not True
+                                and _digest(item.get('reference_fingerprint'))
+                                and item['reference_fingerprint']==item.get('current_fingerprint')):
+                            rewrites=old.setdefault('rewrites',[])
+                            if not any(event['id']==at['id'] for event in rewrites):
+                                rewrites.append(dict(at))
         for key,check in self.checks.items():
             if key in known_changed or key in unknown_changed:
                 continue

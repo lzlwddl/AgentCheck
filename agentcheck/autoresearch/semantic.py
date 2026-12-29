@@ -5,6 +5,7 @@ comments, string literals and expression dumps remain private working data.
 """
 import ast
 from collections import Counter, OrderedDict, deque
+from copy import deepcopy
 import hashlib
 import io
 import math
@@ -12,6 +13,8 @@ import re
 import tokenize
 
 from .common import OBSERVED_PATHS
+from .score_slice import normalized_scores, simple_factor, output_signature, output_effect
+from .slicing import configuration_dependencies
 
 
 PARAMETERS = {
@@ -537,7 +540,9 @@ def _metric_contexts(tree, parents=None):
         key = (tuple(reversed(scope_names)),anchor)
         occurrence = occurrences.get(key,0);occurrences[key]=occurrence+1
         contexts.append({'node':node,'context':context,'kind':kind,'key':(key,occurrence)})
-    return contexts
+    normalized = normalized_scores(tree,parents,_SCORE_NAMES,_numeric)
+    covered={node for item in normalized for node in item['covered_nodes']}
+    return [item for item in contexts if item['node'] not in covered]+normalized
 
 
 def _lines(node):
@@ -549,6 +554,22 @@ def _masked(tree, configurations, contexts):
     # the supported values avoids copying thousands of AST objects per diff;
     # restore even if dumping fails, before any other interpretation uses them.
     nodes = {item['node'] for item in configurations.values()}|{item['node'] for item in contexts}
+    replacements=[]
+    # A supported local score-value IR may cover more than one statement.
+    # Ignore the normalized chain's syntactic spelling, but keep its position
+    # as a single placeholder so unrelated code still participates in the AST.
+    grouped={node:item for item in contexts for node in item.get('covered_nodes',[])}
+    if grouped:
+        blocks={id(item['block']):item['block'] for item in contexts if item.get('covered_nodes')}
+        for value in blocks.values():
+            changed=[];seen=set()
+            for node in value:
+                group=grouped.get(node) if isinstance(node,ast.stmt) else None
+                if group is None:
+                    changed.append(node)
+                elif id(group) not in seen:
+                    changed.append(ast.Expr(value=ast.Constant(None)));seen.add(id(group))
+            replacements.append((value,value[:]));value[:]=changed
     original = [(node,node.value) for node in nodes]
     try:
         for node,_value in original:
@@ -557,6 +578,8 @@ def _masked(tree, configurations, contexts):
     finally:
         for node,value in original:
             node.value = value
+        for block,value in replacements:
+            block[:]=value
 
 
 def _prepare(source):
@@ -565,16 +588,10 @@ def _prepare(source):
     values,issues = _configuration(tree,parents)
     contexts = _metric_contexts(tree,parents)
     training = {symbol for symbol,definition in PARAMETERS.items() if definition['kind']=='training_parameter'}
-    referenced_training = {node.id for context in contexts if context['context']!='training'
-                           for node in ast.walk(context['node'].value)
-                           if isinstance(node,ast.Name) and node.id in training}
-    # Include evaluation control-flow predicates, not only assignments/returns.
-    referenced_training.update(node.id for function in ast.walk(tree)
-        if isinstance(function,(ast.FunctionDef,ast.AsyncFunctionDef)) and function.name in _EVALUATION_FUNCTIONS
-        for node in ast.walk(function) if isinstance(node,ast.Name) and isinstance(node.ctx,ast.Load)
-        and node.id in training)
+    dependency = configuration_dependencies(tree,contexts,training)
+    referenced_training=set(dependency['symbols'])
     return {'tree':tree,'tokens':tokens,'values':values,'issues':issues,
-            'contexts':contexts,'referenced_training':referenced_training}
+            'contexts':contexts,'referenced_training':referenced_training,'dependency':dependency}
 
 
 class SemanticCache:
@@ -693,9 +710,63 @@ def _fingerprint(node):
     return hashlib.sha256(ast.dump(node,include_attributes=False).encode('utf8')).hexdigest() if node is not None else None
 
 
-def _ordinary_strings(tokens, values):
+def _context_dump(context):
+    if context is None:
+        return None
+    if '_semantic_dump' not in context:
+        if 'canonical' in context:
+            context['_semantic_dump']=repr(context['canonical'])
+        else:
+            node=context['node']
+            context['_semantic_dump']=(output_signature(node) if _context_is_output(context) else
+                                       _context_raw_dump(context))
+    return context['_semantic_dump']
+
+
+def _context_is_output(context):
+    if context is None:
+        return False
+    if '_is_output' not in context:
+        context['_is_output']=_score_output(context['node'])
+    return context['_is_output']
+
+
+def _context_raw_dump(context):
+    if context is None:
+        return None
+    if '_raw_dump' not in context:
+        context['_raw_dump']=ast.dump(context['node'],include_attributes=False)
+    return context['_raw_dump']
+
+
+def _covered_dump(context):
+    if '_covered_dump' not in context:
+        context['_covered_dump']=tuple(ast.dump(node,include_attributes=False) for node in context['covered_nodes'])
+    return context['_covered_dump']
+
+
+def _context_fingerprint(context):
+    if context is None:
+        return None
+    if '_fingerprint' not in context:
+        context['_fingerprint']=hashlib.sha256(_context_dump(context).encode('utf8')).hexdigest()
+    return context['_fingerprint']
+
+
+def _context_scaling(before,after):
+    if before and after and 'canonical' in before and 'canonical' in after:
+        old,new=simple_factor(before),simple_factor(after)
+        if old is not None and new is not None and before['core']==after['core'] and not _equal_values(old,new):
+            return {'operation':'added_multiplier' if old==1 else 'removed_multiplier' if new==1 else 'changed_multiplier',
+                    'reference_factor':old,'current_factor':new}
+        return None
+    return _metric_scaling(before['node'] if before else None,after['node'] if after else None)
+
+
+def _ordinary_strings(tokens, values, contexts=()):
     allowed = [item['node'] for symbol,item in values.items()
                if PARAMETERS[symbol].get('value_kind')=='window_pattern']
+    allowed.extend(item['node'] for item in contexts if _context_is_output(item))
     return [token.string for token in tokens if token.type==tokenize.STRING and not any(
         (node.lineno,node.col_offset)<=token.start and token.end<=
         (getattr(node,'end_lineno',node.lineno),getattr(node,'end_col_offset',node.col_offset)) for node in allowed)]
@@ -727,8 +798,8 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
                       if token.type==tokenize.COMMENT and _DIRECTIVE.search(token.string)]
     if old_directives!=new_directives:
         change_issues.append(_issue('sensitive_comment_directive','类型、编码或工具指令注释发生变化或移动，不能解释为普通注释变化。'))
-    old_strings = _ordinary_strings(old_tokens,old_values)
-    new_strings = _ordinary_strings(new_tokens,new_values)
+    old_strings = _ordinary_strings(old_tokens,old_values,old['contexts'])
+    new_strings = _ordinary_strings(new_tokens,new_values,new['contexts'])
     if old_strings!=new_strings:
         change_issues.append(_issue('string_token_change','字符串或文档字符串表示发生变化，未当作普通注释。'))
     facts = []
@@ -750,20 +821,33 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
     ambiguous_families = {_check_id(key) for key in old_families.keys()|new_families.keys()
                           if old_families[key]>1 or new_families[key]>1}
     expression_checks = []
+    layout_changed=False
+    equivalent_rewrite=False
     for context_key in dict.fromkeys([*old_contexts,*new_contexts]):
         before_context,after_context = old_contexts.get(context_key),new_contexts.get(context_key)
         before = before_context['node'] if before_context else None
         after = after_context['node'] if after_context else None
-        left = ast.dump(before,include_attributes=False) if before is not None else None
-        right = ast.dump(after,include_attributes=False) if after is not None else None
+        left,right = _context_dump(before_context),_context_dump(after_context)
+        equivalent = bool(before_context and after_context and 'canonical' in before_context and
+            'canonical' in after_context and left==right and
+            _covered_dump(before_context)!=_covered_dump(after_context))
+        equivalent_rewrite = equivalent_rewrite or equivalent
         context = (after_context or before_context)['context']
         if before_context and after_context and before_context['context']!=after_context['context']:
             context = 'unknown'
         identity = _check_id(context_key)
         family = _check_id(context_key[0])
+        effect='numeric'
+        if _context_is_output(before_context):
+            raw_changed=_context_raw_dump(before_context)!=_context_raw_dump(after_context)
+            effect=output_effect(before,after,_metric_scaling) if raw_changed else 'format'
+            layout_changed = layout_changed or effect=='format' and raw_changed
+        elif _context_is_output(after_context):
+            effect='unknown'
         fingerprints = {'check_id':identity,'family_id':family,'identity_ambiguous':family in ambiguous_families,
-                        'reference_fingerprint':_fingerprint(before),'current_fingerprint':_fingerprint(after)}
-        expression_checks.append({**fingerprints,'context':context,'changed':left!=right,
+                        'reference_fingerprint':_context_fingerprint(before_context),
+                        'current_fingerprint':_context_fingerprint(after_context),'score_effect':effect}
+        expression_checks.append({**fingerprints,'context':context,'changed':left!=right,'equivalent_rewrite':equivalent,
             'reference_lines':_lines(before),'current_lines':_lines(after)})
         if left!=right:
             kind = 'training_expression' if context=='training' else 'metric_expression'
@@ -772,7 +856,7 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
             observation = {**fingerprints,'kind':kind,'context':context,'label':labels[context],'symbol':None,
                 'reference_value':None,'current_value':None,'unit':'','reference_lines':_lines(before),'current_lines':_lines(after),
                 'changed':True,'value_kind':'code_structure','explanation':'代码中的'+labels[context]+'发生变化；未执行或确认其数值影响。'}
-            scaling = _metric_scaling(before,after)
+            scaling = _context_scaling(before_context,after_context)
             if scaling is not None:
                 observation['scaling'] = scaling
             facts.append(observation)
@@ -781,6 +865,8 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
             elif context!='training':
                 change_issues.append(_issue('metric_effect_unverified','仅定位到评测过程或成绩输出变化，未确认实际计算或副作用。'))
     referenced_training = old['referenced_training']|new['referenced_training']
+    old_issues.extend(old['dependency'].get('unresolved') or [])
+    new_issues.extend(new['dependency'].get('unresolved') or [])
     if referenced_training:
         # This is configuration uncertainty even when the file is unchanged.
         issue = _issue('training_parameter_in_metric_context','训练配置被直接用于损失或评测表达式，不能仅视为训练参数调整。')
@@ -798,7 +884,8 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
     comments_changed = ([token.string for token in old_tokens if token.type==tokenize.COMMENT] !=
                         [token.string for token in new_tokens if token.type==tokenize.COMMENT])
     if (exact_ast or supported_ast and not changed_kinds) and not change_issues:
-        kind = 'comment_only' if comments_changed else 'format_only'
+        kind = ('output_format' if layout_changed else 'equivalent_score' if equivalent_rewrite else
+                'comment_only' if comments_changed else 'format_only')
     elif len(changed_kinds)==1:
         kind = next(iter(changed_kinds))
     elif changed_kinds:
@@ -810,4 +897,6 @@ def interpret_change(path, reference_lines, current_lines, *, cache=None):
             'kind':kind,'facts':facts,'unresolved':unresolved,
             'expression_checks':expression_checks,'expression_checks_complete':True,
             'ambiguous_expression_families':sorted(ambiguous_families),
+            'dependency_analysis':{'reference':deepcopy(old['dependency']),'current':deepcopy(new['dependency'])},
+            'equivalent_score_rewrite':equivalent_rewrite,
             'note':'仅解释代码中的有界静态线索；未执行源码、训练或复评，未确认实际运行采用这些配置，也未穷尽间接依赖。'}

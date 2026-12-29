@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.0a12 — Bounded scoring dependencies and equivalent rewrites
+
+Trace configuration aliases and control predicates reaching score/evaluation sinks, retaining explicit unknowns at unsupported flows. Normalize restricted local scoring chains so equivalent multiplication rewrites retain their original onset. Separate literal whitespace/alignment from precision, unknown output and numeric changes; prioritize the actual current score/budget issue. Add matched-input, multi-spelling regression histories on pinned source. Local delivery; see docs/AUTORESEARCH_A12_REPORT.zh-CN.md.
+
 ## v0.3.0a11 — Focus on current evidence
 
 Prioritize retained score changes over generic edits and track each evaluation parameter or score expression independently, including restoration, reintroduction and missing evidence. Generate the headline, per-check view and passive Agent task from the same current checks. Recognize 14 native training configurations while treating the shared device batch size as an evaluation condition; preserve unknown usage. Fix unexplained-change locators that selected already understood lines. Local delivery; see docs/AUTORESEARCH_A11_REPORT.zh-CN.md.

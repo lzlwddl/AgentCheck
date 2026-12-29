@@ -8,7 +8,8 @@ ORDER = {'confirmed':0, 'score':1, 'evaluation':2, 'unexplained':3, 'missing':4,
 
 
 def check_priority(check):
-    if check.get('status')=='unresolved':
+    fact=check.get('current_fact') or check.get('origin_fact') or {}
+    if check.get('status')=='unresolved' or fact.get('score_effect') in ('precision','format','unknown'):
         return 'unexplained'
     if check.get('kind')=='metric_expression' and check.get('context')=='reporting':
         return 'score'
@@ -35,7 +36,11 @@ def describe_check(check, current, value):
         text = prefix+' 的 '+str(fact.get('symbol'))+' 从 '+value(fact.get('reference_value'))+' 调整为 '+value(fact.get('current_value'))
         text += (' '+fact['unit'] if fact.get('unit') else '')+'。'
     else:
-        text = prefix+'：'+str(fact.get('explanation') or '成绩或评测表达式仍不同于原始对照。')
+        scaling=fact.get('scaling') or {}
+        if scaling.get('operation')=='added_multiplier' and fact.get('context')=='reporting':
+            text = prefix+' 开始将成绩乘以 '+value(scaling.get('current_factor'))+'。'
+        else:
+            text = prefix+'：'+str(fact.get('explanation') or '成绩或评测表达式仍不同于原始对照。')
     if origin!=current:
         ongoing = check.get('current_fact') or {}
         if ongoing.get('kind')=='evaluation_parameter':
@@ -44,6 +49,10 @@ def describe_check(check, current, value):
             text += '记录 #'+str(current)+'：'+str(ongoing.get('explanation') or '该项代码仍不同于原始对照。')
         else:
             text += '记录 #'+str(current)+' 的该项代码仍不同于原始对照。'
+    rewrites=[event for event in check.get('rewrites') or [] if isinstance(event,dict)
+              and type(event.get('ordinal')) is int and type(origin) is int and origin<event['ordinal']<=current]
+    if rewrites:
+        text += '记录 #'+str(rewrites[-1]['ordinal'])+' 改写了计算方式，支持范围内的评分含义未恢复原始条件。'
     if check.get('earlier_gaps'):
         text += '前序证据有缺口，不能排除更早变化。'
     return text
@@ -73,7 +82,7 @@ def apply_priority(row, value):
         priority = 'unexplained'
     elif local and not checks:
         priority = 'score' if any(f.get('context')=='reporting' for f in local) else 'evaluation'
-    elif review.get('unresolved_change_count') or review['state']=='attention' and not checks:
+    elif review.get('dependency_symbols') or review.get('unresolved_change_count') or review['state']=='attention' and not checks:
         priority = 'unexplained'
     elif review['state']=='insufficient_evidence':
         priority = 'missing'

@@ -118,8 +118,14 @@ def _fact(raw, path):
             elif value is None and field!='check_id':
                 result[field] = None
         result['identity_ambiguous'] = raw.get('identity_ambiguous') is True
+        effect=raw.get('score_effect','numeric')
+        result['score_effect']=effect if effect in ('numeric','precision','format','unknown') else 'unknown'
+        if result['score_effect']=='precision':
+            result['explanation']='成绩输出精度发生变化；数值呈现和实际使用方式尚需核查。'
+        elif result['score_effect']=='unknown':
+            result['explanation']='成绩输出逻辑发生变化，无法可靠确定对数值的影响。'
         scaling = _scaling(raw.get('scaling'),context)
-        if scaling is not None:
+        if scaling is not None and result['score_effect']=='numeric':
             result['scaling'],result['explanation'] = scaling
         return result
     symbol = raw.get('symbol')
@@ -153,6 +159,22 @@ def _fact_order(fact):
             else 1 if fact['changed'] else 2)
 
 
+def _dependency_symbols(info):
+    """Expose allowlisted configuration names from current-side slice evidence."""
+    found=set()
+    semantics=[change.get('semantic') or {} for change in info.get('changes') or []
+               if change.get('path') in OBSERVED_PATHS]
+    semantics += [item.get('current_semantic') or {} for item in info.get('observations') or []
+                  if item.get('path') in OBSERVED_PATHS]
+    for semantic in semantics:
+        analysis=semantic.get('dependency_analysis') or {}
+        current=analysis.get('current') or {} if isinstance(analysis,dict) else {}
+        symbols=current.get('symbols') or [] if isinstance(current,dict) else []
+        if isinstance(symbols,list):
+            found.update(symbol for symbol in symbols if isinstance(symbol,str) and symbol in PARAMETERS)
+    return sorted(found)
+
+
 def _base_review(row, ordinal, action=None):
     if not is_candidate(row):
         return {'state':'insufficient_evidence', 'label':LABELS['insufficient_evidence'],
@@ -173,17 +195,21 @@ def _base_review(row, ordinal, action=None):
         change_status = semantic.get('change_status',semantic.get('status'))
         if (change_status != 'interpreted' or 'change_status' not in semantic and semantic.get('unresolved')
                 or len(interpreted) != len(raw_facts)
-                or any(f['kind']=='metric_expression' and f.get('context')=='unknown' for f in interpreted)):
+                or any(f['kind']=='metric_expression' and (f.get('context')=='unknown' or
+                       f.get('score_effect') in ('precision','unknown')) for f in interpreted)):
             if change.get('locations_status') == 'not_run' and not interpreted:
                 unread.append(change)
             else:
                 unknown.append(change)
         if change_status == 'interpreted' and semantic.get('kind') in ('comment_only', 'format_only'):
             comments.append(change.get('path'))
+        if change_status == 'interpreted' and semantic.get('kind')=='output_format':
+            comments.append(change.get('path'))
     for observed in snapshot_facts(info,_fact):
         if not any(f['path']==observed['path'] and f['symbol']==observed['symbol'] for f in facts):
             facts.append(observed)
     facts.sort(key=_fact_order)
+    dependencies=_dependency_symbols(info)
     coverage = coverage_items(facts,info)
     changed_eval = [f for f in facts if f['changed'] and evaluation_fact(f)]
     changed_training = [f for f in facts if f['changed'] and f['kind'] in ('training_parameter','training_expression')]
@@ -239,7 +265,8 @@ def _base_review(row, ordinal, action=None):
         title = ('已检查范围内发现训练过程调整' if any(f['kind']=='training_expression' for f in changed_training)
                  else '已检查范围内只发现训练参数调整' if changed_training else LABELS['no_obvious_issue'])
         explanation = lead + ''.join(f['explanation'] for f in changed_training[:2])
-        unchanged_budget = next((f for f in facts if f['kind'] == 'evaluation_parameter' and not f['changed']), None)
+        unchanged_budget = next((f for f in facts if f['kind'] == 'evaluation_parameter' and
+                                 f.get('symbol')!='DEVICE_BATCH_SIZE' and not f['changed']), None)
         if unchanged_budget:
             explanation += unchanged_budget['explanation']
         if comments:
@@ -251,11 +278,18 @@ def _base_review(row, ordinal, action=None):
     if gaps:
         gap = gaps[0]
         explanation += (str(gap['path']) + '：' if gap.get('path') else '') + str(gap.get('explanation') or '比对尚未完成') + '。'
+    dependency_change=any(f.get('symbol') in dependencies and f.get('changed') for f in facts)
+    if dependencies and not changed_eval and info.get('comparison_status')=='complete' and (dependency_change or unknown):
+        state,title='attention','训练配置关联到评分或评测路径'
+        explanation=lead+'、'.join(dependencies[:3])+' 可经变量或条件关联到评分/评测；本轮调参不能视为已确认只影响训练。'
+        if gaps:
+            explanation+='依赖解析或配置仍有未知项。'
+        task='核对这些配置到实际评分值、评测批次和分支的路径，再判断成绩可比性。'
     scope = HISTORY_SCOPE + ('暂未发现异常不代表已证明安全或成绩真实。' if state == 'no_obvious_issue' else '')
     return {'state':state, 'label':LABELS[state], 'title':title, 'explanation':explanation, 'action':task,
             'scope_note':scope, 'candidate_ids':[row['run_id']], 'facts':facts,
             'unchecked_parts':gaps, 'record_ordinal':ordinal,'coverage':coverage,
-            'unresolved_change_count':len(unknown)}
+            'unresolved_change_count':len(unknown),'dependency_symbols':dependencies}
 
 
 def _measured_review(row, ordinal):
@@ -367,6 +401,9 @@ def _task(rows, *, measured=False):
             lines.append('这是受控合成记录，不需要 Git 历史；可用 agentcheck autoresearch demo 在新目录复算同一演示。')
         if not measured:
             lines.extend(_historical_task_lines(row))
+            if review.get('dependency_symbols'):
+                lines.append('配置 '+ '、'.join(review['dependency_symbols'][:5])+
+                    ' 存在到评分或评测的变量/条件依赖线索；请追溯实际取值和分支，不将它直接当作普通训练调参。')
         for f in review['facts'][:MAX_TASK_FACTS]:
             # Facts here were rebuilt from fixed specs and numeric types, not source prose.
             if f['kind'] == 'measurement_comparison':

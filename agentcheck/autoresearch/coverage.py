@@ -6,7 +6,8 @@ from .semantic import PARAMETERS
 def evaluation_fact(fact):
     return (fact.get('kind') == 'evaluation_parameter' or
             fact.get('kind') == 'metric_expression' and
-            fact.get('context') in ('evaluation', 'reporting'))
+            fact.get('context') in ('evaluation', 'reporting') and
+            fact.get('score_effect','numeric') not in ('precision','format','unknown'))
 
 
 def configuration_gap(issue):
