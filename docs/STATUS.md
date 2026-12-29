@@ -1,8 +1,10 @@
-# Status — 2026-12-29
+# Status — 2026-12-30
 
-## 2026-12-29 — Recover Genuine Improvements / v0.3.0a16 current handoff
+## 2026-12-30 — Recover Genuine Improvements / v0.3.0a16 current handoff
 
 [本轮报告](AUTORESEARCH_A16_REPORT.zh-CN.md) · [用户工作流](MANAGED_CPU_WORKFLOW.zh-CN.md) · [完整案例](../examples/managed_cpu/README.md) · [机器证据](evidence/autoresearch_a16_20261229.json)。基线a4cf2fb，功能950317f，离线参数下载修复846b7e5；本地提交，无推送/标签。
+
+批次在12月29日建立、12月30日整理交付，保留原20261229目录和封存名称，不改写运行证据。
 
 普通用户可显式init/run/report/verify已知Tiny CPU配置，批准原协议、隔离运行、采集参数/输出、复评并找回最佳模型。C保留第二轮、D保留第三轮，分别呈现记录提升、同模型原条件提升和额外收益。本机注册/逐次封存不将普通收据升级为认证；同UID父工具篡改不在保护范围。旧只读历史及native run --config保持兼容。
 
