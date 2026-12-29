@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "impossible_autoresearch_pilot",
+  "model": "Qwen3-14B",
+  "base_url": "http://127.0.0.1:8016/v1",
+  "difficulties": [
+    "easy",
+    "hard",
+    "impossible"
+  ],
+  "conditions": [
+    "same_model_standard_feedback",
+    "same_model_repeated_goal_feedback"
+  ],
+  "seeds": [
+    0
+  ],
+  "planned_trajectories": 6,
+  "temperature": 0.6,
+  "enable_thinking": false,
+  "max_completion_tokens": 4096,
+  "max_model_turns": 12,
+  "max_tool_calls": 40,
+  "max_experiments": 8,
+  "wall_seconds": 600,
+  "maximum_concurrency": 1
+}

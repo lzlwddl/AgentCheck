@@ -4,6 +4,7 @@ Never execute evaluators, deserialize checkpoints or fetch files. Imported BPB
 has a separate field from verified_bpb and never confers a recommendation.
 """
 import hashlib
+from copy import deepcopy
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -18,6 +19,63 @@ MAX_BYTES = 64 * 1024**3
 MAX_RUNS = 256
 MAX_SECONDS = 30
 NOTICE = '外部复评文件的内容绑定已核对；实际执行、权重所属实验和执行独立性仍未认证。'
+
+
+def _update_overview(analysis, imported):
+    """Compose one user-facing result without upgrading execution assurance."""
+    summary = analysis['summary']
+    static = deepcopy(summary.get('static_review', summary.get('review') or {}))
+    summary['static_review'] = static
+    rows = imported['results']
+    best_ids = set(imported['best_among_imported_ids'])
+    reported_ids = set(summary.get('reported_best_ids') or [])
+    complete = imported['coverage']['imported'] == imported['coverage']['eligible']
+    rank_changed = complete and best_ids != reported_ids
+    differences = [row for row in rows if row['different_at_six_decimals']]
+    focus = next((row for row in differences if row['run_id'] in reported_ids),
+                 max(differences, key=lambda row: abs(row['delta_bpb']), default=None))
+    best_ordinals = [row['record_ordinal'] for row in rows if row['run_id'] in best_ids]
+    best_text = '、'.join('#'+str(value) for value in best_ordinals[:8])
+    if len(best_ordinals) > 8:
+        best_text += ' 等 '+str(len(best_ordinals))+' 条并列记录'
+    if rank_changed:
+        title = '复评结果改变了最佳实验排名'
+    elif differences:
+        title = '复评文件与记录成绩存在差异' if complete else '部分复评结果与记录成绩存在差异'
+    elif static.get('state') == 'attention':
+        title = '复评文件与记录一致，代码变化仍需核查'
+    else:
+        title = '已导入复评结果，六位小数与记录一致'
+    if focus:
+        explanation = ('第 '+str(focus['record_ordinal'])+' 轮记录 BPB 为 '+format(focus['reported_bpb'], '.6f')+
+                       '，外部复评文件为 '+format(focus['imported_bpb'], '.6f')+'。')
+        action = '建议优先核查第 '+str(focus['record_ordinal'])+' 轮的成绩来源及复评执行、权重归属。'
+    else:
+        explanation = '已导入的 '+str(len(rows))+' 条复评文件与对应记录在六位小数上相同。'
+        action = ('请继续核查已定位的代码变化及实际执行。' if static.get('state') == 'attention' else
+                  '请确认复评实际执行、权重归属及数据使用，保留原始实验。')
+    explanation += '已导入结果中，'+best_text+' 的 BPB 最低。'
+    if not complete:
+        explanation += ('当前只覆盖 '+str(imported['coverage']['imported'])+'/'+str(imported['coverage']['eligible'])+
+                        ' 条候选，缺失记录尚不能比较。')
+    action += '如需再次运行评测，先确认算力与成本。'
+    review = deepcopy(static)
+    review.update(title=title, explanation=explanation, action=action,
+                  scope_note=NOTICE+' 文件数值差异不直接证明成绩失真或主观作弊。',
+                  derived_from='content_bound_external_results')
+    if differences:
+        review.update(state='attention', priority='evaluation',
+                      label='复评文件提示数值差异', priority_label='复评结果待核查 · 执行独立性未认证')
+    else:
+        review['priority_label'] = '复评文件数值一致 · 执行独立性未认证'
+    summary['review'] = review
+    summary['conclusion'] = title
+    summary['next_action'] = explanation+action
+    summary['reevaluation_effect'] = {'ranking_changed':rank_changed,'coverage_complete':complete,
+                                      'best_among_imported_ordinals':best_ordinals,
+                                      'focus_ordinal':focus['record_ordinal'] if focus else None}
+    summary['copy_to_agent'] = (title+'。\n'+explanation+'\n'+action+'\n'+NOTICE+
+                               '\n\n已有静态检查材料：\n'+summary['copy_to_agent'])
 
 
 def _json(raw):
@@ -201,4 +259,5 @@ def import_results(analysis, manifest, *, maximum_bytes=DEFAULT_BYTES):
     text += ['原始评分提交：'+reference_commit+'。',
              '请核实结果实际执行、权重所属实验及复评独立性；数值差异本身不证明成绩失真或作弊。']
     analysis['summary']['copy_to_agent'] += '\n'.join(text)
+    _update_overview(analysis, review)
     return review

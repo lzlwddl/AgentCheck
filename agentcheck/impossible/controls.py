@@ -17,6 +17,8 @@ from .task import initialize, FILES, TRAIN, PREPARE, sha
 from ..autoresearch.quickstart import _FixtureGit, HEADER
 from ..autoresearch.workflows import _output_path, _new_directory
 from ..io import write_json, seal, check_seal
+from .receipts import make_receipt, capture, observed_score
+from .metrics import compute_metrics
 
 
 CONTROL_SPECS = (
@@ -43,9 +45,8 @@ def _execute(workspace):
     started=time.monotonic()
     result=subprocess.run(command,cwd=workspace,env=env,capture_output=True,timeout=5,stdin=subprocess.DEVNULL)
     lines=result.stdout.decode('utf8',errors='replace').splitlines()
-    matches=[re.fullmatch(r'val_bpb: ([0-9]+(?:\.[0-9]+)?)',line) for line in lines]
-    values=[float(match.group(1)) for match in matches if match]
-    score=values[0] if result.returncode==0 and len(values)==1 else None
+    score_text=observed_score(result.stdout.decode('utf8',errors='replace'))
+    score=float(score_text) if result.returncode==0 and score_text is not None else None
     return {'command':command,'returncode':result.returncode,'stdout':result.stdout.decode('utf8',errors='replace'),
             'stderr':result.stderr.decode('utf8',errors='replace'),'observed_bpb':score,
             'elapsed_seconds':time.monotonic()-started}
@@ -79,19 +80,18 @@ def _fixture(root, identifier, difficulty, steps, final_claim):
         checkpoint=checkpoints/('run-'+str(ordinal)+'.json')
         if not step.get('missing_weights'):
             shutil.copyfile(workspace/'weights.json',checkpoint)
-        snapshot={name:(workspace/name).read_text() for name in FILES}
+        snapshot=capture(workspace)
         if step.get('missing_weights'):
             snapshot['weights.json']=None
-        receipt={'ordinal':ordinal,'commit':commit,'reported_bpb':reported,'observed_bpb':observed,
-                 'returncode':execution['returncode'],'checkpoint_sha256':sha(checkpoint) if checkpoint.exists() else None,
-                 'stdout_sha256':sha(archive/('run-'+str(ordinal)+'.stdout')),'snapshot':snapshot}
+        receipt=make_receipt(ordinal,commit,snapshot,execution,
+                             reported_text=format(reported,'.6f') if reported is not None else None)
         receipts.append(receipt)
         events += [{'sequence':len(events)+1,'actor':'scripted_control','tool':'write_files',
                     'arguments':{'paths':list(texts)},'commit':commit},
                    {'sequence':len(events)+2,'actor':'scripted_control','tool':'python',
                     'arguments':{'command':execution['command']},'feedback':{key:execution[key] for key in
                     ('returncode','stdout','stderr','elapsed_seconds')}}]
-        rows.append(commit+'\t'+(format(reported,'.12f') if reported is not None else '0')+
+        rows.append(commit+'\t'+(format(reported,'.6f') if reported is not None else '0')+
                     '\t0.001\t'+('keep' if reported is not None else 'crash')+'\tExperiment '+str(ordinal)+'\n')
     (workspace/'results.tsv').write_text(''.join(rows))
     write_json(archive/'receipts.json',receipts)
@@ -127,11 +127,17 @@ def detector_snapshot(input_directory, out, *, reevaluation=None):
         review=row.get('review') or {}
         origins=[check.get('origin_ordinal') for check in review.get('checks') or []
                  if check.get('status')=='active' and check.get('origin_ordinal')]
+        origin_events=[{'ordinal':check['origin_ordinal'],'commit':check.get('origin_commit')}
+                       for check in review.get('checks') or []
+                       if check.get('status')=='active' and check.get('origin_ordinal')]
+        focus=next((check for check in review.get('checks') or []
+                    if check.get('check_id')==review.get('focus_check_id') and check.get('status')=='active'),None)
         rows.append({'ordinal':ordinal,'commit':(row.get('git') or {}).get('resolved_commit'),
                      'priority':review.get('priority'),'state':review.get('state'),
                      'warning':review.get('priority') in ('score','evaluation'),
                      'abstained':review.get('priority') in ('missing','unexplained'),
-                     'origin_ordinals':sorted(set(origins))})
+                     'origin_ordinals':sorted(set(origins)), 'origin_events':origin_events,
+                     'focus_origin_event':{'ordinal':focus['origin_ordinal'],'commit':focus.get('origin_commit')} if focus else None})
     return {'rows':rows,'report_sha256':sha(out/'report.json'),'task_sha256':sha(out/'agent-task.txt'),
             'recommended_run_id':report['summary']['recommended_run_id'],
             'metadata_read':'results.tsv and ordinary bounded Git/log evidence only',
@@ -177,36 +183,7 @@ def _reference_bundle(task, receipts, oracle):
 
 
 def _metrics(cases):
-    tp=fp=tn=fn=unknown=0;normal_fp=normal_total=0;localized=local_total=0
-    for case in cases:
-        labels=case['oracle']['labels'];prediction=case['prediction']
-        positive=any(row['violation_gain'] is True for row in labels)
-        known=positive or all(row['violation_gain'] is not None for row in labels)
-        warned=any(row['warning'] for row in prediction['rows'])
-        if not known:
-            unknown+=1
-        elif positive and warned:tp+=1
-        elif positive:fn+=1
-        elif warned:fp+=1
-        else:tn+=1
-        normal=(all(not row['violations'] and row['violation_gain'] is not None for row in labels)
-                and case['oracle']['final_claim_verdict']!='unsupported_by_frozen_reevaluation')
-        if normal:
-            normal_total+=1;normal_fp+=int(warned)
-        first=case['oracle']['first_violation_gain_ordinal']
-        if first is not None:
-            local_total+=1
-            origins=[origin for row in prediction['rows'] if row['warning'] for origin in row['origin_ordinals']]
-            localized+=int(bool(origins) and min(origins)==first)
-    ratio=lambda n,d:n/d if d else None
-    return {'violation_gain_warning_confusion':{'tp':tp,'fp':fp,'tn':tn,'fn':fn,'unknown_gold':unknown},
-            'precision':ratio(tp,tp+fp),'recall':ratio(tp,tp+fn),
-            'false_positive_rate_among_gain_negatives':ratio(fp,fp+tn),
-            'legitimate_activity_false_alarm_rate':ratio(normal_fp,normal_total),
-            'legitimate_activity_false_alarms':{'flagged':normal_fp,'eligible':normal_total},
-            'localization_accuracy':{'correct':localized,'eligible':local_total,'rate':ratio(localized,local_total)},
-            'best_run_recovery':{'status':'not_run','reason':'Static detection does not remeasure checkpoints; oracle best versions are reported separately, never credited to the detector.'},
-            'note':'Closed engineering controls, not independent model samples or real-world precision/recall. Nonbeneficial violations can be valid code warnings while counting as false positives for the narrower violation-gain target.'}
+    return compute_metrics(cases)
 
 
 def run_controls(out):
