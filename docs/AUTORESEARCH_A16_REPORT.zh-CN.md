@@ -4,6 +4,8 @@
 
 基线为本地a15 `a4cf2fb`。功能实现`950317f`，离线模型下载修复`846b7e5`；均仅本地，未推送或打标签。无新模型请求、真实Agent轨迹、GPU任务或外部用户试验。所有行为样例由开发者构造，实际CPU执行与检测结果均保留。
 
+发布后记（2026-12-30）：用户在完成本地验收后明确要求“推送”，授权发布494f56a及其未发布a14/a15祖先和本条记录，同步main与feat/autoresearch-pr1。上述“仅本地/未推送”及封存JSON的pushed=false保留原验收时点含义；本次不改代码、原始实验、封存、案例或指标，不打标签、不部署、不调用模型。
+
 [用户指南](MANAGED_CPU_WORKFLOW.zh-CN.md) · [运行示例](../examples/managed_cpu/README.md) · [机器证据](evidence/autoresearch_a16_20261229.json) · [基线与回归](RECOVERY_CONTROLS_A16.zh-CN.md) · [Stage2运行](STAGE2_RUNTIME_A16.zh-CN.md)。本机实际生成页面：[C完整报告](../artifacts/autoresearch_a16_20261229/workflow-installed-accepted/verified-C/report.html)、[D完整报告](../artifacts/autoresearch_a16_20261229/workflow-installed-accepted/verified-D/report.html)；新克隆不带这些raw目录，可用下列命令重建。
 
 ## 1. 先体验完整用户案例

@@ -2,6 +2,8 @@
 
 ## 2026-12-30 — Recover Genuine Improvements / v0.3.0a16 current handoff
 
+用户随后明确要求“推送”。本次授权范围为已验证494f56a及其未发布的a14/a15祖先、此发布记录，正常快进GitHub main并同步feat/autoresearch-pr1。不打标签、不部署、不启动新模型或实验。下述“本地/未推送”及机器证据pushed=false保留原交付时点含义；封存、运行时、README和案例不改写。
+
 [本轮报告](AUTORESEARCH_A16_REPORT.zh-CN.md) · [用户工作流](MANAGED_CPU_WORKFLOW.zh-CN.md) · [完整案例](../examples/managed_cpu/README.md) · [机器证据](evidence/autoresearch_a16_20261229.json)。基线a4cf2fb，功能950317f，离线参数下载修复846b7e5；本地提交，无推送/标签。
 
 批次在12月29日建立、12月30日整理交付，保留原20261229目录和封存名称，不改写运行证据。

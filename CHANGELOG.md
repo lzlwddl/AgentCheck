@@ -2,6 +2,8 @@
 
 ## v0.3.0a16 — Recover Genuine Improvements
 
+After local acceptance, the user explicitly requested publication on 2026-12-30. Publish the verified 494f56a snapshot, its unpublished a14/a15 ancestors and this documentation-only note to main and feat/autoresearch-pr1 by normal fast-forward. Historical no-publication/pushed=false statements remain evidence of their original delivery time. No runtime, raw artifact, test input, tag, deployment or model sampling changes accompany publication.
+
 Deliver explicit supported CPU init/run/report/verify capture and approved-protocol model recovery, with locally registered provenance and immutable run evidence. Preserve native run --config and passive history imports. Separate reported gain, original-protocol capability and process review; embed small bound parameters for reliable offline download.
 
 Regress both historical mixed misses independently; add C/D and competitive table/stdout/guard/discard baselines with coverage, wrong choices and actual reevaluation cost. Optional audited deterministic-original reuse reduces new measurements without calling reused captures independent executions. Add the fixed-three-output Stage2 training profile, bound artifacts, frozen evaluation and four CPU behavior controls. No model/GPU/user sampling or remote publication. See [report](docs/AUTORESEARCH_A16_REPORT.zh-CN.md).
